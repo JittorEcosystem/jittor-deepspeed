@@ -86,15 +86,10 @@ All real-runtime levels require actual workload placement on the declared hardwa
 
 def render(scope, catalog, english):
     lock = json.loads((ROOT / 'upstream/lock.json').read_text())
-    test_count = sum(p.startswith('tests/') for p in lock['files'])
-    source_count = sum(p.startswith(('deepspeed/', 'accelerator/', 'op_builder/', 'csrc/')) for p in lock['files'])
     entries = {e['id']:e for e in catalog['entries']}
     labels = {'unverified':'未验证','supported':'通过','partial':'部分','unsupported':'未支持','not_applicable':'不适用'}
-    lines=['# '+('Official feature and hardware scope' if english else '官方功能与芯片支持范围'),'',
-           '[中文](support.md) · [English](support.en.md)','',
-           (f'Discovery scans {source_count} pinned runtime source files and official tutorials; {test_count} test/support files are retained separately. Rows are discovery, not accepted APIs or tested hardware.' if english else f'发现扫描固定版本的 {source_count} 个运行时源码文件与官方教程；另保留 {test_count} 个测试及配套文件。收录不代表 API 或硬件验收。'),'',
-           ('Limitations: DeepCompile and elastic launch are explicitly rejected by this adapter. Complete training, multi-rank placement, numerical parity and performance remain unverified. ROCm and Ascend runners are not provided.' if english else '限制：adapter 明确拒绝 DeepCompile 与 elastic 启动。完整训练、多进程设备放置、数值对拍和性能仍未验收；尚无 ROCm 与 Ascend runner。'),'',
-           ('Main rows cover user workflows, actual configuration classes/fields, optimizers, schedules and tutorials. Source-coverage rows below are implementation inventory awaiting refinement; they are not additional user capabilities. This scan does not prove exhaustive semantic coverage of every API.' if english else '主表覆盖用户流程、实际配置类及字段、优化器、调度与教程。源码覆盖附表仅用于追踪待细化实现，不计作额外用户功能；扫描不保证所有 API 语义均已完整枚举。'),'']
+    lines=['# '+('Official tests and executable entries' if english else '官方测试与可执行入口'),'',
+           '[中文](support.md) · [English](support.en.md)','']
     results = json.loads((ROOT / 'support/results.json').read_text())
     host = results['host_contracts']
     candidate_runs = sum(run.get('backend') == 'jittor' for run in results['runtime_runs'].values())
@@ -104,21 +99,14 @@ def render(scope, catalog, english):
               ('Run from an environment with the pinned compat mechanisms installed:' if english else '在安装了配套 compat 机制的环境中运行：'), '',
               '```bash', 'python -m pip install -r requirements-host.txt', 'python -m pytest -q', '```', '',
               ('See [testing](testing.en.md) for host, runtime norm and official subset commands. Records are in [results.json](../support/results.json); fixture success does not grant hardware support.' if english else 'host、runtime norm 与官方子集命令见[测试说明](testing.md)；记录见 [results.json](../support/results.json)。fixture 通过不能授予硬件支持。'), '', acceptance(english), '']
-    lines = first + lines[4:]
-    lines += ['## '+('Adapter host contract appendix' if english else 'Adapter host 契约附表'),'',
-              ('These controlled fixtures are host contracts only. They never promote a main-table device cell.' if english else '以下受控 fixtures 只验证 host 契约，不能将主表任何设备状态提升为通过。'),'',
-              '| '+('Contract' if english else '契约')+' | '+('Local test source' if english else '本仓测试来源')+' |','|---|---|',
-              '| version / source / ownership / rollback | [test_contract.py](../tests/test_contract.py) |',
-              '| norm forwarding / finite checks | [tests](../tests) |',
-              '| official coverage / stale evidence rejection | [test_tools.py](../tests/test_tools.py) |','',
-              ]
-    groups=[('官方用户功能主表','Official user capability matrix',[c for c in scope['cases'] if c.get('section')=='official' and not c['id'].startswith('source-')]),
-            ('源码覆盖附表（待细化）','Source coverage appendix (awaiting refinement)',[c for c in scope['cases'] if c.get('section')=='official' and c['id'].startswith('source-')]),
-            ('原测试验证场景（保留证据）','Existing validation scenarios (evidence preserved)',[c for c in scope['cases'] if c.get('section')!='official'])]
-    groups = [groups[2], groups[0], groups[1]]
+    lines = first
+    lines += [('Rows below are original official tests and curated public training/checkpoint CLI entries backed by fixed official tutorials and verified statically from main guards and call signatures. A module row does not imply all parametrizations or hardware passed. Local assets, dependencies and distributed launch requirements follow the original source. No standalone example tree is included in this fixed snapshot; tutorials remain in the [upstream guide](upstream-guide.en.md).' if english else '下表仅列原始官方测试，以及有固定官方教程使用依据、经 main 入口和调用签名静态核实的公开训练/checkpoint CLI 模块。模块一行不代表全部参数组合或硬件通过；本地资源、依赖和分布式启动要求以原件为准。固定快照没有独立 examples 目录，教程链接保留在[上游指南](upstream-guide.md)。'), '',
+              ('Limitations: DeepCompile and elastic launch are explicitly rejected by this adapter. CLI source checks are not runtime acceptance. Training, numerical parity and performance remain unverified; ROCm and Ascend runners are unavailable.' if english else '限制：adapter 明确拒绝 DeepCompile 与 elastic 启动。CLI 源码核实不是实际运行验收；训练、数值对齐和性能仍未验证，尚无 ROCm 与 Ascend runner。'), '']
+    groups=[('官方测试','Official tests',[c for c in scope['cases'] if c.get('section')=='official' and c.get('group')=='tests']),
+            ('官方 CLI 入口','Official CLI entries',[c for c in scope['cases'] if c.get('section')=='official' and c.get('group')=='cli'])]
     for zh,en,cases in groups:
         lines += ['## '+(en if english else zh),'',
-                  '| '+('Capability / official source' if english else '能力 / 官方来源')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | '+('Boundary / fields' if english else '范围 / 字段')+' |',
+                  '| '+('Test / entry and original source' if english else '测试 / 入口及原始来源')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | '+('Invocation (arguments may be required)' if english else '调用方式（可能需要参数）')+' |',
                   '|---|---|---|---|---|---|']
         for case in cases:
             cells=[]
@@ -129,7 +117,10 @@ def render(scope, catalog, english):
                 cells.append(value)
             title=case['title_en'] if english else case['title']
             detail=case.get('detail','').replace('|',r'\|')
-            lines.append('| ['+title+']('+entries[case['catalog_refs'][0]]['url']+') | '+' | '.join(cells)+' | '+detail+' |')
+            title='['+title+']('+entries[case['catalog_refs'][0]]['url']+')'
+            if case.get('group')=='cli':
+                title += ' · ['+('Official usage' if english else '官方用法')+']('+entries[case['catalog_refs'][1]]['url']+')'
+            lines.append('| '+title+' | '+' | '.join(cells)+' | '+detail+' |')
         lines.append('')
     lines += [('Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).' if english else '运行 `python tools/feature_inventory.py --update` 将新增入口登记为未验证，再运行 `python tools/support_matrix.py --update`。删除或缩小来源必须提供显式审核原因；保留既有证据。[字段说明](../support/README.md) · [测试](testing.md)。'),'']
     return '\n'.join(lines)

@@ -188,14 +188,14 @@ def test_runtime_inventory_detects_nonbootstrap_change(tmp_path):
 import feature_inventory as features
 
 
-def test_discovered_user_features_and_complete_runtime_coverage():
+def test_discovery_contains_only_official_tests_and_runnable_cli():
     catalog = json.loads((ROOT / 'upstream/catalog.json').read_text())
     discovered = features.discover(catalog)
-    ids = {r['id'] for r in discovered}
-    assert {'zero-stage-0','zero-stage-1','zero-stage-2','zero-stage-3','official-offload-parameters','official-pipeline','official-quantization','official-compression'} <= ids
-    assert sum(r['id'].startswith('optimizer-') for r in discovered) >= 9
-    covered = {ref for r in discovered for ref in r['catalog_refs']}
-    assert {e['id'] for e in catalog['entries'] if e['kind']=='runtime_source'} <= covered
+    covered = {ref for row in discovered for ref in row['catalog_refs']}
+    assert {e['id'] for e in catalog['entries'] if e['kind']=='test_file'} <= covered
+    assert all(row['group'] in ('tests','cli') for row in discovered)
+    assert any(row['title']=='deepspeed/launcher/runner.py' for row in discovered)
+    assert not any('config.py' in row['title'] and row['group']=='cli' for row in discovered)
     features.check_scope(json.loads((ROOT / 'support/scope.json').read_text()), catalog)
 
 
@@ -240,13 +240,29 @@ def test_ci_rejects_incomplete_capability_scope(change):
     with pytest.raises(ValueError,match='coverage'): features.check_scope(scope,catalog)
 
 
-def test_new_config_class_is_discovered_without_import(tmp_path, monkeypatch):
+def test_new_config_class_is_not_a_support_entry(tmp_path, monkeypatch):
     path='deepspeed/new/config.py'
     target=tmp_path/path;target.parent.mkdir(parents=True)
     target.write_text('raise RuntimeError("must never import")\nclass NewFeature:\n    enabled: bool = False\n')
     monkeypatch.setattr(features,'SNAPSHOT',tmp_path)
-    records=features.discover({'entries':[{'source':path,'id':'runtime_source:'+path,'kind':'runtime_source'}]})
-    assert any(r['title_en']=='NewFeature configuration' and r['detail']=='enabled' for r in records)
+    assert features.discover({'entries':[{'source':path,'id':'runtime_source:'+path,'kind':'runtime_source'}]}) == []
+
+
+def test_cli_discovery_rejects_missing_arguments_and_helpers(tmp_path, monkeypatch):
+    path='deepspeed/utils/new_cli.py';target=tmp_path/path;target.parent.mkdir(parents=True)
+    monkeypatch.setattr(features,'SNAPSHOT',tmp_path)
+    for text, expected in [
+        ('def main(required): pass\nif __name__ == "__main__":\n    main()\n', False),
+        ('def main(required): pass\nif __name__ == "__main__":\n    main("input")\n', True),
+        ('def helper(): pass\n', False)]:
+        target.write_text(text)
+        assert features.runnable_cli(path) is expected
+
+
+def test_new_official_test_is_discovered_without_execution():
+    path='tests/unit/new/test_new.py'
+    rows=features.discover({'entries':[{'source':path,'id':'test_file:'+path,'kind':'test_file'}]})
+    assert len(rows)==1 and rows[0]['group']=='tests'
 
 
 def test_official_staging_never_shadows_installed_runtime(tmp_path):
@@ -265,11 +281,20 @@ def test_support_starts_with_unit_acceptance_and_defines_depth(english):
     rendered=matrix.render(scope,catalog,english)
     headings=[line for line in rendered.splitlines() if line.startswith('## ')]
     assert headings[0] == ('## Unit tests and current acceptance' if english else '## 单测与当前验收')
-    capability='## Official user capability matrix' if english else '## 官方用户功能主表'
-    for earlier in [('## Adapter host contract appendix' if english else '## Adapter host 契约附表'),
-                    ('## Existing validation scenarios (evidence preserved)' if english else '## 原测试验证场景（保留证据）')]:
-        assert rendered.index(earlier) < rendered.index(capability)
+    capability='## Official tests' if english else '## 官方测试'
+    assert rendered.index(headings[0]) < rendered.index(capability)
+    assert ('## Official CLI entries' if english else '## 官方 CLI 入口') in rendered
+    assert 'Source coverage appendix' not in rendered and '源码覆盖附表' not in rendered
+    assert 'Adapter host contract appendix' not in rendered
     for required in ['L1', 'L2', 'L3', 'L4', 'logits', 'buffers', 'None', 'NaN', 'Inf', 'atol/rtol', 'checkpoint', 'ROCm', 'Ascend' if english else 'Ascend', 'python -m pytest -q']:
         assert required in rendered
     assert ('does not mean unsupported' if english else '不等于不支持') in rendered
     assert ('parent probe does not prove' if english else '父进程探针不能证明') in rendered
+
+
+def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    rows=[row for row in features.discover(catalog) if row['group']=='cli']
+    assert {row['title'] for row in rows} == set(features.CLI_GUIDES)
+    assert all(len(row['catalog_refs'])==2 and row['catalog_refs'][1].startswith('tutorial:') for row in rows)
+    assert not any('env_report' in row['title'] or 'nvme' in row['title'] or 'helper' in row['title'] for row in rows)
