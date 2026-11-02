@@ -184,3 +184,75 @@ def test_runtime_inventory_detects_nonbootstrap_change(tmp_path):
     assert set(runtime.runtime_inventory(tmp_path)) == {'__init__.py', '_norm.py', 'extra.py'}
     implementation.unlink()
     assert '_norm.py' not in runtime.runtime_inventory(tmp_path)
+
+import feature_inventory as features
+
+
+def test_discovered_user_features_and_complete_runtime_coverage():
+    catalog = json.loads((ROOT / 'upstream/catalog.json').read_text())
+    discovered = features.discover(catalog)
+    ids = {r['id'] for r in discovered}
+    assert {'zero-stage-0','zero-stage-1','zero-stage-2','zero-stage-3','official-offload-parameters','official-pipeline','official-quantization','official-compression'} <= ids
+    assert sum(r['id'].startswith('optimizer-') for r in discovered) >= 9
+    covered = {ref for r in discovered for ref in r['catalog_refs']}
+    assert {e['id'] for e in catalog['entries'] if e['kind']=='runtime_source'} <= covered
+    features.check_scope(json.loads((ROOT / 'support/scope.json').read_text()), catalog)
+
+
+def feature_case():
+    return {'id':'official-example','title':'示例','title_en':'Example','catalog_refs':['source:x'], 'section':'official','detail':''}
+
+
+def test_new_entry_is_unverified_and_existing_evidence_retained():
+    spec = feature_case()
+    scope = features.reconcile({'cases':[]}, [spec])
+    assert all(c['status']=='unverified' for c in scope['cases'][0]['backends'].values())
+    scope['cases'][0]['test_nodes']=['measured::node']
+    scope['cases'][0]['backends']['cpu']={'status':'supported','run_id':'historical'}
+    updated = features.reconcile(scope,[spec])
+    assert updated == scope
+
+
+@pytest.mark.parametrize('change', ['removed','narrowed'])
+def test_source_removal_requires_explicit_review(change):
+    spec = feature_case(); spec['catalog_refs'].append('source:y')
+    scope = features.reconcile({'cases':[]},[spec])
+    desired=[] if change=='removed' else [feature_case()]
+    with pytest.raises(ValueError, match='review-removals'): features.reconcile(scope,desired)
+    reviewed=features.reconcile(scope,desired,'Reviewed upstream removal')
+    assert reviewed['reviewed_removals'][0]['reason']=='Reviewed upstream removal'
+
+
+def test_accepted_scope_cannot_silently_expand():
+    spec=feature_case();scope=features.reconcile({'cases':[]},[spec])
+    scope['cases'][0]['backends']['cpu']={'status':'supported'}
+    spec['catalog_refs'].append('source:new')
+    with pytest.raises(ValueError,match='Accepted'):features.reconcile(scope,[spec])
+
+
+@pytest.mark.parametrize('change',['missing','extra','stale'])
+def test_ci_rejects_incomplete_capability_scope(change):
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    if change=='missing':scope['cases'].pop(0)
+    elif change=='extra':scope['cases'].append(feature_case())
+    else:scope['cases'][0]['catalog_refs']=[]
+    with pytest.raises(ValueError,match='coverage'): features.check_scope(scope,catalog)
+
+
+def test_new_config_class_is_discovered_without_import(tmp_path, monkeypatch):
+    path='deepspeed/new/config.py'
+    target=tmp_path/path;target.parent.mkdir(parents=True)
+    target.write_text('raise RuntimeError("must never import")\nclass NewFeature:\n    enabled: bool = False\n')
+    monkeypatch.setattr(features,'SNAPSHOT',tmp_path)
+    records=features.discover({'entries':[{'source':path,'id':'runtime_source:'+path,'kind':'runtime_source'}]})
+    assert any(r['title_en']=='NewFeature configuration' and r['detail']=='enabled' for r in records)
+
+
+def test_official_staging_never_shadows_installed_runtime(tmp_path):
+    from run_upstream_tests import prepare_test_tree
+    target=prepare_test_tree(tmp_path)
+    assert not (target/'deepspeed').exists()
+    expected={p.relative_to(inventory.SNAPSHOT/'tests'):inventory.digest(p) for p in (inventory.SNAPSHOT/'tests').rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+    actual={p.relative_to(target/'tests'):inventory.digest(p) for p in (target/'tests').rglob('*') if p.is_file()}
+    assert actual == expected

@@ -54,28 +54,40 @@ def validate(scope, results, catalog):
 
 def render(scope, catalog, english):
     lock = json.loads((ROOT / 'upstream/lock.json').read_text())
-    test_file_count = sum(path.startswith('tests/') for path in lock['files'])
-    entries = {entry['id']: entry for entry in catalog['entries']}
-    labels = {'unverified':'未验证', 'supported':'通过', 'partial':'部分', 'unsupported':'未支持', 'not_applicable':'不适用'}
-    lines = ['# ' + ('Feature and hardware support' if english else '功能与芯片支持'), '',
-             '[中文](support.md) · [English](support.en.md)', '',
-             ('Rows are candidate capabilities discovered from pinned official tests/tutorials. Discovery and host contracts do not establish device support.' if english else '下表从固定官方测试和教程发现候选能力。收录与 host 契约通过均不代表设备支持。'), '',
-             (f'Official snapshots contain {test_file_count} test/support files, not {test_file_count} passing tests. Selected suites and execution boundaries: [testing](testing.en.md).' if english else f'官方快照包含 {test_file_count} 个测试及配套文件，不是 {test_file_count} 项测试通过。选择集与执行边界见[测试说明](testing.md)。'), '',
-             '| '+('Capability' if english else '能力')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
-    for case in scope['cases']:
-        entry = entries[case['catalog_refs'][0]]
-        title = case['title_en'] if english else case['title']
-        cells = []
-        for backend in BACKENDS:
-            claim = case['backends'][backend]
-            value = claim['status'] if english else labels[claim['status']]
-            if claim['status'] in ('supported','partial'):
-                value += '<br>' + ', '.join(claim['hardware'])
-            cells.append(value)
-        lines.append('| ['+title+']('+entry['url']+') | '+' | '.join(cells)+' |')
-    lines += ['', ('Host evidence: controlled package fixtures exercise version/source rejection, ownership, rollback and norm argument forwarding. Complete training, numerical parity and performance remain unverified in this repository.' if english else 'host 证据使用受控包 fixtures，覆盖版本/源码拒绝、所有权、回滚和 norm 参数转发。本仓完整训练、数值对拍与性能仍需真实运行验收。'), '',
-              ('DeepCompile and elastic launch explicitly fail in the current adapter. The table records acceptance, not whether an upstream feature exists.' if english else '当前适配会明确拒绝 DeepCompile 与 elastic 启动。表格记录验收状态，不是上游是否具有此功能。'), '',
-              ('Update `support/scope.json` and actual `support/results.json` evidence, then run `python tools/support_matrix.py --update`. See [support records](../support/README.en.md) for field meanings.' if english else '更新 `support/scope.json` 和真实的 `support/results.json` 证据后，执行 `python tools/support_matrix.py --update`。字段含义见[support 说明](../support/README.md)。'), '']
+    test_count = sum(p.startswith('tests/') for p in lock['files'])
+    source_count = sum(p.startswith(('deepspeed/', 'accelerator/', 'op_builder/', 'csrc/')) for p in lock['files'])
+    entries = {e['id']:e for e in catalog['entries']}
+    labels = {'unverified':'未验证','supported':'通过','partial':'部分','unsupported':'未支持','not_applicable':'不适用'}
+    lines=['# '+('Official feature and hardware scope' if english else '官方功能与芯片支持范围'),'',
+           '[中文](support.md) · [English](support.en.md)','',
+           (f'Discovery scans {source_count} pinned runtime source files and official tutorials; {test_count} test/support files are retained separately. Rows are discovery, not accepted APIs or tested hardware.' if english else f'发现扫描固定版本的 {source_count} 个运行时源码文件与官方教程；另保留 {test_count} 个测试及配套文件。收录不代表 API 或硬件验收。'),'',
+           ('Limitations: DeepCompile and elastic launch are explicitly rejected by this adapter. Complete training, multi-rank placement, numerical parity and performance remain unverified. ROCm and Ascend runners are not provided.' if english else '限制：adapter 明确拒绝 DeepCompile 与 elastic 启动。完整训练、多进程设备放置、数值对拍和性能仍未验收；尚无 ROCm 与 Ascend runner。'),'',
+           ('Main rows cover user workflows, actual configuration classes/fields, optimizers, schedules and tutorials. Source-coverage rows below are implementation inventory awaiting refinement; they are not additional user capabilities. This scan does not prove exhaustive semantic coverage of every API.' if english else '主表覆盖用户流程、实际配置类及字段、优化器、调度与教程。源码覆盖附表仅用于追踪待细化实现，不计作额外用户功能；扫描不保证所有 API 语义均已完整枚举。'),'']
+    groups=[('官方用户功能主表','Official user capability matrix',[c for c in scope['cases'] if c.get('section')=='official' and not c['id'].startswith('source-')]),
+            ('源码覆盖附表（待细化）','Source coverage appendix (awaiting refinement)',[c for c in scope['cases'] if c.get('section')=='official' and c['id'].startswith('source-')]),
+            ('原测试验证场景（保留证据）','Existing validation scenarios (evidence preserved)',[c for c in scope['cases'] if c.get('section')!='official'])]
+    for zh,en,cases in groups:
+        lines += ['## '+(en if english else zh),'',
+                  '| '+('Capability / official source' if english else '能力 / 官方来源')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | '+('Boundary / fields' if english else '范围 / 字段')+' |',
+                  '|---|---|---|---|---|---|']
+        for case in cases:
+            cells=[]
+            for backend in BACKENDS:
+                claim=case['backends'][backend]
+                value=claim['status'] if english else labels[claim['status']]
+                if claim['status'] in ('supported','partial'): value += '<br>'+', '.join(claim['hardware'])
+                cells.append(value)
+            title=case['title_en'] if english else case['title']
+            detail=case.get('detail','').replace('|',r'\|')
+            lines.append('| ['+title+']('+entries[case['catalog_refs'][0]]['url']+') | '+' | '.join(cells)+' | '+detail+' |')
+        lines.append('')
+    lines += ['## '+('Adapter host contract appendix' if english else 'Adapter host 契约附表'),'',
+              ('These controlled fixtures are host contracts only. They never promote a main-table device cell.' if english else '以下受控 fixtures 只验证 host 契约，不能将主表任何设备状态提升为通过。'),'',
+              '| '+('Contract' if english else '契约')+' | '+('Local test source' if english else '本仓测试来源')+' |','|---|---|',
+              '| version / source / ownership / rollback | [test_contract.py](../tests/test_contract.py) |',
+              '| norm forwarding / finite checks | [tests](../tests) |',
+              '| official coverage / stale evidence rejection | [test_tools.py](../tests/test_tools.py) |','',
+              ('Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).' if english else '运行 `python tools/feature_inventory.py --update` 将新增入口登记为未验证，再运行 `python tools/support_matrix.py --update`。删除或缩小来源必须提供显式审核原因；保留既有证据。[字段说明](../support/README.md) · [测试](testing.md)。'),'']
     return '\n'.join(lines)
 
 
@@ -86,6 +98,8 @@ def main():
     scope = json.loads((ROOT / 'support/scope.json').read_text())
     results = json.loads((ROOT / 'support/results.json').read_text())
     catalog = json.loads((ROOT / 'upstream/catalog.json').read_text())
+    from feature_inventory import check_scope
+    check_scope(scope, catalog)
     validate(scope, results, catalog)
     for english in (False, True):
         path = ROOT / 'docs' / ('support.en.md' if english else 'support.md')

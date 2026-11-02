@@ -31,6 +31,8 @@ def catalog(lock):
             kind = 'test_file'
         elif path.startswith('docs/_tutorials/') and path.endswith('.md'):
             kind = 'tutorial'
+        elif path.startswith(('deepspeed/', 'accelerator/', 'op_builder/', 'csrc/')):
+            kind = 'runtime_source'
         else:
             continue
         entries.append({'id': kind + ':' + path, 'kind': kind, 'category': category(path),

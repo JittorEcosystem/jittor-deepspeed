@@ -17,3 +17,5 @@ python tools/check_artifacts.py "$STATE/artifacts"
 ```
 
 CI runs only host contracts, metadata/matrix validation and wheel/sdist auditing; green CI does not replace hardware acceptance. Build into an empty external directory.
+
+Official user scope now has a generated main matrix covering workflows, actual config classes/fields, ZeRO stages, optimizers, schedules and tutorials. Source coverage and adapter host contracts are separate appendices; discovery is not device acceptance. `tools/feature_inventory.py` scans fixed sources without imports. Run `--update` to add new unverified entries while preserving evidence. CI rejects missing/stale rows. Removals/narrowing require `--review-removals "reason"`, retaining prior rows for review; accepted source changes require an explicit evidence review. Runtime snapshots are reference data only.

@@ -3,10 +3,19 @@ import argparse
 from contextlib import ExitStack
 import json
 import os
+import shutil
+import tempfile
 from pathlib import Path
 import sys
 from upstream_inventory import ROOT, SNAPSHOT, check
 from runtime_support import execution, finish, prepare_output, write_record
+
+
+def prepare_test_tree(target):
+    # Original conftest prepends its parent to sys.path. Stage tests alone so the
+    # reference runtime snapshot cannot shadow the installed distribution.
+    shutil.copytree(SNAPSHOT / 'tests', target / 'tests', ignore=shutil.ignore_patterns('__pycache__', '.pytest_cache'))
+    return target
 
 
 def real_pass(reports):
@@ -42,9 +51,10 @@ def main():
             os.environ.pop("PYTEST_PLUGINS", None)
             os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
             import pytest
-            sys.path.insert(0, str(SNAPSHOT / 'tests'))
-            record['exit_code'] = int(pytest.main(['--rootdir', str(SNAPSHOT), '--confcutdir', str(SNAPSHOT),
-                '-c', str(SNAPSHOT / 'tests/pytest.ini'), '-p', 'no:cacheprovider', '-q', *[str(SNAPSHOT / path) for path in selected]], plugins=[Evidence()]))
+            test_root = prepare_test_tree(Path(stack.enter_context(tempfile.TemporaryDirectory(dir=output.parent))))
+            sys.path.insert(0, str(test_root / 'tests'))
+            record['exit_code'] = int(pytest.main(['--rootdir', str(test_root), '--confcutdir', str(test_root),
+                '-c', str(test_root / 'tests/pytest.ini'), '-p', 'no:cacheprovider', '-q', *[str(test_root / path) for path in selected]], plugins=[Evidence()]))
             if not record['collected'] or not real_pass(record['reports']):
                 record['exit_code'] = 1
             finish(torch, jt, args.backend, args.device, record)
