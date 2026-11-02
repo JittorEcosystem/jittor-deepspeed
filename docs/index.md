@@ -14,3 +14,5 @@
 | 升级版本与维护证据 | [开发与维护](development.md) |
 
 维护工具的配置含义见 [support 说明](../support/README.md)；官方快照的范围与来源见 [upstream 说明](../upstream/README.md)。
+
+[逐任务验证记录](validation.md)

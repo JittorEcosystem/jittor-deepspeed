@@ -1,12 +1,13 @@
 """Validate support evidence and render the sole human-readable support matrix."""
 import argparse
 import json
+import validation_report
 from pathlib import Path
 from upstream_inventory import ROOT
 from runtime_support import runtime_inventory
 
 BACKENDS = ('cpu', 'cuda', 'rocm', 'ascend')
-STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable')
+STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable', 'blocked')
 
 
 def validate(scope, results, catalog):
@@ -132,52 +133,24 @@ def task_status(cases, backend):
     return 'unverified'
 
 
+def tasks(scope, catalog):
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    return validation_report.make_tasks(scope,catalog,names,cli_tasks)
+
+
 def render(scope, catalog, english):
-    lock = json.loads((ROOT / 'upstream/lock.json').read_text())
-    entries = {e['id']:e for e in catalog['entries']}
-    labels = {'unverified':'未验证','supported':'通过','partial':'部分','unsupported':'未支持','not_applicable':'不适用'}
-    lines=['# '+('Official tests and executable entries' if english else '官方测试与可执行入口'),'',
-           '[中文](support.md) · [English](support.en.md)','']
-    results = json.loads((ROOT / 'support/results.json').read_text())
-    host = results['host_contracts']
-    candidate_runs = sum(run.get('backend') == 'jittor' for run in results['runtime_runs'].values())
-    first = lines[:4]
-    first += ['## '+('Unit tests and current acceptance' if english else '单测与当前验收'), '',
-              (f"Host: {host['passed']} passed; controlled fixtures/tooling only, no tensor or device execution. Official candidate evidence records: {candidate_runs}. No numerical, training or performance acceptance is claimed." if english else f"Host：{host['passed']} 项通过，仅受控 fixtures 与工具检查，没有张量或设备执行。官方候选端证据记录：{candidate_runs} 份；当前不声明数值、训练或性能已验收。"), '',
-              ('Run from an environment with the pinned compat mechanisms installed:' if english else '在安装了配套 compat 机制的环境中运行：'), '',
-              '```bash', 'python -m pip install -r requirements-host.txt', 'python -m pytest -q', '```', '',
-              ('See [testing](testing.en.md) for host, runtime norm and official subset commands. Records are in [results.json](../support/results.json); fixture success does not grant hardware support.' if english else 'host、runtime norm 与官方子集命令见[测试说明](testing.md)；记录见 [results.json](../support/results.json)。fixture 通过不能授予硬件支持。'), '', acceptance(english), '']
-    lines = first
-    lines += [('Rows below are original official tests and curated public training/checkpoint CLI entries backed by fixed official tutorials and verified statically from main guards and call signatures. The aggregate test row does not imply all parametrizations or hardware passed. Local assets, dependencies and distributed launch requirements follow the original source. No standalone example tree is included in this fixed snapshot; tutorials remain in the [upstream guide](upstream-guide.en.md).' if english else '下表仅列原始官方测试，以及有固定官方教程使用依据、经 main 入口和调用签名静态核实的公开训练/checkpoint CLI 模块。单测汇总行不代表全部参数组合或硬件通过；本地资源、依赖和分布式启动要求以原件为准。固定快照没有独立 examples 目录，教程链接保留在[上游指南](upstream-guide.md)。'), '',
-              ('Limitations: DeepCompile and elastic launch are explicitly rejected by this adapter. CLI source checks are not runtime acceptance. Training, numerical parity and performance remain unverified; ROCm and Ascend runners are unavailable.' if english else '限制：adapter 明确拒绝 DeepCompile 与 elastic 启动。CLI 源码核实不是实际运行验收；训练、数值对齐和性能仍未验证，尚无 ROCm 与 Ascend runner。'), '']
-    tests=[c for c in scope['cases'] if c.get('section')=='official' and c.get('group')=='tests']
-    cli=[c for c in scope['cases'] if c.get('section')=='official' and c.get('group')=='cli']
     suffix='.en' if english else ''
-    lines += ['## '+('Support overview' if english else '支持情况'), '',
-              ('The unit-test row aggregates all official test targets. Recorded node passes imply partial coverage only, even when every module has some passing nodes; they never establish complete parametrization or hardware coverage. Exact targets and evidence remain in the testing guide and machine records.' if english else '“单测”汇总所有官方测试目标。已有节点通过仅表示部分覆盖，即使每个模块都有通过节点，也不表示全部参数组合或硬件通过。具体目标和证据保留在测试说明与机器记录中。'), '',
-              '| '+('Test / entry and original source' if english else '测试 / 入口及原始来源')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | '+('Invocation (arguments may be required)' if english else '调用方式（可能需要参数）')+' |',
-              '|---|---|---|---|---|---|']
-    statuses=[aggregate_tests(tests, backend) for backend in BACKENDS]
-    cells=[status if english else labels[status] for status in statuses]
-    lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' | '+('See testing guide' if english else '见测试说明')+' |')
-    for titles, cases in cli_tasks(cli):
-        cells=[]
-        for backend in BACKENDS:
-            status=task_status(cases, backend)
-            value=status if english else labels[status]
-            if status in ('supported','partial'):
-                hardware=sorted({board for case in cases for board in case['backends'][backend].get('hardware', [])})
-                value += '<br>'+', '.join(hardware)
-            cells.append(value)
-        title=titles[1 if english else 0]
-        links=['['+case['title'].rsplit('/',1)[-1]+']('+entries[case['catalog_refs'][0]]['url']+')' for case in cases]
-        title += '<br>'+' · '.join(links)
-        title += ' · ['+('Official usage' if english else '官方用法')+']('+entries[cases[0]['catalog_refs'][1]]['url']+')'
-        detail='<br>'.join(case.get('detail','').replace('|',r'\|') for case in cases)
-        lines.append('| '+title+' | '+' | '.join(cells)+' | '+detail+' |')
-    lines.append('')
-    lines += [('Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).' if english else '运行 `python tools/feature_inventory.py --update` 将新增入口登记为未验证，再运行 `python tools/support_matrix.py --update`。删除或缩小来源必须提供显式审核原因；保留既有证据。[字段说明](../support/README.md) · [测试](testing.md)。'),'']
-    return '\n'.join(lines)
+    lines=['# '+('Support overview' if english else '支持情况'), '',
+           '[中文](support.md) · [English](support.en.md)', '',
+           ('Unverified means matching evidence is absent; partially verified covers selected configurations only. Click a device status for selection, results and limits.' if english else '未验证表示缺少匹配证据；部分验证只覆盖选定配置。点击芯片状态查看选择依据、结果和限制。'), '',
+           f"[{'Validation records' if english else '验证记录'}](validation{suffix}.md) · [{'Testing and acceptance' if english else '测试与验收标准'}](testing{suffix}.md)", '',
+           '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
+    for task in tasks(scope,catalog):
+        title=task['title']['en' if english else 'zh']
+        url=task['url'] or 'testing'+suffix+'.md'
+        cells=[validation_report.cell(task,device,english) for device in BACKENDS]
+        lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
+    return '\n'.join(lines)+'\n'
 
 
 def main():
@@ -197,6 +170,12 @@ def main():
             path.write_text(text)
         elif path.read_text() != text:
             raise ValueError('Support document is stale; regenerate from scope and results')
+    task_list=tasks(scope,catalog)
+    for english in (False,True):
+        path=ROOT/'docs'/('validation.en.md' if english else 'validation.md')
+        content=validation_report.render(task_list,results,english)
+        if args.update:path.write_text(content)
+        elif not path.exists() or path.read_text()!=content:raise ValueError('Validation document is stale')
     print('Support matrix:', len(scope['cases']), 'capability groups; no new device claims')
 
 

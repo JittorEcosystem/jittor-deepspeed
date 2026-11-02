@@ -1,0 +1,14 @@
+{
+  "zero-export": {
+    "zh": "ZeRO 权重导出",
+    "en": "ZeRO weight export"
+  },
+  "deepspeed/launcher/runner.py": {
+    "zh": "训练启动",
+    "en": "Training launch"
+  },
+  "deepspeed/checkpoint/ds_to_universal.py": {
+    "zh": "Universal checkpoint 转换",
+    "en": "Universal checkpoint conversion"
+  }
+}

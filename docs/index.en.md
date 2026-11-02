@@ -14,3 +14,5 @@ This integration targets a pinned DeepSpeed version and preserves official APIs.
 | Upgrade versions and maintain evidence | [Development](development.en.md) |
 
 Configuration fields are explained in [support records](../support/README.en.md). The [upstream notes](../upstream/README.md) explain snapshot scope and provenance.
+
+[Per-task validation records](validation.en.md)

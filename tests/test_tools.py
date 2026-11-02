@@ -275,23 +275,23 @@ def test_official_staging_never_shadows_installed_runtime(tmp_path):
 
 
 @pytest.mark.parametrize('english', [False, True])
-def test_support_starts_with_unit_acceptance_and_defines_depth(english):
+def test_support_is_concise_and_links_every_chip_to_validation(english):
+    import re
+    import validation_report as report
     scope=json.loads((ROOT/'support/scope.json').read_text())
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
     rendered=matrix.render(scope,catalog,english)
-    headings=[line for line in rendered.splitlines() if line.startswith('## ')]
-    assert headings[0] == ('## Unit tests and current acceptance' if english else '## 单测与当前验收')
-    capability='## Support overview' if english else '## 支持情况'
-    assert rendered.index(headings[0]) < rendered.index(capability)
+    ledger=report.render(matrix.tasks(scope,catalog),results,english)
+    anchors=re.findall(r'<a id="([^"]+)"></a>',ledger)
+    links=re.findall(r'validation(?:\.en)?\.md#([^)]+)',rendered)
+    assert len(links)==16 and set(links)<=set(anchors)
+    assert len(anchors)==len(set(anchors))
+    assert 'L2' not in rendered and 'Host:' not in rendered
     assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
-    assert '## Official tests' not in rendered and '## 官方测试' not in rendered
-    assert '| [tests/unit/' not in rendered
-    assert 'Source coverage appendix' not in rendered and '源码覆盖附表' not in rendered
-    assert 'Adapter host contract appendix' not in rendered
-    for required in ['L1', 'L2', 'L3', 'L4', 'logits', 'buffers', 'None', 'NaN', 'Inf', 'atol/rtol', 'checkpoint', 'ROCm', 'Ascend' if english else 'Ascend', 'python -m pytest -q']:
-        assert required in rendered
-    assert ('does not mean unsupported' if english else '不等于不支持') in rendered
-    assert ('parent probe does not prove' if english else '父进程探针不能证明') in rendered
+    assert 'zero_to_fp32.py]' not in rendered
+    assert '## Official tests' not in rendered
+    assert ('No runtime executions recorded' if english else '尚未登记实际运行验收记录') in ledger
 
 
 def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
@@ -327,8 +327,7 @@ def test_cli_tasks_group_export_variants_without_losing_entries():
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
     for english in (False,True):
         text=matrix.render(scope,catalog,english)
-        rows=[line for line in text.splitlines() if line.startswith('| ') and 'zero_to_torch.py]' in line]
-        assert len(rows)==1 and 'zero_to_fp32.py]' in rows[0]
+        assert text.count('[ZeRO weight export]' if english else '[ZeRO 权重导出]')==1
 
 
 def test_representative_configuration_acceptance_is_explicit():
@@ -340,3 +339,61 @@ def test_representative_configuration_acceptance_is_explicit():
     assert '不要求把任务目录下全部脚本或模型跑完' in chinese
     assert '不得外推其他模型' in chinese
     assert '实际出现的失败仍须记录并解决' in chinese
+
+
+def ledger_inputs():
+    import validation_report as report
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    return report, matrix.tasks(scope,catalog), results
+
+
+def test_validation_preserves_plan_failed_and_not_applicable_records():
+    report,tasks,results=ledger_inputs()
+    case=tasks[-1]['cases'][0]
+    claim=case['backends']['cpu']
+    claim.update(status='blocked',run_id='failed_run',selection=dict(reason='fits CPU',target_level='L1',command='candidate command',reference_command='reference command'))
+    case['limitations']='selected checkpoint cannot load'
+    results['runtime_runs']['failed_run']=dict(backend='jittor',requested_device='cpu',exit_code=1,hardware='CPU',reports=[],collected=[],collection_errors=['load failed'])
+    text=report.render(tasks,results,True)
+    assert 'Failed run' in text and 'fits CPU' in text and 'selected checkpoint cannot load' in text
+    assert '#execution-failed-run' in text and 'Partially verified' not in text
+    assert report.status(tasks[-1]['cases'],'cpu')=='unverified' # another exporter remains unselected
+    claim.clear();claim.update(status='not_applicable',scope='No differentiable operation')
+    text=report.render(tasks,results,True)
+    assert 'Not applicable' in text and 'No differentiable operation' in text
+
+
+@pytest.mark.parametrize('fault',['missing_run','wrong_device','bad_selection','fake_pass'])
+def test_validation_rejects_false_execution_claims(fault):
+    report,tasks,results=ledger_inputs();case=tasks[-1]['cases'][0];claim=case['backends']['cpu']
+    claim.update(run_id='record')
+    if fault=='wrong_device':results['runtime_runs']['record']=dict(backend='jittor',requested_device='cuda')
+    elif fault=='bad_selection':claim['selection']={'reason':'only one field'}
+    elif fault=='fake_pass':claim['status']='supported'
+    with pytest.raises(ValueError):report.render(tasks,results,True)
+
+
+def test_names_and_anchors_require_complete_unique_mapping():
+    report,tasks,results=ledger_inputs()
+    scope=json.loads((ROOT/'support/scope.json').read_text());catalog=json.loads((ROOT/'upstream/catalog.json').read_text());names=json.loads((ROOT/'support/tasks.json').read_text())
+    names.pop(next(iter(names)))
+    with pytest.raises(ValueError):report.make_tasks(scope,catalog,names,matrix.cli_tasks)
+    with pytest.raises(ValueError,match='anchors'):
+        results['runtime_runs']={'same_a':{},'same-a':{}}
+        report.execution_sections(results,True)
+
+
+def test_hand_edited_validation_fails_existing_generator_check(tmp_path,monkeypatch):
+    import shutil
+    for folder in ('support','docs','jittor_deepspeed'):
+        shutil.copytree(ROOT/folder,tmp_path/folder)
+    (tmp_path/'upstream').mkdir()
+    shutil.copy(ROOT/'upstream/catalog.json',tmp_path/'upstream/catalog.json')
+    shutil.copy(ROOT/'compatibility.json',tmp_path/'compatibility.json')
+    monkeypatch.setattr(matrix,'ROOT',tmp_path)
+    monkeypatch.setattr(sys,'argv',['support_matrix.py'])
+    matrix.main()
+    p=tmp_path/'docs/validation.md';p.write_text(p.read_text()+'Edited status')
+    with pytest.raises(ValueError,match='Validation document is stale'):matrix.main()
