@@ -176,7 +176,7 @@ def main():
         content=validation_report.render(task_list,results,english)
         if args.update:path.write_text(content)
         elif not path.exists() or path.read_text()!=content:raise ValueError('Validation document is stale')
-    print('Support matrix:', len(scope['cases']), 'capability groups; no new device claims')
+    print('Support matrix:', len(scope['cases']), 'review scenarios')
 
 
 if __name__ == '__main__':

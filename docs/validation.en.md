@@ -2,11 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Generated with the support matrix from the same records. Each task has one stable heading. Select runnable representative configurations; there is no requirement to run every script. Unselected configurations remain unverified.
+Selected configurations, device results and execution evidence for each task.
 
-Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template). Never edit generated statuses or add dated reports.
-
-Recorded assertions are bounded evidence, never automatic L2 or full-model acceptance. Each hardware family requires its own workload placement and zero fallback.
+Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template).
 
 <a id="unit-tests"></a>
 
@@ -62,7 +60,7 @@ Recorded assertions are bounded evidence, never automatic L2 or full-model accep
 
 ## Execution results
 
-Host contracts: 111 passed, 0 skipped. Controlled fixtures and tooling only; no numerical or device acceptance.
+Host contracts: 111 passed, 0 skipped. Scope: controlled fixtures and tooling.
 
 No runtime executions recorded for this repository baseline.
 

@@ -17,4 +17,4 @@ export DS_ACCELERATOR=cpu
 python examples/train.py --device cpu
 ```
 
-The CPU accelerator may require upstream Intel Extension for PyTorch/oneCCL dependencies; installation failure is not support. For CUDA use `DS_ACCELERATOR=cuda` and `--device cuda` with your allocated `CUDA_VISIBLE_DEVICES`, without assuming an ordinal. Neither CPU nor CUDA training has been accepted here. See [tutorials](upstream-guide.en.md) and [tests](testing.en.md).
+The CPU accelerator may require upstream Intel Extension for PyTorch/oneCCL dependencies. For CUDA use `DS_ACCELERATOR=cuda` and `--device cuda` with your allocated `CUDA_VISIBLE_DEVICES`, without assuming an ordinal. Neither CPU nor CUDA training has been accepted here. See [tutorials](upstream-guide.en.md) and [tests](testing.en.md).

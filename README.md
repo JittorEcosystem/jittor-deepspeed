@@ -43,6 +43,6 @@ tools/            测试、测速和维护工具
 docs/             面向使用者与维护者的文档
 ```
 
-每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 jittor-compat。本仓负责 DeepSpeed 专属适配，支持声明以本项目的实际测试为依据；官方功能目录中的待验收条目不代表已经支持。
+每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 jittor-compat。本仓负责 DeepSpeed 专属适配，支持声明以本项目的实际测试为依据。
 
 [许可证](LICENSE.txt) · [官方 DeepSpeed](https://github.com/deepspeedai/DeepSpeed)

@@ -116,7 +116,7 @@ def execution_sections(results, english):
     missing='Not recorded' if english else '未记录'
     host=results['host_contracts']
     lines=['<a id="execution-results"></a>', '', '## '+('Execution results' if english else '执行结果'), '',
-           (f"Host contracts: {host['passed']} passed, {host.get('skipped',0)} skipped. Controlled fixtures and tooling only; no numerical or device acceptance." if english else f"主机契约：{host['passed']} 通过，{host.get('skipped',0)} 跳过。仅受控 fixture 和工具检查，不代表数值或设备验收。"), '']
+           (f"Host contracts: {host['passed']} passed, {host.get('skipped',0)} skipped. Scope: controlled fixtures and tooling." if english else f"主机契约：{host['passed']} 通过，{host.get('skipped',0)} 跳过。范围：受控 fixture 和工具检查。"), '']
     runs=results['runtime_runs']
     if not runs:
         lines += [('No runtime executions recorded for this repository baseline.' if english else '本仓基线尚未登记实际运行验收记录。'), '']
@@ -134,7 +134,7 @@ def execution_sections(results, english):
                   ('Device: ' if english else '设备：')+inline(run.get('hardware'),missing)+'; '+inline(run.get('requested_device'),missing), '',
                   ('Versions: ' if english else '版本：')+inline(run.get('versions'),missing), '',
                   ('Upstream source: ' if english else '上游源码：')+inline(run.get('upstream_commit'),missing), '',
-                  ('Candidate and native-reference runs are separate; never add both counts as coverage. Parent probes alone do not establish per-node or worker placement.' if english else '候选端与原生参考是独立运行，数量不可相加当作覆盖。父进程探针本身不能证明逐节点或 worker 的设备放置。'), '']
+                  ]
         if failed or skipped:
             lines += [ ('Failed/skipped nodes: ' if english else '失败/跳过节点：')+inline(sorted(failed|skipped),missing), '']
     lines += [('Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).' if english else '复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。'), '']
@@ -146,11 +146,11 @@ def render(tasks, results, english):
     suffix = '.en' if english else ''
     lines = ['# ' + ('Validation records' if english else '验证记录'), '',
              '[中文](validation.md) · [English](validation.en.md)', '',
-             ('Generated with the support matrix from the same records. Each task has one stable heading. Select runnable representative configurations; there is no requirement to run every script. Unselected configurations remain unverified.' if english else
-              '与支持表从同一份记录生成，每个任务固定一个标题。选择可运行的代表配置验证，不要求跑完所有脚本；未选配置保持未验证。'), '',
-             ('Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template). Never edit generated statuses or add dated reports.' if english else
-              '选择、执行和验收规则见[测试说明](testing.md)；字段与更新规则见[维护约定](../support/README.md#validation-template)。不手改生成状态，不另建日期报告。'), '',
-             ('Recorded assertions are bounded evidence, never automatic L2 or full-model acceptance. Each hardware family requires its own workload placement and zero fallback.' if english else '记录中的断言只构成有限范围证据，不自动等于 L2 或完整模型验收。每种硬件分别要求真实工作负载放置与零 fallback。'), '']
+             ('Selected configurations, device results and execution evidence for each task.' if english else
+              '各任务的选定配置、设备结果和执行证据。'), '',
+             ('Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template).' if english else
+              '选择、执行和验收规则见[测试说明](testing.md)；字段与更新规则见[维护约定](../support/README.md#validation-template)。'), '',
+             ]
     for task in tasks:
         lines += ['<a id="' + anchor(task['id']) + '"></a>', '', '## ' + task['title']['en' if english else 'zh'], '']
         if task['url']:
