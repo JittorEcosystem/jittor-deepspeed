@@ -43,6 +43,6 @@ tools/            Testing, benchmarking and maintenance tools
 docs/             User and maintainer documentation
 ```
 
-Each downstream project has its own repository. General computation fixes belong in Jittor; public Torch semantics belong in jittor-compat. This repository owns DeepSpeed-specific integration, with support claims based on its own executed tests.
+Each downstream project has its own repository. General computation fixes belong in Jittor; public Torch semantics belong in jittor-compat. This repository owns DeepSpeed-specific integration.
 
 [License](LICENSE.txt) · [Official DeepSpeed](https://github.com/deepspeedai/DeepSpeed)

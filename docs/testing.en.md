@@ -4,7 +4,7 @@
 
 Host tests use controlled framework fixtures for source/version guards, transactions and forwarding without JIT. The 21 numerical cases in `tests/test_runtime_norm.py` require a separate activated Jittor frontend.
 
-The runner selects only `support/upstream-suites.json`: config selects `tests/unit/runtime/test_ds_config_model.py` and `tests/unit/runtime/zero/test_zero_config.py`; engine selects `tests/unit/runtime/test_ds_initialize.py`; zero selects `tests/unit/runtime/zero/test_zero_context.py`. Other optimizer, inference, offload and communication tests are not selected: this is not full acceptance. Original conftest, marks and distributed launch behavior remain intact and require their dependencies/hardware. A parent-process device probe cannot establish worker placement; distributed acceptance needs independent worker evidence.
+The runner selects only `support/upstream-suites.json`: config selects `tests/unit/runtime/test_ds_config_model.py` and `tests/unit/runtime/zero/test_zero_config.py`; engine selects `tests/unit/runtime/test_ds_initialize.py`; zero selects `tests/unit/runtime/zero/test_zero_context.py`. Original conftest, marks and distributed launch behavior remain intact and require their dependencies/hardware. Distributed acceptance records placement for each worker.
 
 ```bash
 python -m pip install -r requirements-host.txt
@@ -19,26 +19,26 @@ The runner disables external pytest autoload/environment options and snapshot ca
 
 The runner stages unchanged official tests in an external temporary tree without the reference runtime sources. This prevents the official conftest path setup from shadowing the installed DeepSpeed package.
 
-The support page aggregates official tests into one row. The full test-module inventory and individual device/evidence mappings remain in [scope.json](../support/scope.json); actual runtime records are in [results.json](../support/results.json). Passing some recorded nodes means partial coverage, never full-suite acceptance.
+The support page aggregates official tests into one row. The full test-module inventory and individual device/evidence mappings remain in [scope.json](../support/scope.json); actual runtime records are in [results.json](../support/results.json).
 
 ## Acceptance criteria and status meanings
 
-Unverified means matching evidence or the required validation depth is missing; it does not mean unsupported. Unsupported means a known restriction or explicit rejection. Not applicable requires a reason. Supported/partial means only the listed assertions and tested boundary passed (partial covers a subset); existing rows do not automatically establish L2 or L3.
+Unverified means matching evidence is missing or incomplete. Unsupported identifies a known restriction; blocked identifies a prerequisite preventing execution. Failure records a violated assertion. Not applicable requires a scenario-specific reason. Partial describes the measured coverage of selected configurations.
 
 | Level | Required evidence |
 |---|---|
-| Host | Tooling, fixtures and packaging only; no numerical/device acceptance. |
-| L1 — executes | The real official API completes without errors for the declared case; this does not establish numerical agreement. |
-| L2 — numerical agreement | Independent native PyTorch oracle, fixed library versions, identical checkpoint, all parameters/buffers, inputs, seed, dtype and device. Compare outputs/logits/loss and every meaningful input/parameter gradient; distinguish None, zero, NaN and Inf semantics. Declare per-dtype atol/rtol before comparison; agreement is tolerance-based, not bitwise equality. For inference or non-differentiable inputs, justify why backward is not applicable. |
-| L3 — trains | L2 plus multi-step loss, parameter and optimizer-state trajectories; verify checkpoint save/resume if claimed. A single forward/backward pass is insufficient. |
-| L4 — performance | Validated correctness plus real workload dimensions, synchronized speed and peak memory against the independent baseline, using a declared measurement protocol and acceptance threshold. Mere execution or tiny-input timing is insufficient. |
+| Host | Tooling, fixtures, metadata and packaging contracts. |
+| L1 — executes | The official API completes successfully on the declared device. |
+| L2 — numerical agreement | Independent native PyTorch with the same upstream version, checkpoint, all parameters/buffers, inputs, seed, dtype and device. Compare relevant outputs/logits/loss and all meaningful input and parameter gradients, including None/zero/NaN/Inf semantics. Declare dtype-specific atol/rtol. For inference or non-differentiable inputs, document why backward is not applicable. |
+| L3 — trains | L2 plus multi-step loss, parameter and optimizer-state trajectories; verify checkpoint save/restore continuation where claimed. |
+| L4 — performance | Required correctness depth plus realistic workload dimensions, synchronized warm measurements, peak memory, an independent baseline and declared acceptance thresholds. |
 
 ### Representative configuration acceptance
 
-Before running, choose a representative script and model/checkpoint that fit the current hardware; record the script entry, checkpoint, input shape, seed, dtype, device, tolerances and target acceptance level. Compare against independent native PyTorch with that same configuration. Acceptance covers the selected configuration: it does not require running every script or model in the task directory. A large DeepSpeed model that exceeds available memory does not block acceptance of another runnable representative configuration.
+Before execution, select a runnable script and model/checkpoint for the available hardware. Record the script, checkpoint, input shape, seed, dtype, device, tolerances, target level and both candidate/reference commands. Compare the same configuration in an independent native PyTorch environment.
 
-Unselected configurations and unavailable hardware remain unverified, not failed. Do not extrapolate to other models, checkpoints, dtypes or devices. A table cell marked partial describes the breadth of coverage, not a failure of the accepted representative configuration. Failures observed in the chosen configuration must still be reported and resolved; representative selection must not hide them.
+Acceptance covers the selected configuration. Other models, precisions, devices and scripts remain unverified. A model exceeding available memory can be left unselected while a smaller representative is validated. Partial coverage preserves the accepted representative result. Record and resolve failures observed in the selected configuration.
 
-All real-runtime levels require actual workload placement on the declared hardware and zero backend fallback. Compare CPU with CPU and each accelerator with an independent oracle on that same backend; CUDA, ROCm and Ascend are separate claims. A parent probe does not prove each test node or worker used that device. Current generic official-runner records alone cannot establish this placement or L2/L3/L4.
+Every runtime level requires actual per-node and worker placement on the declared hardware and zero fallback. CPU, CUDA, ROCm and Ascend use independent reference runs on matching physical hardware. The generic runner records parent-process placement; device acceptance additionally requires per-node and worker evidence.
 
 [Validation records](validation.en.md)

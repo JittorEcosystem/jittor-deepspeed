@@ -333,12 +333,12 @@ def test_cli_tasks_group_export_variants_without_losing_entries():
 def test_representative_configuration_acceptance_is_explicit():
     english=matrix.acceptance(True)
     chinese=matrix.acceptance(False)
-    assert 'does not require running every script or model' in english
-    assert 'remain unverified, not failed' in english
-    assert 'not a failure of the accepted representative configuration' in english
-    assert '不要求把任务目录下全部脚本或模型跑完' in chinese
-    assert '不得外推其他模型' in chinese
-    assert '实际出现的失败仍须记录并解决' in chinese
+    assert 'Acceptance covers the selected configuration' in english
+    assert 'scripts remain unverified' in english
+    assert 'Partial coverage preserves the accepted representative result' in english
+    assert '验收覆盖选定配置' in chinese
+    assert '其他模型、精度、设备和脚本保持未验证' in chinese
+    assert '实际出现的失败须记录并解决' in chinese
 
 
 def ledger_inputs():

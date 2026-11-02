@@ -4,7 +4,7 @@
 
 Synchronize the remote first. Fix general computation in Jittor, public Torch behavior in compat, and only DeepSpeed-private interfaces here. Preserve strict version/source/rollback guards.
 
-On upgrades, export `tests/`, `docs/_tutorials/`, LICENSE and README from one fixed commit without modifications; update lock, runtime private-source hashes, pyproject and compatibility metadata together. Regenerate the path-based catalog and record precise test_nodes for each acceptance scenario. Accept support only after official tests and real-device execution, recording versions, hardware, nodes and outcomes. Fake fixtures or ZeRO 0 cannot establish ZeRO 2 acceptance.
+On upgrades, export `tests/`, `docs/_tutorials/`, LICENSE and README from one fixed commit without modifications; update lock, runtime private-source hashes, pyproject and compatibility metadata together. Regenerate the path-based catalog and record precise test_nodes for each acceptance scenario. Accept support only after official tests and real-device execution, recording versions, hardware, nodes and outcomes. Verify each claimed ZeRO stage on its target device.
 
 ```bash
 python tools/upstream_inventory.py --update-catalog
@@ -18,4 +18,4 @@ python tools/check_artifacts.py "$STATE/artifacts"
 
 CI runs host contracts, metadata/generated-document validation and wheel/sdist auditing. Build into an empty external directory.
 
-The support table contains original official tests and statically verified standalone CLI modules only. Configuration classes, internal symbols, source groups and tutorial documents remain provenance references, not support entries. `tools/feature_inventory.py --update` adds entries as unverified while preserving evidence; removals require an explicit `--review-removals` reason. CI checks exact discovery coverage.
+The support table groups official tests and public CLI tasks. `tools/feature_inventory.py --update` adds entries as unverified while preserving evidence; removals require an explicit `--review-removals` reason. CI checks exact discovery coverage.
