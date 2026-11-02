@@ -1,6 +1,6 @@
 # jittor-deepspeed
 
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) · [English](README.en.md) · [Documentation](docs/index.en.md)
 
 DeepSpeed integration for Jittor, preserving the official `deepspeed.initialize` and Engine APIs. Public Torch semantics belong in jittor-compat; general computation and device capabilities belong in Jittor. This repository owns DeepSpeed-private adaptation, paired tests and usage tools.
 

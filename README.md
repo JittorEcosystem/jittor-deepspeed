@@ -1,6 +1,6 @@
 # jittor-deepspeed
 
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) · [English](README.en.md) · [使用文档](docs/index.md)
 
 Jittor 的 DeepSpeed 下游集成，保留 `deepspeed.initialize` 和 Engine 的官方接口。公共 Torch 语义属于 jittor-compat，通用计算与设备能力属于 Jittor；本仓只维护 DeepSpeed 私有接口适配、配套测试与使用入口。
 
