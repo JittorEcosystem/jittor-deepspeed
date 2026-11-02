@@ -1,15 +1,48 @@
-# jittor-deepspeed
+# Jittor DeepSpeed
 
-[中文](README.md) · [English](README.en.md) · [使用文档](docs/index.md)
+[English](README.en.md) · [使用文档](docs/index.md)
 
-Jittor 的 DeepSpeed 下游集成，保留 `deepspeed.initialize` 和 Engine 的官方接口。公共 Torch 语义属于 jittor-compat，通用计算与设备能力属于 Jittor；本仓只维护 DeepSpeed 私有接口适配、配套测试与使用入口。
+为固定版本的 **DeepSpeed** 提供 **Jittor + jittor-compat** 集成。安装并启用 Jittor 前端后，沿用官方 `deepspeed.initialize` 和 Engine API。
 
-固定 DeepSpeed **0.19.7**（提交 `f5af15c2b4da10411e340850c00ba0cb5b14fd87`）；Jittor 与 jittor-compat 依赖固定到 `0a23c2410cf3571e15200466b4caf4019f90d8cf`。机器可校验版本约束见 [compatibility.json](compatibility.json)。当前仅有 host 契约验收，不声明完整训练、任何芯片或性能已通过。
+## 版本与状态
 
-- [安装与最小示例](docs/quickstart.md)
-- [官方教程导航](docs/upstream-guide.md) · [测试](docs/testing.md) · [测速](docs/benchmarks.md)
-- [唯一功能与芯片支持表](docs/support.md) · [开发维护](docs/development.md)
+| 组件 | 配套版本 |
+|---|---|
+| DeepSpeed | 0.19.7 |
+| Jittor / jittor-compat | 2.0.2 |
+| 本 adapter | 2.0.0.dev1（开发版） |
 
-`jittor_deepspeed/` 是发行到 wheel 的实现；`tests/` 是本仓契约及独立运行的数值测试；`examples/` 保留官方 API 的最小示例；`tools/` 提供验证与测速入口。`upstream/` 的固定官方快照、逐文件 hash 和能力目录用于追踪来源，`support/` 的范围、证据与模板用于生成支持表。JSON 的用途分别见 [upstream 说明](upstream/README.md) 和 [support 说明](support/README.md)。原始运行数据放到仓库外。
+当前验证覆盖主机端的适配与工具契约。真实设备运算、完整训练、数值一致性与性能尚未验收；DeepCompile 与 elastic 启动当前被 adapter 明确拒绝。CPU、CUDA、ROCm 和 Ascend 的具体状态见[功能与芯片支持](docs/support.md)。固定源码提交与版本约束见 [compatibility.json](compatibility.json)。
 
-官方用户范围主表从实际流程、配置类及字段、ZeRO 各阶段、优化器、调度和教程生成；源码覆盖与 adapter host 契约分别放附表，发现不等于设备验收。`tools/feature_inventory.py` 对固定来源做无导入扫描，`--update` 将新增条目登记为未验证并保留原证据。CI 拒绝缺行或过期条目；删除/缩小来源必须传入 `--review-removals "原因"` 并保留旧行审核，已验收来源变化必须先复核证据。运行时快照仅作参考数据。
+## 开始使用
+
+1. 按[安装与运行](docs/quickstart.md)安装配套依赖、启用 Jittor 前端并尝试最小训练示例。
+2. 参考[固定版本的官方教程](docs/upstream-guide.md)，使用官方 API，并核对所需功能的验收状态。
+3. 运行目标任务后，按[测速指南](docs/benchmarks.md)比较训练步骤的耗时与吞吐。
+
+## 文档
+
+| 我要做什么 | 入口 |
+|---|---|
+| 安装并尝试运行 | [安装与运行](docs/quickstart.md) |
+| 查询某功能、某芯片是否支持 | [功能与芯片支持](docs/support.md) |
+| 使用官方教程与示例 | [官方教程导航](docs/upstream-guide.md) |
+| 运行测试、查看当前验收 | [测试与验证](docs/testing.md) |
+| 比较延迟与吞吐 | [测速](docs/benchmarks.md) |
+| 升级适配或创建其他库的 adapter | [开发与维护](docs/development.md) |
+
+## 仓库结构
+
+```text
+jittor_deepspeed/  DeepSpeed 专属适配代码
+upstream/         固定版本的官方源码、测试与来源校验
+tests/            adapter 自身测试
+examples/         最小接入示例
+support/          支持声明、当前测试证据及场景模板
+tools/            测试、测速和维护工具
+docs/             面向使用者与维护者的文档
+```
+
+每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 jittor-compat。本仓负责 DeepSpeed 专属适配，支持声明以本项目的实际测试为依据；官方功能目录中的待验收条目不代表已经支持。
+
+[许可证](LICENSE.txt) · [官方 DeepSpeed](https://github.com/deepspeedai/DeepSpeed)

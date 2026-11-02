@@ -1,15 +1,48 @@
-# jittor-deepspeed
+# Jittor DeepSpeed
 
-[中文](README.md) · [English](README.en.md) · [Documentation](docs/index.en.md)
+[中文](README.md) · [Documentation](docs/index.en.md)
 
-DeepSpeed integration for Jittor, preserving the official `deepspeed.initialize` and Engine APIs. Public Torch semantics belong in jittor-compat; general computation and device capabilities belong in Jittor. This repository owns DeepSpeed-private adaptation, paired tests and usage tools.
+Integration for a pinned version of **DeepSpeed** with **Jittor + jittor-compat**. After installing and enabling the Jittor frontend, use the official `deepspeed.initialize` and Engine APIs.
 
-Pinned DeepSpeed **0.19.7** at `f5af15c2b4da10411e340850c00ba0cb5b14fd87`; Jittor and jittor-compat are pinned to `0a23c2410cf3571e15200466b4caf4019f90d8cf`. [compatibility.json](compatibility.json) records machine-checked constraints. Only host contracts are accepted; complete training, hardware support and performance are unverified.
+## Versions and status
 
-- [Installation and example](docs/quickstart.en.md)
-- [Official tutorials](docs/upstream-guide.en.md) · [Testing](docs/testing.en.md) · [Benchmarks](docs/benchmarks.en.md)
-- [Single feature/hardware support matrix](docs/support.en.md) · [Development](docs/development.en.md)
+| Component | Paired version |
+|---|---|
+| DeepSpeed | 0.19.7 |
+| Jittor / jittor-compat | 2.0.2 |
+| This adapter | 2.0.0.dev1 (development) |
 
-`jittor_deepspeed/` is the wheel runtime; `tests/` contains host contracts and separately executed numerical tests; `examples/` preserves official APIs; `tools/` provides verification and measurement. `upstream/` contains the fixed official snapshot, hashes and discovery catalog. `support/` contains scope, evidence and templates used to generate the matrix. See [upstream records](upstream/README.en.md) and [support records](support/README.en.md) for JSON meanings. Keep raw execution data outside the checkout.
+Current validation covers host adaptation and tooling contracts. Real device execution, complete training, numerical parity and performance remain unverified; the adapter explicitly rejects DeepCompile and elastic launch. See [feature and hardware support](docs/support.en.md) for CPU, CUDA, ROCm and Ascend status. [compatibility.json](compatibility.json) records pinned source commits and version constraints.
 
-Official user scope now has a generated main matrix covering workflows, actual config classes/fields, ZeRO stages, optimizers, schedules and tutorials. Source coverage and adapter host contracts are separate appendices; discovery is not device acceptance. `tools/feature_inventory.py` scans fixed sources without imports. Run `--update` to add new unverified entries while preserving evidence. CI rejects missing/stale rows. Removals/narrowing require `--review-removals "reason"`, retaining prior rows for review; accepted source changes require an explicit evidence review. Runtime snapshots are reference data only.
+## Getting started
+
+1. Follow [installation and execution](docs/quickstart.en.md) to install paired dependencies, enable the Jittor frontend and try the minimal training example.
+2. Use the [pinned official tutorials](docs/upstream-guide.en.md) with official APIs, checking the acceptance status of the features you need.
+3. Once your target task runs, follow the [benchmark guide](docs/benchmarks.en.md) to compare training-step latency and throughput.
+
+## Documentation
+
+| I want to… | Entry point |
+|---|---|
+| Install and try running | [Installation and execution](docs/quickstart.en.md) |
+| Check a feature or hardware platform | [Feature and hardware support](docs/support.en.md) |
+| Use official tutorials and examples | [Official tutorial guide](docs/upstream-guide.en.md) |
+| Run tests and inspect current acceptance | [Testing and validation](docs/testing.en.md) |
+| Compare latency and throughput | [Benchmarks](docs/benchmarks.en.md) |
+| Upgrade integration or create another adapter | [Development and maintenance](docs/development.en.md) |
+
+## Repository layout
+
+```text
+jittor_deepspeed/  DeepSpeed-specific integration
+upstream/         Pinned official sources, tests and provenance checks
+tests/            Adapter tests
+examples/         Minimal integration examples
+support/          Support claims, current evidence and scenario templates
+tools/            Testing, benchmarking and maintenance tools
+docs/             User and maintainer documentation
+```
+
+Each downstream project has its own repository. General computation fixes belong in Jittor; public Torch semantics belong in jittor-compat. This repository owns DeepSpeed-specific integration, with support claims based on its own executed tests. Pending entries in the official capability inventory do not imply support.
+
+[License](LICENSE.txt) · [Official DeepSpeed](https://github.com/deepspeedai/DeepSpeed)
