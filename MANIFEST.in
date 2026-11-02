@@ -4,3 +4,7 @@ recursive-include support *.json *.md
 recursive-include tools *.py
 recursive-include tests *.py
 recursive-exclude * __pycache__ *.py[cod]
+include compatibility.json
+recursive-include examples *.py *.md
+recursive-include upstream *
+recursive-exclude * __pycache__ *.py[cod]

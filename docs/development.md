@@ -1,24 +1,19 @@
-# 测试与维护
+# 维护流程
 
-[English](development.en.md) · [首页](../README.md)
+[中文](development.md) · [English](development.en.md)
 
-host 测试读取已安装的 `jittor-compat` 公共机制，不初始化 JIT。也可显式设置 `JITTOR_COMPAT_SOURCE` 指向配套 `jittor/compat` 目录；不会猜测相邻主仓路径。
+先同步远端，再分类问题：通用计算修回 Jittor，公共 Torch 行为修回 compat，DeepSpeed 私有接口才在本仓修改。运行时 version/source/rollback guards 不得放宽。
+
+升级上游时从固定提交重新导出 `tests/`、`docs/_tutorials/`、LICENSE 和 README，逐字保留文件；更新 lock、runtime 私有源码 hash、pyproject 和 compatibility 清单。能力 catalog 从固定文件路径再生成，分类是发现辅助，不是完整 API 保证；维护者应把大类拆成有具体 test_nodes 的验收场景。新增支持先运行官方测试和真实设备，再记录版本、硬件、节点与真实结果。不得将 fake fixtures 或 ZeRO 0 替代 ZeRO 2 验收。
 
 ```bash
-python -m pip install -r requirements-host.txt
+python tools/upstream_inventory.py --update-catalog
+python tools/support_matrix.py --update
+python tools/upstream_inventory.py
+python tools/support_matrix.py
 python -m pytest -q
-python -m build --no-isolation --outdir "$ARTIFACT_DIR"
-python tools/check_artifacts.py "$ARTIFACT_DIR"
+python -m build --no-isolation --outdir "$STATE/artifacts"
+python tools/check_artifacts.py "$STATE/artifacts"
 ```
 
-真实张量回归在启用 Jittor Torch 前端的独立进程中执行：
-
-```bash
-python -m pytest --runtime -q
-```
-
-该命令使用前端当前设备，不自动授予 CUDA/NPU 验收；目标设备还需明确配置并记录身份与回退计数。默认 host 与 runtime 是两个独立运行，不混用假模块。
-
-`tests/test_contract.py` 的 DeepSpeed 源码是人工受控 fixtures，不是官方测试副本；`tests/test_runtime_norm.py` 保存已存在的数值回归。原始实现来源为 [Jittor 配套提交](https://github.com/Jittor/jittor/tree/0a23c2410cf3571e15200466b4caf4019f90d8cf/adapters/jittor_adapters/deepspeed)。官方源码与教程链接到 [DeepSpeed 固定提交](https://github.com/deepspeedai/DeepSpeed/tree/f5af15c2b4da10411e340850c00ba0cb5b14fd87)。
-
-升级时先复现，再按核心/compat/库私有逻辑分流。保留版本拒绝、源码拒绝、所有权冲突和回滚负向测试。wheel 仅含运行模块；sdist 包含测试、文档、支持模板。历史通过 Git 管理。
+CI 仅执行 host 契约、元数据/支持表校验与 wheel/sdist 审计；不会以 CI 绿灯替代真实设备验收。构建目录必须在仓库外且为空。

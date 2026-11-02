@@ -1,22 +1,13 @@
-# Jittor DeepSpeed
+# jittor-deepspeed
 
-[中文](README.md)
+[中文](README.md) · [English](README.en.md)
 
-Use a pinned DeepSpeed release through the Jittor compatibility layer. This repository owns DeepSpeed-private integration while preserving its Engine and public APIs.
+DeepSpeed integration for Jittor, preserving the official `deepspeed.initialize` and Engine APIs. Public Torch semantics belong in jittor-compat; general computation and device capabilities belong in Jittor. This repository owns DeepSpeed-private adaptation, paired tests and usage tools.
 
-| Component | Version |
-|---|---|
-| DeepSpeed | 0.19.7, source and critical file hashes pinned |
-| Jittor / jittor-compat | 2.0.2 |
-| jittor-deepspeed | 2.0.0.dev1 |
+Pinned DeepSpeed **0.19.7** at `f5af15c2b4da10411e340850c00ba0cb5b14fd87`; Jittor and jittor-compat are pinned to `0a23c2410cf3571e15200466b4caf4019f90d8cf`. [compatibility.json](compatibility.json) records machine-checked constraints. Only host contracts are accepted; complete training, hardware support and performance are unverified.
 
-The standalone repository passes 30 host contracts. Real tensors, devices and complete training need separate acceptance.
+- [Installation and example](docs/quickstart.en.md)
+- [Official tutorials](docs/upstream-guide.en.md) · [Testing](docs/testing.en.md) · [Benchmarks](docs/benchmarks.en.md)
+- [Single feature/hardware support matrix](docs/support.en.md) · [Development](docs/development.en.md)
 
-- [Installation and usage](docs/quickstart.en.md)
-- [Feature and hardware support](docs/support.en.md)
-- [Testing and maintenance](docs/development.en.md)
-- [Official tutorials](https://www.deepspeed.ai/tutorials/)
-
-Runtime code lives in `jittor_deepspeed/`, tests in `tests/`; wheels contain no tests. General tensor fixes belong in Jittor, public Torch semantics in compat.
-
-[Apache 2.0 license](LICENSE.txt)
+`jittor_deepspeed/` is the wheel runtime; `tests/` contains host contracts and separately executed numerical tests; `examples/` preserves official APIs; `tools/` provides verification and measurement. `upstream/` contains the fixed official snapshot, hashes and discovery catalog. `support/` contains scope, evidence and templates used to generate the matrix. See [upstream records](upstream/README.en.md) and [support records](support/README.en.md) for JSON meanings. Keep raw execution data outside the checkout.

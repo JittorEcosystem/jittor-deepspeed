@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "host_contracts": {
+    "kind": "controlled_fixtures",
+    "validated_commit": "a619b1ddb305c9bd97da751a1ed770a9d112913c",
+    "passed": 30,
+    "runtime_execution": false
+  },
+  "runtime_runs": {}
+}

@@ -1,5 +1,7 @@
 """Check wheel/sdist separation and entrypoint metadata."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import tarfile
 import zipfile
@@ -31,4 +33,11 @@ with tarfile.open(sources[0]) as z:
     names = {n.split("/", 1)[1] for n in z.getnames() if "/" in n}
     for name in ("tests/test_contract.py", "tests/test_runtime_norm.py", "docs/support.md", "docs/support.en.md", "support/case.template.json", "LICENSE.txt"):
         assert name in names, name
+    root = Path(__file__).resolve().parents[1]
+    lock = json.loads((root / 'upstream/lock.json').read_text())
+    for name, expected_hash in lock['files'].items():
+        member = next(m for m in z.getmembers() if m.name.endswith('/upstream/deepspeed/' + name))
+        assert hashlib.sha256(z.extractfile(member).read()).hexdigest() == expected_hash, name
+    for path in ['compatibility.json', 'examples/train.py', 'tools/run_upstream_tests.py', 'support/scope.json', 'upstream/catalog.json']:
+        assert path in names, path
 print("wheel/sdist ownership and entrypoints verified")

@@ -1,22 +1,13 @@
-# Jittor DeepSpeed
+# jittor-deepspeed
 
-[English](README.en.md)
+[中文](README.md) · [English](README.en.md)
 
-通过 Jittor 兼容层使用固定版本的 DeepSpeed。独立维护 DeepSpeed 私有入口的适配，保留上游 Engine 和公共 API。
+Jittor 的 DeepSpeed 下游集成，保留 `deepspeed.initialize` 和 Engine 的官方接口。公共 Torch 语义属于 jittor-compat，通用计算与设备能力属于 Jittor；本仓只维护 DeepSpeed 私有接口适配、配套测试与使用入口。
 
-| 组件 | 版本 |
-|---|---|
-| DeepSpeed | 0.19.7，源码与关键文件哈希固定 |
-| Jittor / jittor-compat | 2.0.2 |
-| jittor-deepspeed | 2.0.0.dev1 |
+固定 DeepSpeed **0.19.7**（提交 `f5af15c2b4da10411e340850c00ba0cb5b14fd87`）；Jittor 与 jittor-compat 依赖固定到 `0a23c2410cf3571e15200466b4caf4019f90d8cf`。机器可校验版本约束见 [compatibility.json](compatibility.json)。当前仅有 host 契约验收，不声明完整训练、任何芯片或性能已通过。
 
-当前独立仓库通过 30 项 host 契约；真实张量、设备和完整训练验收仍需分别运行。
+- [安装与最小示例](docs/quickstart.md)
+- [官方教程导航](docs/upstream-guide.md) · [测试](docs/testing.md) · [测速](docs/benchmarks.md)
+- [唯一功能与芯片支持表](docs/support.md) · [开发维护](docs/development.md)
 
-- [安装与使用](docs/quickstart.md)
-- [功能与芯片支持](docs/support.md)
-- [测试与维护](docs/development.md)
-- [官方教程](https://www.deepspeed.ai/tutorials/)
-
-运行实现放在 `jittor_deepspeed/`，测试放在 `tests/`，安装包不携带测试。通用算子修复属于 Jittor，公共 Torch 语义属于 compat。
-
-[Apache 2.0 许可证](LICENSE.txt)
+`jittor_deepspeed/` 是发行到 wheel 的实现；`tests/` 是本仓契约及独立运行的数值测试；`examples/` 保留官方 API 的最小示例；`tools/` 提供验证与测速入口。`upstream/` 的固定官方快照、逐文件 hash 和能力目录用于追踪来源，`support/` 的范围、证据与模板用于生成支持表。JSON 的用途分别见 [upstream 说明](upstream/README.md) 和 [support 说明](support/README.md)。原始运行数据放到仓库外。

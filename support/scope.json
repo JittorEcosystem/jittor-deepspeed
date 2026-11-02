@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+  "cases": [
+    {
+      "id": "accelerator",
+      "title": "accelerator",
+      "title_en": "Accelerator",
+      "catalog_refs": [
+        "test_file:tests/unit/accelerator/test_mps_accelerator.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "autotuning",
+      "title": "autotuning",
+      "title_en": "Autotuning",
+      "catalog_refs": [
+        "test_file:tests/unit/autotuning/test_autotuning.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "checkpoint",
+      "title": "检查点与恢复",
+      "title_en": "Checkpoint",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/datastates-async-checkpointing.md",
+        "tutorial:docs/_tutorials/universal-checkpointing.md",
+        "test_file:tests/unit/checkpoint/test_affine_shard_map.py",
+        "test_file:tests/unit/checkpoint/test_autotp_uc_checkpoint.py",
+        "test_file:tests/unit/checkpoint/test_convert_checkpoint.py",
+        "test_file:tests/unit/checkpoint/test_latest_checkpoint.py",
+        "test_file:tests/unit/checkpoint/test_lr_scheduler.py",
+        "test_file:tests/unit/checkpoint/test_moe_checkpoint.py",
+        "test_file:tests/unit/checkpoint/test_other_optimizer.py",
+        "test_file:tests/unit/checkpoint/test_pipeline.py",
+        "test_file:tests/unit/checkpoint/test_reshape_checkpoint.py",
+        "test_file:tests/unit/checkpoint/test_shared_weights.py",
+        "test_file:tests/unit/checkpoint/test_sparse.py",
+        "test_file:tests/unit/checkpoint/test_tag_validation.py",
+        "test_file:tests/unit/checkpoint/test_universal_checkpoint.py",
+        "test_file:tests/unit/inference/test_checkpoint_sharding.py",
+        "test_file:tests/unit/runtime/activation_checkpointing/test_activation_checkpointing.py",
+        "test_file:tests/unit/runtime/activation_checkpointing/test_activation_checkpointing_non_reentrant.py",
+        "test_file:tests/unit/runtime/tensor_parallel/test_autotp_universal_checkpoint.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_checkpoint.py",
+        "test_file:tests/unit/v1/moe/test_autoep_checkpoint.py",
+        "test_file:tests/unit/v1/ops/muon/test_muon_checkpoint.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "comm",
+      "title": "通信",
+      "title_en": "Comm",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/comms-logging.md",
+        "test_file:tests/model/Megatron_GPT2/test_common.py",
+        "test_file:tests/unit/comm/test_barrier.py",
+        "test_file:tests/unit/comm/test_comms_logger.py",
+        "test_file:tests/unit/comm/test_dist.py",
+        "test_file:tests/unit/module_inject/test_auto_ep_comm.py",
+        "test_file:tests/unit/runtime/comm/test_coalesced_collectives.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "compile",
+      "title": "编译",
+      "title_en": "Compile",
+      "catalog_refs": [
+        "test_file:tests/torch_compile/test_compile.py",
+        "test_file:tests/torch_compile/test_deepcompile_skipped_frame.py",
+        "test_file:tests/torch_compile/test_deepcompile_z3_release.py",
+        "test_file:tests/unit/compile/test_backend.py",
+        "test_file:tests/unit/compile/test_inductor_aot_kwargs.py",
+        "test_file:tests/unit/compile/test_pass_contract.py",
+        "test_file:tests/unit/compile/test_tp_compile.py",
+        "test_file:tests/unit/v1/compile/test_compile_autosp.py",
+        "test_file:tests/unit/v1/compile/test_compile_fx.py",
+        "test_file:tests/unit/v1/compile/test_graph_profile.py",
+        "test_file:tests/unit/v1/compile/test_list_schedule.py",
+        "test_file:tests/unit/v1/compile/test_partitioner.py",
+        "test_file:tests/unit/v1/compile/test_selective_gather.py",
+        "test_file:tests/unit/v1/compile/test_z3_eager_fallback.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_deepcompile_reject.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "elasticity",
+      "title": "elasticity",
+      "title_en": "Elasticity",
+      "catalog_refs": [
+        "test_file:tests/unit/elasticity/test_elastic.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "general",
+      "title": "基础配置与入门",
+      "title_en": "General",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/MoQ-tutorial.md",
+        "tutorial:docs/_tutorials/accelerator-abstraction-interface.md",
+        "tutorial:docs/_tutorials/accelerator-setup-guide.md",
+        "tutorial:docs/_tutorials/advanced-install.md",
+        "tutorial:docs/_tutorials/automatic-tensor-parallelism.md",
+        "tutorial:docs/_tutorials/autotp-training.md",
+        "tutorial:docs/_tutorials/autotuning.md",
+        "tutorial:docs/_tutorials/azure.md",
+        "tutorial:docs/_tutorials/bert-finetuning.md",
+        "tutorial:docs/_tutorials/bert-pretraining.md",
+        "tutorial:docs/_tutorials/cifar-10.md",
+        "tutorial:docs/_tutorials/curriculum-learning.md",
+        "tutorial:docs/_tutorials/data-efficiency.md",
+        "tutorial:docs/_tutorials/deepnvme.md",
+        "tutorial:docs/_tutorials/domino.md",
+        "tutorial:docs/_tutorials/ds-sequence.md",
+        "tutorial:docs/_tutorials/ds4sci_evoformerattention.md",
+        "tutorial:docs/_tutorials/flops-profiler.md",
+        "tutorial:docs/_tutorials/gan.md",
+        "tutorial:docs/_tutorials/getting-started.md",
+        "tutorial:docs/_tutorials/large-models-w-deepspeed.md",
+        "tutorial:docs/_tutorials/lrrt.md",
+        "tutorial:docs/_tutorials/megatron.md",
+        "tutorial:docs/_tutorials/mixture-of-experts-nlg.md",
+        "tutorial:docs/_tutorials/mixture-of-experts.md",
+        "tutorial:docs/_tutorials/monitor.md",
+        "tutorial:docs/_tutorials/one-cycle.md",
+        "tutorial:docs/_tutorials/progressive_layer_dropping.md",
+        "tutorial:docs/_tutorials/pytorch-profiler.md",
+        "tutorial:docs/_tutorials/transformer_kernel.md",
+        "tutorial:docs/_tutorials/ulysses-alst-sequence-parallelism.md",
+        "tutorial:docs/_tutorials/zenflow.md",
+        "test_file:tests/accelerator/test_ds_init.py",
+        "test_file:tests/lightning/test_simple.py",
+        "test_file:tests/model/BingBertSquad/test_e2e_squad.py",
+        "test_file:tests/onebit/test_compressed_backend.py",
+        "test_file:tests/onebit/test_compressed_perf.py",
+        "test_file:tests/onebit/test_mpi_backend.py",
+        "test_file:tests/onebit/test_mpi_perf.py",
+        "test_file:tests/onebit/test_nccl_backend.py",
+        "test_file:tests/onebit/test_nccl_perf.py",
+        "test_file:tests/small_model_debugging/test_model.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "hybrid_engine",
+      "title": "hybrid_engine",
+      "title_en": "Hybrid Engine",
+      "catalog_refs": [
+        "test_file:tests/unit/hybrid_engine/test_he_all.py",
+        "test_file:tests/unit/hybrid_engine/test_he_cuda_graph.py",
+        "test_file:tests/unit/hybrid_engine/test_he_llama.py",
+        "test_file:tests/unit/hybrid_engine/test_he_lora.py",
+        "test_file:tests/unit/hybrid_engine/test_he_policy.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "inference",
+      "title": "推理",
+      "title_en": "Inference",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/inference-tutorial.md",
+        "tutorial:docs/_tutorials/mixture-of-experts-inference.md",
+        "test_file:tests/unit/inference/quantization/test_intX_quantization.py",
+        "test_file:tests/unit/inference/test_inference.py",
+        "test_file:tests/unit/inference/test_inference_config.py",
+        "test_file:tests/unit/inference/test_model_profiling.py",
+        "test_file:tests/unit/inference/test_stable_diffusion.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_bias_activation.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_blas_linear.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_gated_activation.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_post_ln.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_pre_ln.py",
+        "test_file:tests/unit/inference/v2/kernels/core_ops/test_rms_norm.py",
+        "test_file:tests/unit/inference/v2/kernels/cutlass_ops/test_moe_gemm.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_atom_builder.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_flash.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_kv_copy.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_rotary_emb.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_logits_gather.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_moe_gather.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_moe_scatter.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_ragged_embed.py",
+        "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_top_k_gating.py",
+        "test_file:tests/unit/inference/v2/model_implementations/parameters/test_contiguify.py",
+        "test_file:tests/unit/inference/v2/model_implementations/parameters/test_layer_inheritance.py",
+        "test_file:tests/unit/inference/v2/model_implementations/parameters/test_mapping.py",
+        "test_file:tests/unit/inference/v2/model_implementations/parameters/test_multi_parameter_layer.py",
+        "test_file:tests/unit/inference/v2/model_implementations/parameters/test_parameter_list.py",
+        "test_file:tests/unit/inference/v2/model_implementations/sharding/test_attn_out_sharding.py",
+        "test_file:tests/unit/inference/v2/model_implementations/sharding/test_mlp_sharding.py",
+        "test_file:tests/unit/inference/v2/model_implementations/sharding/test_qkv_sharding.py",
+        "test_file:tests/unit/inference/v2/model_implementations/test_exaone4_5.py",
+        "test_file:tests/unit/inference/v2/model_implementations/test_rope_theta.py",
+        "test_file:tests/unit/inference/v2/modules/test_blas_linear_module.py",
+        "test_file:tests/unit/inference/v2/modules/test_blocked_attn.py",
+        "test_file:tests/unit/inference/v2/modules/test_cuda_pre_ln_module.py",
+        "test_file:tests/unit/inference/v2/modules/test_custom_module.py",
+        "test_file:tests/unit/inference/v2/modules/test_cutlass_moe.py",
+        "test_file:tests/unit/inference/v2/modules/test_post_ln_module.py",
+        "test_file:tests/unit/inference/v2/modules/test_pre_rms_module.py",
+        "test_file:tests/unit/inference/v2/modules/test_quantized_linear_module.py",
+        "test_file:tests/unit/inference/v2/ragged/test_blocked_allocator.py",
+        "test_file:tests/unit/inference/v2/ragged/test_manager_configs.py",
+        "test_file:tests/unit/inference/v2/ragged/test_ragged_wrapper.py",
+        "test_file:tests/unit/ops/transformer/inference/test_attention.py",
+        "test_file:tests/unit/ops/transformer/inference/test_bias_add.py",
+        "test_file:tests/unit/ops/transformer/inference/test_bias_geglu.py",
+        "test_file:tests/unit/ops/transformer/inference/test_bias_gelu.py",
+        "test_file:tests/unit/ops/transformer/inference/test_bias_relu.py",
+        "test_file:tests/unit/ops/transformer/inference/test_gelu.py",
+        "test_file:tests/unit/ops/transformer/inference/test_layer_norm.py",
+        "test_file:tests/unit/ops/transformer/inference/test_matmul.py",
+        "test_file:tests/unit/ops/transformer/inference/test_matmul_ext.py",
+        "test_file:tests/unit/ops/transformer/inference/test_moe_res_matmult.py",
+        "test_file:tests/unit/ops/transformer/inference/test_residual_add.py",
+        "test_file:tests/unit/ops/transformer/inference/test_rms_norm.py",
+        "test_file:tests/unit/ops/transformer/inference/test_rope.py",
+        "test_file:tests/unit/ops/transformer/inference/test_softmax.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "launcher",
+      "title": "launcher",
+      "title_en": "Launcher",
+      "catalog_refs": [
+        "test_file:tests/unit/launcher/test_ds_arguments.py",
+        "test_file:tests/unit/launcher/test_multinode_runner.py",
+        "test_file:tests/unit/launcher/test_run.py",
+        "test_file:tests/unit/launcher/test_user_args.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "linear",
+      "title": "linear",
+      "title_en": "Linear",
+      "catalog_refs": [
+        "test_file:tests/unit/linear/test_ctx.py",
+        "test_file:tests/unit/linear/test_linear.py",
+        "test_file:tests/unit/linear/test_quant_param.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "module_inject",
+      "title": "module_inject",
+      "title_en": "Module Inject",
+      "catalog_refs": [
+        "test_file:tests/unit/module_inject/test_fused_repartition.py",
+        "test_file:tests/unit/module_inject/test_llama_rope_theta.py",
+        "test_file:tests/unit/module_inject/test_tp_partition_config_path.py",
+        "test_file:tests/unit/module_inject/test_tp_plan_converter.py",
+        "test_file:tests/unit/module_inject/test_tp_shard.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "moe",
+      "title": "专家混合",
+      "title_en": "Moe",
+      "catalog_refs": [
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_dispatch.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_folding_config.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_folding_groups.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_grad_parity.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_runtime.py",
+        "test_file:tests/unit/v1/moe/test_autoep_deepep_parity.py",
+        "test_file:tests/unit/v1/moe/test_autoep_fused_parity.py",
+        "test_file:tests/unit/v1/moe/test_autoep_grad_parity.py",
+        "test_file:tests/unit/v1/moe/test_autoep_integration.py",
+        "test_file:tests/unit/v1/moe/test_autoep_unit.py",
+        "test_file:tests/unit/v1/moe/test_fused_expert_layout.py",
+        "test_file:tests/unit/v1/moe/test_moe.py",
+        "test_file:tests/unit/v1/moe/test_moe_tp.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "monitor",
+      "title": "monitor",
+      "title_en": "Monitor",
+      "catalog_refs": [
+        "test_file:tests/unit/monitor/test_monitor.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "offload",
+      "title": "CPU/NVMe 卸载",
+      "title_en": "Offload",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/ulysses-offload.md",
+        "test_file:tests/unit/runtime/activation_checkpointing/test_offload_activations.py",
+        "test_file:tests/unit/v1/compile/test_offload_activation.py",
+        "test_file:tests/unit/v1/compile/test_offload_opt_states.py",
+        "test_file:tests/unit/v1/pin_memory/test_offload_route.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "ops",
+      "title": "ops",
+      "title_en": "Ops",
+      "catalog_refs": [
+        "test_file:tests/unit/ops/accelerators/test_accelerator_backward.py",
+        "test_file:tests/unit/ops/accelerators/test_accelerator_forward.py",
+        "test_file:tests/unit/ops/adagrad/test_cpu_adagrad.py",
+        "test_file:tests/unit/ops/adam/test_adamw.py",
+        "test_file:tests/unit/ops/adam/test_cpu_adam.py",
+        "test_file:tests/unit/ops/adam/test_hybrid_adam.py",
+        "test_file:tests/unit/ops/adam/test_zf_torch_adam.py",
+        "test_file:tests/unit/ops/deepspeed4science/test_DS4Sci_EvoformerAttention.py",
+        "test_file:tests/unit/ops/deepspeed4science/test_evoformer_attn_builder.py",
+        "test_file:tests/unit/ops/fp_quantizer/test_fp8_gemm.py",
+        "test_file:tests/unit/ops/fp_quantizer/test_fp_quant.py",
+        "test_file:tests/unit/ops/lion/test_cpu_lion.py",
+        "test_file:tests/unit/ops/lion/test_lion.py",
+        "test_file:tests/unit/ops/quantizer/test_fake_quantization.py",
+        "test_file:tests/unit/ops/quantizer/test_quantize.py",
+        "test_file:tests/unit/ops/spatial/test_nhwc_bias_add.py",
+        "test_file:tests/unit/ops/test_op_builder.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "optimizer",
+      "title": "优化器",
+      "title_en": "Optimizer",
+      "catalog_refs": [
+        "test_file:tests/unit/runtime/test_mup_optimizers.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "pipe",
+      "title": "pipe",
+      "title_en": "Pipe",
+      "catalog_refs": [
+        "test_file:tests/unit/pipe/test_pipe_module.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "pipeline",
+      "title": "流水线",
+      "title_en": "Pipeline",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/pipeline.md"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "precision",
+      "title": "精度配置",
+      "title_en": "Precision",
+      "catalog_refs": [
+        "test_file:tests/unit/runtime/half_precision/onebit/test_onebit.py",
+        "test_file:tests/unit/runtime/half_precision/test_dynamic_loss_scale.py",
+        "test_file:tests/unit/runtime/half_precision/test_fp16.py",
+        "test_file:tests/unit/runtime/half_precision/test_fp8.py",
+        "test_file:tests/unit/runtime/test_precision_config_dynamic_scale.py",
+        "test_file:tests/unit/runtime/test_precision_config_loss_scale.py",
+        "test_file:tests/unit/v1/half_precision/test_bf16.py",
+        "test_file:tests/unit/v1/half_precision/test_gradient_clipping_default.py",
+        "test_file:tests/unit/v1/half_precision/test_mixed_precision_dtype.py",
+        "test_file:tests/unit/v1/half_precision/test_with_autocast.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "profiling",
+      "title": "profiling",
+      "title_en": "Profiling",
+      "catalog_refs": [
+        "test_file:tests/unit/profiling/flops_profiler/test_flops_profiler.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "runtime",
+      "title": "Engine 运行",
+      "title_en": "Runtime",
+      "catalog_refs": [
+        "test_file:tests/unit/runtime/pipe/test_pipe.py",
+        "test_file:tests/unit/runtime/pipe/test_pipe_schedule.py",
+        "test_file:tests/unit/runtime/pipe/test_topology.py",
+        "test_file:tests/unit/runtime/rollout/test_continuous_batching.py",
+        "test_file:tests/unit/runtime/rollout/test_hybrid_engine_rollout.py",
+        "test_file:tests/unit/runtime/rollout/test_rollout_interface.py",
+        "test_file:tests/unit/runtime/sparse_tensor/test_averaging_sparse_gradients.py",
+        "test_file:tests/unit/runtime/sparse_tensor/test_csr.py",
+        "test_file:tests/unit/runtime/sparse_tensor/test_sparse_grads.py",
+        "test_file:tests/unit/runtime/test_autocast.py",
+        "test_file:tests/unit/runtime/test_data.py",
+        "test_file:tests/unit/runtime/test_data_efficiency.py",
+        "test_file:tests/unit/runtime/test_ds_config_dict.py",
+        "test_file:tests/unit/runtime/test_ds_config_model.py",
+        "test_file:tests/unit/runtime/test_ds_initialize.py",
+        "test_file:tests/unit/runtime/test_engine_attribute_delegation.py",
+        "test_file:tests/unit/runtime/test_engine_eigenvalue.py",
+        "test_file:tests/unit/runtime/test_lr_schedulers.py",
+        "test_file:tests/unit/runtime/test_multi_output_model.py",
+        "test_file:tests/unit/runtime/test_multiple_models.py",
+        "test_file:tests/unit/runtime/test_no_sync_ctxt.py",
+        "test_file:tests/unit/runtime/test_pld.py",
+        "test_file:tests/unit/runtime/test_runtime_utils.py",
+        "test_file:tests/unit/runtime/test_tp_plan_extraction.py",
+        "test_file:tests/unit/runtime/utils/test_partition.py",
+        "test_file:tests/unit/runtime/zenflow/test_zf.py",
+        "test_file:tests/unit/runtime/zenflow/test_zf_config.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "sequence",
+      "title": "sequence",
+      "title_en": "Sequence",
+      "catalog_refs": [
+        "test_file:tests/unit/sequence/test_apply_rotary_pos_emb.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "ulysses_alst",
+      "title": "ulysses_alst",
+      "title_en": "Ulysses Alst",
+      "catalog_refs": [
+        "test_file:tests/unit/ulysses_alst/test_tiled_compute.py",
+        "test_file:tests/unit/ulysses_alst/test_ulysses_sp_hf.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "utils",
+      "title": "utils",
+      "title_en": "Utils",
+      "catalog_refs": [
+        "test_file:tests/unit/utils/test_byte_cast.py",
+        "test_file:tests/unit/utils/test_debug_name_maps.py",
+        "test_file:tests/unit/utils/test_get_optim_files.py",
+        "test_file:tests/unit/utils/test_groups.py",
+        "test_file:tests/unit/utils/test_init_on_device.py",
+        "test_file:tests/unit/utils/test_nvtx.py",
+        "test_file:tests/unit/utils/test_partition_balanced.py",
+        "test_file:tests/unit/utils/test_pin_memory_tracker.py",
+        "test_file:tests/unit/utils/test_static_cache.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "v1",
+      "title": "v1",
+      "title_en": "V1",
+      "catalog_refs": [
+        "test_file:tests/unit/v1/accelerator/test_accelerator.py",
+        "test_file:tests/unit/v1/autotp/test_autotp_custom_patterns.py",
+        "test_file:tests/unit/v1/autotp/test_autotp_multiple_models.py",
+        "test_file:tests/unit/v1/autotp/test_autotp_training.py",
+        "test_file:tests/unit/v1/autotp/test_configurable_parallel_mp.py",
+        "test_file:tests/unit/v1/autotp/test_configurable_parallel_pp.py",
+        "test_file:tests/unit/v1/autotp/test_tp_plan_e2e.py",
+        "test_file:tests/unit/v1/autotp/test_tp_plan_real_models.py",
+        "test_file:tests/unit/v1/multimodal/test_gemma4_config.py",
+        "test_file:tests/unit/v1/nvme/test_aio.py",
+        "test_file:tests/unit/v1/nvme/test_aio_gil.py",
+        "test_file:tests/unit/v1/nvme/test_fast_file_writer_fd_close.py",
+        "test_file:tests/unit/v1/nvme/test_gds.py",
+        "test_file:tests/unit/v1/nvme/test_pinned_manager.py",
+        "test_file:tests/unit/v1/ops/muon/test_muon.py",
+        "test_file:tests/unit/v1/ops/muon/test_muon_overflow.py",
+        "test_file:tests/unit/v1/ops/muon/test_muon_partial_training.py",
+        "test_file:tests/unit/v1/ops/triton_ops/test_autoep_fused_token_ops.py",
+        "test_file:tests/unit/v1/ops/triton_ops/test_group_gemm_triton.py",
+        "test_file:tests/unit/v1/ops/triton_ops/test_swiglu_triton.py",
+        "test_file:tests/unit/v1/pin_memory/test_destroy_unpin.py",
+        "test_file:tests/unit/v1/pin_memory/test_pin_memory.py",
+        "test_file:tests/unit/v1/pin_memory/test_pin_memory_op.py",
+        "test_file:tests/unit/v1/sequence_parallelism/test_autosp_equivalence.py",
+        "test_file:tests/unit/v1/sequence_parallelism/test_autosp_integration.py",
+        "test_file:tests/unit/v1/sequence_parallelism/test_overlap_grad_permutation.py",
+        "test_file:tests/unit/v1/sequence_parallelism/test_ulysses.py",
+        "test_file:tests/unit/v1/test_engine_log_level.py",
+        "test_file:tests/unit/v1/test_hybrid_engine_rollout_v1.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "zero",
+      "title": "ZeRO 分片",
+      "title_en": "Zero",
+      "catalog_refs": [
+        "tutorial:docs/_tutorials/mixed_precision_zeropp.md",
+        "tutorial:docs/_tutorials/zero-offload.md",
+        "tutorial:docs/_tutorials/zero.md",
+        "tutorial:docs/_tutorials/zeropp.md",
+        "test_file:tests/unit/checkpoint/test_zero_optimizer.py",
+        "test_file:tests/unit/compile/test_zero3_grad_dtype.py",
+        "test_file:tests/unit/runtime/half_precision/test_zero_optim_overflow.py",
+        "test_file:tests/unit/runtime/zero/test_autoep_zero3_init.py",
+        "test_file:tests/unit/runtime/zero/test_ignore_unused_parameters.py",
+        "test_file:tests/unit/runtime/zero/test_muon_param_groups.py",
+        "test_file:tests/unit/runtime/zero/test_muon_use_muon_under_zero_init.py",
+        "test_file:tests/unit/runtime/zero/test_muon_without_zero_optimizer.py",
+        "test_file:tests/unit/runtime/zero/test_nvme_checkpointing.py",
+        "test_file:tests/unit/runtime/zero/test_unwrap_model.py",
+        "test_file:tests/unit/runtime/zero/test_zero1_optimizer_fastpath.py",
+        "test_file:tests/unit/runtime/zero/test_zero_allreduce_fetch_params.py",
+        "test_file:tests/unit/runtime/zero/test_zero_autocast_mixed_dtype.py",
+        "test_file:tests/unit/runtime/zero/test_zero_config.py",
+        "test_file:tests/unit/runtime/zero/test_zero_context.py",
+        "test_file:tests/unit/runtime/zero/test_zero_context_ancestry.py",
+        "test_file:tests/unit/runtime/zero/test_zero_context_return.py",
+        "test_file:tests/unit/runtime/zero/test_zero_dynamic_class.py",
+        "test_file:tests/unit/runtime/zero/test_zero_grad_clip.py",
+        "test_file:tests/unit/runtime/zero/test_zero_hook_attribute_delegation.py",
+        "test_file:tests/unit/runtime/zero/test_zero_late_module_attach.py",
+        "test_file:tests/unit/runtime/zero/test_zero_leaf_module.py",
+        "test_file:tests/unit/runtime/zero/test_zero_linear_direct_init.py",
+        "test_file:tests/unit/runtime/zero/test_zero_nesting_init.py",
+        "test_file:tests/unit/runtime/zero/test_zero_offloadpp.py",
+        "test_file:tests/unit/runtime/zero/test_zero_shared_loss_gradient.py",
+        "test_file:tests/unit/runtime/zero/test_zero_stale_handle_wait.py",
+        "test_file:tests/unit/runtime/zero/test_zero_tensor_fragment.py",
+        "test_file:tests/unit/runtime/zero/test_zero_tiled.py",
+        "test_file:tests/unit/runtime/zero/test_zeropp.py",
+        "test_file:tests/unit/ulysses_alst/test_dim_zero_all_to_all.py",
+        "test_file:tests/unit/v1/compile/test_compile_zero.py",
+        "test_file:tests/unit/v1/moe/test_autoep_autotp_zero1_overlap_folding.py",
+        "test_file:tests/unit/v1/zero/test_offload_states.py",
+        "test_file:tests/unit/v1/zero/test_overlap_comm_record_stream.py",
+        "test_file:tests/unit/v1/zero/test_stage2_flatten_on_gpu.py",
+        "test_file:tests/unit/v1/zero/test_zero.py",
+        "test_file:tests/unit/v1/zero/test_zero2_offload_multi_backward.py",
+        "test_file:tests/unit/v1/zero/test_zero_activation_checkpoint_lifecycle.py",
+        "test_file:tests/unit/v1/zero/test_zero_autocast.py",
+        "test_file:tests/unit/v1/zero/test_zero_coalesce_grad_reduction.py",
+        "test_file:tests/unit/v1/zero/test_zero_cpu_offload_grad_accum.py",
+        "test_file:tests/unit/v1/zero/test_zero_functorch_linear.py",
+        "test_file:tests/unit/v1/zero/test_zero_hook_count_regression.py",
+        "test_file:tests/unit/v1/zero/test_zero_init_pg_contradiction.py",
+        "test_file:tests/unit/v1/zero/test_zero_torch_func.py",
+        "test_file:tests/unit/v1/zero/test_zero_user_backward.py"
+      ],
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    }
+  ]
+}

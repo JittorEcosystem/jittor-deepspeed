@@ -1,24 +1,20 @@
-# Installation and usage
+# Installation and execution
 
-[中文](quickstart.md) · [Home](../README.en.md)
+[中文](quickstart.md) · [English](quickstart.en.md)
 
-From this checkout, install in an isolated Python 3.11 environment:
+Use a dedicated Python 3.11 environment from this checkout. CPU is the default and needs no GPU ordinal. Real training remains unverified; missing dependencies, compilation and device errors fail explicitly.
 
 ```bash
 python -m pip install '.[upstream]'
+export STATE="${STATE:-${XDG_CACHE_HOME:-$HOME/.cache}/jittor-deepspeed}"
+mkdir -p "$STATE/tmp"
+export TMPDIR="$STATE/tmp"
+export JITTOR_HOME="$STATE/jittor"
+python -m jittor.compat.shim.deploy --target "$STATE/shim"
+export PYTHONPATH="$STATE/shim${PYTHONPATH:+:$PYTHONPATH}"
+export JITTOR_TORCH_SHIM=1
+export DS_ACCELERATOR=cpu
+python examples/train.py --device cpu
 ```
 
-`jittor-compat` uses a pinned framework source commit; DeepSpeed is pinned to 0.19.7. Once the Jittor Torch frontend is active, `jittor.module_patches` discovers `jittor_deepspeed`. Activation must precede importing DeepSpeed; unknown versions or changed source hashes fail explicitly.
-
-```python
-import torch
-import jittor
-assert issubclass(torch.Tensor, jittor.Var)
-from jittor_deepspeed import arm
-arm()
-import deepspeed
-```
-
-Continue with upstream `deepspeed.initialize`, Engine backward/step and checkpoint APIs. Frontend setup is documented in the [Jittor Torch shim guide](https://github.com/Jittor/jittor/blob/2.0-refactor/docs/compatibility/torch-shim.en.md). Use [official tutorials](https://www.deepspeed.ai/tutorials/) for training methodology; tutorial coverage is not an adapter support claim.
-
-DeepCompile and elastic launch are unsupported. The private CPU shared-memory extension falls back to upstream public collectives. Complete model training has not been accepted in this standalone repository.
+The CPU accelerator may require upstream Intel Extension for PyTorch/oneCCL dependencies; installation failure is not support. For CUDA use `DS_ACCELERATOR=cuda` and `--device cuda` with your allocated `CUDA_VISIBLE_DEVICES`, without assuming an ordinal. Neither CPU nor CUDA training has been accepted here. See [tutorials](upstream-guide.en.md) and [tests](testing.en.md).

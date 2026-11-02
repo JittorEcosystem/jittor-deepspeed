@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+  "suites": {
+    "config": {
+      "tests": [
+        "tests/unit/runtime/test_ds_config_model.py",
+        "tests/unit/runtime/zero/test_zero_config.py"
+      ]
+    },
+    "engine": {
+      "tests": [
+        "tests/unit/runtime/test_ds_initialize.py"
+      ]
+    },
+    "zero": {
+      "tests": [
+        "tests/unit/runtime/zero/test_zero_context.py"
+      ]
+    }
+  }
+}

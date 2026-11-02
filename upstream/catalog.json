@@ -1,0 +1,2345 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+  "interpretation": "Discovery only; files and tutorials are not collected pytest nodes or accepted capabilities.",
+  "entries": [
+    {
+      "id": "tutorial:docs/_tutorials/MoQ-tutorial.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/MoQ-tutorial.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/MoQ-tutorial.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/accelerator-abstraction-interface.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/accelerator-abstraction-interface.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/accelerator-abstraction-interface.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/accelerator-setup-guide.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/accelerator-setup-guide.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/accelerator-setup-guide.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/advanced-install.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/advanced-install.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/advanced-install.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/automatic-tensor-parallelism.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/automatic-tensor-parallelism.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/automatic-tensor-parallelism.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/autotp-training.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/autotp-training.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/autotp-training.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/autotuning.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/autotuning.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/autotuning.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/azure.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/azure.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/azure.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/bert-finetuning.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/bert-finetuning.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/bert-finetuning.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/bert-pretraining.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/bert-pretraining.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/bert-pretraining.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/cifar-10.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/cifar-10.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/cifar-10.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/comms-logging.md",
+      "kind": "tutorial",
+      "category": "comm",
+      "source": "docs/_tutorials/comms-logging.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/comms-logging.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/curriculum-learning.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/curriculum-learning.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/curriculum-learning.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/data-efficiency.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/data-efficiency.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/data-efficiency.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/datastates-async-checkpointing.md",
+      "kind": "tutorial",
+      "category": "checkpoint",
+      "source": "docs/_tutorials/datastates-async-checkpointing.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/datastates-async-checkpointing.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/deepnvme.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/deepnvme.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/deepnvme.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/domino.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/domino.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/domino.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/ds-sequence.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/ds-sequence.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ds-sequence.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/ds4sci_evoformerattention.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/ds4sci_evoformerattention.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ds4sci_evoformerattention.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/flops-profiler.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/flops-profiler.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/flops-profiler.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/gan.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/gan.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/gan.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/getting-started.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/getting-started.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/inference-tutorial.md",
+      "kind": "tutorial",
+      "category": "inference",
+      "source": "docs/_tutorials/inference-tutorial.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/large-models-w-deepspeed.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/large-models-w-deepspeed.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/large-models-w-deepspeed.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/lrrt.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/lrrt.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/lrrt.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/megatron.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/megatron.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/megatron.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/mixed_precision_zeropp.md",
+      "kind": "tutorial",
+      "category": "zero",
+      "source": "docs/_tutorials/mixed_precision_zeropp.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixed_precision_zeropp.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/mixture-of-experts-inference.md",
+      "kind": "tutorial",
+      "category": "inference",
+      "source": "docs/_tutorials/mixture-of-experts-inference.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixture-of-experts-inference.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/mixture-of-experts-nlg.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/mixture-of-experts-nlg.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixture-of-experts-nlg.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/mixture-of-experts.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/mixture-of-experts.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixture-of-experts.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/monitor.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/monitor.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/monitor.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/one-cycle.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/one-cycle.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/one-cycle.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/pipeline.md",
+      "kind": "tutorial",
+      "category": "pipeline",
+      "source": "docs/_tutorials/pipeline.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/pipeline.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/progressive_layer_dropping.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/progressive_layer_dropping.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/progressive_layer_dropping.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/pytorch-profiler.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/pytorch-profiler.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/pytorch-profiler.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/transformer_kernel.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/transformer_kernel.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/transformer_kernel.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/ulysses-alst-sequence-parallelism.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/ulysses-alst-sequence-parallelism.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ulysses-alst-sequence-parallelism.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/ulysses-offload.md",
+      "kind": "tutorial",
+      "category": "offload",
+      "source": "docs/_tutorials/ulysses-offload.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ulysses-offload.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/universal-checkpointing.md",
+      "kind": "tutorial",
+      "category": "checkpoint",
+      "source": "docs/_tutorials/universal-checkpointing.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/zenflow.md",
+      "kind": "tutorial",
+      "category": "general",
+      "source": "docs/_tutorials/zenflow.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zenflow.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/zero-offload.md",
+      "kind": "tutorial",
+      "category": "zero",
+      "source": "docs/_tutorials/zero-offload.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero-offload.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/zero.md",
+      "kind": "tutorial",
+      "category": "zero",
+      "source": "docs/_tutorials/zero.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md"
+    },
+    {
+      "id": "tutorial:docs/_tutorials/zeropp.md",
+      "kind": "tutorial",
+      "category": "zero",
+      "source": "docs/_tutorials/zeropp.md",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zeropp.md"
+    },
+    {
+      "id": "test_file:tests/accelerator/test_ds_init.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/accelerator/test_ds_init.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/accelerator/test_ds_init.py"
+    },
+    {
+      "id": "test_file:tests/lightning/test_simple.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/lightning/test_simple.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/lightning/test_simple.py"
+    },
+    {
+      "id": "test_file:tests/model/BingBertSquad/test_e2e_squad.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/model/BingBertSquad/test_e2e_squad.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/model/BingBertSquad/test_e2e_squad.py"
+    },
+    {
+      "id": "test_file:tests/model/Megatron_GPT2/test_common.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/model/Megatron_GPT2/test_common.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/model/Megatron_GPT2/test_common.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_compressed_backend.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_compressed_backend.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_compressed_backend.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_compressed_perf.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_compressed_perf.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_compressed_perf.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_mpi_backend.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_mpi_backend.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_mpi_backend.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_mpi_perf.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_mpi_perf.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_mpi_perf.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_nccl_backend.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_nccl_backend.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_nccl_backend.py"
+    },
+    {
+      "id": "test_file:tests/onebit/test_nccl_perf.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/onebit/test_nccl_perf.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/onebit/test_nccl_perf.py"
+    },
+    {
+      "id": "test_file:tests/small_model_debugging/test_model.py",
+      "kind": "test_file",
+      "category": "general",
+      "source": "tests/small_model_debugging/test_model.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/small_model_debugging/test_model.py"
+    },
+    {
+      "id": "test_file:tests/torch_compile/test_compile.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/torch_compile/test_compile.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_compile.py"
+    },
+    {
+      "id": "test_file:tests/torch_compile/test_deepcompile_skipped_frame.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/torch_compile/test_deepcompile_skipped_frame.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_deepcompile_skipped_frame.py"
+    },
+    {
+      "id": "test_file:tests/torch_compile/test_deepcompile_z3_release.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/torch_compile/test_deepcompile_z3_release.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_deepcompile_z3_release.py"
+    },
+    {
+      "id": "test_file:tests/unit/accelerator/test_mps_accelerator.py",
+      "kind": "test_file",
+      "category": "accelerator",
+      "source": "tests/unit/accelerator/test_mps_accelerator.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/accelerator/test_mps_accelerator.py"
+    },
+    {
+      "id": "test_file:tests/unit/autotuning/test_autotuning.py",
+      "kind": "test_file",
+      "category": "autotuning",
+      "source": "tests/unit/autotuning/test_autotuning.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/autotuning/test_autotuning.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_affine_shard_map.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_affine_shard_map.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_affine_shard_map.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_autotp_uc_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_autotp_uc_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_autotp_uc_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_convert_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_convert_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_convert_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_latest_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_latest_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_latest_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_lr_scheduler.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_lr_scheduler.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_lr_scheduler.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_moe_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_moe_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_moe_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_other_optimizer.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_other_optimizer.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_other_optimizer.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_pipeline.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_pipeline.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_pipeline.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_reshape_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_reshape_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_reshape_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_shared_weights.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_shared_weights.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_shared_weights.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_sparse.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_sparse.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_sparse.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_tag_validation.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_tag_validation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_tag_validation.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_universal_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/checkpoint/test_universal_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_universal_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/checkpoint/test_zero_optimizer.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/checkpoint/test_zero_optimizer.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/checkpoint/test_zero_optimizer.py"
+    },
+    {
+      "id": "test_file:tests/unit/comm/test_barrier.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/unit/comm/test_barrier.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/comm/test_barrier.py"
+    },
+    {
+      "id": "test_file:tests/unit/comm/test_comms_logger.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/unit/comm/test_comms_logger.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/comm/test_comms_logger.py"
+    },
+    {
+      "id": "test_file:tests/unit/comm/test_dist.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/unit/comm/test_dist.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/comm/test_dist.py"
+    },
+    {
+      "id": "test_file:tests/unit/compile/test_backend.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/compile/test_backend.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/compile/test_backend.py"
+    },
+    {
+      "id": "test_file:tests/unit/compile/test_inductor_aot_kwargs.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/compile/test_inductor_aot_kwargs.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/compile/test_inductor_aot_kwargs.py"
+    },
+    {
+      "id": "test_file:tests/unit/compile/test_pass_contract.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/compile/test_pass_contract.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/compile/test_pass_contract.py"
+    },
+    {
+      "id": "test_file:tests/unit/compile/test_tp_compile.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/compile/test_tp_compile.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/compile/test_tp_compile.py"
+    },
+    {
+      "id": "test_file:tests/unit/compile/test_zero3_grad_dtype.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/compile/test_zero3_grad_dtype.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/compile/test_zero3_grad_dtype.py"
+    },
+    {
+      "id": "test_file:tests/unit/elasticity/test_elastic.py",
+      "kind": "test_file",
+      "category": "elasticity",
+      "source": "tests/unit/elasticity/test_elastic.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/elasticity/test_elastic.py"
+    },
+    {
+      "id": "test_file:tests/unit/hybrid_engine/test_he_all.py",
+      "kind": "test_file",
+      "category": "hybrid_engine",
+      "source": "tests/unit/hybrid_engine/test_he_all.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_all.py"
+    },
+    {
+      "id": "test_file:tests/unit/hybrid_engine/test_he_cuda_graph.py",
+      "kind": "test_file",
+      "category": "hybrid_engine",
+      "source": "tests/unit/hybrid_engine/test_he_cuda_graph.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_cuda_graph.py"
+    },
+    {
+      "id": "test_file:tests/unit/hybrid_engine/test_he_llama.py",
+      "kind": "test_file",
+      "category": "hybrid_engine",
+      "source": "tests/unit/hybrid_engine/test_he_llama.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_llama.py"
+    },
+    {
+      "id": "test_file:tests/unit/hybrid_engine/test_he_lora.py",
+      "kind": "test_file",
+      "category": "hybrid_engine",
+      "source": "tests/unit/hybrid_engine/test_he_lora.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_lora.py"
+    },
+    {
+      "id": "test_file:tests/unit/hybrid_engine/test_he_policy.py",
+      "kind": "test_file",
+      "category": "hybrid_engine",
+      "source": "tests/unit/hybrid_engine/test_he_policy.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_policy.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/quantization/test_intX_quantization.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/quantization/test_intX_quantization.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/quantization/test_intX_quantization.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/test_checkpoint_sharding.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/inference/test_checkpoint_sharding.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/test_checkpoint_sharding.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/test_inference.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/test_inference.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/test_inference.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/test_inference_config.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/test_inference_config.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/test_inference_config.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/test_model_profiling.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/test_model_profiling.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/test_model_profiling.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/test_stable_diffusion.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/test_stable_diffusion.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/test_stable_diffusion.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_bias_activation.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_bias_activation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_bias_activation.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_blas_linear.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_blas_linear.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_blas_linear.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_gated_activation.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_gated_activation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_gated_activation.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_post_ln.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_post_ln.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_post_ln.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_pre_ln.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_pre_ln.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_pre_ln.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/core_ops/test_rms_norm.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/core_ops/test_rms_norm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/core_ops/test_rms_norm.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/cutlass_ops/test_moe_gemm.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/cutlass_ops/test_moe_gemm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/cutlass_ops/test_moe_gemm.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_atom_builder.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_atom_builder.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_atom_builder.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_flash.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_blocked_flash.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_blocked_flash.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_kv_copy.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_blocked_kv_copy.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_blocked_kv_copy.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_blocked_rotary_emb.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_blocked_rotary_emb.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_blocked_rotary_emb.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_logits_gather.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_logits_gather.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_logits_gather.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_moe_gather.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_moe_gather.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_moe_gather.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_moe_scatter.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_moe_scatter.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_moe_scatter.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_ragged_embed.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_ragged_embed.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_ragged_embed.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/kernels/ragged_ops/test_top_k_gating.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/kernels/ragged_ops/test_top_k_gating.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/kernels/ragged_ops/test_top_k_gating.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/parameters/test_contiguify.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/parameters/test_contiguify.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/parameters/test_contiguify.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/parameters/test_layer_inheritance.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/parameters/test_layer_inheritance.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/parameters/test_layer_inheritance.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/parameters/test_mapping.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/parameters/test_mapping.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/parameters/test_mapping.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/parameters/test_multi_parameter_layer.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/parameters/test_multi_parameter_layer.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/parameters/test_multi_parameter_layer.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/parameters/test_parameter_list.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/parameters/test_parameter_list.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/parameters/test_parameter_list.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/sharding/test_attn_out_sharding.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/sharding/test_attn_out_sharding.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/sharding/test_attn_out_sharding.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/sharding/test_mlp_sharding.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/sharding/test_mlp_sharding.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/sharding/test_mlp_sharding.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/sharding/test_qkv_sharding.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/sharding/test_qkv_sharding.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/sharding/test_qkv_sharding.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/test_exaone4_5.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/test_exaone4_5.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/test_exaone4_5.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/model_implementations/test_rope_theta.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/model_implementations/test_rope_theta.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/model_implementations/test_rope_theta.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_blas_linear_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_blas_linear_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_blas_linear_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_blocked_attn.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_blocked_attn.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_blocked_attn.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_cuda_pre_ln_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_cuda_pre_ln_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_cuda_pre_ln_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_custom_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_custom_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_custom_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_cutlass_moe.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_cutlass_moe.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_cutlass_moe.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_post_ln_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_post_ln_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_post_ln_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_pre_rms_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_pre_rms_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_pre_rms_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/modules/test_quantized_linear_module.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/modules/test_quantized_linear_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/modules/test_quantized_linear_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/ragged/test_blocked_allocator.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/ragged/test_blocked_allocator.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/ragged/test_blocked_allocator.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/ragged/test_manager_configs.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/ragged/test_manager_configs.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/ragged/test_manager_configs.py"
+    },
+    {
+      "id": "test_file:tests/unit/inference/v2/ragged/test_ragged_wrapper.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/inference/v2/ragged/test_ragged_wrapper.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/inference/v2/ragged/test_ragged_wrapper.py"
+    },
+    {
+      "id": "test_file:tests/unit/launcher/test_ds_arguments.py",
+      "kind": "test_file",
+      "category": "launcher",
+      "source": "tests/unit/launcher/test_ds_arguments.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_ds_arguments.py"
+    },
+    {
+      "id": "test_file:tests/unit/launcher/test_multinode_runner.py",
+      "kind": "test_file",
+      "category": "launcher",
+      "source": "tests/unit/launcher/test_multinode_runner.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_multinode_runner.py"
+    },
+    {
+      "id": "test_file:tests/unit/launcher/test_run.py",
+      "kind": "test_file",
+      "category": "launcher",
+      "source": "tests/unit/launcher/test_run.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_run.py"
+    },
+    {
+      "id": "test_file:tests/unit/launcher/test_user_args.py",
+      "kind": "test_file",
+      "category": "launcher",
+      "source": "tests/unit/launcher/test_user_args.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_user_args.py"
+    },
+    {
+      "id": "test_file:tests/unit/linear/test_ctx.py",
+      "kind": "test_file",
+      "category": "linear",
+      "source": "tests/unit/linear/test_ctx.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_ctx.py"
+    },
+    {
+      "id": "test_file:tests/unit/linear/test_linear.py",
+      "kind": "test_file",
+      "category": "linear",
+      "source": "tests/unit/linear/test_linear.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_linear.py"
+    },
+    {
+      "id": "test_file:tests/unit/linear/test_quant_param.py",
+      "kind": "test_file",
+      "category": "linear",
+      "source": "tests/unit/linear/test_quant_param.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_quant_param.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_auto_ep_comm.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/unit/module_inject/test_auto_ep_comm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_auto_ep_comm.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_fused_repartition.py",
+      "kind": "test_file",
+      "category": "module_inject",
+      "source": "tests/unit/module_inject/test_fused_repartition.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_fused_repartition.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_llama_rope_theta.py",
+      "kind": "test_file",
+      "category": "module_inject",
+      "source": "tests/unit/module_inject/test_llama_rope_theta.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_llama_rope_theta.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_tp_partition_config_path.py",
+      "kind": "test_file",
+      "category": "module_inject",
+      "source": "tests/unit/module_inject/test_tp_partition_config_path.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_tp_partition_config_path.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_tp_plan_converter.py",
+      "kind": "test_file",
+      "category": "module_inject",
+      "source": "tests/unit/module_inject/test_tp_plan_converter.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_tp_plan_converter.py"
+    },
+    {
+      "id": "test_file:tests/unit/module_inject/test_tp_shard.py",
+      "kind": "test_file",
+      "category": "module_inject",
+      "source": "tests/unit/module_inject/test_tp_shard.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_tp_shard.py"
+    },
+    {
+      "id": "test_file:tests/unit/monitor/test_monitor.py",
+      "kind": "test_file",
+      "category": "monitor",
+      "source": "tests/unit/monitor/test_monitor.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/monitor/test_monitor.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/accelerators/test_accelerator_backward.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/accelerators/test_accelerator_backward.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/accelerators/test_accelerator_backward.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/accelerators/test_accelerator_forward.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/accelerators/test_accelerator_forward.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/accelerators/test_accelerator_forward.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/adagrad/test_cpu_adagrad.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/adagrad/test_cpu_adagrad.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/adagrad/test_cpu_adagrad.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/adam/test_adamw.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/adam/test_adamw.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/adam/test_adamw.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/adam/test_cpu_adam.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/adam/test_cpu_adam.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/adam/test_cpu_adam.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/adam/test_hybrid_adam.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/adam/test_hybrid_adam.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/adam/test_hybrid_adam.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/adam/test_zf_torch_adam.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/adam/test_zf_torch_adam.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/adam/test_zf_torch_adam.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/deepspeed4science/test_DS4Sci_EvoformerAttention.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/deepspeed4science/test_DS4Sci_EvoformerAttention.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/deepspeed4science/test_DS4Sci_EvoformerAttention.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/deepspeed4science/test_evoformer_attn_builder.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/deepspeed4science/test_evoformer_attn_builder.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/deepspeed4science/test_evoformer_attn_builder.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/fp_quantizer/test_fp8_gemm.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/fp_quantizer/test_fp8_gemm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/fp_quantizer/test_fp8_gemm.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/fp_quantizer/test_fp_quant.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/fp_quantizer/test_fp_quant.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/fp_quantizer/test_fp_quant.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/lion/test_cpu_lion.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/lion/test_cpu_lion.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/lion/test_cpu_lion.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/lion/test_lion.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/lion/test_lion.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/lion/test_lion.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/quantizer/test_fake_quantization.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/quantizer/test_fake_quantization.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/quantizer/test_fake_quantization.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/quantizer/test_quantize.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/quantizer/test_quantize.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/quantizer/test_quantize.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/spatial/test_nhwc_bias_add.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/spatial/test_nhwc_bias_add.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/spatial/test_nhwc_bias_add.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/test_op_builder.py",
+      "kind": "test_file",
+      "category": "ops",
+      "source": "tests/unit/ops/test_op_builder.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/test_op_builder.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_attention.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_attention.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_attention.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_bias_add.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_bias_add.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_bias_add.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_bias_geglu.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_bias_geglu.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_bias_geglu.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_bias_gelu.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_bias_gelu.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_bias_gelu.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_bias_relu.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_bias_relu.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_bias_relu.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_gelu.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_gelu.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_gelu.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_layer_norm.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_layer_norm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_layer_norm.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_matmul.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_matmul.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_matmul.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_matmul_ext.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_matmul_ext.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_matmul_ext.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_moe_res_matmult.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_moe_res_matmult.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_moe_res_matmult.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_residual_add.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_residual_add.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_residual_add.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_rms_norm.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_rms_norm.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_rms_norm.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_rope.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_rope.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_rope.py"
+    },
+    {
+      "id": "test_file:tests/unit/ops/transformer/inference/test_softmax.py",
+      "kind": "test_file",
+      "category": "inference",
+      "source": "tests/unit/ops/transformer/inference/test_softmax.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/transformer/inference/test_softmax.py"
+    },
+    {
+      "id": "test_file:tests/unit/pipe/test_pipe_module.py",
+      "kind": "test_file",
+      "category": "pipe",
+      "source": "tests/unit/pipe/test_pipe_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/pipe/test_pipe_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/profiling/flops_profiler/test_flops_profiler.py",
+      "kind": "test_file",
+      "category": "profiling",
+      "source": "tests/unit/profiling/flops_profiler/test_flops_profiler.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/profiling/flops_profiler/test_flops_profiler.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/activation_checkpointing/test_activation_checkpointing.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/runtime/activation_checkpointing/test_activation_checkpointing.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/activation_checkpointing/test_activation_checkpointing.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/activation_checkpointing/test_activation_checkpointing_non_reentrant.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/runtime/activation_checkpointing/test_activation_checkpointing_non_reentrant.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/activation_checkpointing/test_activation_checkpointing_non_reentrant.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/activation_checkpointing/test_offload_activations.py",
+      "kind": "test_file",
+      "category": "offload",
+      "source": "tests/unit/runtime/activation_checkpointing/test_offload_activations.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/activation_checkpointing/test_offload_activations.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/comm/test_coalesced_collectives.py",
+      "kind": "test_file",
+      "category": "comm",
+      "source": "tests/unit/runtime/comm/test_coalesced_collectives.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/comm/test_coalesced_collectives.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/half_precision/onebit/test_onebit.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/half_precision/onebit/test_onebit.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/onebit/test_onebit.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/half_precision/test_dynamic_loss_scale.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/half_precision/test_dynamic_loss_scale.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/test_dynamic_loss_scale.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/half_precision/test_fp16.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/half_precision/test_fp16.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/test_fp16.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/half_precision/test_fp8.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/half_precision/test_fp8.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/test_fp8.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/half_precision/test_zero_optim_overflow.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/half_precision/test_zero_optim_overflow.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/test_zero_optim_overflow.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/pipe/test_pipe.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/pipe/test_pipe.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_pipe.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/pipe/test_pipe_schedule.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/pipe/test_pipe_schedule.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_pipe_schedule.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/pipe/test_topology.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/pipe/test_topology.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_topology.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/rollout/test_continuous_batching.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/rollout/test_continuous_batching.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/rollout/test_continuous_batching.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/rollout/test_hybrid_engine_rollout.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/rollout/test_hybrid_engine_rollout.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/rollout/test_hybrid_engine_rollout.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/rollout/test_rollout_interface.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/rollout/test_rollout_interface.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/rollout/test_rollout_interface.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/sparse_tensor/test_averaging_sparse_gradients.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/sparse_tensor/test_averaging_sparse_gradients.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/sparse_tensor/test_averaging_sparse_gradients.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/sparse_tensor/test_csr.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/sparse_tensor/test_csr.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/sparse_tensor/test_csr.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/sparse_tensor/test_sparse_grads.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/sparse_tensor/test_sparse_grads.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/sparse_tensor/test_sparse_grads.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/tensor_parallel/test_autotp_universal_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/runtime/tensor_parallel/test_autotp_universal_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/tensor_parallel/test_autotp_universal_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_autocast.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_autocast.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_autocast.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_data.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_data.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_data.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_data_efficiency.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_data_efficiency.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_data_efficiency.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_ds_config_dict.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_ds_config_dict.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_ds_config_dict.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_ds_config_model.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_ds_config_model.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_ds_config_model.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_ds_initialize.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_ds_initialize.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_ds_initialize.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_engine_attribute_delegation.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_engine_attribute_delegation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_engine_attribute_delegation.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_engine_eigenvalue.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_engine_eigenvalue.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_engine_eigenvalue.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_lr_schedulers.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_lr_schedulers.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_lr_schedulers.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_multi_output_model.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_multi_output_model.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_multi_output_model.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_multiple_models.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_multiple_models.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_multiple_models.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_mup_optimizers.py",
+      "kind": "test_file",
+      "category": "optimizer",
+      "source": "tests/unit/runtime/test_mup_optimizers.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_mup_optimizers.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_no_sync_ctxt.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_no_sync_ctxt.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_no_sync_ctxt.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_pld.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_pld.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_pld.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_precision_config_dynamic_scale.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/test_precision_config_dynamic_scale.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_precision_config_dynamic_scale.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_precision_config_loss_scale.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/runtime/test_precision_config_loss_scale.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_precision_config_loss_scale.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_runtime_utils.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_runtime_utils.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_runtime_utils.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/test_tp_plan_extraction.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/test_tp_plan_extraction.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_tp_plan_extraction.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/utils/test_partition.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/utils/test_partition.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/utils/test_partition.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zenflow/test_zf.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/zenflow/test_zf.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zenflow/test_zf.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zenflow/test_zf_config.py",
+      "kind": "test_file",
+      "category": "runtime",
+      "source": "tests/unit/runtime/zenflow/test_zf_config.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zenflow/test_zf_config.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_autoep_zero3_init.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_autoep_zero3_init.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_autoep_zero3_init.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_ignore_unused_parameters.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_ignore_unused_parameters.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_ignore_unused_parameters.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_muon_param_groups.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_muon_param_groups.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_muon_param_groups.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_muon_use_muon_under_zero_init.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_muon_use_muon_under_zero_init.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_muon_use_muon_under_zero_init.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_muon_without_zero_optimizer.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_muon_without_zero_optimizer.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_muon_without_zero_optimizer.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_nvme_checkpointing.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_nvme_checkpointing.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_nvme_checkpointing.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_unwrap_model.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_unwrap_model.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_unwrap_model.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero1_optimizer_fastpath.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero1_optimizer_fastpath.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero1_optimizer_fastpath.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_allreduce_fetch_params.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_allreduce_fetch_params.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_allreduce_fetch_params.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_autocast_mixed_dtype.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_autocast_mixed_dtype.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_autocast_mixed_dtype.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_config.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_config.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_config.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_context.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_context.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_context.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_context_ancestry.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_context_ancestry.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_context_ancestry.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_context_return.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_context_return.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_context_return.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_dynamic_class.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_dynamic_class.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_dynamic_class.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_grad_clip.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_grad_clip.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_grad_clip.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_hook_attribute_delegation.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_hook_attribute_delegation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_hook_attribute_delegation.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_late_module_attach.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_late_module_attach.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_late_module_attach.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_leaf_module.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_leaf_module.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_leaf_module.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_linear_direct_init.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_linear_direct_init.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_linear_direct_init.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_nesting_init.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_nesting_init.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_nesting_init.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_offloadpp.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_offloadpp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_offloadpp.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_shared_loss_gradient.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_shared_loss_gradient.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_shared_loss_gradient.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_stale_handle_wait.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_stale_handle_wait.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_stale_handle_wait.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_tensor_fragment.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_tensor_fragment.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_tensor_fragment.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zero_tiled.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zero_tiled.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zero_tiled.py"
+    },
+    {
+      "id": "test_file:tests/unit/runtime/zero/test_zeropp.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/runtime/zero/test_zeropp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/zero/test_zeropp.py"
+    },
+    {
+      "id": "test_file:tests/unit/sequence/test_apply_rotary_pos_emb.py",
+      "kind": "test_file",
+      "category": "sequence",
+      "source": "tests/unit/sequence/test_apply_rotary_pos_emb.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/sequence/test_apply_rotary_pos_emb.py"
+    },
+    {
+      "id": "test_file:tests/unit/ulysses_alst/test_dim_zero_all_to_all.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/ulysses_alst/test_dim_zero_all_to_all.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_dim_zero_all_to_all.py"
+    },
+    {
+      "id": "test_file:tests/unit/ulysses_alst/test_tiled_compute.py",
+      "kind": "test_file",
+      "category": "ulysses_alst",
+      "source": "tests/unit/ulysses_alst/test_tiled_compute.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_tiled_compute.py"
+    },
+    {
+      "id": "test_file:tests/unit/ulysses_alst/test_ulysses_sp_hf.py",
+      "kind": "test_file",
+      "category": "ulysses_alst",
+      "source": "tests/unit/ulysses_alst/test_ulysses_sp_hf.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_ulysses_sp_hf.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_byte_cast.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_byte_cast.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_byte_cast.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_debug_name_maps.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_debug_name_maps.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_debug_name_maps.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_get_optim_files.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_get_optim_files.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_get_optim_files.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_groups.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_groups.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_groups.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_init_on_device.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_init_on_device.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_init_on_device.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_nvtx.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_nvtx.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_nvtx.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_partition_balanced.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_partition_balanced.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_partition_balanced.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_pin_memory_tracker.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_pin_memory_tracker.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_pin_memory_tracker.py"
+    },
+    {
+      "id": "test_file:tests/unit/utils/test_static_cache.py",
+      "kind": "test_file",
+      "category": "utils",
+      "source": "tests/unit/utils/test_static_cache.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_static_cache.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/accelerator/test_accelerator.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/accelerator/test_accelerator.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/accelerator/test_accelerator.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_autotp_custom_patterns.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_autotp_custom_patterns.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_autotp_custom_patterns.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_autotp_multiple_models.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_autotp_multiple_models.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_autotp_multiple_models.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_autotp_training.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_autotp_training.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_autotp_training.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_configurable_parallel_mp.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_configurable_parallel_mp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_configurable_parallel_mp.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_configurable_parallel_pp.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_configurable_parallel_pp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_configurable_parallel_pp.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_tp_plan_e2e.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_tp_plan_e2e.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_tp_plan_e2e.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/autotp/test_tp_plan_real_models.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/autotp/test_tp_plan_real_models.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/autotp/test_tp_plan_real_models.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_compile_autosp.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_compile_autosp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_compile_autosp.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_compile_fx.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_compile_fx.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_compile_fx.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_compile_zero.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/compile/test_compile_zero.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_compile_zero.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_graph_profile.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_graph_profile.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_graph_profile.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_list_schedule.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_list_schedule.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_list_schedule.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_offload_activation.py",
+      "kind": "test_file",
+      "category": "offload",
+      "source": "tests/unit/v1/compile/test_offload_activation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_offload_activation.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_offload_opt_states.py",
+      "kind": "test_file",
+      "category": "offload",
+      "source": "tests/unit/v1/compile/test_offload_opt_states.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_offload_opt_states.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_partitioner.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_partitioner.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_partitioner.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_selective_gather.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_selective_gather.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_selective_gather.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/compile/test_z3_eager_fallback.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/compile/test_z3_eager_fallback.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/compile/test_z3_eager_fallback.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/half_precision/test_bf16.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/v1/half_precision/test_bf16.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/half_precision/test_bf16.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/half_precision/test_gradient_clipping_default.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/v1/half_precision/test_gradient_clipping_default.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/half_precision/test_gradient_clipping_default.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/half_precision/test_mixed_precision_dtype.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/v1/half_precision/test_mixed_precision_dtype.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/half_precision/test_mixed_precision_dtype.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/half_precision/test_with_autocast.py",
+      "kind": "test_file",
+      "category": "precision",
+      "source": "tests/unit/v1/half_precision/test_with_autocast.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/half_precision/test_with_autocast.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_deepcompile_reject.py",
+      "kind": "test_file",
+      "category": "compile",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_deepcompile_reject.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_deepcompile_reject.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_dispatch.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_dispatch.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_dispatch.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_folding_config.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_folding_config.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_folding_config.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_folding_groups.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_folding_groups.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_folding_groups.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_grad_parity.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_grad_parity.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_grad_parity.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_runtime.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_runtime.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_runtime.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_autotp_zero1_overlap_folding.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/moe/test_autoep_autotp_zero1_overlap_folding.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_zero1_overlap_folding.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/v1/moe/test_autoep_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_deepep_parity.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_deepep_parity.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_deepep_parity.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_fused_parity.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_fused_parity.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_fused_parity.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_grad_parity.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_grad_parity.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_grad_parity.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_integration.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_integration.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_integration.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_autoep_unit.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_autoep_unit.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_unit.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_fused_expert_layout.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_fused_expert_layout.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_fused_expert_layout.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_moe.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_moe.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_moe.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/moe/test_moe_tp.py",
+      "kind": "test_file",
+      "category": "moe",
+      "source": "tests/unit/v1/moe/test_moe_tp.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_moe_tp.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/multimodal/test_gemma4_config.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/multimodal/test_gemma4_config.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/multimodal/test_gemma4_config.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/nvme/test_aio.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/nvme/test_aio.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/nvme/test_aio.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/nvme/test_aio_gil.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/nvme/test_aio_gil.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/nvme/test_aio_gil.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/nvme/test_fast_file_writer_fd_close.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/nvme/test_fast_file_writer_fd_close.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/nvme/test_fast_file_writer_fd_close.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/nvme/test_gds.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/nvme/test_gds.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/nvme/test_gds.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/nvme/test_pinned_manager.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/nvme/test_pinned_manager.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/nvme/test_pinned_manager.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/muon/test_muon.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/muon/test_muon.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/muon/test_muon.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/muon/test_muon_checkpoint.py",
+      "kind": "test_file",
+      "category": "checkpoint",
+      "source": "tests/unit/v1/ops/muon/test_muon_checkpoint.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/muon/test_muon_checkpoint.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/muon/test_muon_overflow.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/muon/test_muon_overflow.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/muon/test_muon_overflow.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/muon/test_muon_partial_training.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/muon/test_muon_partial_training.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/muon/test_muon_partial_training.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/triton_ops/test_autoep_fused_token_ops.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/triton_ops/test_autoep_fused_token_ops.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/triton_ops/test_autoep_fused_token_ops.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/triton_ops/test_group_gemm_triton.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/triton_ops/test_group_gemm_triton.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/triton_ops/test_group_gemm_triton.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/ops/triton_ops/test_swiglu_triton.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/ops/triton_ops/test_swiglu_triton.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/ops/triton_ops/test_swiglu_triton.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/pin_memory/test_destroy_unpin.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/pin_memory/test_destroy_unpin.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/pin_memory/test_destroy_unpin.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/pin_memory/test_offload_route.py",
+      "kind": "test_file",
+      "category": "offload",
+      "source": "tests/unit/v1/pin_memory/test_offload_route.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/pin_memory/test_offload_route.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/pin_memory/test_pin_memory.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/pin_memory/test_pin_memory.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/pin_memory/test_pin_memory.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/pin_memory/test_pin_memory_op.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/pin_memory/test_pin_memory_op.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/pin_memory/test_pin_memory_op.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/sequence_parallelism/test_autosp_equivalence.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/sequence_parallelism/test_autosp_equivalence.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/sequence_parallelism/test_autosp_equivalence.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/sequence_parallelism/test_autosp_integration.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/sequence_parallelism/test_autosp_integration.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/sequence_parallelism/test_autosp_integration.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/sequence_parallelism/test_overlap_grad_permutation.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/sequence_parallelism/test_overlap_grad_permutation.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/sequence_parallelism/test_overlap_grad_permutation.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/sequence_parallelism/test_ulysses.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/sequence_parallelism/test_ulysses.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/sequence_parallelism/test_ulysses.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/test_engine_log_level.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/test_engine_log_level.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/test_engine_log_level.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/test_hybrid_engine_rollout_v1.py",
+      "kind": "test_file",
+      "category": "v1",
+      "source": "tests/unit/v1/test_hybrid_engine_rollout_v1.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/test_hybrid_engine_rollout_v1.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_offload_states.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_offload_states.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_offload_states.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_overlap_comm_record_stream.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_overlap_comm_record_stream.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_overlap_comm_record_stream.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_stage2_flatten_on_gpu.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_stage2_flatten_on_gpu.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_stage2_flatten_on_gpu.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero2_offload_multi_backward.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero2_offload_multi_backward.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero2_offload_multi_backward.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_activation_checkpoint_lifecycle.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_activation_checkpoint_lifecycle.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_activation_checkpoint_lifecycle.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_autocast.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_autocast.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_autocast.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_coalesce_grad_reduction.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_coalesce_grad_reduction.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_coalesce_grad_reduction.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_cpu_offload_grad_accum.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_cpu_offload_grad_accum.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_cpu_offload_grad_accum.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_functorch_linear.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_functorch_linear.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_functorch_linear.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_hook_count_regression.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_hook_count_regression.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_hook_count_regression.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_init_pg_contradiction.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_init_pg_contradiction.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_init_pg_contradiction.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_torch_func.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_torch_func.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_torch_func.py"
+    },
+    {
+      "id": "test_file:tests/unit/v1/zero/test_zero_user_backward.py",
+      "kind": "test_file",
+      "category": "zero",
+      "source": "tests/unit/v1/zero/test_zero_user_backward.py",
+      "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_user_backward.py"
+    }
+  ]
+}

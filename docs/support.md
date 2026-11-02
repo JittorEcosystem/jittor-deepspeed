@@ -1,17 +1,43 @@
 # 功能与芯片支持
 
-[English](support.en.md) · [首页](../README.md)
+[中文](support.md) · [English](support.en.md)
 
-版本准入：DeepSpeed 0.19.7，提交 `f5af15c2b4da10411e340850c00ba0cb5b14fd87`。关键文件的哈希位于 `jittor_deepspeed/bootstrap.py`，变更会触发拒绝。
+下表从固定官方测试和教程发现候选能力。收录与 host 契约通过均不代表设备支持。
 
-| 场景 | host 契约 | CPU 计算 | CUDA | ROCm | 昇腾 |
-|---|---|---|---|---|---|
-| 版本、源码与导入前置检查 | 通过 | 不适用 | 不适用 | 不适用 | 不适用 |
-| 生命周期、别名所有权与回滚 | 通过 | 未验证 | 未验证 | 未验证 | 未验证 |
-| norm 参数转发、未验证设备保留上游 | 通过 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 真实张量 norm、ZeRO 训练与恢复 | 不适用 | 未验证 | 未验证 | 未验证 | 未验证 |
-| DeepCompile、elastic 启动 | 明确拒绝 | 未支持 | 未支持 | 未支持 | 未支持 |
+官方快照包含 377 个测试及配套文件，不是 377 项测试通过。选择集与执行边界见[测试说明](testing.md)。
 
-30 项 host 测试使用受控的假框架与假 DeepSpeed，执行真实 compat 事务机制；不能证明真实库或计算设备支持。21 项真实张量 norm 回归已迁入，默认不运行。既有主仓硬件报告保留在其原验证提交，不能直接提升本表状态。
+| 能力 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [accelerator](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/accelerator/test_mps_accelerator.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [autotuning](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/autotuning/test_autotuning.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [检查点与恢复](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/datastates-async-checkpointing.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [通信](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/comms-logging.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [编译](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_compile.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [elasticity](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/elasticity/test_elastic.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [基础配置与入门](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/MoQ-tutorial.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [hybrid_engine](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_all.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [推理](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [launcher](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_ds_arguments.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [linear](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_ctx.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [module_inject](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_fused_repartition.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [专家混合](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [monitor](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/monitor/test_monitor.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [CPU/NVMe 卸载](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ulysses-offload.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [ops](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/accelerators/test_accelerator_backward.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [优化器](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_mup_optimizers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [pipe](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/pipe/test_pipe_module.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [流水线](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/pipeline.md) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [精度配置](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/onebit/test_onebit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [profiling](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/profiling/flops_profiler/test_flops_profiler.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [Engine 运行](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_pipe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [sequence](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/sequence/test_apply_rotary_pos_emb.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [ulysses_alst](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_tiled_compute.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [utils](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_byte_cast.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [v1](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/accelerator/test_accelerator.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [ZeRO 分片](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixed_precision_zeropp.md) | 未验证 | 未验证 | 未验证 | 未验证 |
 
-新增支持场景时填写 [场景模板](../support/case.template.json)，记录完整版本、模型、精度、硬件、原生参考与实际 pytest 节点。仅运行通过的硬件可以改为通过；运行原始日志放仓外。
+host 证据使用受控包 fixtures，覆盖版本/源码拒绝、所有权、回滚和 norm 参数转发。本仓完整训练、数值对拍与性能仍需真实运行验收。
+
+当前适配会明确拒绝 DeepCompile 与 elastic 启动。表格记录验收状态，不是上游是否具有此功能。
+
+更新 `support/scope.json` 和真实的 `support/results.json` 证据后，执行 `python tools/support_matrix.py --update`。字段含义见[support 说明](../support/README.md)。
