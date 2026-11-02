@@ -1,0 +1,18 @@
+name: Contracts and packaging
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-host.txt
+      - name: Install compat mechanisms without native runtime
+        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
+      - run: python -m pytest -q
+      - run: python -m build --no-isolation --outdir "$RUNNER_TEMP/artifacts"
+      - run: python tools/check_artifacts.py "$RUNNER_TEMP/artifacts"

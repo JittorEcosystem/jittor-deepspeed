@@ -1,0 +1,5 @@
+pytest==7.4.4
+build==1.2.2.post1
+setuptools>=61
+wheel
+tomli; python_version < '3.11'
