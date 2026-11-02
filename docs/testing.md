@@ -18,3 +18,5 @@ python tools/run_upstream_tests.py --backend jittor --device cpu --suite config 
 runner 禁用外部 pytest 自动插件和环境参数，禁止写入快照缓存；收集为空或全部 skip/xfail 时非零退出。证据含每个节点的 setup/call/teardown；原始 JSON 必须在仓库外，拒绝覆盖。
 
 runner 将原文官方测试复制到仓库外临时目录，不携带参考运行时源码，防止官方 conftest 的路径设置遮蔽已安装的 DeepSpeed 包。
+
+支持页将官方测试汇总为“单测”一行。完整测试模块清单及逐项设备/证据映射保留在 [scope.json](../support/scope.json)，实际运行记录见 [results.json](../support/results.json)。部分已记录节点通过只表示部分覆盖，不等于全套测试验收。

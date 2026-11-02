@@ -281,9 +281,11 @@ def test_support_starts_with_unit_acceptance_and_defines_depth(english):
     rendered=matrix.render(scope,catalog,english)
     headings=[line for line in rendered.splitlines() if line.startswith('## ')]
     assert headings[0] == ('## Unit tests and current acceptance' if english else '## 单测与当前验收')
-    capability='## Official tests' if english else '## 官方测试'
+    capability='## Support overview' if english else '## 支持情况'
     assert rendered.index(headings[0]) < rendered.index(capability)
-    assert ('## Official CLI entries' if english else '## 官方 CLI 入口') in rendered
+    assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
+    assert '## Official tests' not in rendered and '## 官方测试' not in rendered
+    assert '| [tests/unit/' not in rendered
     assert 'Source coverage appendix' not in rendered and '源码覆盖附表' not in rendered
     assert 'Adapter host contract appendix' not in rendered
     for required in ['L1', 'L2', 'L3', 'L4', 'logits', 'buffers', 'None', 'NaN', 'Inf', 'atol/rtol', 'checkpoint', 'ROCm', 'Ascend' if english else 'Ascend', 'python -m pytest -q']:
@@ -298,3 +300,13 @@ def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
     assert {row['title'] for row in rows} == set(features.CLI_GUIDES)
     assert all(len(row['catalog_refs'])==2 and row['catalog_refs'][1].startswith('tutorial:') for row in rows)
     assert not any('env_report' in row['title'] or 'nvme' in row['title'] or 'helper' in row['title'] for row in rows)
+
+
+def test_unit_test_aggregate_never_promotes_subset_to_full_support():
+    cases=[{'backends':{'cpu':{'status':status}}} for status in ('unverified','unverified')]
+    assert matrix.aggregate_tests(cases,'cpu')=='unverified'
+    cases[0]['backends']['cpu']['status']='supported'
+    assert matrix.aggregate_tests(cases,'cpu')=='partial'
+    cases[1]['backends']['cpu']['status']='supported'
+    assert matrix.aggregate_tests(cases,'cpu')=='partial'
+    assert matrix.aggregate_tests([],'cpu')=='unverified'

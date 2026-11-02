@@ -18,3 +18,5 @@ python tools/run_upstream_tests.py --backend jittor --device cpu --suite config 
 The runner disables external pytest autoload/environment options and snapshot caches; empty collection or all skip/xfail fails. Evidence contains setup/call/teardown per node. Raw JSON must be external and cannot overwrite an existing file.
 
 The runner stages unchanged official tests in an external temporary tree without the reference runtime sources. This prevents the official conftest path setup from shadowing the installed DeepSpeed package.
+
+The support page aggregates official tests into one row. The full test-module inventory and individual device/evidence mappings remain in [scope.json](../support/scope.json); actual runtime records are in [results.json](../support/results.json). Passing some recorded nodes means partial coverage, never full-suite acceptance.

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "host_contracts": {
     "kind": "controlled_fixtures",
-    "baseline_commit": "353a322acb36f13eae05df40b1d67b1bc717c1ad",
-    "passed": 101,
+    "baseline_commit": "278a48137dada1f0dd2a222e0a96f72f3c799881",
+    "passed": 102,
     "skipped": 0,
     "runtime_execution": false,
     "tested_source_sha256": {
@@ -12,13 +12,13 @@
       "tests/test_contract.py": "1324ecd71ad872e3cef7cf52d53fcc2da5b8a5aa0ebd7c94da1cc747958c9cfe",
       "tests/test_packaging.py": "cf78bd0b5c477d18856cf60067154f763cfb4697a04422badd5853ed41a74913",
       "tests/test_runtime_norm.py": "249e18ebeb3521dcc6a53efc70f403d186d3250ada01a001b71e145c8f93f33a",
-      "tests/test_tools.py": "f1e31001d6fca46dc3b50957c2aead27797d59956b2d06a2ef94c19888031c2a",
+      "tests/test_tools.py": "eac3eaed8232e9b0339b32a043b5b66cf4cb9056a763105696549fcd27104e21",
       "tools/benchmark_training.py": "4d51814c966d225b3fcdd730f2cf67f50ad93253198582338da68c261cfa2659",
       "tools/check_artifacts.py": "8373d9153ceb08407455f54e97ee2b019bfde8ec00460d7493143bd95e9195b6",
       "tools/feature_inventory.py": "26142a6b3bdeed2c2999927cc492870b75bccbf068b271648e753485fc05510a",
       "tools/run_upstream_tests.py": "6117b713fb6d58c0a7378507bf30c750b2f53fdbef48c5b04aa1c002d4ee21e8",
       "tools/runtime_support.py": "fd7bdfca355ed3f98156c688228b166c037b557710813e2498a71615040a080e",
-      "tools/support_matrix.py": "a57bd3152fdb40a5dadcaacb567ddbfbb5adf15547bdb8943101481c740c54bb",
+      "tools/support_matrix.py": "425a04fc14e89717b32a2e45c5f110adf6a4dcdfffcfac3e526b6e85b69f0e26",
       "tools/upstream_inventory.py": "8f8cff8646207c0b8d514eaaa0518f51a762fe37ea65f99ecce44d6c00d13a35",
       "jittor_deepspeed/__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
       "jittor_deepspeed/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
@@ -32,7 +32,7 @@
       "passed": 30,
       "runtime_execution": false
     },
-    "raw_log_sha256": "24ab415a67463e401c6de1cd88c3fc229bd60f4283fb5419031e4dd4a2b9d5a1"
+    "raw_log_sha256": "b9658e0538dc3e50c490fcd261b4d80e598ccd21ca93caed8e3b230430cb300e"
   },
   "runtime_runs": {}
 }
