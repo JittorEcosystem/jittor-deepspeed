@@ -96,6 +96,30 @@ def aggregate_tests(cases, backend):
     return 'unverified'
 
 
+def cli_tasks(cases):
+    groups = {}
+    for case in cases:
+        # The two exporters share one implementation and one official tutorial task.
+        key = 'zero-export' if case['title'] in ('deepspeed/utils/zero_to_fp32.py', 'deepspeed/utils/zero_to_torch.py') else case['title']
+        groups.setdefault(key, []).append(case)
+    titles = {'zero-export': ('ZeRO 权重导出', 'ZeRO weight export'),
+              'deepspeed/launcher/runner.py': ('训练启动', 'Training launch'),
+              'deepspeed/checkpoint/ds_to_universal.py': ('Universal checkpoint 转换', 'Universal checkpoint conversion')}
+    return [(titles.get(key, (key, key)), members) for key, members in groups.items()]
+
+
+def task_status(cases, backend):
+    claims = [case['backends'][backend] for case in cases]
+    statuses = {claim['status'] for claim in claims}
+    if len(statuses) == 1:
+        if statuses == {'supported'} and any(set(c.get('hardware', [])) != set(claims[0].get('hardware', [])) for c in claims):
+            return 'partial'
+        return claims[0]['status']
+    if statuses & {'supported', 'partial'}:
+        return 'partial'
+    return 'unverified'
+
+
 def render(scope, catalog, english):
     lock = json.loads((ROOT / 'upstream/lock.json').read_text())
     entries = {e['id']:e for e in catalog['entries']}
@@ -124,17 +148,20 @@ def render(scope, catalog, english):
     statuses=[aggregate_tests(tests, backend) for backend in BACKENDS]
     cells=[status if english else labels[status] for status in statuses]
     lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' | '+('See testing guide' if english else '见测试说明')+' |')
-    for case in cli:
+    for titles, cases in cli_tasks(cli):
         cells=[]
         for backend in BACKENDS:
-            claim=case['backends'][backend]
-            value=claim['status'] if english else labels[claim['status']]
-            if claim['status'] in ('supported','partial'): value += '<br>'+', '.join(claim['hardware'])
+            status=task_status(cases, backend)
+            value=status if english else labels[status]
+            if status in ('supported','partial'):
+                hardware=sorted({board for case in cases for board in case['backends'][backend].get('hardware', [])})
+                value += '<br>'+', '.join(hardware)
             cells.append(value)
-        title=case['title_en'] if english else case['title']
-        detail=case.get('detail','').replace('|',r'\|')
-        title='['+title+']('+entries[case['catalog_refs'][0]]['url']+')'
-        title += ' · ['+('Official usage' if english else '官方用法')+']('+entries[case['catalog_refs'][1]]['url']+')'
+        title=titles[1 if english else 0]
+        links=['['+case['title'].rsplit('/',1)[-1]+']('+entries[case['catalog_refs'][0]]['url']+')' for case in cases]
+        title += '<br>'+' · '.join(links)
+        title += ' · ['+('Official usage' if english else '官方用法')+']('+entries[cases[0]['catalog_refs'][1]]['url']+')'
+        detail='<br>'.join(case.get('detail','').replace('|',r'\|') for case in cases)
         lines.append('| '+title+' | '+' | '.join(cells)+' | '+detail+' |')
     lines.append('')
     lines += [('Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).' if english else '运行 `python tools/feature_inventory.py --update` 将新增入口登记为未验证，再运行 `python tools/support_matrix.py --update`。删除或缩小来源必须提供显式审核原因；保留既有证据。[字段说明](../support/README.md) · [测试](testing.md)。'),'']

@@ -4,7 +4,7 @@
 
 ## Unit tests and current acceptance
 
-Host: 102 passed; controlled fixtures/tooling only, no tensor or device execution. Official candidate evidence records: 0. No numerical, training or performance acceptance is claimed.
+Host: 103 passed; controlled fixtures/tooling only, no tensor or device execution. Official candidate evidence records: 0. No numerical, training or performance acceptance is claimed.
 
 Run from an environment with the pinned compat mechanisms installed:
 
@@ -41,9 +41,8 @@ The unit-test row aggregates all official test targets. Recorded node passes imp
 | Test / entry and original source | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | Invocation (arguments may be required) |
 |---|---|---|---|---|---|
 | [Unit tests](testing.en.md) | unverified | unverified | unverified | unverified | See testing guide |
-| [deepspeed/checkpoint/ds_to_universal.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/checkpoint/ds_to_universal.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | unverified | unverified | unverified | unverified | python -m deepspeed.checkpoint.ds_to_universal |
-| [deepspeed/launcher/runner.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/launcher/runner.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | unverified | unverified | unverified | unverified | python -m deepspeed.launcher.runner |
-| [deepspeed/utils/zero_to_fp32.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_fp32.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | unverified | unverified | unverified | unverified | python -m deepspeed.utils.zero_to_fp32 |
-| [deepspeed/utils/zero_to_torch.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_torch.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | unverified | unverified | unverified | unverified | python -m deepspeed.utils.zero_to_torch |
+| Universal checkpoint conversion<br>[ds_to_universal.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/checkpoint/ds_to_universal.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | unverified | unverified | unverified | unverified | python -m deepspeed.checkpoint.ds_to_universal |
+| Training launch<br>[runner.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/launcher/runner.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | unverified | unverified | unverified | unverified | python -m deepspeed.launcher.runner |
+| ZeRO weight export<br>[zero_to_fp32.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_fp32.py) · [zero_to_torch.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_torch.py) · [Official usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | unverified | unverified | unverified | unverified | python -m deepspeed.utils.zero_to_fp32<br>python -m deepspeed.utils.zero_to_torch |
 
 Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).

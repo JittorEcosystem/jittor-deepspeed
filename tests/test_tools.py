@@ -310,3 +310,22 @@ def test_unit_test_aggregate_never_promotes_subset_to_full_support():
     cases[1]['backends']['cpu']['status']='supported'
     assert matrix.aggregate_tests(cases,'cpu')=='partial'
     assert matrix.aggregate_tests([],'cpu')=='unverified'
+
+
+def test_cli_tasks_group_export_variants_without_losing_entries():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    cases=[c for c in scope['cases'] if c.get('group')=='cli']
+    groups=matrix.cli_tasks(cases)
+    assert len(groups)==3
+    assert sorted(c['id'] for _, members in groups for c in members)==sorted(c['id'] for c in cases)
+    export=next(members for titles,members in groups if titles[1]=='ZeRO weight export')
+    assert len(export)==2
+    export[0]['backends']['cpu']={'status':'supported','hardware':['cpu']}
+    assert matrix.task_status(export,'cpu')=='partial'
+    export[1]['backends']['cpu']={'status':'supported','hardware':['other-cpu']}
+    assert matrix.task_status(export,'cpu')=='partial'
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    for english in (False,True):
+        text=matrix.render(scope,catalog,english)
+        rows=[line for line in text.splitlines() if line.startswith('| ') and 'zero_to_torch.py]' in line]
+        assert len(rows)==1 and 'zero_to_fp32.py]' in rows[0]

@@ -4,7 +4,7 @@
 
 ## 单测与当前验收
 
-Host：102 项通过，仅受控 fixtures 与工具检查，没有张量或设备执行。官方候选端证据记录：0 份；当前不声明数值、训练或性能已验收。
+Host：103 项通过，仅受控 fixtures 与工具检查，没有张量或设备执行。官方候选端证据记录：0 份；当前不声明数值、训练或性能已验收。
 
 在安装了配套 compat 机制的环境中运行：
 
@@ -41,9 +41,8 @@ host、runtime norm 与官方子集命令见[测试说明](testing.md)；记录�
 | 测试 / 入口及原始来源 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | 调用方式（可能需要参数） |
 |---|---|---|---|---|---|
 | [单测](testing.md) | 未验证 | 未验证 | 未验证 | 未验证 | 见测试说明 |
-| [deepspeed/checkpoint/ds_to_universal.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/checkpoint/ds_to_universal.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.checkpoint.ds_to_universal |
-| [deepspeed/launcher/runner.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/launcher/runner.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.launcher.runner |
-| [deepspeed/utils/zero_to_fp32.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_fp32.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.utils.zero_to_fp32 |
-| [deepspeed/utils/zero_to_torch.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_torch.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.utils.zero_to_torch |
+| Universal checkpoint 转换<br>[ds_to_universal.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/checkpoint/ds_to_universal.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.checkpoint.ds_to_universal |
+| 训练启动<br>[runner.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/launcher/runner.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.launcher.runner |
+| ZeRO 权重导出<br>[zero_to_fp32.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_fp32.py) · [zero_to_torch.py](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/zero_to_torch.py) · [官方用法](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | 未验证 | 未验证 | 未验证 | 未验证 | python -m deepspeed.utils.zero_to_fp32<br>python -m deepspeed.utils.zero_to_torch |
 
 运行 `python tools/feature_inventory.py --update` 将新增入口登记为未验证，再运行 `python tools/support_matrix.py --update`。删除或缩小来源必须提供显式审核原因；保留既有证据。[字段说明](../support/README.md) · [测试](testing.md)。
