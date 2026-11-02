@@ -49,7 +49,8 @@ def evidence():
     case['backends']['cpu'] = claim
     scope = {'upstream_commit': 'abc', 'cases': [case]}
     run = {'kind': 'official_tests', 'backend': 'jittor', 'requested_device': 'cpu', 'hardware': 'CPU',
-           'probe_device': 'cpu', 'fallback_before': 0, 'fallback_after': 0, 'versions': {'integration': 'test', 'compat': 'test'},
+           'probe_device': 'cpu', 'fallback_before': 0, 'fallback_after': 0, 'versions': {'integration': '2.0.0.dev1', 'compat': '2.0.2', 'jittor': '2.0.2', 'deepspeed': '0.19.7'},
+           'adapter_runtime_sha256': runtime.runtime_inventory(ROOT / 'jittor_deepspeed'),
            'exit_code': 0, 'upstream_commit': 'abc', 'collected': ['test.py::test_x'],
            'reports': [{'nodeid': 'test.py::test_x', 'when': p, 'outcome': 'passed'} for p in ['setup','call','teardown']]}
     return scope, {'runtime_runs': {'run': run}}, catalog
@@ -146,3 +147,40 @@ def test_missing_teardown_is_not_evidence():
     scope, results, catalog = evidence()
     results['runtime_runs']['run']['reports'].pop()
     with pytest.raises(ValueError): matrix.validate(scope, results, catalog)
+
+
+@pytest.mark.parametrize('key', ['integration','compat','jittor','deepspeed'])
+@pytest.mark.parametrize('value', ['old', None])
+def test_support_rejects_stale_or_missing_versions(key, value):
+    scope, results, catalog = evidence()
+    results['runtime_runs']['run']['versions'][key] = value
+    with pytest.raises(ValueError): matrix.validate(scope, results, catalog)
+
+
+def test_support_rejects_extra_hardware():
+    scope, results, catalog = evidence()
+    scope['cases'][0]['backends']['cpu']['hardware'].append('Untested CPU')
+    with pytest.raises(ValueError): matrix.validate(scope, results, catalog)
+
+
+@pytest.mark.parametrize('mutation', ['changed','missing','added'])
+def test_support_binds_exact_adapter_runtime(mutation):
+    scope, results, catalog = evidence()
+    inventory = results['runtime_runs']['run']['adapter_runtime_sha256']
+    if mutation == 'changed': inventory['_norm.py'] = 'old'
+    elif mutation == 'missing': inventory.pop('_norm.py')
+    else: inventory['unmeasured.py'] = 'new'
+    with pytest.raises(ValueError): matrix.validate(scope, results, catalog)
+
+
+def test_runtime_inventory_detects_nonbootstrap_change(tmp_path):
+    (tmp_path / '__init__.py').write_text('')
+    implementation = tmp_path / '_norm.py'
+    implementation.write_text('before')
+    first = runtime.runtime_inventory(tmp_path)
+    implementation.write_text('after')
+    assert runtime.runtime_inventory(tmp_path) != first
+    (tmp_path / 'extra.py').write_text('')
+    assert set(runtime.runtime_inventory(tmp_path)) == {'__init__.py', '_norm.py', 'extra.py'}
+    implementation.unlink()
+    assert '_norm.py' not in runtime.runtime_inventory(tmp_path)

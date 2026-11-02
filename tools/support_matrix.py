@@ -3,12 +3,16 @@ import argparse
 import json
 from pathlib import Path
 from upstream_inventory import ROOT
+from runtime_support import runtime_inventory
 
 BACKENDS = ('cpu', 'cuda', 'rocm', 'ascend')
 STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable')
 
 
 def validate(scope, results, catalog):
+    metadata = json.loads((ROOT / 'compatibility.json').read_text())
+    expected_versions = {**metadata['framework_versions'], 'integration': metadata['integration_version'], 'deepspeed': metadata['upstream']['version']}
+    expected_runtime = runtime_inventory(ROOT / 'jittor_deepspeed')
     entries = {entry['id'] for entry in catalog['entries']}
     if scope['upstream_commit'] != catalog['upstream_commit']:
         raise ValueError('Support scope has a stale upstream commit')
@@ -28,11 +32,13 @@ def validate(scope, results, catalog):
                     raise ValueError('Runtime claim lacks matching real Jittor device evidence')
                 if run.get('probe_device', '').split(':')[0] != device or run.get('fallback_before') is None or run.get('fallback_after') != run.get('fallback_before'):
                     raise ValueError('Missing device probe or nonzero fallback delta')
-                if not run.get('versions', {}).get('integration') or not run.get('versions', {}).get('compat'):
-                    raise ValueError('Missing installed integration identity')
+                if any(run.get('versions', {}).get(key) != value for key, value in expected_versions.items()):
+                    raise ValueError('Installed versions differ from current compatibility constraints')
+                if run.get('adapter_runtime_sha256') != expected_runtime:
+                    raise ValueError('Adapter runtime inventory differs from current source')
                 if run.get('exit_code') != 0 or run.get('collection_errors') or not claim.get('hardware'):
                     raise ValueError('Runtime evidence is incomplete or failed')
-                if run.get('hardware') not in claim['hardware'] or run.get('upstream_commit') != scope['upstream_commit']:
+                if not isinstance(claim['hardware'], list) or set(claim['hardware']) != {run.get('hardware')} or run.get('upstream_commit') != scope['upstream_commit']:
                     raise ValueError('Hardware or source identity mismatch')
                 if not case['test_nodes'] or not set(case['test_nodes']) <= set(run['collected']):
                     raise ValueError('Claim exceeds executed test nodes')
@@ -47,12 +53,14 @@ def validate(scope, results, catalog):
 
 
 def render(scope, catalog, english):
+    lock = json.loads((ROOT / 'upstream/lock.json').read_text())
+    test_file_count = sum(path.startswith('tests/') for path in lock['files'])
     entries = {entry['id']: entry for entry in catalog['entries']}
     labels = {'unverified':'未验证', 'supported':'通过', 'partial':'部分', 'unsupported':'未支持', 'not_applicable':'不适用'}
     lines = ['# ' + ('Feature and hardware support' if english else '功能与芯片支持'), '',
              '[中文](support.md) · [English](support.en.md)', '',
              ('Rows are candidate capabilities discovered from pinned official tests/tutorials. Discovery and host contracts do not establish device support.' if english else '下表从固定官方测试和教程发现候选能力。收录与 host 契约通过均不代表设备支持。'), '',
-             ('Official snapshots contain 377 test/support files, not 377 passing tests. Selected suites and execution boundaries: [testing](testing.en.md).' if english else '官方快照包含 377 个测试及配套文件，不是 377 项测试通过。选择集与执行边界见[测试说明](testing.md)。'), '',
+             (f'Official snapshots contain {test_file_count} test/support files, not {test_file_count} passing tests. Selected suites and execution boundaries: [testing](testing.en.md).' if english else f'官方快照包含 {test_file_count} 个测试及配套文件，不是 {test_file_count} 项测试通过。选择集与执行边界见[测试说明](testing.md)。'), '',
              '| '+('Capability' if english else '能力')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
     for case in scope['cases']:
         entry = entries[case['catalog_refs'][0]]

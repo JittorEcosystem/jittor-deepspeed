@@ -11,6 +11,21 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def runtime_inventory(directory):
+    directory = Path(directory)
+    result = {}
+    for path in sorted(directory.rglob('*')):
+        if path.is_symlink():
+            raise ValueError('Runtime inventory rejects symbolic links')
+        if '__pycache__' in path.relative_to(directory).parts:
+            continue
+        if path.is_file():
+            result[path.relative_to(directory).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if '__init__.py' not in result:
+        raise ValueError('Runtime package is missing its initializer')
+    return result
+
+
 def verify_backend(torch, backend, jt=None):
     native = jt is not None and issubclass(torch.Tensor, jt.Var)
     if (backend == 'jittor') != native or (backend == 'torch' and hasattr(torch, '_torch_compat_install_context')):
@@ -64,6 +79,7 @@ def execution(backend, device, stack, record):
         stack.enter_context(jt.runtime.scope(use_cuda=int(device == 'cuda'), backend_fallback='error'))
         record['fallback_before'] = int(jt.core.backend_fallback_count())
         import jittor_deepspeed
+        record['adapter_runtime_sha256'] = runtime_inventory(Path(jittor_deepspeed.__file__).resolve().parent)
         jittor_deepspeed.arm()
     import deepspeed
     if metadata.version('deepspeed') != '0.19.7':
