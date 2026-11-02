@@ -2,9 +2,36 @@
   "schema_version": 1,
   "host_contracts": {
     "kind": "controlled_fixtures",
-    "validated_commit": "a619b1ddb305c9bd97da751a1ed770a9d112913c",
-    "passed": 30,
-    "runtime_execution": false
+    "baseline_commit": "01e8348ccc569bfc210ae798fb3165c0baa48fc6",
+    "passed": 98,
+    "skipped": 0,
+    "runtime_execution": false,
+    "tested_source_sha256": {
+      "tests/conftest.py": "1e23e947434c1be63049f80d1e32c3cae4af34608e761c4f48064b482b86d349",
+      "tests/relocatable_contract.py": "adcb30eb97e757e98e18b1e370124ab29790022c413eb2a9b995145fd00cbb53",
+      "tests/test_contract.py": "1324ecd71ad872e3cef7cf52d53fcc2da5b8a5aa0ebd7c94da1cc747958c9cfe",
+      "tests/test_packaging.py": "cf78bd0b5c477d18856cf60067154f763cfb4697a04422badd5853ed41a74913",
+      "tests/test_runtime_norm.py": "249e18ebeb3521dcc6a53efc70f403d186d3250ada01a001b71e145c8f93f33a",
+      "tests/test_tools.py": "2bc47f0ddae29f13aa45bab3ed93ebccaed3a3b698d21592597fe07b42b23be3",
+      "tools/benchmark_training.py": "4d51814c966d225b3fcdd730f2cf67f50ad93253198582338da68c261cfa2659",
+      "tools/check_artifacts.py": "8373d9153ceb08407455f54e97ee2b019bfde8ec00460d7493143bd95e9195b6",
+      "tools/feature_inventory.py": "b88cefc4912bcf16baeb7260e6f1e2ed6b4da0abff85b6a26846c3f1a8d15d23",
+      "tools/run_upstream_tests.py": "6117b713fb6d58c0a7378507bf30c750b2f53fdbef48c5b04aa1c002d4ee21e8",
+      "tools/runtime_support.py": "fd7bdfca355ed3f98156c688228b166c037b557710813e2498a71615040a080e",
+      "tools/support_matrix.py": "5389cddbacccae24ae4b5d7e31c2c59ea828e8bcebfb56dd834c66fcc24dc452",
+      "tools/upstream_inventory.py": "8f8cff8646207c0b8d514eaaa0518f51a762fe37ea65f99ecce44d6c00d13a35",
+      "jittor_deepspeed/__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+      "jittor_deepspeed/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+      "jittor_deepspeed/_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+      "jittor_deepspeed/_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+      "jittor_deepspeed/bootstrap.py": "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
+    },
+    "previous_validation": {
+      "kind": "controlled_fixtures",
+      "validated_commit": "a619b1ddb305c9bd97da751a1ed770a9d112913c",
+      "passed": 30,
+      "runtime_execution": false
+    }
   },
   "runtime_runs": {}
 }

@@ -256,3 +256,20 @@ def test_official_staging_never_shadows_installed_runtime(tmp_path):
     expected={p.relative_to(inventory.SNAPSHOT/'tests'):inventory.digest(p) for p in (inventory.SNAPSHOT/'tests').rglob('*') if p.is_file() and '__pycache__' not in p.parts}
     actual={p.relative_to(target/'tests'):inventory.digest(p) for p in (target/'tests').rglob('*') if p.is_file()}
     assert actual == expected
+
+
+@pytest.mark.parametrize('english', [False, True])
+def test_support_starts_with_unit_acceptance_and_defines_depth(english):
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    rendered=matrix.render(scope,catalog,english)
+    headings=[line for line in rendered.splitlines() if line.startswith('## ')]
+    assert headings[0] == ('## Unit tests and current acceptance' if english else '## 单测与当前验收')
+    capability='## Official user capability matrix' if english else '## 官方用户功能主表'
+    for earlier in [('## Adapter host contract appendix' if english else '## Adapter host 契约附表'),
+                    ('## Existing validation scenarios (evidence preserved)' if english else '## 原测试验证场景（保留证据）')]:
+        assert rendered.index(earlier) < rendered.index(capability)
+    for required in ['L1', 'L2', 'L3', 'L4', 'logits', 'buffers', 'None', 'NaN', 'Inf', 'atol/rtol', 'checkpoint', 'ROCm', 'Ascend' if english else 'Ascend', 'python -m pytest -q']:
+        assert required in rendered
+    assert ('does not mean unsupported' if english else '不等于不支持') in rendered
+    assert ('parent probe does not prove' if english else '父进程探针不能证明') in rendered

@@ -2,11 +2,81 @@
 
 [中文](support.md) · [English](support.en.md)
 
+## Unit tests and current acceptance
+
+Host: 98 passed; controlled fixtures/tooling only, no tensor or device execution. Official candidate evidence records: 0. No numerical, training or performance acceptance is claimed.
+
+Run from an environment with the pinned compat mechanisms installed:
+
+```bash
+python -m pip install -r requirements-host.txt
+python -m pytest -q
+```
+
+See [testing](testing.en.md) for host, runtime norm and official subset commands. Records are in [results.json](../support/results.json); fixture success does not grant hardware support.
+
+## Acceptance criteria and status meanings
+
+Unverified means matching evidence or the required validation depth is missing; it does not mean unsupported. Unsupported means a known restriction or explicit rejection. Not applicable requires a reason. Supported/partial means only the listed assertions and tested boundary passed (partial covers a subset); existing rows do not automatically establish L2 or L3.
+
+| Level | Required evidence |
+|---|---|
+| Host | Tooling, fixtures and packaging only; no numerical/device acceptance. |
+| L1 — executes | The real official API completes without errors for the declared case; this does not establish numerical agreement. |
+| L2 — numerical agreement | Independent native PyTorch oracle, fixed library versions, identical checkpoint, all parameters/buffers, inputs, seed, dtype and device. Compare outputs/logits/loss and every meaningful input/parameter gradient; distinguish None, zero, NaN and Inf semantics. Declare per-dtype atol/rtol before comparison; agreement is tolerance-based, not bitwise equality. For inference or non-differentiable inputs, justify why backward is not applicable. |
+| L3 — trains | L2 plus multi-step loss, parameter and optimizer-state trajectories; verify checkpoint save/resume if claimed. A single forward/backward pass is insufficient. |
+| L4 — performance | Validated correctness plus real workload dimensions, synchronized speed and peak memory against the independent baseline, using a declared measurement protocol and acceptance threshold. Mere execution or tiny-input timing is insufficient. |
+
+All real-runtime levels require actual workload placement on the declared hardware and zero backend fallback. Compare CPU with CPU and each accelerator with an independent oracle on that same backend; CUDA, ROCm and Ascend are separate claims. A parent probe does not prove each test node or worker used that device. Current generic official-runner records alone cannot establish this placement or L2/L3/L4.
+
+
 Discovery scans 1035 pinned runtime source files and official tutorials; 377 test/support files are retained separately. Rows are discovery, not accepted APIs or tested hardware.
 
 Limitations: DeepCompile and elastic launch are explicitly rejected by this adapter. Complete training, multi-rank placement, numerical parity and performance remain unverified. ROCm and Ascend runners are not provided.
 
 Main rows cover user workflows, actual configuration classes/fields, optimizers, schedules and tutorials. Source-coverage rows below are implementation inventory awaiting refinement; they are not additional user capabilities. This scan does not prove exhaustive semantic coverage of every API.
+
+## Adapter host contract appendix
+
+These controlled fixtures are host contracts only. They never promote a main-table device cell.
+
+| Contract | Local test source |
+|---|---|
+| version / source / ownership / rollback | [test_contract.py](../tests/test_contract.py) |
+| norm forwarding / finite checks | [tests](../tests) |
+| official coverage / stale evidence rejection | [test_tools.py](../tests/test_tools.py) |
+
+## Existing validation scenarios (evidence preserved)
+
+| Capability / official source | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | Boundary / fields |
+|---|---|---|---|---|---|
+| [Accelerator](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/accelerator/test_mps_accelerator.py) | unverified | unverified | unverified | unverified |  |
+| [Autotuning](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/autotuning/test_autotuning.py) | unverified | unverified | unverified | unverified |  |
+| [Checkpoint](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/datastates-async-checkpointing.md) | unverified | unverified | unverified | unverified |  |
+| [Comm](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/comms-logging.md) | unverified | unverified | unverified | unverified |  |
+| [Compile](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_compile.py) | unverified | unverified | unverified | unverified |  |
+| [Elasticity](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/elasticity/test_elastic.py) | unverified | unverified | unverified | unverified |  |
+| [General](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/MoQ-tutorial.md) | unverified | unverified | unverified | unverified |  |
+| [Hybrid Engine](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_all.py) | unverified | unverified | unverified | unverified |  |
+| [Inference](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md) | unverified | unverified | unverified | unverified |  |
+| [Launcher](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_ds_arguments.py) | unverified | unverified | unverified | unverified |  |
+| [Linear](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_ctx.py) | unverified | unverified | unverified | unverified |  |
+| [Module Inject](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_fused_repartition.py) | unverified | unverified | unverified | unverified |  |
+| [Moe](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py) | unverified | unverified | unverified | unverified |  |
+| [Monitor](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/monitor/test_monitor.py) | unverified | unverified | unverified | unverified |  |
+| [Offload](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ulysses-offload.md) | unverified | unverified | unverified | unverified |  |
+| [Ops](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/accelerators/test_accelerator_backward.py) | unverified | unverified | unverified | unverified |  |
+| [Optimizer](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_mup_optimizers.py) | unverified | unverified | unverified | unverified |  |
+| [Pipe](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/pipe/test_pipe_module.py) | unverified | unverified | unverified | unverified |  |
+| [Pipeline](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/pipeline.md) | unverified | unverified | unverified | unverified |  |
+| [Precision](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/onebit/test_onebit.py) | unverified | unverified | unverified | unverified |  |
+| [Profiling](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/profiling/flops_profiler/test_flops_profiler.py) | unverified | unverified | unverified | unverified |  |
+| [Runtime](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_pipe.py) | unverified | unverified | unverified | unverified |  |
+| [Sequence](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/sequence/test_apply_rotary_pos_emb.py) | unverified | unverified | unverified | unverified |  |
+| [Ulysses Alst](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_tiled_compute.py) | unverified | unverified | unverified | unverified |  |
+| [Utils](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_byte_cast.py) | unverified | unverified | unverified | unverified |  |
+| [V1](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/accelerator/test_accelerator.py) | unverified | unverified | unverified | unverified |  |
+| [Zero](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixed_precision_zeropp.md) | unverified | unverified | unverified | unverified |  |
 
 ## Official user capability matrix
 
@@ -274,47 +344,5 @@ Main rows cover user workflows, actual configuration classes/fields, optimizers,
 | [Source coverage awaiting refinement: runtime/zero](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/runtime/zero/__init__.py) | unverified | unverified | unverified | unverified | Discovery coverage only; not a user workflow or acceptance claim. |
 | [Source coverage awaiting refinement: sequence](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/sequence/__init__.py) | unverified | unverified | unverified | unverified | Discovery coverage only; not a user workflow or acceptance claim. |
 | [Source coverage awaiting refinement: utils](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/deepspeed/utils/__init__.py) | unverified | unverified | unverified | unverified | Discovery coverage only; not a user workflow or acceptance claim. |
-
-## Existing validation scenarios (evidence preserved)
-
-| Capability / official source | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend | Boundary / fields |
-|---|---|---|---|---|---|
-| [Accelerator](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/accelerator/test_mps_accelerator.py) | unverified | unverified | unverified | unverified |  |
-| [Autotuning](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/autotuning/test_autotuning.py) | unverified | unverified | unverified | unverified |  |
-| [Checkpoint](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/datastates-async-checkpointing.md) | unverified | unverified | unverified | unverified |  |
-| [Comm](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/comms-logging.md) | unverified | unverified | unverified | unverified |  |
-| [Compile](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/torch_compile/test_compile.py) | unverified | unverified | unverified | unverified |  |
-| [Elasticity](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/elasticity/test_elastic.py) | unverified | unverified | unverified | unverified |  |
-| [General](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/MoQ-tutorial.md) | unverified | unverified | unverified | unverified |  |
-| [Hybrid Engine](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/hybrid_engine/test_he_all.py) | unverified | unverified | unverified | unverified |  |
-| [Inference](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md) | unverified | unverified | unverified | unverified |  |
-| [Launcher](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/launcher/test_ds_arguments.py) | unverified | unverified | unverified | unverified |  |
-| [Linear](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/linear/test_ctx.py) | unverified | unverified | unverified | unverified |  |
-| [Module Inject](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/module_inject/test_fused_repartition.py) | unverified | unverified | unverified | unverified |  |
-| [Moe](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/moe/test_autoep_autotp_bf16_folding_parity.py) | unverified | unverified | unverified | unverified |  |
-| [Monitor](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/monitor/test_monitor.py) | unverified | unverified | unverified | unverified |  |
-| [Offload](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/ulysses-offload.md) | unverified | unverified | unverified | unverified |  |
-| [Ops](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ops/accelerators/test_accelerator_backward.py) | unverified | unverified | unverified | unverified |  |
-| [Optimizer](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/test_mup_optimizers.py) | unverified | unverified | unverified | unverified |  |
-| [Pipe](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/pipe/test_pipe_module.py) | unverified | unverified | unverified | unverified |  |
-| [Pipeline](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/pipeline.md) | unverified | unverified | unverified | unverified |  |
-| [Precision](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/half_precision/onebit/test_onebit.py) | unverified | unverified | unverified | unverified |  |
-| [Profiling](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/profiling/flops_profiler/test_flops_profiler.py) | unverified | unverified | unverified | unverified |  |
-| [Runtime](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/runtime/pipe/test_pipe.py) | unverified | unverified | unverified | unverified |  |
-| [Sequence](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/sequence/test_apply_rotary_pos_emb.py) | unverified | unverified | unverified | unverified |  |
-| [Ulysses Alst](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/ulysses_alst/test_tiled_compute.py) | unverified | unverified | unverified | unverified |  |
-| [Utils](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/utils/test_byte_cast.py) | unverified | unverified | unverified | unverified |  |
-| [V1](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/accelerator/test_accelerator.py) | unverified | unverified | unverified | unverified |  |
-| [Zero](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/mixed_precision_zeropp.md) | unverified | unverified | unverified | unverified |  |
-
-## Adapter host contract appendix
-
-These controlled fixtures are host contracts only. They never promote a main-table device cell.
-
-| Contract | Local test source |
-|---|---|
-| version / source / ownership / rollback | [test_contract.py](../tests/test_contract.py) |
-| norm forwarding / finite checks | [tests](../tests) |
-| official coverage / stale evidence rejection | [test_tools.py](../tests/test_tools.py) |
 
 Run `python tools/feature_inventory.py --update` to add newly discovered entries as unverified, then `python tools/support_matrix.py --update`. Removal/narrowing needs an explicit review reason; existing evidence is preserved. [Record schema](../support/README.en.md) · [Testing](testing.en.md).
