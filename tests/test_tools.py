@@ -329,3 +329,14 @@ def test_cli_tasks_group_export_variants_without_losing_entries():
         text=matrix.render(scope,catalog,english)
         rows=[line for line in text.splitlines() if line.startswith('| ') and 'zero_to_torch.py]' in line]
         assert len(rows)==1 and 'zero_to_fp32.py]' in rows[0]
+
+
+def test_representative_configuration_acceptance_is_explicit():
+    english=matrix.acceptance(True)
+    chinese=matrix.acceptance(False)
+    assert 'does not require running every script or model' in english
+    assert 'remain unverified, not failed' in english
+    assert 'not a failure of the accepted representative configuration' in english
+    assert '不要求把任务目录下全部脚本或模型跑完' in chinese
+    assert '不得外推其他模型' in chinese
+    assert '实际出现的失败仍须记录并解决' in chinese
