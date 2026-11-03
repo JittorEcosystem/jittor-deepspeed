@@ -31,3 +31,5 @@ python tools/upstream_inventory.py --update-catalog
 python tools/feature_inventory.py --update
 python tools/support_matrix.py --update
 ```
+
+任务按实施优先级排列：单测固定第一，其后以 `support/tasks.json` 的键顺序为准，同时用于支持页和验证页。新增任务须明确插入位置，依次考虑常用核心链路、主流扩展、分布式规模化、专项性能或小众集成，不按名称或验证状态自动排序。

@@ -146,7 +146,7 @@ def render(scope, catalog, english):
     suffix='.en' if english else ''
     lines=['# '+('Support overview' if english else '支持情况'), '',
            '[中文](support.md) · [English](support.en.md)', '',
-           ('Click a device status for tested configurations and results.' if english else '点击芯片状态查看已测配置与结果。'), '',
+           ('Click a device status for tested configurations and results. Ordered by recommended implementation priority; complete the tasks above first.' if english else '点击芯片状态查看已测配置与结果。按建议实施优先级排序，优先完成上方任务。'), '',
            f"[{'Validation records' if english else '验证记录'}](validation{suffix}.md) · [{'Testing and acceptance' if english else '测试与验收标准'}](testing{suffix}.md)", '',
            '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
     for task in tasks(scope,catalog):

@@ -22,8 +22,10 @@ def make_tasks(scope, catalog, names, group_cli):
     if set(names) != {case['id'] for case in examples}:
         raise ValueError('Task names must exactly match official example tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
-    for case in examples:
-        title=names[case['id']]
+    examples_by_id={case['id']:case for case in examples}
+    for task_id in names:
+        case=examples_by_id[task_id]
+        title=names[task_id]
         if not isinstance(title,dict) or set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or len(v)>80 or any(c in v for c in '\n|[]<>') for v in title.values()):
             raise ValueError('Task names require concise bilingual titles')
         tasks.append(dict(id=case['id'],title=title,url=entries[case['catalog_refs'][0]]['url'],cases=[case]))
@@ -147,8 +149,8 @@ def render(tasks, results, english):
     suffix = '.en' if english else ''
     lines = ['# ' + ('Validation records' if english else '验证记录'), '',
              '[中文](validation.md) · [English](validation.en.md)', '',
-             ('Representative configurations and validation results by task and device.' if english else
-              '按任务和芯片查看代表配置与验证结果。'), '',
+             ('Representative configurations and validation results by task and device. Ordered by recommended implementation priority; complete the tasks above first.' if english else
+              '按任务和芯片查看代表配置与验证结果。按建议实施优先级排序，优先完成上方任务。'), '',
              ('[Testing](testing.en.md) · [Maintenance contract](../support/README.en.md#validation-template)' if english else
               '[测试说明](testing.md) · [维护约定](../support/README.md#validation-template)'), '',
              ]

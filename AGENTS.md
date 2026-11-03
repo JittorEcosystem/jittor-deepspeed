@@ -14,3 +14,5 @@
 - Bilingual task names live only in `support/tasks.json`; code owns directory grouping, not display labels. Each support row has exactly four device links to its stable validation anchor.
 - Keep support-page prose to the short navigation intro. Validation pages show selection/results tables, selected configurations and actual execution records; omit empty execution sections and host-contract summaries. Keep acceptance rules in testing docs. Preserve underlying scope/evidence when removing a display row.
 - Run inventory checks, support/validation generation checks, host regressions and wheel/sdist checks after template changes.
+
+- Implementation priority: keep unit tests first; `support/tasks.json` key order is the sole manual order for the remaining tasks in both support and validation pages. Review priorities by common workflows, mainstream extensions, distributed scaling, then specialist performance/integrations. Explicitly place each new task; never sort alphabetically or by validation status. Keep states, evidence, grouping and anchors unchanged when reordering.

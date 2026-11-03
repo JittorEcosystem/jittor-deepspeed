@@ -31,3 +31,5 @@ python tools/upstream_inventory.py --update-catalog
 python tools/feature_inventory.py --update
 python tools/support_matrix.py --update
 ```
+
+Task order follows implementation priority: unit tests first, then the key order in `support/tasks.json` for both support and validation pages. Explicitly place new tasks by common workflows, mainstream extensions, distributed scaling, then specialist performance or integrations; do not alphabetize or sort by verification status.
