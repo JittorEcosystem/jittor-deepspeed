@@ -20,3 +20,5 @@
 - Display and evidence devices are separate: support pages show CUDA, ROCm and Ascend; validation records, scopes and runners retain CPU. CPU is an internal regression/numerical reference path, not a per-example prerequisite for accelerator acceptance. Compare directly with independent native PyTorch on the same accelerator, preserving numerical, gradient, device-placement and zero-fallback criteria.
 
 - Validation pages show a CPU row only when that task has a recorded CPU selection, state or run. Omit empty CPU placeholders; preserve recorded CPU tests and comparisons.
+
+- Treat category directories as navigation, not a shared acceptance task. Pin-memory benchmarks have separate task rows for activation, gradients, model tensors, transfers, CPU pinning and DeepCompile. The parent row covers only `zero3_offload_bench.py`; new child directories or root scripts require explicit classification, and `common.py` is a helper.

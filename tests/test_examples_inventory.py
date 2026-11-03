@@ -55,6 +55,23 @@ class ExamplesInventoryTests(unittest.TestCase):
         self.assertIn('training/autotuning/hf/bert-base/test_tune.sh', groups['training/autotuning'])
         self.assertIn('training/opsd/test_student_autotp_zero3.py', groups['training/opsd'])
 
+    def test_pin_memory_scenarios_are_independent_tasks(self):
+        groups = inventory.grouped(inventory.load_lock())
+        parent = 'benchmarks/pin_memory'
+        self.assertEqual(groups[parent], [parent + '/zero3_offload_bench.py'])
+        for child in ('activation_offload', 'cpu_pin', 'deepcompile_activation',
+                      'grad_offload', 'h2d_d2h', 'model_tensor_offload'):
+            self.assertEqual(groups[parent + '/' + child], [parent + '/' + child + '/bench.py'])
+        self.assertIsNotNone(inventory.exclusion(parent + '/common.py'))
+
+    def test_new_pin_memory_scenarios_cannot_hide_under_parent(self):
+        for path in ('benchmarks/pin_memory/new_scenario/bench.py',
+                     'benchmarks/pin_memory/new_benchmark.py'):
+            lock = copy.deepcopy(inventory.load_lock())
+            lock['entries'].append({'path': path})
+            with self.assertRaisesRegex(ValueError, 'Unclassified pinned-memory scenario'):
+                inventory.grouped(lock)
+
     def test_infrastructure_and_helpers_are_not_tasks(self):
         for path in ('scripts/install.sh', 'training/cifar/tests/test_training.py',
                      'applications/DeepSpeed-Chat/setup.py',

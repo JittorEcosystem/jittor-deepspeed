@@ -594,9 +594,81 @@ Representative configurations and validation results by task and device. Ordered
 
 <a id="official-examples-benchmarks-pin-memory"></a>
 
-## Pinned-memory and offload benchmarks
+## ZeRO-3 pinned-memory offload benchmark
 
 [Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-activation-offload"></a>
+
+## Activation offload benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/activation_offload)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-grad-offload"></a>
+
+## Gradient offload benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/grad_offload)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-model-tensor-offload"></a>
+
+## Model tensor offload benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/model_tensor_offload)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-h2d-d2h"></a>
+
+## Host-device transfer benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/h2d_d2h)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-cpu-pin"></a>
+
+## CPU memory pinning benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/cpu_pin)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="official-examples-benchmarks-pin-memory-deepcompile-activation"></a>
+
+## DeepCompile activation offload benchmark
+
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/deepcompile_activation)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

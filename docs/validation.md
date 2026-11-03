@@ -594,9 +594,81 @@
 
 <a id="official-examples-benchmarks-pin-memory"></a>
 
-## 固定内存与卸载测速
+## ZeRO-3 固定内存卸载测速
 
 [官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-activation-offload"></a>
+
+## 激活卸载测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/activation_offload)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-grad-offload"></a>
+
+## 梯度卸载测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/grad_offload)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-model-tensor-offload"></a>
+
+## 模型张量卸载测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/model_tensor_offload)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-h2d-d2h"></a>
+
+## 主机与设备传输测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/h2d_d2h)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-cpu-pin"></a>
+
+## CPU 内存固定测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/cpu_pin)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="official-examples-benchmarks-pin-memory-deepcompile-activation"></a>
+
+## DeepCompile 激活卸载测速
+
+[官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/deepcompile_activation)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

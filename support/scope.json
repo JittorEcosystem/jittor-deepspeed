@@ -8099,14 +8099,170 @@
     },
     {
       "id": "official-examples:benchmarks/pin_memory",
-      "title": "固定内存与卸载测速",
-      "title_en": "Pinned-memory and offload benchmarks",
+      "title": "ZeRO-3 固定内存卸载测速",
+      "title_en": "ZeRO-3 pinned-memory offload benchmark",
       "catalog_refs": [
         "example_directory:benchmarks/pin_memory"
       ],
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/activation_offload",
+      "title": "激活卸载测速",
+      "title_en": "Activation offload benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/activation_offload"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/activation_offload",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/cpu_pin",
+      "title": "CPU 内存固定测速",
+      "title_en": "CPU memory pinning benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/cpu_pin"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/cpu_pin",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/deepcompile_activation",
+      "title": "DeepCompile 激活卸载测速",
+      "title_en": "DeepCompile activation offload benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/deepcompile_activation"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/deepcompile_activation",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/grad_offload",
+      "title": "梯度卸载测速",
+      "title_en": "Gradient offload benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/grad_offload"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/grad_offload",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/h2d_d2h",
+      "title": "主机与设备传输测速",
+      "title_en": "Host-device transfer benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/h2d_d2h"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/h2d_d2h",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:benchmarks/pin_memory/model_tensor_offload",
+      "title": "模型张量卸载测速",
+      "title_en": "Model tensor offload benchmark",
+      "catalog_refs": [
+        "example_directory:benchmarks/pin_memory/model_tensor_offload"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/model_tensor_offload",
       "test_nodes": [],
       "backends": {
         "cpu": {

@@ -192,8 +192,32 @@
     "en": "Inference-service throughput and latency"
   },
   "official-examples:benchmarks/pin_memory": {
-    "zh": "固定内存与卸载测速",
-    "en": "Pinned-memory and offload benchmarks"
+    "zh": "ZeRO-3 固定内存卸载测速",
+    "en": "ZeRO-3 pinned-memory offload benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/activation_offload": {
+    "zh": "激活卸载测速",
+    "en": "Activation offload benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/grad_offload": {
+    "zh": "梯度卸载测速",
+    "en": "Gradient offload benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/model_tensor_offload": {
+    "zh": "模型张量卸载测速",
+    "en": "Model tensor offload benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/h2d_d2h": {
+    "zh": "主机与设备传输测速",
+    "en": "Host-device transfer benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/cpu_pin": {
+    "zh": "CPU 内存固定测速",
+    "en": "CPU memory pinning benchmark"
+  },
+  "official-examples:benchmarks/pin_memory/deepcompile_activation": {
+    "zh": "DeepCompile 激活卸载测速",
+    "en": "DeepCompile activation offload benchmark"
   },
   "official-examples:benchmarks/autosp": {
     "zh": "自动序列并行测速",

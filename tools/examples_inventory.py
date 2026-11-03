@@ -69,6 +69,12 @@ TASKS = (
     'benchmarks/inference/mii',
     'benchmarks/opsd',
     'benchmarks/pin_memory',
+    'benchmarks/pin_memory/activation_offload',
+    'benchmarks/pin_memory/cpu_pin',
+    'benchmarks/pin_memory/deepcompile_activation',
+    'benchmarks/pin_memory/grad_offload',
+    'benchmarks/pin_memory/h2d_d2h',
+    'benchmarks/pin_memory/model_tensor_offload',
     'deepnvme/ds_io',
     'deepnvme/file_access',
     'deepnvme/model_checkpoint',
@@ -118,6 +124,8 @@ def load_lock():
 
 def exclusion(path):
     p = PurePosixPath(path)
+    if path == 'benchmarks/pin_memory/common.py':
+        return 'shared-benchmark-helper'
     if p.suffix not in ('.py', '.sh', '.ipynb'):
         return 'not-script'
     if p.parts[0] in ('.github', 'scripts'):
@@ -139,6 +147,8 @@ def grouped(lock):
         if not roots:
             raise ValueError('Unclassified official example script: ' + path)
         root = max(roots, key=len)
+        if root == 'benchmarks/pin_memory' and path != root + '/zero3_offload_bench.py':
+            raise ValueError('Unclassified pinned-memory scenario: ' + path)
         groups.setdefault(root, []).append(path)
     if set(TASKS) != set(groups):
         raise ValueError('Task without script candidates: ' + str(set(TASKS) - set(groups)))

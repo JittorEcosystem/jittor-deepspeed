@@ -9896,18 +9896,89 @@
       "category": "benchmarks",
       "source": "benchmarks/pin_memory",
       "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory",
-      "title": "\u56fa\u5b9a\u5185\u5b58\u4e0e\u5378\u8f7d\u6d4b\u901f",
-      "title_en": "Pinned-memory and offload benchmarks",
+      "title": "ZeRO-3 \u56fa\u5b9a\u5185\u5b58\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "ZeRO-3 pinned-memory offload benchmark",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory",
       "scripts": [
-        "benchmarks/pin_memory/activation_offload/bench.py",
-        "benchmarks/pin_memory/common.py",
-        "benchmarks/pin_memory/cpu_pin/bench.py",
-        "benchmarks/pin_memory/deepcompile_activation/bench.py",
-        "benchmarks/pin_memory/grad_offload/bench.py",
-        "benchmarks/pin_memory/h2d_d2h/bench.py",
-        "benchmarks/pin_memory/model_tensor_offload/bench.py",
         "benchmarks/pin_memory/zero3_offload_bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/activation_offload",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/activation_offload",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/activation_offload",
+      "title": "\u6fc0\u6d3b\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "Activation offload benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/activation_offload",
+      "scripts": [
+        "benchmarks/pin_memory/activation_offload/bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/cpu_pin",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/cpu_pin",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/cpu_pin",
+      "title": "CPU \u5185\u5b58\u56fa\u5b9a\u6d4b\u901f",
+      "title_en": "CPU memory pinning benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/cpu_pin",
+      "scripts": [
+        "benchmarks/pin_memory/cpu_pin/bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/deepcompile_activation",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/deepcompile_activation",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/deepcompile_activation",
+      "title": "DeepCompile \u6fc0\u6d3b\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "DeepCompile activation offload benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/deepcompile_activation",
+      "scripts": [
+        "benchmarks/pin_memory/deepcompile_activation/bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/grad_offload",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/grad_offload",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/grad_offload",
+      "title": "\u68af\u5ea6\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "Gradient offload benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/grad_offload",
+      "scripts": [
+        "benchmarks/pin_memory/grad_offload/bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/h2d_d2h",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/h2d_d2h",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/h2d_d2h",
+      "title": "\u4e3b\u673a\u4e0e\u8bbe\u5907\u4f20\u8f93\u6d4b\u901f",
+      "title_en": "Host-device transfer benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/h2d_d2h",
+      "scripts": [
+        "benchmarks/pin_memory/h2d_d2h/bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory/model_tensor_offload",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory/model_tensor_offload",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory/model_tensor_offload",
+      "title": "\u6a21\u578b\u5f20\u91cf\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "Model tensor offload benchmark",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/model_tensor_offload",
+      "scripts": [
+        "benchmarks/pin_memory/model_tensor_offload/bench.py"
       ]
     },
     {
