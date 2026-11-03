@@ -14,20 +14,19 @@ def anchor(task_id):
 def make_tasks(scope, catalog, names, group_cli):
     entries={row['id']:row for row in catalog['entries']}
     tests=[c for c in scope['cases'] if c.get('group')=='tests']
-    cli=[c for c in scope['cases'] if c.get('group')=='cli']
+    examples=[c for c in scope['cases'] if c.get('group')=='examples']
+    expected={entry['id'] for entry in catalog['entries'] if entry['kind']=='example_directory'}
+    refs=[ref for case in examples for ref in case['catalog_refs']]
+    if len(refs) != len(set(refs)) or set(refs) != expected:
+        raise ValueError('Support tasks must cover every official example directory exactly once')
+    if set(names) != {case['id'] for case in examples}:
+        raise ValueError('Task names must exactly match official example tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
-    for case in scope['cases']:
-        if case.get('group') == 'examples':
-            tasks.append(dict(id=case['id'], title={'zh': case['title'], 'en': case['title_en']},
-                              url=entries[case['catalog_refs'][0]]['url'], cases=[case]))
-    for _, cases in group_cli(cli):
-        task_id='zero-export' if len(cases)>1 else cases[0]['title']
-        title=names.get(task_id)
+    for case in examples:
+        title=names[case['id']]
         if not isinstance(title,dict) or set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or len(v)>80 or any(c in v for c in '\n|[]<>') for v in title.values()):
             raise ValueError('Task names require concise bilingual titles')
-        tasks.append(dict(id=task_id,title=title,url=entries[cases[0]['catalog_refs'][1]]['url'],cases=cases))
-    if set(names)!={task['id'] for task in tasks[1:] if task['cases'][0].get('group') == 'cli'}:
-        raise ValueError('Task names must exactly match discovered CLI tasks')
+        tasks.append(dict(id=case['id'],title=title,url=entries[case['catalog_refs'][0]]['url'],cases=[case]))
     anchors=[anchor(task['id']) for task in tasks]
     if len(set(anchors))!=len(anchors) or any(not value for value in anchors):
         raise ValueError('Validation anchors collide or are empty')
@@ -71,7 +70,7 @@ def validate_records(tasks, results):
                         raise ValueError('unknown target acceptance level')
                 if task['id'] != 'unit-tests' and claim['status'] in ('supported', 'partial'):
                     if not plan or not case.get('models') or not all(case.get('parameters', {}).get(k) for k in ('dtype', 'input')):
-                        raise ValueError('CLI pass requires representative selection, model, dtype and input')
+                        raise ValueError('Example pass requires representative selection, model, dtype and input')
                 run_id = claim.get('run_id')
                 if claim['status'] in ('supported', 'partial') and not run_id:
                     raise ValueError('passing validation claim requires execution evidence')
@@ -118,12 +117,10 @@ def run_title(run_id, run, english):
 
 def execution_sections(results, english):
     missing='Not recorded' if english else '未记录'
-    host=results['host_contracts']
-    lines=['<a id="execution-results"></a>', '', '## '+('Execution results' if english else '执行结果'), '',
-           (f"Host contracts: {host['passed']} passed, {host.get('skipped',0)} skipped. Scope: controlled fixtures and tooling." if english else f"主机契约：{host['passed']} 通过，{host.get('skipped',0)} 跳过。范围：受控 fixture 和工具检查。"), '']
     runs=results['runtime_runs']
     if not runs:
-        lines += [('No runtime executions recorded for this repository baseline.' if english else '本仓基线尚未登记实际运行验收记录。'), '']
+        return []
+    lines=['<a id="execution-results"></a>', '', '## '+('Execution results' if english else '执行结果'), '']
     anchors=['execution-'+anchor(key) for key in runs]
     if len(set(anchors))!=len(anchors):raise ValueError('Execution anchors collide')
     for key, run in runs.items():
@@ -150,15 +147,15 @@ def render(tasks, results, english):
     suffix = '.en' if english else ''
     lines = ['# ' + ('Validation records' if english else '验证记录'), '',
              '[中文](validation.md) · [English](validation.en.md)', '',
-             ('Selected configurations, device results and execution evidence for each task.' if english else
-              '各任务的选定配置、设备结果和执行证据。'), '',
-             ('Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template).' if english else
-              '选择、执行和验收规则见[测试说明](testing.md)；字段与更新规则见[维护约定](../support/README.md#validation-template)。'), '',
+             ('Representative configurations and validation results by task and device.' if english else
+              '按任务和芯片查看代表配置与验证结果。'), '',
+             ('[Testing](testing.en.md) · [Maintenance contract](../support/README.en.md#validation-template)' if english else
+              '[测试说明](testing.md) · [维护约定](../support/README.md#validation-template)'), '',
              ]
     for task in tasks:
         lines += ['<a id="' + anchor(task['id']) + '"></a>', '', '## ' + task['title']['en' if english else 'zh'], '']
         if task['url']:
-            lines += ['[' + ('Official task usage' if english else '官方任务用法') + '](' + task['url'] + ')', '']
+            lines += ['[' + ('Official example' if english else '官方示例') + '](' + task['url'] + ')', '']
         lines += ['| ' + ('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围') + ' |', '|---|---|---|---|---|']
         for device, label in zip(DEVICES, DEVICE_LABELS):
             chosen = registered(task['cases'], device)

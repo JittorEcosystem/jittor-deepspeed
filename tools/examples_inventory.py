@@ -14,66 +14,66 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / 'upstream/examples-lock.json'
 REPOSITORY = 'https://github.com/deepspeedai/DeepSpeedExamples'
 # Task granularity: shared training goal, not one row per model or launch script.
-TASKS = {
-    'training/BingBertGlue': ('BERT GLUE 微调', 'BERT GLUE fine-tuning'),
-    'training/BingBertSquad': ('BERT 问答微调', 'BERT question-answering fine-tuning'),
-    'training/bing_bert': ('BERT 预训练', 'BERT pretraining'),
-    'training/DeepSpeed-Domino': ('Domino 通信计算重叠训练', 'Domino overlapped training'),
-    'training/DeepSpeed-SuperOffload': ('SuperOffload 大模型微调', 'SuperOffload model fine-tuning'),
-    'training/DeepSpeed-ZenFlow/benchmark': ('ZenFlow 训练测速', 'ZenFlow training benchmarks'),
-    'training/DeepSpeed-ZenFlow/finetuning': ('ZenFlow 大模型微调', 'ZenFlow model fine-tuning'),
-    'training/HelloDeepSpeed': ('BERT 训练入门', 'Getting started with BERT training'),
-    'training/autotp_equivalence': ('自动张量并行训练对比', 'Automatic tensor-parallel training comparison'),
-    'training/autotuning': ('训练参数自动调优', 'Training autotuning'),
-    'training/bf16_master_weight': ('BF16 主权重训练', 'BF16 master-weight training'),
-    'training/cifar': ('CIFAR 图像分类与 MoE', 'CIFAR image classification and MoE'),
-    'training/data_efficiency/gpt_finetuning': ('GPT 数据高效微调', 'Data-efficient GPT fine-tuning'),
-    'training/data_efficiency/variable_batch_size_and_lr': ('可变批量与学习率训练', 'Variable batch-size and learning-rate training'),
-    'training/data_efficiency/vit_finetuning': ('ViT 数据高效微调', 'Data-efficient ViT fine-tuning'),
-    'training/deepspeed_finetune_demo': ('语言模型微调与评估', 'Language-model fine-tuning and evaluation'),
-    'training/expert_parallel': ('MoE 专家并行训练', 'MoE expert-parallel training'),
-    'training/gan': ('GAN 图像生成训练', 'GAN image-generation training'),
-    'training/imagenet': ('ImageNet 图像分类', 'ImageNet image classification'),
-    'training/offload_states': ('训练状态卸载', 'Training-state offload'),
-    'training/opsd': ('在线策略自蒸馏', 'On-policy self-distillation'),
-    'training/pipeline_parallelism': ('流水线并行训练', 'Pipeline-parallel training'),
-    'training/stable_diffusion': ('Stable Diffusion 蒸馏与 LoRA', 'Stable Diffusion distillation and LoRA'),
-    'training/tensor_parallel/basic_example': ('张量并行训练入门', 'Basic tensor-parallel training'),
-    'training/tensor_parallel/custom_patterns': ('自定义张量并行模式', 'Custom tensor-parallel patterns'),
-    'training/tensor_parallel/hf_integration': ('Hugging Face 张量并行训练', 'Hugging Face tensor-parallel training'),
-    'inference/huggingface/automatic-speech-recognition': ('语音识别推理', 'Speech recognition inference'),
-    'inference/huggingface/fill-mask': ('掩码填充推理', 'Masked-token inference'),
-    'inference/huggingface/stable-diffusion': ('Stable Diffusion 图像生成', 'Stable Diffusion image generation'),
-    'inference/huggingface/text-generation': ('文本生成推理', 'Text-generation inference'),
-    'inference/huggingface/text2text-generation': ('文本到文本生成', 'Text-to-text generation'),
-    'inference/huggingface/translation': ('机器翻译推理', 'Translation inference'),
-    'inference/huggingface/zero_inference': ('ZeRO 卸载推理', 'ZeRO offloaded inference'),
-    'inference/mii/non-persistent': ('MII 本地推理', 'MII non-persistent inference'),
-    'inference/mii/persistent': ('MII 推理服务', 'MII persistent inference'),
-    'inference/sglang': ('SGLang 卸载推理', 'SGLang offloaded inference'),
-    'applications/DeepSpeed-Chat': ('Chat 端到端 RLHF', 'End-to-end Chat RLHF'),
-    'applications/DeepSpeed-Chat/inference': ('Chat 对话推理', 'Chat inference'),
-    'applications/DeepSpeed-Chat/training/step1_supervised_finetuning': ('Chat 监督微调', 'Chat supervised fine-tuning'),
-    'applications/DeepSpeed-Chat/training/step2_dpo_finetuning': ('Chat DPO 偏好优化', 'Chat DPO preference optimization'),
-    'applications/DeepSpeed-Chat/training/step2_reward_model_finetuning': ('Chat 奖励模型训练', 'Chat reward-model training'),
-    'applications/DeepSpeed-Chat/training/step3_rlhf_finetuning': ('Chat RLHF 强化学习', 'Chat RLHF training'),
-    'applications/DeepSpeed-VisualChat/training': ('VisualChat 多模态训练', 'VisualChat multimodal training'),
-    'applications/DeepSpeed-VisualChat/chat': ('VisualChat 多模态对话', 'VisualChat multimodal chat'),
-    'applications/DeepSpeed-VisualChat/eval': ('VisualChat 多模态评估', 'VisualChat multimodal evaluation'),
-    'compression/reasoning_aware_compression': ('推理能力感知模型压缩', 'Reasoning-aware model compression'),
-    'benchmarks/autosp': ('自动序列并行测速', 'Automatic sequence-parallel benchmarks'),
-    'benchmarks/communication': ('分布式通信测速', 'Distributed communication benchmarks'),
-    'benchmarks/deepcompile': ('DeepCompile 编译训练测速', 'DeepCompile training benchmarks'),
-    'benchmarks/inference': ('Transformer 推理测速', 'Transformer inference benchmarks'),
-    'benchmarks/inference/deepspeedometer': ('推理服务吞吐与延迟测速', 'Inference-service throughput and latency'),
-    'benchmarks/inference/mii': ('MII 推理测速', 'MII inference benchmarks'),
-    'benchmarks/opsd': ('混合引擎 Rollout 测速', 'Hybrid-engine rollout benchmarks'),
-    'benchmarks/pin_memory': ('固定内存与卸载测速', 'Pinned-memory and offload benchmarks'),
-    'deepnvme/ds_io': ('DeepNVMe 存储带宽测速', 'DeepNVMe storage-bandwidth benchmarks'),
-    'deepnvme/file_access': ('DeepNVMe 张量文件读写', 'DeepNVMe tensor file access'),
-    'deepnvme/model_checkpoint': ('DeepNVMe 模型保存与恢复', 'DeepNVMe model checkpoints'),
-    'evaluation/inference/human_eval': ('HumanEval 代码生成评估', 'HumanEval code-generation evaluation'),
-}
+TASKS = (
+    'training/BingBertGlue',
+    'training/BingBertSquad',
+    'training/bing_bert',
+    'training/DeepSpeed-Domino',
+    'training/DeepSpeed-SuperOffload',
+    'training/DeepSpeed-ZenFlow/benchmark',
+    'training/DeepSpeed-ZenFlow/finetuning',
+    'training/HelloDeepSpeed',
+    'training/autotp_equivalence',
+    'training/autotuning',
+    'training/bf16_master_weight',
+    'training/cifar',
+    'training/data_efficiency/gpt_finetuning',
+    'training/data_efficiency/variable_batch_size_and_lr',
+    'training/data_efficiency/vit_finetuning',
+    'training/deepspeed_finetune_demo',
+    'training/expert_parallel',
+    'training/gan',
+    'training/imagenet',
+    'training/offload_states',
+    'training/opsd',
+    'training/pipeline_parallelism',
+    'training/stable_diffusion',
+    'training/tensor_parallel/basic_example',
+    'training/tensor_parallel/custom_patterns',
+    'training/tensor_parallel/hf_integration',
+    'inference/huggingface/automatic-speech-recognition',
+    'inference/huggingface/fill-mask',
+    'inference/huggingface/stable-diffusion',
+    'inference/huggingface/text-generation',
+    'inference/huggingface/text2text-generation',
+    'inference/huggingface/translation',
+    'inference/huggingface/zero_inference',
+    'inference/mii/non-persistent',
+    'inference/mii/persistent',
+    'inference/sglang',
+    'applications/DeepSpeed-Chat',
+    'applications/DeepSpeed-Chat/inference',
+    'applications/DeepSpeed-Chat/training/step1_supervised_finetuning',
+    'applications/DeepSpeed-Chat/training/step2_dpo_finetuning',
+    'applications/DeepSpeed-Chat/training/step2_reward_model_finetuning',
+    'applications/DeepSpeed-Chat/training/step3_rlhf_finetuning',
+    'applications/DeepSpeed-VisualChat/training',
+    'applications/DeepSpeed-VisualChat/chat',
+    'applications/DeepSpeed-VisualChat/eval',
+    'compression/reasoning_aware_compression',
+    'benchmarks/autosp',
+    'benchmarks/communication',
+    'benchmarks/deepcompile',
+    'benchmarks/inference',
+    'benchmarks/inference/deepspeedometer',
+    'benchmarks/inference/mii',
+    'benchmarks/opsd',
+    'benchmarks/pin_memory',
+    'deepnvme/ds_io',
+    'deepnvme/file_access',
+    'deepnvme/model_checkpoint',
+    'evaluation/inference/human_eval',
+)
 
 
 def git_hash(kind, data):
@@ -145,11 +145,22 @@ def grouped(lock):
     return groups
 
 
+def task_names():
+    names = json.loads((ROOT / 'support/tasks.json').read_text())
+    if set(names) != {'official-examples:' + path for path in TASKS}:
+        raise ValueError('Task names must match all official example directories')
+    for title in names.values():
+        if not isinstance(title, dict) or set(title) != {'zh', 'en'} or any(not isinstance(v, str) or not v.strip() or len(v) > 80 or any(c in v for c in '\n|[]<>') for v in title.values()):
+            raise ValueError('Task names require concise bilingual titles')
+    return names
+
+
 def catalog_entries():
     lock = load_lock()
+    names = task_names()
     return [dict(id='example_directory:' + path, kind='example_directory', category=path.split('/')[0],
                  source=path, url=REPOSITORY + '/tree/' + lock['commit'] + '/' + path,
-                 title=TASKS[path][0], title_en=TASKS[path][1],
+                 title=names['official-examples:' + path]['zh'], title_en=names['official-examples:' + path]['en'],
                  detail='DeepSpeedExamples task directory: ' + path,
                  scripts=scripts)
             for path, scripts in sorted(grouped(lock).items())]

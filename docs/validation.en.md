@@ -2,9 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Selected configurations, device results and execution evidence for each task.
+Representative configurations and validation results by task and device.
 
-Selection, execution and acceptance rules: [testing](testing.en.md). Update instructions and required fields: [maintenance contract](../support/README.en.md#validation-template).
+[Testing](testing.en.md) · [Maintenance contract](../support/README.en.md#validation-template)
 
 <a id="unit-tests"></a>
 
@@ -21,7 +21,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## End-to-end Chat RLHF
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Chat inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/inference)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/inference)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Chat supervised fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step1_supervised_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step1_supervised_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Chat DPO preference optimization
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_dpo_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_dpo_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Chat reward-model training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Chat RLHF training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## VisualChat multimodal chat
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/chat)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/chat)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## VisualChat multimodal evaluation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/eval)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/eval)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## VisualChat multimodal training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/training)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/training)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Automatic sequence-parallel benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/autosp)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/autosp)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Distributed communication benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/communication)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/communication)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -164,7 +164,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## DeepCompile training benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -177,7 +177,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Transformer inference benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -190,7 +190,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Inference-service throughput and latency
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/deepspeedometer)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/deepspeedometer)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -203,7 +203,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## MII inference benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/mii)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/mii)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -216,7 +216,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Hybrid-engine rollout benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/opsd)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/opsd)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Pinned-memory and offload benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -242,7 +242,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Reasoning-aware model compression
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/compression/reasoning_aware_compression)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/compression/reasoning_aware_compression)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## DeepNVMe storage-bandwidth benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/ds_io)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/ds_io)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -268,7 +268,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## DeepNVMe tensor file access
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/file_access)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/file_access)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -281,7 +281,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## DeepNVMe model checkpoints
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/model_checkpoint)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/model_checkpoint)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -294,7 +294,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## HumanEval code-generation evaluation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/evaluation/inference/human_eval)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/evaluation/inference/human_eval)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -307,7 +307,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Speech recognition inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/automatic-speech-recognition)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/automatic-speech-recognition)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -320,7 +320,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Masked-token inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/fill-mask)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/fill-mask)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Stable Diffusion image generation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/stable-diffusion)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/stable-diffusion)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -346,7 +346,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Text-generation inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text-generation)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text-generation)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -359,7 +359,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Text-to-text generation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text2text-generation)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text2text-generation)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -372,7 +372,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Translation inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/translation)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/translation)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -385,7 +385,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## ZeRO offloaded inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/zero_inference)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/zero_inference)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -398,7 +398,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## MII non-persistent inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/non-persistent)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/non-persistent)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -411,7 +411,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## MII persistent inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/persistent)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/persistent)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -424,7 +424,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## SGLang offloaded inference
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/sglang)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/sglang)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -437,7 +437,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## BERT GLUE fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertGlue)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertGlue)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -450,7 +450,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## BERT question-answering fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertSquad)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertSquad)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -463,7 +463,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Domino overlapped training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-Domino)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-Domino)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -476,7 +476,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## SuperOffload model fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-SuperOffload)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-SuperOffload)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -489,7 +489,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## ZenFlow training benchmarks
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/benchmark)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/benchmark)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -502,7 +502,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## ZenFlow model fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -515,7 +515,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Getting started with BERT training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/HelloDeepSpeed)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/HelloDeepSpeed)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -528,7 +528,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Automatic tensor-parallel training comparison
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotp_equivalence)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotp_equivalence)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -541,7 +541,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Training autotuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -554,7 +554,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## BF16 master-weight training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bf16_master_weight)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bf16_master_weight)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -567,7 +567,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## BERT pretraining
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bing_bert)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bing_bert)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -580,7 +580,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## CIFAR image classification and MoE
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/cifar)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/cifar)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -593,7 +593,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Data-efficient GPT fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/gpt_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/gpt_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -606,7 +606,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Variable batch-size and learning-rate training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/variable_batch_size_and_lr)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/variable_batch_size_and_lr)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -619,7 +619,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Data-efficient ViT fine-tuning
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/vit_finetuning)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/vit_finetuning)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -632,7 +632,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Language-model fine-tuning and evaluation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -645,7 +645,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## MoE expert-parallel training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/expert_parallel)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/expert_parallel)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -658,7 +658,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## GAN image-generation training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/gan)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/gan)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -671,7 +671,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## ImageNet image classification
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/imagenet)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/imagenet)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -684,7 +684,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Training-state offload
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/offload_states)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/offload_states)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -697,7 +697,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## On-policy self-distillation
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/opsd)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/opsd)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -710,7 +710,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Pipeline-parallel training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/pipeline_parallelism)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/pipeline_parallelism)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -723,7 +723,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Stable Diffusion distillation and LoRA
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/stable_diffusion)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/stable_diffusion)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -736,7 +736,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Basic tensor-parallel training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -749,7 +749,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Custom tensor-parallel patterns
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/custom_patterns)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/custom_patterns)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -762,7 +762,7 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 
 ## Hugging Face tensor-parallel training
 
-[Official task usage](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/hf_integration)
+[Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/hf_integration)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -770,52 +770,3 @@ Selection, execution and acceptance rules: [testing](testing.en.md). Update inst
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="deepspeed-checkpoint-ds-to-universal-py"></a>
-
-## Universal checkpoint conversion
-
-[Official task usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="deepspeed-launcher-runner-py"></a>
-
-## Training launch
-
-[Official task usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="zero-export"></a>
-
-## ZeRO weight export
-
-[Official task usage](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="execution-results"></a>
-
-## Execution results
-
-Host contracts: 111 passed, 0 skipped. Scope: controlled fixtures and tooling.
-
-No runtime executions recorded for this repository baseline.
-
-Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).

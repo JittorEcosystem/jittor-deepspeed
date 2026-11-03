@@ -2,11 +2,9 @@
 
 [中文](support.md) · [English](support.en.md)
 
-未验证表示缺少匹配证据；部分验证只覆盖选定配置。点击芯片状态查看选择依据、结果和限制。
+点击芯片状态查看已测配置与结果。
 
 [验证记录](validation.md) · [测试与验收标准](testing.md)
-
-包含官方 [DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746) 的 58 个任务目录；每项可选择目录内的代表脚本验收。
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
@@ -69,6 +67,3 @@
 | [张量并行训练入门](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example) | [未验证](validation.md#official-examples-training-tensor-parallel-basic-example) | [未验证](validation.md#official-examples-training-tensor-parallel-basic-example) | [未验证](validation.md#official-examples-training-tensor-parallel-basic-example) | [未验证](validation.md#official-examples-training-tensor-parallel-basic-example) |
 | [自定义张量并行模式](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/custom_patterns) | [未验证](validation.md#official-examples-training-tensor-parallel-custom-patterns) | [未验证](validation.md#official-examples-training-tensor-parallel-custom-patterns) | [未验证](validation.md#official-examples-training-tensor-parallel-custom-patterns) | [未验证](validation.md#official-examples-training-tensor-parallel-custom-patterns) |
 | [Hugging Face 张量并行训练](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/hf_integration) | [未验证](validation.md#official-examples-training-tensor-parallel-hf-integration) | [未验证](validation.md#official-examples-training-tensor-parallel-hf-integration) | [未验证](validation.md#official-examples-training-tensor-parallel-hf-integration) | [未验证](validation.md#official-examples-training-tensor-parallel-hf-integration) |
-| [Universal checkpoint 转换](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | [未验证](validation.md#deepspeed-checkpoint-ds-to-universal-py) | [未验证](validation.md#deepspeed-checkpoint-ds-to-universal-py) | [未验证](validation.md#deepspeed-checkpoint-ds-to-universal-py) | [未验证](validation.md#deepspeed-checkpoint-ds-to-universal-py) |
-| [训练启动](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | [未验证](validation.md#deepspeed-launcher-runner-py) | [未验证](validation.md#deepspeed-launcher-runner-py) | [未验证](validation.md#deepspeed-launcher-runner-py) | [未验证](validation.md#deepspeed-launcher-runner-py) |
-| [ZeRO 权重导出](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | [未验证](validation.md#zero-export) | [未验证](validation.md#zero-export) | [未验证](validation.md#zero-export) | [未验证](validation.md#zero-export) |

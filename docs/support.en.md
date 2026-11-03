@@ -2,11 +2,9 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Unverified means matching evidence is absent; partially verified covers selected configurations only. Click a device status for selection, results and limits.
+Click a device status for tested configurations and results.
 
 [Validation records](validation.en.md) · [Testing and acceptance](testing.en.md)
-
-Tasks include 58 official [DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746) directories; select representative scripts within each directory for validation.
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
@@ -69,6 +67,3 @@ Tasks include 58 official [DeepSpeedExamples](https://github.com/deepspeedai/Dee
 | [Basic tensor-parallel training](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-basic-example) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-basic-example) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-basic-example) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-basic-example) |
 | [Custom tensor-parallel patterns](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/custom_patterns) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-custom-patterns) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-custom-patterns) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-custom-patterns) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-custom-patterns) |
 | [Hugging Face tensor-parallel training](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/hf_integration) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-hf-integration) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-hf-integration) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-hf-integration) | [Unverified](validation.en.md#official-examples-training-tensor-parallel-hf-integration) |
-| [Universal checkpoint conversion](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/universal-checkpointing.md) | [Unverified](validation.en.md#deepspeed-checkpoint-ds-to-universal-py) | [Unverified](validation.en.md#deepspeed-checkpoint-ds-to-universal-py) | [Unverified](validation.en.md#deepspeed-checkpoint-ds-to-universal-py) | [Unverified](validation.en.md#deepspeed-checkpoint-ds-to-universal-py) |
-| [Training launch](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/getting-started.md) | [Unverified](validation.en.md#deepspeed-launcher-runner-py) | [Unverified](validation.en.md#deepspeed-launcher-runner-py) | [Unverified](validation.en.md#deepspeed-launcher-runner-py) | [Unverified](validation.en.md#deepspeed-launcher-runner-py) |
-| [ZeRO weight export](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero.md) | [Unverified](validation.en.md#zero-export) | [Unverified](validation.en.md#zero-export) | [Unverified](validation.en.md#zero-export) | [Unverified](validation.en.md#zero-export) |

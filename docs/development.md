@@ -19,7 +19,7 @@ python tools/check_artifacts.py "$STATE/artifacts"
 
 CI 执行 host 契约、元数据/生成文档校验与 wheel/sdist 审计。构建目录必须在仓库外且为空。
 
-支持表聚合官方单测、DeepSpeedExamples 任务目录与公开 CLI 工具。`tools/feature_inventory.py --update` 将新入口登记为未验证并保留证据；删除条目必须提供 `--review-removals` 原因。CI 校验发现清单完整性。
+支持表先列单测，再列全部 DeepSpeedExamples 任务目录。公开 CLI 工具保留在教程导航和底层记录中。`tools/feature_inventory.py --update` 将新入口登记为未验证并保留证据；删除条目必须提供 `--review-removals` 原因。CI 校验发现清单完整性。
 
 DeepSpeedExamples 的独立源码基线记录在 `upstream/examples-lock.json`，完整 Git 目录树离线校验并用于发现任务。升级时同步审查目录分组及中英文说明；每个可运行示例必须归入任务或明确的排除项。示例验收还需记录 `examples_commit`。
 

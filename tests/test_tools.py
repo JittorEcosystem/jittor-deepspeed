@@ -291,7 +291,13 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
     assert 'zero_to_fp32.py]' not in rendered
     assert '## Official tests' not in rendered
-    assert ('No runtime executions recorded' if english else '尚未登记实际运行验收记录') in ledger
+    assert 'execution-results' not in ledger
+    assert 'Host contracts:' not in ledger and '主机契约' not in ledger
+    assert 'No runtime executions recorded' not in ledger and '尚未登记实际运行验收记录' not in ledger
+    rows=[line for line in rendered.splitlines() if line.startswith('| [')]
+    assert ('Unit tests' if english else '单测') in rows[0]
+    assert len(rows)==1+sum(e['kind']=='example_directory' for e in catalog['entries'])
+    assert all('/DeepSpeedExamples/tree/' in row for row in rows[1:])
 
 
 def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
@@ -327,7 +333,7 @@ def test_cli_tasks_group_export_variants_without_losing_entries():
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
     for english in (False,True):
         text=matrix.render(scope,catalog,english)
-        assert text.count('[ZeRO weight export]' if english else '[ZeRO 权重导出]')==1
+        assert ('[ZeRO weight export]' if english else '[ZeRO 权重导出]') not in text
 
 
 def test_representative_configuration_acceptance_is_explicit():
@@ -359,7 +365,7 @@ def test_validation_preserves_plan_failed_and_not_applicable_records():
     text=report.render(tasks,results,True)
     assert 'Failed run' in text and 'fits CPU' in text and 'selected checkpoint cannot load' in text
     assert '#execution-failed-run' in text and 'Partially verified' not in text
-    assert report.status(tasks[-1]['cases'],'cpu')=='unverified' # another exporter remains unselected
+    assert report.status(tasks[-1]['cases'],'cpu')=='blocked'
     claim.clear();claim.update(status='not_applicable',scope='No differentiable operation')
     text=report.render(tasks,results,True)
     assert 'Not applicable' in text and 'No differentiable operation' in text
@@ -404,3 +410,12 @@ def test_example_claim_requires_its_own_source_pin():
     scope['cases'][0]['group'] = 'examples'
     with pytest.raises(ValueError, match='DeepSpeedExamples'):
         matrix.validate(scope, results, catalog)
+
+
+def test_support_rejects_missing_example_directory():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    example=next(case for case in scope['cases'] if case.get('group')=='examples')
+    scope['cases'].remove(example)
+    with pytest.raises(ValueError,match='every official example'):
+        matrix.tasks(scope,catalog)
