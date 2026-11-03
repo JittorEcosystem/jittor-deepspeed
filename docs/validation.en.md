@@ -12,7 +12,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -25,7 +24,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -38,7 +36,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -51,7 +48,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -64,7 +60,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -77,7 +72,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -90,7 +84,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -103,7 +96,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -116,7 +108,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -129,7 +120,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -142,7 +132,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -155,7 +144,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -168,7 +156,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -181,7 +168,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -194,7 +180,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -207,7 +192,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -220,7 +204,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -233,7 +216,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -246,7 +228,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -259,7 +240,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -272,7 +252,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -285,7 +264,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -298,7 +276,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -311,7 +288,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -324,7 +300,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -337,7 +312,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -350,7 +324,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -363,7 +336,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -376,7 +348,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -389,7 +360,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -402,7 +372,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -415,7 +384,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -428,7 +396,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -441,7 +408,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -454,7 +420,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -467,7 +432,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -480,7 +444,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -493,7 +456,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -506,7 +468,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -519,7 +480,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -532,7 +492,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -545,7 +504,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -558,7 +516,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -571,7 +528,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -584,7 +540,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -597,7 +552,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -610,7 +564,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -623,7 +576,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -636,7 +588,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -649,7 +600,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -662,7 +612,6 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -677,7 +626,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -690,7 +638,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -703,7 +650,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -716,7 +662,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -729,7 +674,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -742,7 +686,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -755,7 +698,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -768,7 +710,6 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |

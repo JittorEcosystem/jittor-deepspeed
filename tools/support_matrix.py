@@ -6,7 +6,8 @@ from pathlib import Path
 from upstream_inventory import ROOT
 from runtime_support import runtime_inventory
 
-BACKENDS = ('cpu', 'cuda', 'rocm', 'ascend')
+BACKENDS = ('cpu', 'cuda', 'rocm', 'ascend')  # Evidence and validation records.
+DISPLAY_BACKENDS = ('cuda', 'rocm', 'ascend')
 STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable', 'blocked')
 
 
@@ -148,11 +149,11 @@ def render(scope, catalog, english):
            '[中文](support.md) · [English](support.en.md)', '',
            ('Click a device status for tested configurations and results. Ordered by recommended implementation priority; complete the tasks above first.' if english else '点击芯片状态查看已测配置与结果。按建议实施优先级排序，优先完成上方任务。'), '',
            f"[{'Validation records' if english else '验证记录'}](validation{suffix}.md) · [{'Testing and acceptance' if english else '测试与验收标准'}](testing{suffix}.md)", '',
-           '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
+           '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|']
     for task in tasks(scope,catalog):
         title=task['title']['en' if english else 'zh']
         url=task['url'] or 'testing'+suffix+'.md'
-        cells=[validation_report.cell(task,device,english) for device in BACKENDS]
+        cells=[validation_report.cell(task,device,english) for device in DISPLAY_BACKENDS]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines)+'\n'
 

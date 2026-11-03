@@ -285,7 +285,7 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     ledger=report.render(matrix.tasks(scope,catalog),results,english)
     anchors=re.findall(r'<a id="([^"]+)"></a>',ledger)
     links=re.findall(r'validation(?:\.en)?\.md#([^)]+)',rendered)
-    assert len(links)==4 * len(matrix.tasks(scope,catalog)) and set(links)<=set(anchors)
+    assert len(links)==3 * len(matrix.tasks(scope,catalog)) and set(links)<=set(anchors)
     assert len(anchors)==len(set(anchors))
     assert 'L2' not in rendered and 'Host:' not in rendered
     assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
@@ -364,6 +364,7 @@ def test_validation_preserves_plan_failed_and_not_applicable_records():
     results['runtime_runs']['failed_run']=dict(backend='jittor',requested_device='cpu',exit_code=1,hardware='CPU',reports=[],collected=[],collection_errors=['load failed'])
     text=report.render(tasks,results,True)
     assert 'Failed run' in text and 'fits CPU' in text and 'selected checkpoint cannot load' in text
+    assert '| CPU |' in text
     assert '#execution-failed-run' in text and 'Partially verified' not in text
     assert report.status(tasks[-1]['cases'],'cpu')=='blocked'
     claim.clear();claim.update(status='not_applicable',scope='No differentiable operation')
@@ -448,3 +449,12 @@ def test_known_configuration_limit_keeps_directory_unverified(english):
     old=next(c for c in scope['cases'] if c['id']==task['id'])
     new=next(c for c in refreshed['cases'] if c['id']==task['id'])
     assert old['configuration_limit']==new['configuration_limit']
+
+
+def test_accelerator_evidence_does_not_require_cpu_acceptance():
+    scope,results,catalog=evidence()
+    claim=scope['cases'][0]['backends'].pop('cpu')
+    claim['hardware']=['NVIDIA test device']
+    scope['cases'][0]['backends'].update(cpu={'status':'unverified'},cuda=claim)
+    results['runtime_runs']['run'].update(requested_device='cuda',probe_device='cuda:0',hardware='NVIDIA test device')
+    matrix.validate(scope,results,catalog)

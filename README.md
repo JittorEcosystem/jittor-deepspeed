@@ -12,7 +12,7 @@
 | Jittor / jittor-compat | 2.0.2 |
 | 本 adapter | 2.0.0.dev1（开发版） |
 
-当前验证覆盖主机端的适配与工具契约。真实设备运算、完整训练、数值一致性与性能尚未验收；DeepCompile 与 elastic 启动当前被 adapter 明确拒绝。CPU、CUDA、ROCm 和 Ascend 的具体状态见[功能与芯片支持](docs/support.md)。固定源码提交与版本约束见 [compatibility.json](compatibility.json)。
+当前验证覆盖主机端的适配与工具契约。真实设备运算、完整训练、数值一致性与性能尚未验收；DeepCompile 与 elastic 启动当前被 adapter 明确拒绝。CUDA、ROCm 和 Ascend 的具体状态见[功能与芯片支持](docs/support.md)；CPU 内部回归记录保留在[验证记录](docs/validation.md)。固定源码提交与版本约束见 [compatibility.json](compatibility.json)。
 
 ## 开始使用
 

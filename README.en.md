@@ -12,7 +12,7 @@ Integration for a pinned version of **DeepSpeed** with **Jittor + jittor-compat*
 | Jittor / jittor-compat | 2.0.2 |
 | This adapter | 2.0.0.dev1 (development) |
 
-Current validation covers host adaptation and tooling contracts. Real device execution, complete training, numerical parity and performance remain unverified; the adapter explicitly rejects DeepCompile and elastic launch. See [feature and hardware support](docs/support.en.md) for CPU, CUDA, ROCm and Ascend status. [compatibility.json](compatibility.json) records pinned source commits and version constraints.
+Current validation covers host adaptation and tooling contracts. Real device execution, complete training, numerical parity and performance remain unverified; the adapter explicitly rejects DeepCompile and elastic launch. See [feature and hardware support](docs/support.en.md) for CUDA, ROCm and Ascend status; CPU internal regressions remain in [validation records](docs/validation.en.md). [compatibility.json](compatibility.json) records pinned source commits and version constraints.
 
 ## Getting started
 
