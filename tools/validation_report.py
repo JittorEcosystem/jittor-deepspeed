@@ -203,7 +203,10 @@ def render(tasks, results, english):
                         state = 'Failed run' if english else '运行失败'
                     reason = '; '.join(inline(value, '—') for value in (case.get('limitations'), claim.get('scope')) if value) or '—'
                     lines.append('| `' + case['id'] + '` / ' + device + ' | ' + plan_text + ' | ' + state + '; ' + reason + ' |')
-            lines += ['', ('Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).' if english else '测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。')]
+            if results['runtime_runs']:
+                lines += ['', ('Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).' if english else '测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。')]
+            else:
+                lines += ['', ('Reproduction: [testing](testing.en.md).' if english else '复现方式见[测试说明](testing.md)。')]
         lines.append('')
     lines.extend(execution_sections(results, english))
     return '\n'.join(lines).rstrip() + '\n'

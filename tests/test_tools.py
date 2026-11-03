@@ -419,3 +419,14 @@ def test_support_rejects_missing_example_directory():
     scope['cases'].remove(example)
     with pytest.raises(ValueError,match='every official example'):
         matrix.tasks(scope,catalog)
+
+
+@pytest.mark.parametrize('english', [False, True])
+def test_planned_configuration_does_not_link_to_absent_execution_summary(english):
+    report,tasks,results=ledger_inputs()
+    assert not results['runtime_runs']
+    tasks[1]['cases'][0]['backends']['cpu']['selection']=dict(reason='fits CPU',target_level='L1',command='candidate',reference_command='reference')
+    text=report.render(tasks,results,english)
+    assert 'fits CPU' in text
+    assert '(#execution-results)' not in text
+    assert 'Partially verified' not in text and '部分验证' not in text
