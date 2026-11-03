@@ -9061,14 +9061,66 @@
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo",
-      "title": "语言模型微调与评估",
-      "title_en": "Language-model fine-tuning and evaluation",
+      "title": "语言模型监督微调",
+      "title_en": "Language-model supervised fine-tuning",
       "catalog_refs": [
         "example_directory:training/deepspeed_finetune_demo"
       ],
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "title": "GSM8K 数学推理评估",
+      "title_en": "GSM8K mathematical reasoning evaluation",
+      "catalog_refs": [
+        "example_directory:training/deepspeed_finetune_demo/evaluate/gsm8k"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "test_nodes": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "official-examples:training/deepspeed_finetune_demo/evaluate/mmlu",
+      "title": "MMLU 知识评估",
+      "title_en": "MMLU knowledge evaluation",
+      "catalog_refs": [
+        "example_directory:training/deepspeed_finetune_demo/evaluate/mmlu"
+      ],
+      "section": "official",
+      "group": "examples",
+      "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/mmlu",
       "test_nodes": [],
       "backends": {
         "cpu": {

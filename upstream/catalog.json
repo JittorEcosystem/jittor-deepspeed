@@ -9596,7 +9596,6 @@
       "title_en": "End-to-end Chat RLHF",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat",
       "scripts": [
-        "applications/DeepSpeed-Chat/chat.py",
         "applications/DeepSpeed-Chat/e2e_rlhf.py"
       ]
     },
@@ -9610,6 +9609,7 @@
       "title_en": "Chat inference",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/inference",
       "scripts": [
+        "applications/DeepSpeed-Chat/chat.py",
         "applications/DeepSpeed-Chat/inference/chatbot.py"
       ]
     },
@@ -10491,21 +10491,45 @@
       "category": "training",
       "source": "training/deepspeed_finetune_demo",
       "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo",
-      "title": "\u8bed\u8a00\u6a21\u578b\u5fae\u8c03\u4e0e\u8bc4\u4f30",
-      "title_en": "Language-model fine-tuning and evaluation",
+      "title": "\u8bed\u8a00\u6a21\u578b\u76d1\u7763\u5fae\u8c03",
+      "title_en": "Language-model supervised fine-tuning",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo",
       "scripts": [
         "training/deepspeed_finetune_demo/benchmark.sh",
         "training/deepspeed_finetune_demo/convert_ds_to_hf.py",
-        "training/deepspeed_finetune_demo/evaluate/gsm8k/eval_gsm8k.py",
-        "training/deepspeed_finetune_demo/evaluate/gsm8k/gen_gsm8k.py",
-        "training/deepspeed_finetune_demo/evaluate/mmlu/eval_mmlu.py",
-        "training/deepspeed_finetune_demo/evaluate/mmlu/gen_mmlu.py",
         "training/deepspeed_finetune_demo/finetune.sh",
         "training/deepspeed_finetune_demo/finetune_llama.py",
         "training/deepspeed_finetune_demo/profile.sh",
         "training/deepspeed_finetune_demo/run_and_evaluate.sh",
         "training/deepspeed_finetune_demo/run_autoep_affine_ir_checkpoint_experiment.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "title": "GSM8K \u6570\u5b66\u63a8\u7406\u8bc4\u4f30",
+      "title_en": "GSM8K mathematical reasoning evaluation",
+      "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/gsm8k",
+      "scripts": [
+        "training/deepspeed_finetune_demo/evaluate/gsm8k/eval_gsm8k.py",
+        "training/deepspeed_finetune_demo/evaluate/gsm8k/gen_gsm8k.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/deepspeed_finetune_demo/evaluate/mmlu",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/deepspeed_finetune_demo/evaluate/mmlu",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo/evaluate/mmlu",
+      "title": "MMLU \u77e5\u8bc6\u8bc4\u4f30",
+      "title_en": "MMLU knowledge evaluation",
+      "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/mmlu",
+      "scripts": [
+        "training/deepspeed_finetune_demo/evaluate/mmlu/eval_mmlu.py",
+        "training/deepspeed_finetune_demo/evaluate/mmlu/gen_mmlu.py"
       ]
     },
     {

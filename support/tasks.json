@@ -3,13 +3,29 @@
     "zh": "BERT 训练入门",
     "en": "Getting started with BERT training"
   },
-  "official-examples:training/cifar": {
-    "zh": "CIFAR 图像分类与 MoE",
-    "en": "CIFAR image classification and MoE"
-  },
   "official-examples:training/deepspeed_finetune_demo": {
-    "zh": "语言模型微调与评估",
-    "en": "Language-model fine-tuning and evaluation"
+    "zh": "语言模型监督微调",
+    "en": "Language-model supervised fine-tuning"
+  },
+  "official-examples:inference/huggingface/text-generation": {
+    "zh": "文本生成推理",
+    "en": "Text-generation inference"
+  },
+  "official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning": {
+    "zh": "Chat 监督微调",
+    "en": "Chat supervised fine-tuning"
+  },
+  "official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning": {
+    "zh": "Chat DPO 偏好优化",
+    "en": "Chat DPO preference optimization"
+  },
+  "official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning": {
+    "zh": "Chat 奖励模型训练",
+    "en": "Chat reward-model training"
+  },
+  "official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning": {
+    "zh": "Chat RLHF 强化学习",
+    "en": "Chat RLHF training"
   },
   "official-examples:training/offload_states": {
     "zh": "训练状态卸载",
@@ -23,29 +39,13 @@
     "zh": "流水线并行训练",
     "en": "Pipeline-parallel training"
   },
-  "official-examples:inference/huggingface/text-generation": {
-    "zh": "文本生成推理",
-    "en": "Text-generation inference"
+  "official-examples:training/cifar": {
+    "zh": "CIFAR 图像分类与 MoE",
+    "en": "CIFAR image classification and MoE"
   },
   "official-examples:inference/huggingface/zero_inference": {
     "zh": "ZeRO 卸载推理",
     "en": "ZeRO offloaded inference"
-  },
-  "official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning": {
-    "zh": "Chat 监督微调",
-    "en": "Chat supervised fine-tuning"
-  },
-  "official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning": {
-    "zh": "Chat 奖励模型训练",
-    "en": "Chat reward-model training"
-  },
-  "official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning": {
-    "zh": "Chat RLHF 强化学习",
-    "en": "Chat RLHF training"
-  },
-  "official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning": {
-    "zh": "Chat DPO 偏好优化",
-    "en": "Chat DPO preference optimization"
   },
   "official-examples:applications/DeepSpeed-Chat": {
     "zh": "Chat 端到端 RLHF",
@@ -179,6 +179,34 @@
     "zh": "训练参数自动调优",
     "en": "Training autotuning"
   },
+  "official-examples:training/DeepSpeed-ZenFlow/benchmark": {
+    "zh": "ZenFlow 训练测速",
+    "en": "ZenFlow training benchmarks"
+  },
+  "official-examples:deepnvme/ds_io": {
+    "zh": "DeepNVMe 存储带宽测速",
+    "en": "DeepNVMe storage-bandwidth benchmarks"
+  },
+  "official-examples:evaluation/inference/human_eval": {
+    "zh": "HumanEval 代码生成评估",
+    "en": "HumanEval code-generation evaluation"
+  },
+  "official-examples:compression/reasoning_aware_compression": {
+    "zh": "推理能力感知模型压缩",
+    "en": "Reasoning-aware model compression"
+  },
+  "official-examples:training/gan": {
+    "zh": "GAN 图像生成训练",
+    "en": "GAN image-generation training"
+  },
+  "official-examples:training/deepspeed_finetune_demo/evaluate/gsm8k": {
+    "zh": "GSM8K 数学推理评估",
+    "en": "GSM8K mathematical reasoning evaluation"
+  },
+  "official-examples:training/deepspeed_finetune_demo/evaluate/mmlu": {
+    "zh": "MMLU 知识评估",
+    "en": "MMLU knowledge evaluation"
+  },
   "official-examples:benchmarks/communication": {
     "zh": "分布式通信测速",
     "en": "Distributed communication benchmarks"
@@ -234,25 +262,5 @@
   "official-examples:benchmarks/inference/mii": {
     "zh": "MII 推理测速",
     "en": "MII inference benchmarks"
-  },
-  "official-examples:training/DeepSpeed-ZenFlow/benchmark": {
-    "zh": "ZenFlow 训练测速",
-    "en": "ZenFlow training benchmarks"
-  },
-  "official-examples:deepnvme/ds_io": {
-    "zh": "DeepNVMe 存储带宽测速",
-    "en": "DeepNVMe storage-bandwidth benchmarks"
-  },
-  "official-examples:evaluation/inference/human_eval": {
-    "zh": "HumanEval 代码生成评估",
-    "en": "HumanEval code-generation evaluation"
-  },
-  "official-examples:compression/reasoning_aware_compression": {
-    "zh": "推理能力感知模型压缩",
-    "en": "Reasoning-aware model compression"
-  },
-  "official-examples:training/gan": {
-    "zh": "GAN 图像生成训练",
-    "en": "GAN image-generation training"
   }
 }

@@ -52,3 +52,29 @@ def test_accelerator_display_preserves_cpu_validation_records(en):
     rows=[line for line in support.splitlines() if line.startswith('| [')]
     assert all(len(re.findall(r'validation(?:\.en)?\.md#',row))==3 for row in rows)
     assert '| NVIDIA / CUDA | AMD / ROCm | Ascend |' in support
+
+
+def test_full_example_inventory_keeps_independent_evaluation_tasks():
+    import examples_inventory as inventory
+    groups = inventory.grouped(inventory.load_lock())
+    flat = [p for paths in groups.values() for p in paths]
+    expected = {e['path'] for e in inventory.load_lock()['entries'] if not inventory.exclusion(e['path'])}
+    assert set(flat) == expected and len(flat) == len(set(flat))
+    assert 'applications/DeepSpeed-Chat/chat.py' in groups['applications/DeepSpeed-Chat/inference']
+    assert groups['applications/DeepSpeed-Chat'] == ['applications/DeepSpeed-Chat/e2e_rlhf.py']
+    for task in ('gsm8k', 'mmlu'):
+        key = 'training/deepspeed_finetune_demo/evaluate/' + task
+        assert key in groups
+        assert all(p.startswith(key + '/') for p in groups[key])
+    names = list(json.loads((ROOT/'support/tasks.json').read_text()))
+    assert names.index('official-examples:training/deepspeed_finetune_demo') < names.index('official-examples:benchmarks/communication')
+
+
+def test_reviewed_sources_reject_new_nested_workflow():
+    import examples_inventory as inventory
+    from task_sources import TASK_SOURCES
+    assert inventory.grouped(inventory.load_lock()) == TASK_SOURCES
+    lock = inventory.load_lock()
+    lock['entries'].append({'path': 'training/cifar/new_algorithm.py'})
+    with pytest.raises(ValueError, match='Unclassified official example script'):
+        inventory.grouped(lock)

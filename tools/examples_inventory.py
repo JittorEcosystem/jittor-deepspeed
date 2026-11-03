@@ -31,6 +31,8 @@ TASKS = (
     'training/data_efficiency/variable_batch_size_and_lr',
     'training/data_efficiency/vit_finetuning',
     'training/deepspeed_finetune_demo',
+    'training/deepspeed_finetune_demo/evaluate/gsm8k',
+    'training/deepspeed_finetune_demo/evaluate/mmlu',
     'training/expert_parallel',
     'training/gan',
     'training/imagenet',
@@ -138,6 +140,8 @@ def exclusion(path):
 
 
 def grouped(lock):
+    from task_sources import TASK_SOURCES
+    reviewed = {source: task for task, sources in TASK_SOURCES.items() for source in sources}
     groups = {}
     for entry in lock['entries']:
         path = entry['path']
@@ -147,8 +151,12 @@ def grouped(lock):
         if not roots:
             raise ValueError('Unclassified official example script: ' + path)
         root = max(roots, key=len)
+        if path == 'applications/DeepSpeed-Chat/chat.py':
+            root = 'applications/DeepSpeed-Chat/inference'
         if root == 'benchmarks/pin_memory' and path != root + '/zero3_offload_bench.py':
             raise ValueError('Unclassified pinned-memory scenario: ' + path)
+        if reviewed.get(path) != root:
+            raise ValueError('Unclassified official example script: ' + path)
         groups.setdefault(root, []).append(path)
     if set(TASKS) != set(groups):
         raise ValueError('Task without script candidates: ' + str(set(TASKS) - set(groups)))

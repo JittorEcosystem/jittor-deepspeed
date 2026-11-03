@@ -22,3 +22,5 @@
 - Validation pages show a CPU row only when that task has a recorded CPU selection, state or run. Omit empty CPU placeholders; preserve recorded CPU tests and comparisons.
 
 - Treat category directories as navigation, not a shared acceptance task. Pin-memory benchmarks have separate task rows for activation, gradients, model tensors, transfers, CPU pinning and DeepCompile. The parent row covers only `zero3_offload_bench.py`; new child directories or root scripts require explicit classification, and `common.py` is a helper.
+
+- Review every official example against `tools/task_sources.py`: each script has exactly one semantic task owner. A new nested script requires explicit review, even under an existing directory. Independent algorithms/workflows stay separate; model/device/launcher variants stay together. Order core training/inference before extensions, scaling and specialist benchmarks. Preserve per-source evidence when regrouping.
