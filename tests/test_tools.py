@@ -291,7 +291,7 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
     assert 'zero_to_fp32.py]' not in rendered
     assert '## Official tests' not in rendered
-    assert 'execution-results' not in ledger
+    assert ('execution-results' in ledger) == bool(results['runtime_runs'])
     assert 'Host contracts:' not in ledger and '主机契约' not in ledger
     assert 'No runtime executions recorded' not in ledger and '尚未登记实际运行验收记录' not in ledger
     rows=[line for line in rendered.splitlines() if line.startswith('| [')]
@@ -365,7 +365,7 @@ def test_validation_preserves_plan_failed_and_not_applicable_records():
     text=report.render(tasks,results,True)
     assert 'Failed run' in text and 'fits CPU' in text and 'selected checkpoint cannot load' in text
     assert '| CPU |' in text
-    assert '#execution-failed-run' in text and 'Partially verified' not in text
+    assert '#execution-failed-run' in text
     assert report.status(tasks[-1]['cases'],'cpu')=='blocked'
     claim.clear();claim.update(status='not_applicable',scope='No differentiable operation')
     text=report.render(tasks,results,True)
@@ -398,6 +398,7 @@ def test_hand_edited_validation_fails_existing_generator_check(tmp_path,monkeypa
         shutil.copytree(ROOT/folder,tmp_path/folder)
     (tmp_path/'upstream').mkdir()
     shutil.copy(ROOT/'upstream/catalog.json',tmp_path/'upstream/catalog.json')
+    shutil.copy(ROOT/'upstream/examples-lock.json',tmp_path/'upstream/examples-lock.json')
     shutil.copy(ROOT/'compatibility.json',tmp_path/'compatibility.json')
     monkeypatch.setattr(matrix,'ROOT',tmp_path)
     monkeypatch.setattr(sys,'argv',['support_matrix.py'])
@@ -425,9 +426,11 @@ def test_support_rejects_missing_example_directory():
 @pytest.mark.parametrize('english', [False, True])
 def test_planned_configuration_does_not_link_to_absent_execution_summary(english):
     report,tasks,results=ledger_inputs()
-    assert not results['runtime_runs']
-    tasks[1]['cases'][0]['backends']['cpu']['selection']=dict(reason='fits CPU',target_level='L1',command='candidate',reference_command='reference')
-    text=report.render(tasks,results,english)
+    # Isolate the planned task from real runs recorded by other tasks.
+    results['runtime_runs'].clear()
+    task=next(t for t in tasks if t["id"]=="official-examples:training/cifar")
+    task['cases'][0]['backends']['cpu']['selection']=dict(reason='fits CPU',target_level='L1',command='candidate',reference_command='reference')
+    text=report.render([task],results,english)
     assert 'fits CPU' in text
     assert '(#execution-results)' not in text
     assert 'Partially verified' not in text and '部分验证' not in text

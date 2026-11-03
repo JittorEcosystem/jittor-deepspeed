@@ -12,9 +12,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 24 nodes; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda config jittor 20261103](#execution-cuda-config-jittor-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+| Test scope | Selected nodes | Device record |
+|---|---|---|
+| tests/unit/runtime/test_ds_config_model.py | 15 | NVIDIA / CUDA |
+| tests/unit/runtime/zero/test_zero_config.py | 9 | NVIDIA / CUDA |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-tests:tests/unit/runtime/test_ds_config_model.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | Partially verified; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
+| `official-tests:tests/unit/runtime/zero/test_zero_config.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | Partially verified; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-hellodeepspeed"></a>
 
@@ -24,9 +36,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda hello jittor failed 20261103](#execution-cuda-hello-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/HelloDeepSpeed` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/HelloDeepSpeed` / cuda | reason: Attempt unchanged pinned MLM tutorial with a local synthetic WikiText-compatible dataset, tiny tokenizer and one RTX 4090; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --checkpoint_dir &lt;outside-checkout> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --checkpoint_dir &lt;outside-checkout> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16 | Failed run; Synthetic local dataset substituted for WikiText-2 because network download is unavailable. PyTorch stopped at DeepSpeedCPUAdam extension initialization; Jittor stopped while importing Transformers via the flash_attn compatibility stub. No training update completed. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-deepspeed-finetune-demo"></a>
 
@@ -36,9 +60,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Blocked | [Jittor — cuda finetune jittor failed 20261103](#execution-cuda-finetune-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/deepspeed_finetune_demo` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/deepspeed_finetune_demo` / cuda | reason: Run unchanged pinned finetune script with a local tiny OPT model, first 40 pinned Alpaca examples, ZeRO stage 0 and one update; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model_name &lt;local-tiny-opt> --dataset_name &lt;local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config &lt;local-config> --skip_weight_export; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model_name &lt;local-tiny-opt> --dataset_name &lt;local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config &lt;local-config> --skip_weight_export | Failed run; Independent PyTorch reference completed one training update with Transformers 4.36.2. Jittor failed before training: its flash_attn compatibility stub advertises support but lacks index_first_axis required by Transformers. Small local model and first 40 examples only. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-inference-huggingface-text-generation"></a>
 
@@ -48,9 +84,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda textgen jittor 20261103](#execution-cuda-textgen-jittor-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/text-generation` | {"models": ["Locally initialized GPT-2 (28,672 parameters)"], "parameters": {"dtype": "float32", "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64"}} | Independent native PyTorch 2.11.0+cu128 with the same checkpoint and DeepSpeed 0.19.7; output text matches exactly.; Text output exact; numerical logits and gradients not compared (L1). | f5af15c / 0a23c24 / d5d0f65 | Selected tiny single-GPU FP32 model only; logits, other models, precisions and tensor-parallel inference remain unverified. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:inference/huggingface/text-generation` / cuda | reason: Run pinned official generation script using a small locally initialized checkpoint on one RTX 4090; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1 | Partially verified; Selected tiny single-GPU FP32 model only; logits, other models, precisions and tensor-parallel inference remain unverified. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-applications-deepspeed-chat-training-step1-supervised-finetuning"></a>
 
@@ -60,9 +108,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda chat sft jittor failed 20261103](#execution-cuda-chat-sft-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` / cuda | reason: Attempt pinned Chat SFT script with a local tiny OPT model and 80 synthetic prompt/chosen/rejected records, one GPU; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-copy> --evidence &lt;outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;local-tiny-opt> --zero_stage 0 --dtype bf16; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-copy> --evidence &lt;outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;local-tiny-opt> --zero_stage 0 --dtype bf16 | Failed run; Script bytes match pinned source; test-only copy supplies local/jsonfile data. PyTorch reached FusedAdam CUDA build but lacked cusparse.h in toolchain include path; Jittor stopped at Transformers/flash_attn index_first_axis import. No matched update. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-applications-deepspeed-chat-training-step2-dpo-finetuning"></a>
 
@@ -108,9 +168,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda offload failed 20261103](#execution-cuda-offload-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/offload_states` | {"models": ["Official SimpleModel, hidden_dim=128, nlayers=1"], "parameters": {"dtype": "bfloat16", "input": "Random TensorDataset; 3 samples; 1 warmup"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Jittor Torch frontend lacks the PyTorch C++ fused Adam extension interface. Official ZeRO-3 state offload requires FusedAdam; the original script failed before training. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/offload_states` / cuda | reason: Run the unchanged synthetic-data offload example on one RTX 4090; target_level: L1; command: python run-example.py --backend jittor --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1; reference_command: python run-example.py --backend torch --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1 | Failed run; Jittor Torch frontend lacks the PyTorch C++ fused Adam extension interface. Official ZeRO-3 state offload requires FusedAdam; the original script failed before training. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-tensor-parallel-basic-example"></a>
 
@@ -118,11 +190,25 @@ Representative configurations and validation results by task and device. Ordered
 
 [Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example)
 
+Two-rank Jittor under Slurm raises an undefined mpi_compile_flags during NCCL initialization before the official example trains. [Code](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/python/jittor/build/compile_extern.py#L1079)
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Blocked | [Jittor — cuda autotp jittor rank0 failed 20261103](#execution-cuda-autotp-jittor-rank0-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/tensor_parallel/basic_example` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO=0; synthetic token batch=1, sequence=8, 2 updates"}} | Independent native PyTorch ranks 0 and 1 completed the unchanged official example on two RTX 4090 GPUs.; Not recorded | Not rec / Not rec / Not rec | Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/tensor_parallel/basic_example` / cuda | reason: Run the pinned AutoTP script with a local small OPT checkpoint, two ranks, TP=2, DP=1 and two updates; target_level: L1; command: srun --ntasks=2 run-autotp-opt-worker.sh jittor; reference_command: srun --ntasks=2 run-autotp-opt-worker.sh torch | Failed run; Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run.; PyTorch reference completed two updates on both ranks; Jittor reached DeepSpeed AutoTP then failed because torch.distributed.device_mesh is unavailable in the pinned compatibility runtime. A separate first attempt also hit Slurm/MPI environment detection; JT_MPI=0 passed that point. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-pipeline-parallelism"></a>
 
@@ -156,9 +242,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda zero infer jittor failed 20261103](#execution-cuda-zero-infer-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/zero_inference` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:inference/huggingface/zero_inference` / cuda | reason: Attempt pinned ZeRO inference script with a local tiny OPT checkpoint, one loop and two generated tokens; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2 | Failed run; Both attempts failed before a valid matched inference run: PyTorch rejected tokenizer token_type_ids for the tiny OPT model; Jittor hit a torch.fx._pytree compatibility import error and transaction rollback. Offload path was not exercised. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-applications-deepspeed-chat"></a>
 
@@ -180,9 +278,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda chat infer jittor 20261103](#execution-cuda-chat-infer-jittor-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/inference` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float16", "input": "One interactive turn: hello; max_new_tokens=2; then quit"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/inference` / cuda | reason: Run unchanged pinned chatbot with one local tiny OPT checkpoint and one interactive turn on one RTX 4090; PyTorch reference and Jittor both completed the call; target_level: L1; command: printf 'hello\nquit\n' / python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2; reference_command: printf 'hello\nquit\n' / python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2 | Partially verified; Single interactive inference turn with a tiny local OPT model; no trained DeepSpeed-Chat actor or response-quality comparison. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-tensor-parallel-hf-integration"></a>
 
@@ -192,9 +302,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda hf tp jittor failed 20261103](#execution-cuda-hf-tp-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/tensor_parallel/hf_integration` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/tensor_parallel/hf_integration` / cuda | reason: Run unchanged pinned HF Trainer + AutoTP script using one sample from pinned local Alpaca JSON, a tiny local OPT model, TP=2 and one update; target_level: L1; command: srun --ntasks=2 run-hf-tp-worker.sh jittor; reference_command: srun --ntasks=2 run-hf-tp-worker.sh torch | Failed run; Jittor stopped at transformers 4.28 resize_token_embeddings(mean_resizing=...) API mismatch. Independent PyTorch reference with transformers 4.51 and accelerate 1.10 failed a CUDA gather index assertion on this tiny model. No matched update completed. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-expert-parallel"></a>
 
@@ -408,9 +530,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda training data efficiency variable batch size and lr jittor l1 20261103](#execution-cuda-training-data-efficiency-variable-batch-size-and-lr-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/data_efficiency/variable_batch_size_and_lr` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/data_efficiency/variable_batch_size_and_lr` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch; reference_command: train-variable-torch-151116.json | Failed run; PyTorch 构建 FusedAdam 扩展失败；Jittor 缺 verify_ninja_availability，均未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-bf16-master-weight"></a>
 
@@ -420,9 +554,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda training bf16 master weight jittor l1 20261103](#execution-cuda-training-bf16-master-weight-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/bf16_master_weight` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/bf16_master_weight` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch; reference_command: train-bf16-torch-151116.json | Failed run; PyTorch 单卡小模型完成 1 步；Jittor 线性层权重为空而产生形状错误，未完成更新。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-autotp-equivalence"></a>
 
@@ -432,9 +578,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda training autotp equivalence jittor l1 20261103](#execution-cuda-training-autotp-equivalence-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/autotp_equivalence` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/autotp_equivalence` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-autotp-eq.sbatch; reference_command: more-autotp_eq-torch-151158.json | Failed run; 零 dropout 小模型已生成；两端均因原脚本传入 dtype 参数而被 OPTForCausalLM 拒绝，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-tensor-parallel-custom-patterns"></a>
 
@@ -444,9 +602,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda training tensor parallel custom patterns jittor l1 20261103](#execution-cuda-training-tensor-parallel-custom-patterns-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/tensor_parallel/custom_patterns` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/tensor_parallel/custom_patterns` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-more-synthetic.sbatch; reference_command: more-custom_tp-torch-151152.json | Failed run; PyTorch 当前 Transformers 版本拒绝原脚本的 dtype 参数；Jittor 的 Sampler 类型不能下标化，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-deepspeed-superoffload"></a>
 
@@ -648,9 +818,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda comm allreduce jittor r0 l1 20261103](#execution-cuda-comm-allreduce-jittor-r0-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/communication` | {"models": ["Two-rank synthetic float32 AllReduce tensors"], "parameters": {"dtype": "float32", "input": "Single-node two-GPU AllReduce, 4/8/16 float32 elements; one warmup and two timed calls"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/communication` / cuda | reason: 双卡小消息 AllReduce 原脚本 L1 验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-comm-allreduce.sbatch; reference_command: comm-allreduce-torch-151179-r0/r1.json | Partially verified; 服务器 Slurm 双卡运行，证据为 job 151179 的逐 rank JSON。未通过时仅保留失败记录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-inference"></a>
 
@@ -696,9 +878,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda activation offload jittor failed 20261103](#execution-cuda-activation-offload-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/pin_memory/activation_offload` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/pin_memory/activation_offload` / cuda | reason: Attempt pinned activation-offload benchmark with a small synthetic model and pageable host memory; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1 | Failed run; Both runs failed before offload: pinned DeepSpeed 0.19.7 calls Transformers GradientCheckpointingLayer, introduced after installed Transformers 4.51/4.28. No benchmark result. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-pin-memory-grad-offload"></a>
 
@@ -720,9 +914,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda benchmarks pin memory model tensor offload jittor l1 20261103](#execution-cuda-benchmarks-pin-memory-model-tensor-offload-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch; reference_command: pin-model_tensor-torch-151096.json | Failed run; PyTorch 编译扩展时缺 curand 链接库；Jittor 缺 verify_ninja_availability，均未进入卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-pin-memory-h2d-d2h"></a>
 
@@ -732,9 +938,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda h2d jittor 20261103](#execution-cuda-h2d-jittor-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["1 MiB float32 transfer tensor"], "parameters": {"dtype": "float32", "input": "Pageable host buffer; 1 MiB; one warmup and two timed transfers in each direction"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | reason: Run pinned host-to-device and device-to-host benchmark in pageable arm with a 1 MiB tensor; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2 | Partially verified; One pageable transfer arm only; pinned and registered memory variants remain untested. This is execution evidence, not a performance comparison. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-pin-memory-cpu-pin"></a>
 
@@ -744,9 +962,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Blocked | [Jittor — cuda cpu pin jittor failed 20261103](#execution-cuda-cpu-pin-jittor-failed-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/pin_memory/cpu_pin` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/pin_memory/cpu_pin` / cuda | reason: Run pinned CPU pin-memory benchmark with 1024 float32 elements on RTX 4090 host; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/cpu_pin/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --numel 1024; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/cpu_pin/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --numel 1024 | Failed run; PyTorch native pinning completed; Jittor stopped when DeepSpeed PinMemoryBuilder requested torch.utils.cpp_extension.verify_ninja_availability. CPU pinning is a host operation within the CUDA accelerator path. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-pin-memory-deepcompile-activation"></a>
 
@@ -756,9 +986,21 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda benchmarks pin memory deepcompile activation jittor l1 20261103](#execution-cuda-benchmarks-pin-memory-deepcompile-activation-jittor-l1-20261103) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/pin_memory/deepcompile_activation` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/pin_memory/deepcompile_activation` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch; reference_command: pin-deepcompile-torch-151096.json | Failed run; 两端均在 DeepSpeed 配置解析时拒绝 enabled 字段，未进入激活卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-autosp"></a>
 
@@ -809,3 +1051,653 @@ With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="execution-results"></a>
+
+## Execution results
+
+<a id="execution-cuda-config-jittor-20261103"></a>
+
+### Jittor — cuda config jittor 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 24 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-config-torch-20261103"></a>
+
+### PyTorch — cuda config torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 24 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-textgen-jittor-20261103"></a>
+
+### Jittor — cuda textgen jittor 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-textgen-torch-20261103"></a>
+
+### PyTorch — cuda textgen torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-failed-20261103"></a>
+
+### Jittor — cuda offload failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-torch-rank0-20261103"></a>
+
+### PyTorch — cuda autotp torch rank0 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-torch-rank1-20261103"></a>
+
+### PyTorch — cuda autotp torch rank1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-infer-torch-20261103"></a>
+
+### PyTorch — cuda chat infer torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-infer-jittor-20261103"></a>
+
+### Jittor — cuda chat infer jittor 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-jittor-rank0-failed-20261103"></a>
+
+### Jittor — cuda autotp jittor rank0 failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-autotp-jittor-rank1-failed-20261103"></a>
+
+### Jittor — cuda autotp jittor rank1 failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zero-infer-torch-failed-20261103"></a>
+
+### PyTorch — cuda zero infer torch failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zero-infer-jittor-failed-20261103"></a>
+
+### Jittor — cuda zero infer jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+
+Device: Not recorded; cuda
+
+Versions: Not recorded
+
+Upstream source: Not recorded
+
+<a id="execution-cuda-hf-tp-torch-failed-20261103"></a>
+
+### PyTorch — cuda hf tp torch failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-hf-tp-jittor-failed-20261103"></a>
+
+### Jittor — cuda hf tp jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-hello-torch-failed-20261103"></a>
+
+### PyTorch — cuda hello torch failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-hello-jittor-failed-20261103"></a>
+
+### Jittor — cuda hello jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+
+Device: Not recorded; cuda
+
+Versions: Not recorded
+
+Upstream source: Not recorded
+
+<a id="execution-cuda-finetune-torch-20261103"></a>
+
+### PyTorch — cuda finetune torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-finetune-jittor-failed-20261103"></a>
+
+### Jittor — cuda finetune jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+
+Device: Not recorded; cuda
+
+Versions: Not recorded
+
+Upstream source: Not recorded
+
+<a id="execution-cuda-chat-sft-torch-failed-20261103"></a>
+
+### PyTorch — cuda chat sft torch failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-chat-sft-jittor-failed-20261103"></a>
+
+### Jittor — cuda chat sft jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+
+Device: Not recorded; cuda
+
+Versions: Not recorded
+
+Upstream source: Not recorded
+
+<a id="execution-cuda-cpu-pin-torch-20261103"></a>
+
+### PyTorch — cuda cpu pin torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cpu-pin-jittor-failed-20261103"></a>
+
+### Jittor — cuda cpu pin jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-h2d-torch-20261103"></a>
+
+### PyTorch — cuda h2d torch 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-jittor-20261103"></a>
+
+### Jittor — cuda h2d jittor 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-activation-offload-torch-failed-20261103"></a>
+
+### PyTorch — cuda activation offload torch failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-activation-offload-jittor-failed-20261103"></a>
+
+### Jittor — cuda activation offload jittor failed 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-benchmarks-pin-memory-model-tensor-offload-torch-l1-20261103"></a>
+
+### PyTorch — cuda benchmarks pin memory model tensor offload torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-benchmarks-pin-memory-model-tensor-offload-jittor-l1-20261103"></a>
+
+### Jittor — cuda benchmarks pin memory model tensor offload jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-benchmarks-pin-memory-deepcompile-activation-torch-l1-20261103"></a>
+
+### PyTorch — cuda benchmarks pin memory deepcompile activation torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-benchmarks-pin-memory-deepcompile-activation-jittor-l1-20261103"></a>
+
+### Jittor — cuda benchmarks pin memory deepcompile activation jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-bf16-master-weight-torch-l1-20261103"></a>
+
+### PyTorch — cuda training bf16 master weight torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-training-bf16-master-weight-jittor-l1-20261103"></a>
+
+### Jittor — cuda training bf16 master weight jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-data-efficiency-variable-batch-size-and-lr-torch-l1-20261103"></a>
+
+### PyTorch — cuda training data efficiency variable batch size and lr torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-data-efficiency-variable-batch-size-and-lr-jittor-l1-20261103"></a>
+
+### Jittor — cuda training data efficiency variable batch size and lr jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-autotp-equivalence-torch-l1-20261103"></a>
+
+### PyTorch — cuda training autotp equivalence torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-autotp-equivalence-jittor-l1-20261103"></a>
+
+### Jittor — cuda training autotp equivalence jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-tensor-parallel-custom-patterns-torch-l1-20261103"></a>
+
+### PyTorch — cuda training tensor parallel custom patterns torch l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-training-tensor-parallel-custom-patterns-jittor-l1-20261103"></a>
+
+### Jittor — cuda training tensor parallel custom patterns jittor l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-allreduce-torch-r0-l1-20261103"></a>
+
+### PyTorch — cuda comm allreduce torch r0 l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-allreduce-torch-r1-l1-20261103"></a>
+
+### PyTorch — cuda comm allreduce torch r1 l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-allreduce-jittor-r0-l1-20261103"></a>
+
+### Jittor — cuda comm allreduce jittor r0 l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-allreduce-jittor-r1-l1-20261103"></a>
+
+### Jittor — cuda comm allreduce jittor r1 l1 20261103
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).
