@@ -156,6 +156,12 @@ def render(tasks, results, english):
         lines += ['<a id="' + anchor(task['id']) + '"></a>', '', '## ' + task['title']['en' if english else 'zh'], '']
         if task['url']:
             lines += ['[' + ('Official example' if english else '官方示例') + '](' + task['url'] + ')', '']
+        for case in task['cases']:
+            limit = case.get('configuration_limit')
+            if limit:
+                if not isinstance(limit, dict) or set(limit) != {'zh', 'en', 'source'} or any(not isinstance(value, str) or not value.strip() for value in limit.values()):
+                    raise ValueError('Configuration limits require bilingual text and a source')
+                lines += [limit['en' if english else 'zh'] + ' [' + ('Code' if english else '代码依据') + '](' + limit['source'] + ')', '']
         lines += ['| ' + ('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围') + ' |', '|---|---|---|---|---|']
         for device, label in zip(DEVICES, DEVICE_LABELS):
             chosen = registered(task['cases'], device)

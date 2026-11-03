@@ -430,3 +430,21 @@ def test_planned_configuration_does_not_link_to_absent_execution_summary(english
     assert 'fits CPU' in text
     assert '(#execution-results)' not in text
     assert 'Partially verified' not in text and '部分验证' not in text
+
+
+@pytest.mark.parametrize('english', [False, True])
+def test_known_configuration_limit_keeps_directory_unverified(english):
+    report,tasks,results=ledger_inputs()
+    task=next(t for t in tasks if t['id']=='official-examples:benchmarks/deepcompile')
+    assert all(report.status(task['cases'],device)=='unverified' for device in report.DEVICES)
+    text=report.render([task],results,english)
+    assert 'deepcompile=True' in text and 'NotImplementedError' in text
+    assert '../jittor_deepspeed/bootstrap.py' in text
+    assert 'Partially verified' not in text and '部分验证' not in text
+    assert 'without DeepCompile remain unverified' in text if english else '未启用 DeepCompile 的基线配置尚未验证' in text
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
+    refreshed=features.reconcile(scope,features.discover(catalog))
+    old=next(c for c in scope['cases'] if c['id']==task['id'])
+    new=next(c for c in refreshed['cases'] if c['id']==task['id'])
+    assert old['configuration_limit']==new['configuration_limit']

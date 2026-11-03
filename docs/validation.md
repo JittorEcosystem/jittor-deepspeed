@@ -166,6 +166,8 @@
 
 [官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile)
 
+启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。 [代码依据](../jittor_deepspeed/bootstrap.py)
+
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚未登记配置 | 未验证 | — | 未验证 |

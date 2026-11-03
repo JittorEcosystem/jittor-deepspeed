@@ -7986,6 +7986,11 @@
         "ascend": {
           "status": "unverified"
         }
+      },
+      "configuration_limit": {
+        "zh": "启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。",
+        "en": "With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError`; baseline configurations without DeepCompile remain unverified.",
+        "source": "../jittor_deepspeed/bootstrap.py"
       }
     },
     {

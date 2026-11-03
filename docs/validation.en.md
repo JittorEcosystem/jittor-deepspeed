@@ -166,6 +166,8 @@ Representative configurations and validation results by task and device.
 
 [Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile)
 
+With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError`; baseline configurations without DeepCompile remain unverified. [Code](../jittor_deepspeed/bootstrap.py)
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | Unverified |
