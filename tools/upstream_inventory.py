@@ -37,6 +37,8 @@ def catalog(lock):
             continue
         entries.append({'id': kind + ':' + path, 'kind': kind, 'category': category(path),
                         'source': path, 'url': lock['repository'] + '/blob/' + lock['commit'] + '/' + path})
+    from examples_inventory import catalog_entries
+    entries.extend(catalog_entries())
     return {'schema_version': 1, 'upstream_commit': lock['commit'],
             'interpretation': 'Discovery only; files and tutorials are not collected pytest nodes or accepted capabilities.',
             'entries': entries}

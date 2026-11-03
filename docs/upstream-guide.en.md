@@ -9,4 +9,8 @@ Use the pinned official tutorials. This repository covers installation, frontend
 - [ZeRO offload](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero-offload.md)
 - [Inference](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md)
 
-See the [catalog](../upstream/catalog.json) and [support matrix](support.en.md). Reproduce official code in native Torch first, then activate the Jittor frontend in a separate environment.
+## Official task examples
+
+DeepSpeed maintains its runnable examples in the separate [DeepSpeedExamples repository](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746), pinned here independently of the DeepSpeed package.
+
+The [support table](support.en.md) lists task directories with device-specific [validation records](validation.en.md). Follow each linked directory’s README and choose a model, precision and launch script appropriate for your hardware. Record the selected script and configuration when validating it against the pinned DeepSpeed version.

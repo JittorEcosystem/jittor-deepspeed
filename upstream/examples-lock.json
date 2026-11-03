@@ -1,0 +1,4634 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/deepspeedai/DeepSpeedExamples",
+  "commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+  "commit_object": "tree f0dde844efa83ffe3f790530bf80c21323dce389\nparent 43578c47d40119602014dd925122261dd1a30154\nauthor Olatunji Ruwase <tunji.ruwase@snowflake.com> 1790733610 -0400\ncommitter GitHub <noreply@github.com> 1790733610 -0400\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJqvG0qCRC1aQ7uu5UhlAAAlOEQAJKPmu3j8okiI6Xg0QrENvRF\n W/ypVMAkXG4w7TimDypqqp68n/zbNPTxqgKW6XIMjcIFA+PhJY2boADHTqAkFQUR\n cEIAhMPAVrsk3OcMKD6kQDfRIVTYW6O3Ti6IAbguIAcK/d5HyUoUzeyJ6gT9Xc6L\n MeqG9IRmTSefwQFqxycuLsCFisk5SaBKUYrpowXU3Tc24qNWdNVZQhYnSOcWkZon\n 6GRP+uWfU079t/is6m/C8T3wXyICvsom/NPBu/Erthv00b5r8pxzpww3V4TWzuz8\n jSystZld4fb34JjaBByEdANohW2PCY5tZa587cE/IR6kxk+4tZWqZ89CqSNaqyR0\n oWc8b/kWtJr5YAPoIGZJSm5QG7nBuhzlaCr9fMQrP4++EfD79I/SReekdvf01Jon\n J10Fx9cdpT7tVKs2BW8idQcNizqOtg6hBPqHFiRnvmHuzfBAFAlS/iw2tPf/RtUY\n 961ydEt/Czj2bvZs3iLslOFfDJJzLt5sNSpznLnSoj1Mfd0Bg6I0cess3tTXW5n4\n 7eXtOsFv7CSw7Gz35It5/RCqr/s4re7OaJX1JESrNTkXKw3Hh/nFaYZqOEDr7oCx\n wv7Ly57k09RF6K7bo+DYW703BdzOgpmEYvl+O/xT94/LGMEVHUmrbZsA1U8WSPzX\n cK+e7dPNApQFBH5mFgTs\n =F1iJ\n -----END PGP SIGNATURE-----\n \n\nSplit pin_memory benches into per-experiment folders. (#1015)\n\nKeep ZeRO-3 offload as model_tensor_offload (with --zero-stage) and add\nactivation, H2D/D2H, and optional harnesses so one DSE tree covers the\npinned-offload blog matrix. Root zero3_offload_bench.py still delegates\nto the ZeRO-3 path.\n\nSigned-off-by: tunji-ruwase_snow <tunji.ruwase@snowflake.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>",
+  "entries": [
+    {
+      "path": ".github/workflows/formatting.yml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d69c6c94ad4fa577e89d6591fd37e5fb9651d041"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "faf4e2aff3b9ce68406c9b4bd5e6e486711361a2"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5190f4b46798a0d9a9aaf2228576c3f722f17abc"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0a53e44bb592d155a0e37c838d101792dccfa304"
+    },
+    {
+      "path": "CODEOWNERS",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3ed374925b7f297fe6f0891bcd66fdda799dade5"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c72a5749c52ac97bca71c672ef5295d303d22b05"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "object": "29f81d812f3e768fa89638d1f72920dbfd1413a8"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d42ae6d9790112f3657432683ce85254ab258f99"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7ab49eb8296428b7e97282be73aad19117ff34c2"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cbc922f8fc121b35ecc9ad895de725cf555022ff"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7713cfc5c5a57661a3cba750d485dfd371f7711d"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/1.3B-breakdown.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "baeb8f763d329873b21d9effe86d9e4fae8004b8"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/Banner-benchmark.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d7e9b621b88bf723f84e6f20a152199f1a5d899d"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/RLHF.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "608b28dc1ee5b851791add2286616d5bd28c37bd"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/democrat2.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4cc70825b10c84497691eed48f7e15ba69778aef"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/ds-chat-single.gif",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8156d332e248886cb7c8811962ee8987e7bf1b96"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/ds-chat.gif",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f71316ff8020889c70f1557377876ca9a7fe3cd"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/ds-shiba.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "48e43425ae06bad9b69a5a77ba70bb4e59376b59"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/e2e_RLHF.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "caa76dffdc25cb6efff9bda81ca45cafeb50a0a5"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/four_blocks.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "15b052f2c5f0f6bd9ec64c6ab1245efd2aa05a77"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/ppo_trainer.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "479ca4bb2ad72319dc293340ca9dce9bf59085c8"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/reward_function.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4d4fa23248ada2a452d10f828dfea7c5a765525d"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/image/shiba.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0c03c83a5922797e50deed98cb495063dc8538f7"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/assets/video/release_v3.mp4",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b03a769801f48e3a46a8cc660c1f080d2c2dbae7"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/chat.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dc23fea327b7fae283df05355cd4e73f4f080873"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/rlhf/ppo_trainer.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "22cba6be0ded02d908e0cd8757d9030ef5a7cde3"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/rlhf/rlhf_engine.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "0e67efcf93788ac38c264335fba94d040d4f2abc"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/data/data_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8d0d2e0d96caa9fe0509d659693050c20306b3eb"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/data/raw_datasets.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2838f9dc0cfe1ff5a98d74d5001702815fdf2a11"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/ds_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0cf1c28abdac7b6f434afc4295a9e6138e388204"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/model/model_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0a37fa299183b67630b1ed870831b4e817a98494"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/model/reward_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "60d063b18af51125fea28cdc2c04f9231809a71c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/module/lora.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "056ab9b333c145707f88510ba0b474d4902dbdd0"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/perf.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "df57a20465c3cedd43c07c019215343fb12d47a0"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/dschat/utils/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e4dc7d0365788dc4790d0b8454085697a2e24a52"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/e2e_rlhf.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5abae153ff34d46f35954b1202b4ba86107418cb"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/inference/chatbot.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5a4e36895c8763fbb535434fcb4f6fb5779e6f72"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "41577d6257ead711da5de2bb9aea9628e6a3bbe7"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/setup.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "afedcc5df31a7508677ce3668717048868b0c7f0"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/tests/test_training.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7ffe02972d3a9a1fdbe1df1c59c2de69bb463764"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0084d6594c00f05c235f63c062c7b6fc4a41f35c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "54e313dbe3b41fd32ef05e914d8f79fc050a7bc2"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/evaluation_scripts/run_prompt.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2828e32a499d752c38f16eaeff549110142a0e19"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/main.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "aa505a25ddec686202f8e649eb904b2193bc24af"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/prompt_eval.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a25b0edeae07381e411ead2e97080486818bbca6"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_log_output/opt-1.3b-globalBatchSize128.log",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ed4b8e0039744ab547cd1ecdabf60e7bf6d41f87"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f680397affa58455b7c4c3015dc44c1bbdbbffb9"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "2fe70be1369a80d1394b9a7e8ccfb0d946216908"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7689266ee601267d0235eac4ba2b3e738b4bff73"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/multi_node/run_66b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4df99382a7d350fcbbb16d259491af814b376bf5"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_gpu/run_1.3b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a0a2fddc97a127944567fc7e981a8af18cb2cda9"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_gpu/run_6.7b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d4189bb1efc00ee15f315bb6a64e648301320cdd"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_1.3b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3eeeefe02c84ef2a37b0d6604939c920d32ff1df"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_1.3b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c0057812c5b2ae7225667d65df561f0189514b50"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_13b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f93f1f9f75cebaf5fccff6eb7d9ee414847795e4"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_30b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "661279c5f7c05b25136a1d44680eb30d00606f65"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_6.7b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "126f8892f5a6a4bba2b8a7eae644dc3489038d7c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/sweep/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "254442faf35725ceeac88584016db5c8f9358ada"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1590128bbe5b007e8eeca5a23d57e604ce22bd74"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/sweep/run_step1_sweep.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7b6e578238bbc5f38ba192e801421256ebee31eb"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/other_language/run_chinese.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "88d424100aa4c3eb9d8e70406a10db0417eec328"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/other_language/run_japanese.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7b0646244dfad036e40c91281da357dbcc0fa941"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9a086003c3f5bc17beb4399a0238d76f5c2e7c88"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f36e7a69b67216b38562d11cee262bee985397f0"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_log_output/opt-350M_globalBatchSize-32.log",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2f75b0a5d367c22a6b57da7ddf834086d164b897"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ca2d5eb707010be80c6701f3da56f743d098831e"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "aaa059bbeb09daf634a497b936b83c3ab42f3909"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ec48de78a3861ccdaff3da4931129a334dabd3b5"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/multi_node/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b55beef98010d679855c4e027899d5956a033026"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_gpu/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8157865a53fbe4fd7ab0e75a10917e6ae3c2b9a3"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "16aed6a426d7db7213f0d256348660220ca64a1c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/sweep/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f90b9f6512a1323bbe72052357e14105e5f4d8f"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f5453af166d865ab6db3b8f94461f226a07ad5d"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/sweep/run_step2_sweep.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ad9849e38d16eaf7c36580debc0e850a09234fe8"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3c62b9f82b4dfe89e8e683c437641ad4e5ed1c34"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/evaluation_scripts/run_eval.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "804bfc5329bc1d3e014c4509aeb7d98b33bc012b"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8cdf5644d407af8fe1c60b224ecd4dcbed007b27"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/rw_eval.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "23f9a66af30f3491b68c260982fe62f199f1968e"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_log_output/opt-350m_globalBatchSize-64.log",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ea44d1bd57af9bfb8b313450c538962b11003b64"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ca2d5eb707010be80c6701f3da56f743d098831e"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5ee57171d991ac3cc151880589a27484d06d8dfe"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "78c5eb2acca11508eceae5a01bca96e0ebdfb60c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/multi_node/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "51852af45c00003af1d6df9f11110c99219ff30f"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_gpu/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "284fd44a087936ec61131767e03b168cec44a370"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/run_350m.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d7ff7010660dd59463e2c4688b184a7e9d115fb2"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/sweep/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f90b9f6512a1323bbe72052357e14105e5f4d8f"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f5453af166d865ab6db3b8f94461f226a07ad5d"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/sweep/run_step2_sweep.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ad9849e38d16eaf7c36580debc0e850a09234fe8"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/BenckmarkSetting.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d985750ee515a55e4321ae745996d70fc89603f8"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b2c34f572a242f66e8f442dfa26ea5505f8b7a81"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1378dc4e6506b8d46a5645542795ee519e79eac2"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_log_output/actor_opt-1.3b_critic_opt-350m_globalBatchSize64.log",
+      "mode": "100644",
+      "type": "blob",
+      "object": "38437e3fece4db65e6ba63c6b1d327021ff71c5f"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e1b2b306fad1de3b1dea4f96b83d2d2842d71dd4"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c58e94eab5141ba61162b15fd1352cd238c5af08"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "830c3750e5c41e357fe65a0a9c65376b0435ee0b"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b_mixz.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "abde0b54a00fbe0746b7575fb5670040e69d8dcf"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/multi_node/run_66b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c70908ceb9b1d850621f8d0b2104b0175aa78b1c"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_gpu/run_1.3b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "41cacebab8a9352794903c3bcad66ae1eba2d444"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_gpu/run_6.7b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2c3a01d5fa71c5dabd5f8f900e6a216228abf7fe"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_1.3b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5449bfea470cff89f389292038a627587d2907f4"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_1.3b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b39ccb833e4074b2d8abfa46b9145c74d2c60f46"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_13b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "82751bd7f3750716f14c5414d335050bf1de4a61"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_30b_lora.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c5c9133ff77197e14072e05d9f869d063bb6eb4f"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_6.7b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f877bebdf98e4754339c7b9bb088dfc574c9c794"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/sweep/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8f9a752712d69e550532e05a3c9415ec3b674611"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "15ec6e576e8e29af2ca0597bf5d6b10e3a35a7ee"
+    },
+    {
+      "path": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/sweep/run_step3_sweep.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c0d0b98d7b00808ad0cf77cc6e546347e6fc830d"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/README.md",
+      "mode": "100755",
+      "type": "blob",
+      "object": "db901762a4876d01c202ad6c062d8a076f61c287"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/assets/banner.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2684cafc298f9bd461bd7d7505390d69a3c79afd"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/assets/ceos.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e148f545a44b1688ee1d629585b42e4860017b0f"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/assets/friends.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2689d8d4bb1cbf5d34c500a21118c700c230b470"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/assets/hero-figure.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ca79b2c6239f5260b79f57519f7b32e72e6949ac"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/assets/model.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dbd1f05c484b00becea24edb9647de38746e974e"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/chat/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "155061f1a9b210c417c205dc68cf9b2ca3c5eb8e"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/chat/chat.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "57634e9571e263d8d8c70a060e5f510e2bc05327"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/chat/chat_scripts/run.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8c193d5206730c65c63818ca6de2f55cc37c8df5"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e39bbf035dc8e8345b95ea3823458201b4f60f8f"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/batch_generation.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c22c2f6a9e59853d2e759c07d6f680187b9e96ac"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/eval_comprehensive.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a4d367b9b2186127b2a4fefaf9a66186625d4dc4"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/eval_robustness.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "16747af32eb4938033fc555c6fb7580d0e6260cd"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/eval_single.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "42a7ad95e70e76c1403fad69fbb51a487b55c205"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/cats/1806905748_adb926a0a0.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "100eccc429172a54f2665dc3b603fa800627b168"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/cats/british_shorthair.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b61731c62f9bb75e9e62657e064eb3e18e9fc9c5"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/cats/cat.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1a48d45c48c56b2cf6443de0b00a814d36943857"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/friends/can-count1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b29d3a97d841ce3ad6ef2870c0182cbfe301066d"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/friends/can-count2.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b09d1694a3c1f3caa279fcf12c990c6fb8f91402"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/friends/wrong-count1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2d4b1b9580aa97e97067f87de22f7e6d631c012f"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/friends/wrong-count2.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "08ac55fe2a42753c782dc065ca23de7223267d1d"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "69984e57b28d5b98d5a41bc971b97fdd5dd5ecda"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/2.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ca1232162a5570571b5bf0ce2002c26ae1872dab"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/202160027_b319c4166e.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8628f3d7b11300209210eefc5ba9715bb0a1cde9"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/50.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f23f0548d676caad8d1ba214e0afe87602bd1493"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/extreme_ironing.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "638b078837f175039b2db49a63821288d9681daa"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/singles/waterview.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f44ebaba1aa493b8bab3baa4e827b76752b1869"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/tech-ceo/gate1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b7b747294738a43e5829c31f3a99e7b2c3056ab1"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/tech-ceo/jobs1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "18e8d35e9ce8786688daa041653417303405e21b"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/tech-ceo/musk1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7f2abfe89ea7f1e0d76d2c9e3f7eeb527365bed9"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/zootopia/z1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fdb9d8db93ed11c59f7dabca0e4673bb79262204"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/zootopia/z2.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "57766b181f87c7202a29a6fb427de031520bc708"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/zootopia/z2a.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "79f30e02d46602a005c66c649b906e94139a7160"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_data/images/zootopia/z3.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8ccd23f53bc8751fa6612c8296856c1f4172f2c4"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/eval_scripts/run_batch.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd79b0a0070b37cd44942c5d501583564fe2f945"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_comprehensive/ours-set1_best_eval.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd83ebf25d9ebaadfaf698839d5121cea2bc11b0"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_comprehensive/ours-set1_final.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "66c30e318fb3774818fbbe8829ff37e0e5aab03c"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_comprehensive/ours-set2_best_eval.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c129fefb706b7904a5830aa8eb53774458af8458"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_comprehensive/ours-set2_final.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dc800fc89a17a884d99ebfde166eea99d3c682f8"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_robustness/ours-set1_best_eval.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2d42db0cfba22ebcf7c7e42718610a4988c01b9d"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_robustness/ours-set1_final.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e717653d40ffb495cd9fc24badeba3c27073d60c"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_robustness/ours-set2_best_eval.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f77dfbe4dfbbaa1c9f38a163a6730a5f424fafc"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_robustness/ours-set2_final.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2060fa1574ba794fbe6d07fe113cd4760b50ddca"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_single/ours-single_best_eval.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a155b18cfc0c48847a03b7e5d9ce42d7150f2a2a"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/eval/results/eval_single/ours-single_final.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2b72b48143298108ff11481496ef1becafeceedb"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/helper/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bd32b54e82c3626cf428ea52c45f3d6ed349b50e"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/helper/extract_qwen_vl.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "12808b87c27885e428950971095b5e0e64d0e697"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/helper/qwen_clip/config.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "357bb8280241e69fa2079bce3e4b65158f39f05c"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/helper/qwen_clip/preprocessor_config.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "89a5d584adf23a4d5f188a98977cd293b363afc4"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ae044061730b77d14a9036fb44c0d21d61c5f3e0"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/training/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd4e58d26b370eda778a38cd780ca8bef5c2aa70"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/training/main.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c345f983297fc44283e3b20e346b417f742246f1"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/training/training_scripts/run_7b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "de7019536140a3f76777c24736d213b124d36783"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/DST.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cf5880f3f0d6c1f65de4102cf30d3b40b023de41"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "31de795bac027b1f60eeb2bf377d7cce222987a3"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/aokvqa_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bc204dba3906855eab340d3b9ff26060ec22d04a"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/builder.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "237af28ab4b6fa94ddff982df81d8e4e6fc52521"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/cc_sbu_align_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "843b0c355cfaec758b5572be1d80198afeb2ef5e"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/coco_caption_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9dce9bca8e5a9505cb4f5a14d337bdd61f798813"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/dial_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "63b99b5ae475e0abba5f70536c6653a30802dfd6"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/llava_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "601ecbc4bb5b4b80894de2b89bf55f94cb9f681b"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/llava_otter_blend_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a35962280a2c3262a15bf5c6c916dfd89ffd76d7"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/ocr_vqa_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0e57fbb8ee83e86ecddd49026acbba4fb6bf6099"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/otter_mimicit_cgd_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "53d45551e2388ccd0555b3ea5b43461b1f8b8177"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/otter_mimicit_sd_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4bd7740e4fe1f2285a36847da66bb34fdb94e995"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/otter_mimicit_sn_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "be447119c60b0ea0ac39d633ff56f35755d8d183"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/otter_mimicit_tvc_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "09d1c5b88d29ffd9d0f7ef6f5a558e672c0bed5d"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/otter_mimicit_vst_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "435c15141a75f1182ac964097a63b04b7204d38c"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/sparkles_dialogue_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d11fcfa9793e8d8912ddd95bb0da2036eb64e91f"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e63b941735f00bfb064077a68fc5eb0c53761c95"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/data/vqa_dataset.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f35b0164219864e77eeb6bbfab0c1c8200acfcaf"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/ds_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7e04d9bb3d0121618e686399d1b8047a585e0be1"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "62685308b06393bec2cce849dcab0e79a7b96bf3"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/modeling_dsvl.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "1407c1dfc441449a585fa15e8217bd25084d065a"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/third_party_model/hf_model/configuration_llama.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "9b0f0ee69f53d05775b58a22528e666964489127"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/third_party_model/hf_model/modeling_llama.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "b8e5c2ac6eb648f995d51d9482e879ac5e5cf790"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/third_party_model/qwen_clip/qwen_clip.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4bb87426d054d54fd5231fe317a99ec959f0ed87"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/model/vis_proj.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4c5ac875fa2566d3678040e66a067428877015d7"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/module/lora.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c2767f340ea33667bff064b7b04a1b1359109323"
+    },
+    {
+      "path": "applications/DeepSpeed-VisualChat/utils/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1853b8a236be4a253edd0034cf0e440f5452f60f"
+    },
+    {
+      "path": "benchmarks/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3c22793cbf6deedac4b6210840e7f6781e9718f7"
+    },
+    {
+      "path": "benchmarks/autosp/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "16f519b7f6d5d38fc7cb30161427bc5701943908"
+    },
+    {
+      "path": "benchmarks/autosp/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "65ef9f10599f0d2bb99176dd0bfbe7af80d1b438"
+    },
+    {
+      "path": "benchmarks/autosp/configs/autosp_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d448ae89348c591b99433d784d426d7399ce0327"
+    },
+    {
+      "path": "benchmarks/autosp/configs/autosp_config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5ba20b9a6235bd53a0406416471e4a327869b992"
+    },
+    {
+      "path": "benchmarks/autosp/configs/torchcompile_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d61b17b9f04712190035177c9def19fffaba2e6f"
+    },
+    {
+      "path": "benchmarks/autosp/configs/torchcompile_config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2e35b1185f14427e29075904a988bcbbcaeb34eb"
+    },
+    {
+      "path": "benchmarks/autosp/correctness/correctness.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a48eff1f0226a8b4894a7f05fb874f97ae106a54"
+    },
+    {
+      "path": "benchmarks/autosp/correctness/correctness_run.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "89f1b631199330355d47b0e09d5c36448e5a5911"
+    },
+    {
+      "path": "benchmarks/autosp/correctness/validator.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b7fff2b576acb6ad78c891e96d0784c16ba2576a"
+    },
+    {
+      "path": "benchmarks/autosp/distributed_attention.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b9f9667e198b7e2591a5a06a8b731f873a9e2ca1"
+    },
+    {
+      "path": "benchmarks/autosp/ring_attention.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7b01da7b96cf2108047bb591317f8dae5c0dd440"
+    },
+    {
+      "path": "benchmarks/autosp/run.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "944c7671f0e7453bd532f167d60f5ab53dbb7d37"
+    },
+    {
+      "path": "benchmarks/autosp/run_autosp.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "51697004bd2b309b39d35e9f888abecc07888d3c"
+    },
+    {
+      "path": "benchmarks/autosp/sp_dp_registry.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ebb29d91a7d6d2850fd0b9fdaa392a31a22c8da6"
+    },
+    {
+      "path": "benchmarks/communication/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "15ce1995b8538b6b4022b4dc68941ac1ddedbd72"
+    },
+    {
+      "path": "benchmarks/communication/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8dad9771c8b0d8aa557ef2339001605cba89f0a6"
+    },
+    {
+      "path": "benchmarks/communication/all_gather.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "76c4f3b1e8f7c4a38fe3155cbe56326d35455b99"
+    },
+    {
+      "path": "benchmarks/communication/all_reduce.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "41c3116ee35a9237b0e0ea04758f8648f43375f5"
+    },
+    {
+      "path": "benchmarks/communication/all_to_all.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dc10b9ec9a98ccba0e8f872f6d0d2b8f3aa6f403"
+    },
+    {
+      "path": "benchmarks/communication/broadcast.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d05303be10569dd2dcd7fe783467c8f654668ea9"
+    },
+    {
+      "path": "benchmarks/communication/constants.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "60df98ed234fefa91325768590d268c3f53a3a0e"
+    },
+    {
+      "path": "benchmarks/communication/pt2pt.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ec3252eb872b7458e177facef6b2819aaf136f80"
+    },
+    {
+      "path": "benchmarks/communication/run_all.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "51b2b6f571fe607a9e4fdd0e3345904dc4c40804"
+    },
+    {
+      "path": "benchmarks/communication/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f6dd83a1aab8bb7bd7c73722f68a016de252ed5"
+    },
+    {
+      "path": "benchmarks/deepcompile/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d73b31758b56d762e91ecd822656a78df7a54391"
+    },
+    {
+      "path": "benchmarks/deepcompile/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fbcf024892c06c74bda2e590208d8765af812106"
+    },
+    {
+      "path": "benchmarks/deepcompile/configs/ddp_config.yaml.template",
+      "mode": "100644",
+      "type": "blob",
+      "object": "947b06949866a40be9f3b68488666ef5af1c2116"
+    },
+    {
+      "path": "benchmarks/deepcompile/configs/ds_config.json.template",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b5eb1589cee8eb3eda9adf39f984cb51fe7ee07a"
+    },
+    {
+      "path": "benchmarks/deepcompile/configs/ds_config.yaml.template",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f130fbea7f98317fea8fbc58bfbc1ea8b2f5ada3"
+    },
+    {
+      "path": "benchmarks/deepcompile/configs/fsdp_config.yaml.template",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ec1cebaea71687cecf4143681399350fca942df1"
+    },
+    {
+      "path": "benchmarks/deepcompile/configs/singlegpu_config.yaml.template",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8763d4d2a270c0594a7c1bc9ec1b9c73afdb85b7"
+    },
+    {
+      "path": "benchmarks/deepcompile/gen_chart_acc_steps.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8b3cbd9201ab72770cc8f474bb35af0286c1cb6b"
+    },
+    {
+      "path": "benchmarks/deepcompile/generate_conf.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b901bd9d50bfeb33bc3c4424ea1df4a5f2310ba1"
+    },
+    {
+      "path": "benchmarks/deepcompile/hostfile_n4",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6d23cdd7f69725258004c0a508b805f8bb727b1c"
+    },
+    {
+      "path": "benchmarks/deepcompile/plot.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e55fa1e3774dda40c167814209ee23d4c7f04102"
+    },
+    {
+      "path": "benchmarks/deepcompile/plot_common.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8ebdadbeb4763b4093ebebd29e323205abf61b85"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Llama-3-70B_np32_bs1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3aa22100a813a1fbf1b8c9fb5fcce2fb16d7d368"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Llama-3-70B_np32_bs2.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "666df8570cdd857965a0009b79765b894698f4a2"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Llama-3-70B_np32_bs4.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "92909c1487f76a393781a16e11a5ad43c15c1d09"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Mixtral-8x7B_np32_bs1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6758d6fce385213110dd5ad64a68320511a210cb"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Mixtral-8x7B_np32_bs2.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0f42e564eeac5ed35f97a03b6145b2407be6f043"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1/throughput/chart_throughput_Mixtral-8x7B_np32_bs4.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f9bbf34ae76ced3087b60ce2a01debae345a2618"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1_16/throughput/chart_throughput_Llama-3-70B_np32_bs1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "557af85a43416e59fee75c71beb1a834751d73fb"
+    },
+    {
+      "path": "benchmarks/deepcompile/results/acc_step_1_16/throughput/chart_throughput_Mixtral-8x7B_np32_bs1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c3f992b1f4a218360c3d7bef87be5ad821230066"
+    },
+    {
+      "path": "benchmarks/deepcompile/run.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f5e8662d594d5344852435c38b630415c6e76f3c"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_bench.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "78c5df47383ba6fefc125132c7bdea1763e177cf"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_bench_acc.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7c4e81815bc4927867484ae39f0feb8da3f0adb0"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_bench_lm.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "567fd27156e086cadb237c493e12581e49c88d63"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_bench_offload.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ea72db195fe72375aa7c411e4b31bff4a9a6eac1"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_bench_z1.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ba61cd5e13dee956249921f2a4935cf6fc354d0f"
+    },
+    {
+      "path": "benchmarks/deepcompile/run_multinode.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "92d30839d5a4439f5752d337e70c933eebc44269"
+    },
+    {
+      "path": "benchmarks/inference/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "benchmarks/inference/bert-bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "18aef668f64aa5f32ce3d552f5abf4909b4db3f0"
+    },
+    {
+      "path": "benchmarks/inference/collect_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "36e0a8f3f2f99d3507f09b53622a5daf3103986b"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4ffb9da9a2b31e1778214d7b919f5ba8be545613"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/configs/128k-120.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "574e8e05eb9d29cf66367e4c4aa1f4ea1d70b554"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/configs/1300-120.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "874a24c2754ec8a7d859d445389a24041e660424"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/configs/2600-60.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f7674f81924241cd886efdb82cc0339bb27eefd8"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/configs/500-500.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "72389b37d77c8c8cb21a4f5df1afc0ad8e8933af"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0bf2b5aa6b12c4b64d78a992ad99c22f9212f086"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/run_example.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "42fef231d7455bff698d9db7308e54f0e8d3e28d"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "32cb0a0f96e311c22cc954b832dafd5d7a23ec10"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/arg_parsing.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8be6d0d421950fc80bf53717336aabc3f554846c"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/benchmark_runner.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "96dd3a0daee3a36a9aa82c21cc78285fdd73b3b5"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ac18911123440689b3b9fce99ef603d7b3438dd7"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/azure_ml_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5bedff692ab60ef4230c3165dc5b44384bcce616"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/base.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "40a38e05734253d851f8738146273976463550f4"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/dummy_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f10b1e94e86da73701152a40e126f26fbc6b0920"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/fastgen_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c3f3a086fbe3bad424a546c7855f47f3806d9739"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/openai_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "76eadfc5cc9d139e2a8a3977032703ee51266a91"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/vllm_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "563c66e9d24826815c7fb0c8530f91f83e38db5f"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/config.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d524eb2cfb1951a53515123fdb92f6ccf0ed8736"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/prompt.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "58bd82d0a6981d2736c2eb3c00c90620e82a7f25"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/response.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3842ce5d7d66a9adb4d292e315af8aed3a40e7d8"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/src/deepspeedometer/sample_input.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0754da724c253591078902f72d217b6d4966e1cb"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "15a5f49f9754b3268631961dfdb2de5161218019"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/conftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e2f779c44d28ac12a18feee4a98f90700f87630d"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/test_benchmark.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2b067d39e0ef8968480f5b3845b743388c291b96"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/test_config.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d20e0981a76277f127a00a9a547a41cc1e4fa197"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/test_early_stop.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2a63ba206342db7edbb5bb48f08a260a14c29b7c"
+    },
+    {
+      "path": "benchmarks/inference/deepspeedometer/tests/test_prompt.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "997a82dd5b2a6353f847ae4bf46ded7342ee0c44"
+    },
+    {
+      "path": "benchmarks/inference/gpt-bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5795ffb306b2a130ff71b28720eafcd24b0da291"
+    },
+    {
+      "path": "benchmarks/inference/mii/A6000_benchmarks_example.PNG",
+      "mode": "100644",
+      "type": "blob",
+      "object": "853e9237830098c4a2dfe4c2f3a29795477ea45f"
+    },
+    {
+      "path": "benchmarks/inference/mii/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "681a9842c5ce622d93d3a0a82d77aad3f9c71351"
+    },
+    {
+      "path": "benchmarks/inference/mii/plot_config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "object": "48a5a3171c84f957211ae7f2974a085d1b5fb619"
+    },
+    {
+      "path": "benchmarks/inference/mii/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9f338ace5e127bc77941921455ce0a4cb5b8df51"
+    },
+    {
+      "path": "benchmarks/inference/mii/run_all.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7c9311aeae4dfe71be80eda985020041f0f71c2b"
+    },
+    {
+      "path": "benchmarks/inference/mii/run_aml.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "90ad50e2cae99b7e0a6bd4f0bcfb1d4daf7cd8a5"
+    },
+    {
+      "path": "benchmarks/inference/mii/run_benchmark.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0a2e0e457b0f17d69b6ef0b202cc481dc0bdd2c1"
+    },
+    {
+      "path": "benchmarks/inference/mii/run_example.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "07af032605c1ac4fb715d5cfa177ca1ecbe8f11d"
+    },
+    {
+      "path": "benchmarks/inference/mii/run_fp6.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "42c4fdbf86b81e9a8ad391e7a41a15b7933b23d9"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "208299fb8c50f73468d293b6fa5dca71649d62e7"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "85f5207ea215eabcb9303a7f904953eff4551da6"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/defaults.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "89255dfa6b234959dd896baec915e56bb2ee140a"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/plot_effective_throughput.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2370a2e1e37bbaab99cd7166eee402326fca6a0d"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/plot_latency_percentile.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "daeb8cc5a39605c1127ea5be609c79310d81f475"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/plot_repl_scale.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "074bfb81a876000ed10e98da1a7603a39100461b"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/plot_th_lat.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "18f11520602fe907176124e64c1746484cbe9b5b"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/plot_tp_sizes.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "596a40de212b0c8462b759a6e9926711537abbf9"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/postprocess_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3789250278f578f4eb5bc4343174dc2844ad2e5b"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/random_query_generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "eca16d8ffc9c3b234667f8e284f570585822d2b6"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/sample_input.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bae18ce62224a707649c0ed097b04dfc2ac9dd05"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/server.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6d3c1cd6933a3761bd22d7c225971b6d0edc2294"
+    },
+    {
+      "path": "benchmarks/inference/mii/src/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ac2065065da5f7dcf770f5ae2f75acf0ea34702a"
+    },
+    {
+      "path": "benchmarks/inference/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "00899dd5f4858229e4115fd2b80b7807636892bd"
+    },
+    {
+      "path": "benchmarks/inference/run_model.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2c620a15f1838c6c6e11a87abd49c11af6fde0c2"
+    },
+    {
+      "path": "benchmarks/inference/run_triton_benchmark.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "2863fb300f1c9d8446c0d547ad6f34c8c11cbb9e"
+    },
+    {
+      "path": "benchmarks/inference/sweep.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cd981ddc74490a37bc8819b97313429786f14386"
+    },
+    {
+      "path": "benchmarks/inference/triton-bert-benchmark.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "93b2e53730776756ed026f6288680e7898229aa2"
+    },
+    {
+      "path": "benchmarks/opsd/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e58be38009b0a175b6fe6b3f2e299316fc50cceb"
+    },
+    {
+      "path": "benchmarks/opsd/benchmark_hybrid_engine_rollout.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3d4b610ff98cc56cab0dbee3d5b9dd470fa49b87"
+    },
+    {
+      "path": "benchmarks/pin_memory/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7af4abc59b2f1f3f225ee69986eab2f450cbe62e"
+    },
+    {
+      "path": "benchmarks/pin_memory/activation_offload/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3e4c2302581a83d3940b31ce3f971b8e34fc3728"
+    },
+    {
+      "path": "benchmarks/pin_memory/activation_offload/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ca01dbb7a95bdb8289f516591afe697e41a03529"
+    },
+    {
+      "path": "benchmarks/pin_memory/common.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b33424ea1bb1ac4c30f68330c54435d2d0f99256"
+    },
+    {
+      "path": "benchmarks/pin_memory/cpu_pin/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c54674ae14e4b26697dec12cb05ae45592bfc84e"
+    },
+    {
+      "path": "benchmarks/pin_memory/cpu_pin/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e34b3d30ac3af06c6fe8aa88703fbc7d8df83abd"
+    },
+    {
+      "path": "benchmarks/pin_memory/deepcompile_activation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d6efd33ee34bb7f3d63a5f00e1c8886c8bee635e"
+    },
+    {
+      "path": "benchmarks/pin_memory/deepcompile_activation/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f435e5326a3befe13409195b0cef1002e4a5cdb"
+    },
+    {
+      "path": "benchmarks/pin_memory/grad_offload/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b057574411597225414f11f21598d0accd1cd086"
+    },
+    {
+      "path": "benchmarks/pin_memory/grad_offload/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "20e421b8806031adbbd53043629bac3ee9df2987"
+    },
+    {
+      "path": "benchmarks/pin_memory/h2d_d2h/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5e65e20bf5007569bc5dfc0903537f7f97a5dc56"
+    },
+    {
+      "path": "benchmarks/pin_memory/h2d_d2h/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f016c513cbeeff453b5e1bd7ebaf0e7842c3306c"
+    },
+    {
+      "path": "benchmarks/pin_memory/model_tensor_offload/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "563236edee0b85d00b19695b7b24808f7a851741"
+    },
+    {
+      "path": "benchmarks/pin_memory/model_tensor_offload/bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b2383dc366fb5f7be60880220686655024b443b1"
+    },
+    {
+      "path": "benchmarks/pin_memory/zero3_offload_bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "12857859ae0316573c02bb5c4037d2da3c24ca57"
+    },
+    {
+      "path": "compression/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "025a92d3394d28acb28acc9ed83f10b050a2b5b6"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "80b7e71245fac7d2b00695a1ca014295994e36f6"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/bash_script/collect_traces_zero_inference.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "3b2e184933ff8dc9046aa505b4719b29cf8c4ff5"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/bash_script/eval_math500.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "eb5046ef58a67e06066243e3e3399e9f92e53591"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/bash_script/run_calibration_ablation.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "cc726766a3ec66430e09f3f7c6e7e67c5aecaf04"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/bash_script/run_rac_qwen1_5b.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "4d00bd074f3175b45a03162ff7edca99e03756be"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/collect_traces.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4deb94ec0db07c10fa8c28dd720e228404f388da"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/prune.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1816b68b046aad0f8058cd6c8f5d34190a6eabeb"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "003b90c41b8ea750083f808483a5a8c81def8366"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/calibration.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fd07734a296b9b0bb105e8ccdc23f8ac614b3af9"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/magnitude.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c3ff50532214fc620e8dd98444eaf61bdcfcadb9"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/modelutils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1e8ff884ec85d0a5260d35b8856b7acadcbddabe"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/sequential.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "23242fc4f3f23238739445e58d9b4be5e487b023"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/sparsegpt.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a529fe0faec40b597faf04c83f3082966cc25464"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/rac/wanda.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e7ebc130f8916e14212bc4c95c1ea1df011605be"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0ae8561257461a2116cdb3a66cd4703cd4ac315d"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/tests/test_calibration.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a446aac235caa0d0407ce3e1180df84b68f6007b"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/tests/test_collect_traces.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "97c2bac215f8b1768861f61ab5c76399098f6a2f"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/tests/test_pruning.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bfae3ebba4cb3b75825ec2662094b17670b63b3f"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/third_party_licenses/LICENSE.sparsegpt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/third_party_licenses/LICENSE.wanda",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6060130194d465ee7b52dcde75e78304c3cf2e65"
+    },
+    {
+      "path": "compression/reasoning_aware_compression/third_party_licenses/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "40121c9027ad046e9258b9a4ea8ef9fcf1cb9802"
+    },
+    {
+      "path": "deepnvme/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "42a19aaa811a7d77a94affc0621b2e485c9c9dee"
+    },
+    {
+      "path": "deepnvme/ds_io/ds_io_read_sweep.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "bd4b8de190d959cc6d4c030df8f9ce50dec7a260"
+    },
+    {
+      "path": "deepnvme/ds_io/ds_io_sweep.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6a25f3d93b91996d56bbda0e1cb5cfd93a24394a"
+    },
+    {
+      "path": "deepnvme/ds_io/ds_io_write_sweep.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "75ebd56b9e72fd7cc2825c275bfd0f015fce71ba"
+    },
+    {
+      "path": "deepnvme/file_access/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e4cbad8ce3344276c89237efc36f0d55058c3a66"
+    },
+    {
+      "path": "deepnvme/file_access/aio_load_cpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d6f7672316d3212cd5b36d6a69ab1dba770bc102"
+    },
+    {
+      "path": "deepnvme/file_access/aio_load_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "aeecc6e5debe360b985f102d4a1cdf047301b334"
+    },
+    {
+      "path": "deepnvme/file_access/aio_store_cpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5cdd6f68b2ce0f7fa15b2ce6de19147782915fda"
+    },
+    {
+      "path": "deepnvme/file_access/aio_store_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "71a4aa7bbbba63bffd0aece5f49e4eecfc92f0f6"
+    },
+    {
+      "path": "deepnvme/file_access/gds_load_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd627370782bcb2bd991802d3c9a3610d423ab94"
+    },
+    {
+      "path": "deepnvme/file_access/gds_store_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "06ba508baf7cdb2e112189bd93d171ea5bfa0987"
+    },
+    {
+      "path": "deepnvme/file_access/media/deepnvme_ops_report.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c05e9b863b77c6810be396bc382ca285d4e719b3"
+    },
+    {
+      "path": "deepnvme/file_access/py_load_cpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0650848f05ae2b100357f6e355a5ebe4aa313d38"
+    },
+    {
+      "path": "deepnvme/file_access/py_load_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "976967dcaacf247ca873a420d973bcd15de12fad"
+    },
+    {
+      "path": "deepnvme/file_access/py_store_cpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "50e4771867710839fe8f6a66844f3ac7618db771"
+    },
+    {
+      "path": "deepnvme/file_access/py_store_gpu_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a64209a123ebd49781d4236627c3065eb6b27779"
+    },
+    {
+      "path": "deepnvme/file_access/run_load_tensor.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e410c98b950802b31a5cb0878a6b0083afee9e9f"
+    },
+    {
+      "path": "deepnvme/file_access/run_store_tensor.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a10b3c219147d9755d54a14fd54bba42f7b8fae5"
+    },
+    {
+      "path": "deepnvme/file_access/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4116377c89e5a9882ab87d9690aafa2c3407ea04"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3d4c95e9de80a4b58522d321f2bddeb9f3c636f9"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/deepspeed_save_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bafbe62c75c4f66e4897b627bcd84f2bbaaa0061"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "976a2b1f3998279c10c413279a095be86bf69167"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/save_model_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e7326821adbbd71b08b0f31b355dcfc4c73ed0a7"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch/serialization_fast_v2.6.0.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "27b90f0b82dc4eb6165b3440226b65b1cc6b60f4"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch/serialization_orig_v2.6.0.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ad23e92cc83ae558886ab96abff2adf262d019e1"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch_save_load_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ee637f89784531d7123720485dcab5e24dbfef81"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch_save_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d46b91a0e3b0085d76e32c353ca63c72fb05d3af"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch_save_tensor.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "55e5e454421d68c5adb233990f200b4ed17ff04e"
+    },
+    {
+      "path": "deepnvme/model_checkpoint/torch_save_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "56498da0dbe30c6812caf0df4a3f25ae85f6f811"
+    },
+    {
+      "path": "deepnvme/zero_inference/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fc4b1d37c6dddad0b018f93254dbeb67f93884a1"
+    },
+    {
+      "path": "deepnvme/zero_inference/media/nvme_config.png",
+      "mode": "100755",
+      "type": "blob",
+      "object": "3c61cbb4cbd53d68276693790746f1e12fb92a86"
+    },
+    {
+      "path": "deepnvme/zero_inference/media/zero_inf_mem_use_cpu.png",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7857265af5c777b0908cff933fe42eef77b2b5d6"
+    },
+    {
+      "path": "deepnvme/zero_inference/media/zero_inf_mem_use_gds.png",
+      "mode": "100755",
+      "type": "blob",
+      "object": "fd0087ed6391a83b53cd247651f60bcb4036b513"
+    },
+    {
+      "path": "evaluation/inference/human_eval/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "01b2c552bddae18ce5aa364c586fc4e8733cadc9"
+    },
+    {
+      "path": "evaluation/inference/human_eval/run_human_eval.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3acad8ece94fca7805bd17f5fc8f3eca7b4d8a29"
+    },
+    {
+      "path": "inference/huggingface/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ae42ad145715ca03b103a5ef90bddc5d37f5545e"
+    },
+    {
+      "path": "inference/huggingface/automatic-speech-recognition/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8bf59c796218877128a0bb969f13d3ea43bfc116"
+    },
+    {
+      "path": "inference/huggingface/automatic-speech-recognition/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "96a10d3063a0c0faa611b2d6689525fb200f89bb"
+    },
+    {
+      "path": "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "18b5406bc9345310b84e203ec639ff51db7bbca4"
+    },
+    {
+      "path": "inference/huggingface/fill-mask/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a9b869d6abafb13b30521f3ac42e0d5930349615"
+    },
+    {
+      "path": "inference/huggingface/fill-mask/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1e33957f498954c817fa2e0ea913f1104cb511c7"
+    },
+    {
+      "path": "inference/huggingface/fill-mask/test-bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fb2af691a5ae992410dcb72870c82884a0be345b"
+    },
+    {
+      "path": "inference/huggingface/fill-mask/test-electra.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "28760f9f62ae3de3314eadf1c6898d2570f6df65"
+    },
+    {
+      "path": "inference/huggingface/fill-mask/test-roberta.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c625e6cf42f8288fc155b5a74b361847521c6925"
+    },
+    {
+      "path": "inference/huggingface/stable-diffusion/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "af89a1db6fb05925de4e5e1cbdeee3483d74f854"
+    },
+    {
+      "path": "inference/huggingface/stable-diffusion/local_pipeline_stable_diffusion.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4774fac4f3de7896c80d64e112638ccfc219d801"
+    },
+    {
+      "path": "inference/huggingface/stable-diffusion/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "37f9f9ea5a788efc2a0a014ea7aa376ae5cc82ce"
+    },
+    {
+      "path": "inference/huggingface/stable-diffusion/test-stable-diffusion.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2774a4cbbcdcc9969e52ea5744e4379af41e2028"
+    },
+    {
+      "path": "inference/huggingface/text-generation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "65e82bfe7502d6950dc3cd24d4c939780e165098"
+    },
+    {
+      "path": "inference/huggingface/text-generation/arguments.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a6dade23f0d561f6a8516e5fbd22d417a5287d53"
+    },
+    {
+      "path": "inference/huggingface/text-generation/ds-hf-compare.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bad82e9d8fe90f25dd9da0f27e3926745459d221"
+    },
+    {
+      "path": "inference/huggingface/text-generation/inference-test.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0ba3b20cd6cd7ced32072e3026279f62429fdf6f"
+    },
+    {
+      "path": "inference/huggingface/text-generation/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a6f4847018e92681d183a2a5f833868c562e9ebd"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5919d4f49a4b8571637257124f2cf2e03ae7c39c"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "85abe2d9894a67ffc7be899da556b6a63a57c50b"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/sample_query.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "746040372e6b416cd1e918741c285d18f6e617f4"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/single_query.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8ef1dcfacb3e4b065988406bdfe09999b70bba54"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/test-gpt.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "abdb7ec590cc8153afe7c758bc89920318eb135e"
+    },
+    {
+      "path": "inference/huggingface/text-generation/run-generation-script/test-run-generation.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "765c868edbdf841a2838e0b0b1fb305260007581"
+    },
+    {
+      "path": "inference/huggingface/text-generation/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bf727fefc0fd08865db5a775701bb64c1a922cd0"
+    },
+    {
+      "path": "inference/huggingface/text2text-generation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "caafbac9c9b5339f223a0e864a16f7af0b5bd2a2"
+    },
+    {
+      "path": "inference/huggingface/text2text-generation/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a2374fbacfa28005a0d20868ccb1d86fea7ab345"
+    },
+    {
+      "path": "inference/huggingface/text2text-generation/test-t5.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1bb0a00f8bb45b1863d04ea2c4abc2c38bbdbc97"
+    },
+    {
+      "path": "inference/huggingface/translation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3b3682d6a408db180b1563519c28f186a2f03366"
+    },
+    {
+      "path": "inference/huggingface/translation/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a2374fbacfa28005a0d20868ccb1d86fea7ab345"
+    },
+    {
+      "path": "inference/huggingface/translation/test-t5-base.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e6ea363f1e6994bea25f67be9951376609313d26"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f6397e9f806031214d4c2c67040579337d986d8"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/images/over_v1.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7fab00b15d7e0d16a2405152cfec2df8c26b9ab9"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/model-support.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "01287ecad5e4f432992ae734f62482c5b97826ba"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fc24734e90eefb869acc9e4efa680a034ab83388"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_bloom175b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f997f1d52598dbff153b4da89f4e0f9d0954514a"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_llama2_70b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5b5164e6f35f89d6cca8c8861ebe9643af22f546"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d0e16eca3db5505b0b0d4437b5cddeed76710584"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_model.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6086fd1f550992c67084f8069407df40687c3982"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_opt175b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "225b6ddcd53da02a0626a5608dc6cd9a57e9485f"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_opt1p3b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "d8f74765e567e43bdee390fbfcf7f19372d839d1"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_opt30b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "1ff9809b3fdec06dbb4e82273955a3f06441eb7b"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/run_opt66b_a6000.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f18562eb141564c6d6a68db08b4dba633ec6c4d5"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/timer.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "74f8d533a9f40a7b13c7971713efb593e7df1f39"
+    },
+    {
+      "path": "inference/huggingface/zero_inference/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cde9ee2c18fba31cf1b23f886f13195793b48625"
+    },
+    {
+      "path": "inference/mii/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "57732625f0bbeb96a25fa148cef8444b9454da83"
+    },
+    {
+      "path": "inference/mii/non-persistent/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "13d14faaef1ab991ddadd7623b83ec6d3f0c5552"
+    },
+    {
+      "path": "inference/mii/non-persistent/falcon.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7dfc05ecbf9b08d897322a5b7a0fe5a9a13d1fd5"
+    },
+    {
+      "path": "inference/mii/non-persistent/llama2.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1c519204e62669d54cf36421dba4b9c695b87d6c"
+    },
+    {
+      "path": "inference/mii/non-persistent/mixtral.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a429ea5e19c12eb5d63ce1e8f76b6e3e26ea55e0"
+    },
+    {
+      "path": "inference/mii/non-persistent/pipeline.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c7baa6716158d4e5acb9269e9c6c4bc30751d2aa"
+    },
+    {
+      "path": "inference/mii/persistent/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b923e26426bc7e13527d0342ccdab3a23ee068f6"
+    },
+    {
+      "path": "inference/mii/persistent/client.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "561744a8f5242a1ce1261c2143028b948f653cec"
+    },
+    {
+      "path": "inference/mii/persistent/serve.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd31f983acb83013ee8508e2d7a2f0ad3bfc6082"
+    },
+    {
+      "path": "inference/mii/persistent/terminate.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3c430d9341178fcb441a9f933569ea433ceb5839"
+    },
+    {
+      "path": "inference/mii/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "48f92a784191522830edb1caf72810ed50f2f9eb"
+    },
+    {
+      "path": "inference/sglang/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f904864dd40defef338d892d87e2f2f2a8cd00e8"
+    },
+    {
+      "path": "inference/sglang/ds_offload_cpu.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1c04380143b31c197759b5dd3b78bd8c47c6f801"
+    },
+    {
+      "path": "inference/sglang/ds_offload_nvme_aio.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "71ea89438ab2a040a9351cbbbe3d84d3114c9c7f"
+    },
+    {
+      "path": "inference/sglang/ds_offload_nvme_gds.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7f37847411e038699efd3a73d8245cf09f4c3c4f"
+    },
+    {
+      "path": "inference/sglang/run_llama3_1B.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a6a1f543fbf3c707f11d618330e08b1f9f96a78f"
+    },
+    {
+      "path": "inference/sglang/run_llama3_70B.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6e39495510d0c6282979496a9a2a49734a854304"
+    },
+    {
+      "path": "inference/sglang/run_llama3_8B.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f203bdd4a71215f5fcf1cc2c614b634767229dad"
+    },
+    {
+      "path": "scripts/check-license.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c92424df40df8068d56d05f8475e3520b44faa2c"
+    },
+    {
+      "path": "training/BingBertGlue/glue_bert_base.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "4c9326ce56d78cb5f331a814348a26c6e555809c"
+    },
+    {
+      "path": "training/BingBertGlue/glue_bert_large.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "4c9326ce56d78cb5f331a814348a26c6e555809c"
+    },
+    {
+      "path": "training/BingBertGlue/nvidia/modeling.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "8de4f4d592c83f8fe4f084efe376ac6fa2e92d20"
+    },
+    {
+      "path": "training/BingBertGlue/nvidia/modelingpreln.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "885660947dad612f7077583bcb66c67bd591730e"
+    },
+    {
+      "path": "training/BingBertGlue/nvidia_bert_dataset_provider.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5f0cb98a2e010915457b6c36733fdafb275b4ae7"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/__init__.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "0ef8263748150b67df24bc958d6b57774be072d6"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/__main__.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "83a4989361c7b62ee2b4610cf9a8b509abf7e2f6"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/convert_tf_checkpoint_to_pytorch.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7fa79ebb5f164bbd224e8e16807bb63cfd072477"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/file_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "3fb6f93a2c184a7a01cdab677d41059c057f4f97"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/modeling.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "33553499d22da421f66f48be9c23dfba0ccbcc69"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/optimization.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "cbf7e34df80497a6d0f24e5c830951ae5de67c6e"
+    },
+    {
+      "path": "training/BingBertGlue/pytorch_pretrained_bert/tokenization.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "cdd1c7cc255d32da44845a24d6b94c38ee993ff4"
+    },
+    {
+      "path": "training/BingBertGlue/run_glue_bert_base_finetune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "4dd6b0df80791b16dd153d934d1fc88d55503928"
+    },
+    {
+      "path": "training/BingBertGlue/run_glue_bert_large_finetune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "66eb10f4e2d7a67c8f18a25d37ce2be9d5510b54"
+    },
+    {
+      "path": "training/BingBertGlue/run_glue_classifier_bert_base.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "64f5adf099f0062b59e7c624c7d47c0e8e94afd0"
+    },
+    {
+      "path": "training/BingBertGlue/run_glue_classifier_bert_large.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "57ec56bcda7ecd5592c37e864f00b9f635779322"
+    },
+    {
+      "path": "training/BingBertGlue/turing/dataset.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c1758c54e60724c89f0f8d86f6f11ba08f92e506"
+    },
+    {
+      "path": "training/BingBertGlue/turing/file_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a1396decfa60d60b18a4e91511fc28372ffb96b5"
+    },
+    {
+      "path": "training/BingBertGlue/turing/logger.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "0401d52ae8c0bfc90c5268d45bfb6269b32ec7ea"
+    },
+    {
+      "path": "training/BingBertGlue/turing/loss.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c6bfe8b15074a4519c15052fa9cadda50b6ae0df"
+    },
+    {
+      "path": "training/BingBertGlue/turing/models.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e9ec3e3f6cc6f6e9a22a36377d10fcd68ee81d74"
+    },
+    {
+      "path": "training/BingBertGlue/turing/sources.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7413336d402524023129c12a06724da54da6b9c5"
+    },
+    {
+      "path": "training/BingBertGlue/turing/text.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6177f4eb2de6fb3759e16f280c81e4ceb22dd511"
+    },
+    {
+      "path": "training/BingBertGlue/turing/utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6eb2004d93e00b1a9d2b364f80048e90e7a7e212"
+    },
+    {
+      "path": "training/BingBertSquad/NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a1d2621f8fe4443572ec1466648b0ac8c05b74ca"
+    },
+    {
+      "path": "training/BingBertSquad/ckpt/bert-large-uncased-whole-word-masking-config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3716cd26518eb4a6f57e8454abaf2a065fe0cf3d"
+    },
+    {
+      "path": "training/BingBertSquad/convert_bert_ckpt_to_deepspeed.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "3f11fab7f5c392aa0e28b264cd59cd65aaaf98be"
+    },
+    {
+      "path": "training/BingBertSquad/deepspeed_bsz24_config.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "845d253016d0af2a4b6272bd6a6cf357503f54c2"
+    },
+    {
+      "path": "training/BingBertSquad/evaluate-v1.1.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6732d2a7924b492bf842515ef5762500f57fdd45"
+    },
+    {
+      "path": "training/BingBertSquad/evaluate.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c43a5ab0d7a773b302f1eb08491b4e198cf732f5"
+    },
+    {
+      "path": "training/BingBertSquad/nvidia_run_squad_baseline.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "188ba7838645008b6c551d0e1ba4849229ef47f1"
+    },
+    {
+      "path": "training/BingBertSquad/nvidia_run_squad_deepspeed.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "558eafcfe056c4a89d0c7bdc987005fe3330653b"
+    },
+    {
+      "path": "training/BingBertSquad/pytorch_pretrained_bert/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0ef8263748150b67df24bc958d6b57774be072d6"
+    },
+    {
+      "path": "training/BingBertSquad/pytorch_pretrained_bert/file_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3fb6f93a2c184a7a01cdab677d41059c057f4f97"
+    },
+    {
+      "path": "training/BingBertSquad/pytorch_pretrained_bert/modeling.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e667d372c5316fed04ccde4e640d41bd7de9d98b"
+    },
+    {
+      "path": "training/BingBertSquad/pytorch_pretrained_bert/optimization.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dd85bb54c6f3a7aa497f9410ee1a2631775e7b10"
+    },
+    {
+      "path": "training/BingBertSquad/pytorch_pretrained_bert/tokenization.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cdd1c7cc255d32da44845a24d6b94c38ee993ff4"
+    },
+    {
+      "path": "training/BingBertSquad/run_hf.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6e56a5b97db165be20883d48fe1b8d590b3a844f"
+    },
+    {
+      "path": "training/BingBertSquad/run_squad_baseline.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "09a6ccf1d84d6c94bfaab70b96935fbb30b276e3"
+    },
+    {
+      "path": "training/BingBertSquad/run_squad_deepspeed.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6095c76ca4fb5d846fab3e3c29aa752107dc40d5"
+    },
+    {
+      "path": "training/BingBertSquad/turing/file_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a1396decfa60d60b18a4e91511fc28372ffb96b5"
+    },
+    {
+      "path": "training/BingBertSquad/turing/loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c6bfe8b15074a4519c15052fa9cadda50b6ae0df"
+    },
+    {
+      "path": "training/BingBertSquad/turing/nvidia_modeling.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "de0306169ba239e186813b4361a100ff2a33a428"
+    },
+    {
+      "path": "training/BingBertSquad/turing/nvidia_modelingpreln.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "1f1e88de170ebf34a97cc9ce6adc9afa7c13e251"
+    },
+    {
+      "path": "training/BingBertSquad/utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ce9ee235ce26ed138b7604309a3733d89ceb1eca"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/Megatron-LM",
+      "mode": "160000",
+      "type": "commit",
+      "object": "375395c187ff64b8d56a1cd40572bc779864b1bd"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "61a92687ea131192f59b0864aaa8ae3d3fa172ea"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/domino/gpt_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d3fb3f5189330a0ca2d202c1c49797479c534f6a"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/domino/language_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b1ba0433875e1615fddad0fb06ab06f18bb48822"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/domino/training.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fc8f9e05aed1b80feb3adbb083986958dcd13155"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/pretrain_gpt.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f27ac8e737fb49a37e81143bfe8e83c659398cc8"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/pretrain_gpt3_13b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2ee607d31177219decab748e60594eb1310de445"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/pretrain_gpt3_6.7b.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "36f11d93c333b7f603d5f8c894f84ae8bbd0c0fa"
+    },
+    {
+      "path": "training/DeepSpeed-Domino/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a7d819d051415db67738fd784327b378fe9fe6c5"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d06eeec285a78d998dfeb1e74f37df757fcf911e"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_gpt-oss-20b_1gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "44d491013618ff211001d91835ff915666000508"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_llama-70b_4gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b5b75d2472fd0ea6257f03fc64722ba9a6282fe3"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_llama-8b_1gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8321f002864a1e8552067cebe9b82199dd45ff45"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_phi-4_1gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1b32cc1369c751107bb092b778df5ea751062511"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_qwen3-14b_1gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "73881f250fae214e1a7e905bb6f1d048049943c6"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_qwen3-30b-a3b_2gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fefab3a596ee9cb16de21fdecb074fd89242551b"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_seed-oss-36b_2gpu.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "693e335ffc4928d47fbcb9c0f72ab70e65323fa5"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/finetune_zero3.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7cbeb38ac4fe44f4994db4aaa171a7732a241efa"
+    },
+    {
+      "path": "training/DeepSpeed-SuperOffload/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "817126efd4a5551c5769d943c4196353aa10926f"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/benchmark/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1b2385104813b994496baa8c0fc4ff2987237f7c"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/benchmark/output_table.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "20e932f088d2d2da3c0fbb44c2d4943ca97a11e1"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/benchmark/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3b55f553b72e929f148080c4790ff14fc31fe663"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/benchmark/run_benchmark.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e79ec90317eade21329790e6f49ff59cdcaf5a9d"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/benchmark/zf_benchmark.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f09b82a9b8446222aca237ce4e389562e475c077"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4f9eccf8d58f4d3086359499cf069ad6cd5acabf"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/finetuning/finetune_llama.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6978008abc8dbcf3a30722b0af085aa1ff3f035a"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/finetuning/finetune_llama.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "abd753a740afffe096d729a2fb2b7702a6100fd4"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/finetuning/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "21c220e92fd7ee0d2f8e7a8a1a5248f1b7569598"
+    },
+    {
+      "path": "training/DeepSpeed-ZenFlow/finetuning/zf_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bf492923c22ac11d657bfcf7451d71d9e0069caa"
+    },
+    {
+      "path": "training/HelloDeepSpeed/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2dc33af6f782603327c89e6d557d961faad791d9"
+    },
+    {
+      "path": "training/HelloDeepSpeed/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3471b7061f037d24ab8c5274467d6c994dfa7218"
+    },
+    {
+      "path": "training/HelloDeepSpeed/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "47022040136001983b0869afb2240369d5c20af4"
+    },
+    {
+      "path": "training/HelloDeepSpeed/run_ds.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "d09c5bcde43a9044c5ff910c52985c6103a7eaa3"
+    },
+    {
+      "path": "training/HelloDeepSpeed/tests/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "training/HelloDeepSpeed/tests/test_train_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "307fb735f663cd7b3a147bd589cf0f480a592fcc"
+    },
+    {
+      "path": "training/HelloDeepSpeed/train_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "05e360d9c74d7847be63853dcba208c41132410f"
+    },
+    {
+      "path": "training/HelloDeepSpeed/train_bert_ds.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b13497b67beb601ba323f9537f386966f096c744"
+    },
+    {
+      "path": "training/autotp_equivalence/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2fcb51f75d98ca07c567b6ddeba05c5fca44bca2"
+    },
+    {
+      "path": "training/autotp_equivalence/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1bb97f42755ce4cc3b289edbe155fc2e6cad4463"
+    },
+    {
+      "path": "training/autotp_equivalence/compare_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "89c9b15ff6945ea1bab124187e46a9cc72e84cc9"
+    },
+    {
+      "path": "training/autotp_equivalence/configs/autotp1.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cb1c3e46346467785657e84ec50bbfe60bcbcb21"
+    },
+    {
+      "path": "training/autotp_equivalence/configs/autotp3.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "757e79ff306e0a99d7065bbeebcc7e2dde62a48d"
+    },
+    {
+      "path": "training/autotp_equivalence/configs/autotp4.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "016b1228e91169f1f7c6dc9f14c0567f2030bad8"
+    },
+    {
+      "path": "training/autotp_equivalence/run_cpu.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "b090faaa75fb86056263670d06a57f4bc703ef1f"
+    },
+    {
+      "path": "training/autotp_equivalence/run_gpu.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "8e8f53eb925d9014c1a7b6755b2c7197fe1b13a5"
+    },
+    {
+      "path": "training/autotp_equivalence/tests/test_compare_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b386b28322e92e20b8f4a855ca7cffe877e1cc4d"
+    },
+    {
+      "path": "training/autotp_equivalence/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "49b08d4f0a433967f5303c8062bad9cb65cdc161"
+    },
+    {
+      "path": "training/autotuning/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "object": "82319e4a0fe93983285cc52667353dc1ba7d87f9"
+    },
+    {
+      "path": "training/autotuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "51a6f896cbab15377a058a219046051855223079"
+    },
+    {
+      "path": "training/autotuning/hf/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "556a14d8ed17140f720b5ac208dfadc3bab0462c"
+    },
+    {
+      "path": "training/autotuning/hf/bert-base/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "02450fdd396adbd0e15af71824f05178be49c782"
+    },
+    {
+      "path": "training/autotuning/hf/bert-base/ds_config_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "23a48ddf9d4081d7e1f8e0f3cfb556ba3bc53334"
+    },
+    {
+      "path": "training/autotuning/hf/bert-base/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "532efc902f5691febfed481f3af1c45c399282a1"
+    },
+    {
+      "path": "training/autotuning/hf/bert-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "157dba0c1eeb162edc9578dae9701485d865ec98"
+    },
+    {
+      "path": "training/autotuning/hf/bert-large/ds_config_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e79f9c450a60902ad13540555c567306ca96571d"
+    },
+    {
+      "path": "training/autotuning/hf/bert-large/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e63f917b85628122d1284d9ee30ca1549a027a9b"
+    },
+    {
+      "path": "training/autotuning/hf/deberta/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9144376cd8011a9754eaa1cec3aedd92d4b02a70"
+    },
+    {
+      "path": "training/autotuning/hf/deberta/ds_config_fp16_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b405929bb323a1ed5e766d4255c5cf1b5b2e61f2"
+    },
+    {
+      "path": "training/autotuning/hf/deberta/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "d4de499ee091c8255021b35d677437fd1100726b"
+    },
+    {
+      "path": "training/autotuning/hf/distilbert/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dce99207cea80ba7b79f28012df2ece870d65d01"
+    },
+    {
+      "path": "training/autotuning/hf/distilbert/ds_config_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "23a48ddf9d4081d7e1f8e0f3cfb556ba3bc53334"
+    },
+    {
+      "path": "training/autotuning/hf/distilbert/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "08b92d56e950c203bd146468f64c40ed4dbff75d"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_fp16_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7ae31168b3564f1079cce9a6cfed99113882abed"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_fp16_z0.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ff375bb3e555d800c0218ff50ca22ba4ca88202d"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_fp16_z1.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "209706d2474e4c60b828a7752a866f467e19545b"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_fp16_z2.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d3782ab14d7458193e5ca55e03fd27c7518a02d8"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_fp16_z3.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d0affd2931daa01b8221edb90c0d1a36d4ba00ad"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_tune.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "413e19630e9dcfc6fe25f693935bc490ee05cbf4"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_z0.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6247e56c44dd5d06af6fe5f565ae62b704ad91d5"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_z1.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fd39970a4a0ebedab857364f4d1fb9e1f6c98ceb"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_z2.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b898aee8230a7675287d32f9c3ed6b47e2397969"
+    },
+    {
+      "path": "training/autotuning/hf/dsconfigs/ds_config_z3.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5b118864ea6d56cc012cb44934e196b13654c7bb"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a736db485687e342f17e679b638b6574ee76fabd"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-large/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c5fa9b6085493e2f451aa9c11055b9c18121a1a5"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-medium/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e97a1f9b36900b18e620c3b5ca3de8ade2a267f7"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-medium/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "567deb4ff7290ad25bd788487e016e9a9c0d8c1c"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-xl/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f6d81b264aafa929ad43d607f9222b9adeb8362a"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2-xl/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "3c144635e140e2ac943c0411cb7152e123563d8f"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bb426910c27e34964800c499b3ecaba4c2dfc19a"
+    },
+    {
+      "path": "training/autotuning/hf/gpt2/test_tune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "b570c455c904a8dbab1d5d6788f6585d0269ded3"
+    },
+    {
+      "path": "training/bf16_master_weight/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "459787ec4d9468b7df705a91cae35a41130f5ed1"
+    },
+    {
+      "path": "training/bf16_master_weight/configs/baseline.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "525c4e00ab671da2b3dafef0681eb6ebfe3ce12d"
+    },
+    {
+      "path": "training/bf16_master_weight/configs/bf16_full.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cc854baaec191b8fdb878e152eca8ef08ffd243b"
+    },
+    {
+      "path": "training/bf16_master_weight/gather_memory.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6eb9ab813fbcce8ed264f2dece63d4309bffec4f"
+    },
+    {
+      "path": "training/bf16_master_weight/logs/7b_loss_run/baseline_loss.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0915cc541675d860c8011009a166c254d9056bca"
+    },
+    {
+      "path": "training/bf16_master_weight/logs/7b_loss_run/bf16_full_loss.csv",
+      "mode": "100644",
+      "type": "blob",
+      "object": "362c11199b6a2e95282d56a1e626228ef628541e"
+    },
+    {
+      "path": "training/bf16_master_weight/logs/7b_loss_run/loss_comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9394b12416f2c3cb3c651344d2b1b3732f504a46"
+    },
+    {
+      "path": "training/bf16_master_weight/plot_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2ec0ec850570f43078cc601263c85f1bb6e834ca"
+    },
+    {
+      "path": "training/bf16_master_weight/run_comparison.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "760e507d0db6eab60ee9cd50569c05170d04ad32"
+    },
+    {
+      "path": "training/bf16_master_weight/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "22fb22d0360d60149db20b504942b4cd97611c48"
+    },
+    {
+      "path": "training/bing_bert/NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1955b9e6657f2244293c72a037e53cdd6714f918"
+    },
+    {
+      "path": "training/bing_bert/README.md",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c4b6a5488831151661de7ead59462eb465e849b1"
+    },
+    {
+      "path": "training/bing_bert/bert_base.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c14a394626f8e393d6ecccac23e35dcebf2fba5d"
+    },
+    {
+      "path": "training/bing_bert/bert_base_large_lr.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "281783d764285b8854c971f74ae1500fd0d203e0"
+    },
+    {
+      "path": "training/bing_bert/bert_dataset_provider.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f9b249739020fc799d1175ff18019ead1a79986f"
+    },
+    {
+      "path": "training/bing_bert/bert_large.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cb61bacbe24fa2d75d788cffad51ea2a33ad02dd"
+    },
+    {
+      "path": "training/bing_bert/bert_large_lamb.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e526b6f07dd6e76cdafd7e484f2da9c0db67e51e"
+    },
+    {
+      "path": "training/bing_bert/bert_large_lamb_nvidia_data.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a5ede292a41d40f71b5a2b3fa8a1b96ead02570c"
+    },
+    {
+      "path": "training/bing_bert/bing_bert_dataset_provider.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "97c96962b37eee8befef728510003d7b06f3bdba"
+    },
+    {
+      "path": "training/bing_bert/data_worker.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "d7be6a34c1a762c97abb144e3026507292721511"
+    },
+    {
+      "path": "training/bing_bert/deepspeed_bsz32k_lamb_config_seq512.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "056b062193ddda7646c9a648cbce7d3a15346568"
+    },
+    {
+      "path": "training/bing_bert/deepspeed_bsz64k_lamb_config_seq128.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d8f0457e2e67419f51fd9b5784406e91f93e48b3"
+    },
+    {
+      "path": "training/bing_bert/deepspeed_train.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "da3b1371b9eba880b2cb7db7f2653138e0b5dde5"
+    },
+    {
+      "path": "training/bing_bert/ds_train_bert_bsz32k_seq512.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "12395a8dd8abdaa9f86ed5d23a82a81f36af9002"
+    },
+    {
+      "path": "training/bing_bert/ds_train_bert_bsz64k_seq128.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "21235d2ae18b174f6fcc91b23e7c4eb3ef6f86e5"
+    },
+    {
+      "path": "training/bing_bert/ds_train_bert_nvidia_data_bsz32k_seq512.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "95aec3df16d0cc4d0e2c16958a2aa05683f32d25"
+    },
+    {
+      "path": "training/bing_bert/ds_train_bert_nvidia_data_bsz64k_seq128.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c88cb52dde81f41a36dacc1b2e21cd6cc3b55d20"
+    },
+    {
+      "path": "training/bing_bert/glue_bert_base.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "16c73092e6829aa0f7f4eccb0874c5a33fc3ce46"
+    },
+    {
+      "path": "training/bing_bert/glue_bert_large.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "abf4b391dd21fa81ca0fe439e4a5bb7acef24dc2"
+    },
+    {
+      "path": "training/bing_bert/nvidia/modelingpreln.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "9180f1a7f9bfae7cae2f0d126b91bd10374604e4"
+    },
+    {
+      "path": "training/bing_bert/nvidia_bert_dataset_provider.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5f0cb98a2e010915457b6c36733fdafb275b4ae7"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0ef8263748150b67df24bc958d6b57774be072d6"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/__main__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "83a4989361c7b62ee2b4610cf9a8b509abf7e2f6"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/convert_tf_checkpoint_to_pytorch.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7fa79ebb5f164bbd224e8e16807bb63cfd072477"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/file_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3fb6f93a2c184a7a01cdab677d41059c057f4f97"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/modeling.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "33553499d22da421f66f48be9c23dfba0ccbcc69"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/optimization.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "cbf7e34df80497a6d0f24e5c830951ae5de67c6e"
+    },
+    {
+      "path": "training/bing_bert/pytorch_pretrained_bert/tokenization.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cdd1c7cc255d32da44845a24d6b94c38ee993ff4"
+    },
+    {
+      "path": "training/bing_bert/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0c62c11b422400f71fd75812134ef7b8e4891966"
+    },
+    {
+      "path": "training/bing_bert/run_glue_bert_base_finetune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e4c005fae9ff382f45ab861c5115f72aeb7fc2ea"
+    },
+    {
+      "path": "training/bing_bert/run_glue_bert_large_finetune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "fd2407ef7c0fec22316090247d12361fcddaca0d"
+    },
+    {
+      "path": "training/bing_bert/run_glue_classifier_bert_base.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "406261e97bbd1e74aab4ce6db7b0ff52b5c25e1d"
+    },
+    {
+      "path": "training/bing_bert/run_glue_classifier_bert_large.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5e0afc9f2404b06eefa108b28005804f35f466ae"
+    },
+    {
+      "path": "training/bing_bert/timer.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e75ccde8d2b6c46880af7a81159822af261ca7fb"
+    },
+    {
+      "path": "training/bing_bert/turing/dataset.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "c1758c54e60724c89f0f8d86f6f11ba08f92e506"
+    },
+    {
+      "path": "training/bing_bert/turing/file_utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a1396decfa60d60b18a4e91511fc28372ffb96b5"
+    },
+    {
+      "path": "training/bing_bert/turing/logger.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0401d52ae8c0bfc90c5268d45bfb6269b32ec7ea"
+    },
+    {
+      "path": "training/bing_bert/turing/loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c6bfe8b15074a4519c15052fa9cadda50b6ae0df"
+    },
+    {
+      "path": "training/bing_bert/turing/models.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e9ec3e3f6cc6f6e9a22a36377d10fcd68ee81d74"
+    },
+    {
+      "path": "training/bing_bert/turing/sources.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "7413336d402524023129c12a06724da54da6b9c5"
+    },
+    {
+      "path": "training/bing_bert/turing/text.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6177f4eb2de6fb3759e16f280c81e4ceb22dd511"
+    },
+    {
+      "path": "training/bing_bert/turing/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6eb2004d93e00b1a9d2b364f80048e90e7a7e212"
+    },
+    {
+      "path": "training/bing_bert/utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "83012ed837bb8c395276d1d38b4ee11ca7a92a36"
+    },
+    {
+      "path": "training/cifar/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1ba2484d4697a92afd0bf6be291eca930315534c"
+    },
+    {
+      "path": "training/cifar/NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f7abba5219cca434da8d219f3e207afa7e11243a"
+    },
+    {
+      "path": "training/cifar/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "878b28157683a7d357eeda7f148f6984ad26bca7"
+    },
+    {
+      "path": "training/cifar/cifar10_deepspeed.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "e92c439375e1fa4ddb13c573084de8246dfabf55"
+    },
+    {
+      "path": "training/cifar/cifar10_tutorial.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b7c7e01bd31851d020a722c0bbd30a83e476482e"
+    },
+    {
+      "path": "training/cifar/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6e3d1baa9258534624e317430aab19b235ee43ef"
+    },
+    {
+      "path": "training/cifar/run_ds.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "662d6cec9ac17ba49dd3015968a6fc181ef16fb4"
+    },
+    {
+      "path": "training/cifar/run_ds_moe.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "f87a2962859509cd24994313e98603dae524f51a"
+    },
+    {
+      "path": "training/cifar/run_ds_prmoe.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d9755a3318e5f848c05b0b88ebf40e01211cb424"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "16c8b46546c650aaa79165e283df98e69a2f778a"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/analyze_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cd9a1a7c4684fea0b2356d78f16dbd31590d1b90"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/bash_script/run_base_random_ltd.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "186d795b49b8d5afed2d3073c0f06ebe3d84659a"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/bash_script/run_medium_random_ltd.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "286167326c1a50f5efd5c60d130da104911380c1"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/config/ds_config_gpt_base_random_ltd.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7b8185b5c4a5597166dc7df4cbb096b13996433c"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/config/ds_config_gpt_medium_random_ltd.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a1c47dfcbdcb894e06b732ed65a15c900598793e"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_analyze_gpt_data_map.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6f98e9513a839d26b1bb1870ab7c6aae827d2dbd"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_analyze_gpt_data_reduce.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "38b82d1eef7e80917b15d01a51850b5769a2a850"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_config_gpt2-medium_1clmetric_TEMPLATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ae38c38f9725840be9bcbc052cd7b9788756e42f"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_config_gpt2-medium_2clmetrics_TEMPLATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "284d4599cd21908a2b7839f9b4c101583a0d6002"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_config_gpt2_TEMPLATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "720d314d3451327dab7de449a690416670503eb4"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_finetune_gpt2.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "6bae4aee638b87655a6e092aca7d90893dd0e8f2"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/finetune/ds_finetune_gpt2_run.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a085b32f0510dd74057dbd51270bef3730c88a41"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/learning_rates.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "00850124aa7ceaeefce71ea30196b8eb58c51c2d"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/requirement.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b11238706196e4812bfda134d58d7fb79598cdb3"
+    },
+    {
+      "path": "training/data_efficiency/gpt_finetuning/run_clm_no_trainer.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c1c939994983c5612d1615e55c9b0a57715d53f9"
+    },
+    {
+      "path": "training/data_efficiency/variable_batch_size_and_lr/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "384cbabe560ccec9f597e9e6dba284a3d3cfab50"
+    },
+    {
+      "path": "training/data_efficiency/variable_batch_size_and_lr/variable_attn_matrix.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "91d8f27e73aa9bd51507bd17abad8ba884e225fd"
+    },
+    {
+      "path": "training/data_efficiency/variable_batch_size_and_lr/variable_batch_lr.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7196f2ab1471417f968f6161fc9b082cb143e6f7"
+    },
+    {
+      "path": "training/data_efficiency/variable_batch_size_and_lr/variable_batch_lr_pipeline.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9cc44d395bd26cc3884d574a5d04e12888dd669f"
+    },
+    {
+      "path": "training/data_efficiency/variable_batch_size_and_lr/variable_batch_size_and_lr_example.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "795ed6c60b6b9798d2a2a2c7b3c4302171a97559"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "44deeb2aa4e4161391698cc307e28c0eaf5deccd"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/bash_script/run_cifar_random_ltd.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "26c5cd50a1a4784c7a39da24741bdd47db35af05"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/bash_script/run_imagenet_random_ltd.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "08f713ede0e7ccbf12590864938341ead1ad9ff6"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/config/ds_config_cifar_random_ltd.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "35f44c8b74ae858ccb7d29c3fcfe748b8023b35a"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/config/ds_config_imagenet_random_ltd.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e20e93b08ff443435ebcabb23802e5202989abc0"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/main_cifar.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2d611888a4cce8fd8b4d49e1a8dff12d6ee81d50"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/main_imagenet.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0042b49b4e95d40d427b0990b2a64058702bd03e"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/models/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d4ac991b40adf0c4fae70c1c95dd7934d0663749"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/models/vit.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5b67ef78ffa7842156d7e531634cb030722c6409"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/requirement.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9cf596612d764897b85b1b27643c24b31c94241b"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/utils/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2a45293e4fddb5b3b521ac6277a94006bb74191f"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/utils/get_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c2505fd175c002481b3b0caf5092cc371dd8085b"
+    },
+    {
+      "path": "training/data_efficiency/vit_finetuning/utils/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0e0079978420c3ffbfaf4f15deae022b09b90206"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d5a167e9b1eb71fdec7e086a1154f346bbe18325"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/benchmark.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6f4cf13a8d6556c5662ed06968995d6ff1bf26de"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/so_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7137b99ebcd2e4b8115e66698c2f94337e21da1e"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/tp_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "25b44422d0c16f30a8743ae2f9f2ab1186a56eae"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z2_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7227b4ab45380e5d1b6e3a5a6b00280517249aae"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z2_moonlight_autoep_adam.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "14df7e84db5e459cd4434cd7a67f78e7916d5e68"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z2_moonlight_autoep_muon.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "706ce4b2e11a56718a223664453bed721369538e"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z2_muon.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "df01b7042705d407a5b653a5c4e0a3289dd95c2c"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z3_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d1d90c9d1b1b60a213682c4b7aecd570eaf7beaa"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z3_muon.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "06e15263a02b0cff019fa90b8a046baef0b95f15"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/z3o_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3cc14e884820e49e50e13617bd8586408fc45be7"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/zf_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bf492923c22ac11d657bfcf7451d71d9e0069caa"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/configs/zo_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "91a4228db31cb2862e1b77269bd56bc6351f2933"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/convert_ds_to_hf.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "72755583ed105edbd2198b477861034cc8becf3c"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/evaluate/gsm8k/eval_gsm8k.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "88b99f50bb1380790dc52d2bfcbd666c2fd8a47b"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/evaluate/gsm8k/gen_gsm8k.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b2017a14d4e7c8d2052d22fe91a62c57f94a9c1e"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/evaluate/mmlu/eval_mmlu.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1616bfe6f8c696136f6f02d5efa49cf5b6b82efa"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/evaluate/mmlu/gen_mmlu.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "92ec783f6bf5ff2426f72be8c7ea1c868810cb14"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/finetune.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "6ac744ae323a3fb397af20a61f8377331679777a"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/finetune_llama.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0f291c397d146067154f61d0a307575d1f24a84f"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/profile.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "091d0e10dd1b18ce8df635a5720933af076240c0"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "02794f4da9ad899d56104e76d47c733585a22324"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/run_and_evaluate.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ca1967be9d1f1259f50ce737eafbacbd46a4a755"
+    },
+    {
+      "path": "training/deepspeed_finetune_demo/run_autoep_affine_ir_checkpoint_experiment.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "1a8defc3f8a3ad489cc754ea62a503de000c5eb0"
+    },
+    {
+      "path": "training/expert_parallel/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "65d6f8ced9d8e8b2b33502c2fc923fadeca4e9aa"
+    },
+    {
+      "path": "training/expert_parallel/VERIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1eada3df93635ff84aa5a7147f02abe72e7b5b60"
+    },
+    {
+      "path": "training/expert_parallel/data_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d50ee9eaa2a9beab3d1b0de6dae93c180f498c6c"
+    },
+    {
+      "path": "training/expert_parallel/images/loss_curve.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ab88ec7c0c9c2e1e911077e819f1f9e8325dcf03"
+    },
+    {
+      "path": "training/expert_parallel/images/peak_memory_bar.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2e33148f4177daeef955c772e9a0fcee494c1f51"
+    },
+    {
+      "path": "training/expert_parallel/images/qwen35_aux_10k_aux_loss_curve.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7d9a139bdf3977cf14706e8e18e5657a26795066"
+    },
+    {
+      "path": "training/expert_parallel/images/qwen35_aux_10k_ce_loss_curve.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cfc019bf823d4e23818939d73a7236aebb6a9e44"
+    },
+    {
+      "path": "training/expert_parallel/images/qwen35_aux_10k_total_loss_curve.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9462a69f3222a97ee5c237c36c70cad113c2cc80"
+    },
+    {
+      "path": "training/expert_parallel/images/throughput_bar.png",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a87b0162b17b9c70115fd97d0e3a7d1f458abda5"
+    },
+    {
+      "path": "training/expert_parallel/init_weights.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "08e04879f10378364bff0a0e9bb8021a1030beb4"
+    },
+    {
+      "path": "training/expert_parallel/metrics.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "58dbeb96c49611871c466dc072a94e1f9cf46799"
+    },
+    {
+      "path": "training/expert_parallel/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "64b985090410726eaa7163edf1d2830f1434e203"
+    },
+    {
+      "path": "training/expert_parallel/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1d1c13aabcc5132dfd302bd8e867d5770af7b496"
+    },
+    {
+      "path": "training/expert_parallel/utils/compare_metrics.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "5660a0debc4994975f54c4852deac200828da428"
+    },
+    {
+      "path": "training/expert_parallel/utils/prepare_init_weights.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "26241ee6f050e9791afbac250b3e1d7da9459e04"
+    },
+    {
+      "path": "training/gan/gan_baseline_run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "a771274237daece82cfd2b092a1e2b43cbd5b3cd"
+    },
+    {
+      "path": "training/gan/gan_baseline_train.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ab2d67740b3eeaa29998a81f8f9ac9e07978d8e5"
+    },
+    {
+      "path": "training/gan/gan_deepspeed_config.json",
+      "mode": "100755",
+      "type": "blob",
+      "object": "65f1ce8e502faba273e97804801a47c79fef69cb"
+    },
+    {
+      "path": "training/gan/gan_deepspeed_run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "5a6efcc1bc246be953ddf4ee67f34d9e30f2c0e2"
+    },
+    {
+      "path": "training/gan/gan_deepspeed_train.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ffaf5937569a8594fba06575561030c20ff595e6"
+    },
+    {
+      "path": "training/gan/gan_model.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ea963e47c12bdaea03c1526b32e37e1a4b20f2b1"
+    },
+    {
+      "path": "training/gan/utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "ab41544b1fd35eaede22920461a9e3cc63a047f8"
+    },
+    {
+      "path": "training/imagenet/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "47f57a5e07ff64e2945b7624b11dd40462ca9b1d"
+    },
+    {
+      "path": "training/imagenet/assets/resnetplot.png",
+      "mode": "100755",
+      "type": "blob",
+      "object": "76eccfc5c45a090c37933dea02996b64eb0438d5"
+    },
+    {
+      "path": "training/imagenet/config/ds_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bab0ea4c2cb4fbba4c7a45e6648bc1729aad1b47"
+    },
+    {
+      "path": "training/imagenet/config/ds_fp16_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "646a5d650ba79f735738c199a832f02a292bb5f4"
+    },
+    {
+      "path": "training/imagenet/config/ds_fp16_z1_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ae34e5d57fe94b41232fb90666b8f7dac0d36f00"
+    },
+    {
+      "path": "training/imagenet/extract_ILSVRC.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9f13ac341e4ba6766831215158c6e21cf3753d0e"
+    },
+    {
+      "path": "training/imagenet/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "414d152f15e8a94fcbb41ee0fdb6604896e0717c"
+    },
+    {
+      "path": "training/imagenet/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ac988bdf8417d99a3c45236479862b18684c79f5"
+    },
+    {
+      "path": "training/imagenet/run_ds.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "08765e0366b4b8889d441d6e5ef11785ffc87537"
+    },
+    {
+      "path": "training/imagenet/run_ds_fp16.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bbdf26779a4e666306de5e7b79c575d238ce5414"
+    },
+    {
+      "path": "training/imagenet/run_ds_fp16_z1.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "9b5e7b1653e1adfd7f88aea4b2f919518cce88c0"
+    },
+    {
+      "path": "training/megatron/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "03f8b5016725e3fd661b95af7c59dec94abec4ca"
+    },
+    {
+      "path": "training/offload_states/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4add7404b3d1a64078c22465bafb3b49d97db69b"
+    },
+    {
+      "path": "training/offload_states/offload_states.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f80b06e05a7bbad575721cb4e6b4202a76e4f1ab"
+    },
+    {
+      "path": "training/offload_states/output_table.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fc1a5b8407d6e674cdde41345f492cf2c8cc1c68"
+    },
+    {
+      "path": "training/offload_states/run_benchmark.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ba18da03efb0b2ac18ff81ec675248e6d4df2d64"
+    },
+    {
+      "path": "training/opsd/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e79e32b01f52736c76c4596010e7ac0823c1f463"
+    },
+    {
+      "path": "training/opsd/benchmarks/bench_decode_1p1r.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "e50c3cced5041b5f86d9aaa235a6a1cef8c7c75a"
+    },
+    {
+      "path": "training/opsd/config.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "2b75edb50813ed98e438e48e938d20023bab6e68"
+    },
+    {
+      "path": "training/opsd/configs/ds_zero3.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1f43339a6f20728e2ac4df2e4c0e493f519f28a6"
+    },
+    {
+      "path": "training/opsd/configs/opsd_hybrid_engine.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "240f4cf6f52e208bb7514bec4b9e326931be4c5d"
+    },
+    {
+      "path": "training/opsd/configs/smoke_ds_zero0.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "26d9e8495caad81f3a4ecdd3e0cf18bc743284bb"
+    },
+    {
+      "path": "training/opsd/configs/smoke_ds_zero0_autotp2.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "d24aa4d64f8fdb27bf7e8e6e6bf9559f69798244"
+    },
+    {
+      "path": "training/opsd/configs/smoke_ds_zero3_offload_autotp2.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8e2058eaae630fd0e83f4e5ad5011a7343196740"
+    },
+    {
+      "path": "training/opsd/configs/smoke_hybrid.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "97343e8f44406606982ce4dd033b5adb6a358794"
+    },
+    {
+      "path": "training/opsd/configs/smoke_hybrid_autotp.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ec9e7404bc02fa4e563977bc62a2f6bd2dd7f678"
+    },
+    {
+      "path": "training/opsd/configs/smoke_hybrid_autotp_zero3.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "349753c2be6d36c1d74477b5adf62a631aa81445"
+    },
+    {
+      "path": "training/opsd/configs/smoke_hybrid_gc.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fd383f9cb55531fe99ad05c3f5e8eeaf4a019ef1"
+    },
+    {
+      "path": "training/opsd/data.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "a7c8780fc45c61a71ac13ec871e9360d958a04de"
+    },
+    {
+      "path": "training/opsd/data/prompts.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bf0dba87834335d04c1b6baa24b53b6095b8dbec"
+    },
+    {
+      "path": "training/opsd/losses.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b9dba5369f25a535e73aa9733c7153288cb80148"
+    },
+    {
+      "path": "training/opsd/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "dde605f3014e3951f6357ac6fcf913d62608a435"
+    },
+    {
+      "path": "training/opsd/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1fbf154a34dfccd2aba394e597053ea14504db28"
+    },
+    {
+      "path": "training/opsd/scripts/smoke_autotp.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "66c98ede9c7c7876c3ae8ebc3337ad3fa4bb86db"
+    },
+    {
+      "path": "training/opsd/scripts/train_opsd_hybrid.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0d316c2a6443c13e60794b4e87fc42785ce7cc36"
+    },
+    {
+      "path": "training/opsd/teacher.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fb5ca9d5c2d5874a986bb66a64a27294e873a931"
+    },
+    {
+      "path": "training/opsd/test_student_autotp_zero3.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "79a65bc2ca312de9b4455ceb58eae2b8570860f4"
+    },
+    {
+      "path": "training/opsd/test_teacher_autotp_zero3.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "371aef4573410aa324f2b373327e1a0dafb39eab"
+    },
+    {
+      "path": "training/opsd/tests/test_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "ac93eac7ce68481b3cf7577016182ea45e0b056b"
+    },
+    {
+      "path": "training/opsd/tests/test_losses.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "652cccc42d1b64bb2bcd8d178fc13f81004f669f"
+    },
+    {
+      "path": "training/opsd/tests/test_teacher_caching.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "04aebfad53dd26b76f71526913be9d1f07f82443"
+    },
+    {
+      "path": "training/opsd/trainer.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "173f0d2a1ee0d6dee74a2045a65a363c51c8fc9f"
+    },
+    {
+      "path": "training/opsd/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "4180da5f2a13e853a27d6ebfac183afe1b17c01a"
+    },
+    {
+      "path": "training/pipeline_parallelism/alexnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "03c77a08e9b923448feaad216d5334a9b3f4f276"
+    },
+    {
+      "path": "training/pipeline_parallelism/ds_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0f97f59c0339046598e4a5be181ce1c1ac3979d7"
+    },
+    {
+      "path": "training/pipeline_parallelism/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "object": "9753282a121f976ed33ddaaa2c3e6e79ab2729e7"
+    },
+    {
+      "path": "training/pipeline_parallelism/train.py",
+      "mode": "100755",
+      "type": "blob",
+      "object": "b4bc49bf6eb317f4a9298a9b43f176e025bbd99c"
+    },
+    {
+      "path": "training/stable_diffusion/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "bdadff29b14e042de8c91253a805b2b7304dfab4"
+    },
+    {
+      "path": "training/stable_diffusion/inf_txt2img_loop.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "20482bff4e94875ecd046ae59cba906a6814fdb1"
+    },
+    {
+      "path": "training/stable_diffusion/local_pipeline_stable_diffusion.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "64abf7d7f4fb324a5441838d6de739bc2bfeb847"
+    },
+    {
+      "path": "training/stable_diffusion/mytrainbash.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "fcd2f85088f4c461c36948bd41cc6b128ea6820e"
+    },
+    {
+      "path": "training/stable_diffusion/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "7a612982f4abbaa64f83db52e411a1235a372259"
+    },
+    {
+      "path": "training/stable_diffusion/train_sd_distil_lora.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "012cb0e0f792a01a6f495f5e13d255468be4bc11"
+    },
+    {
+      "path": "training/tensor_parallel/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1149a8ce31817c2d86051584f943cf7106c78cb1"
+    },
+    {
+      "path": "training/tensor_parallel/basic_example/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "33bdbf360705453c16209c7244179292ba774565"
+    },
+    {
+      "path": "training/tensor_parallel/basic_example/autotp_example.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "885aeba892d31a7521c320c34d025603b4497f98"
+    },
+    {
+      "path": "training/tensor_parallel/basic_example/autotp_memory_compare.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "1de030314863412638aa7bcd54c435d588c23ccd"
+    },
+    {
+      "path": "training/tensor_parallel/custom_patterns/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8d8c9054debbaf4ae04ea34fc28eac2e11504044"
+    },
+    {
+      "path": "training/tensor_parallel/custom_patterns/autotp_custom_patterns.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3a9b6941778a91e09a169a583c1af03caa1caf79"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "object": "c1b043929a00b2c3c09eed6fda8f34d1eb6181fd"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/alpaca_data.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3779ddbc040543ab1834ef216c983d6fcc06cc9a"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/configs/ds_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "923a3115fa820baea2c66cc1947d4305fbbd096e"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/configs/ds_config_temp.json",
+      "mode": "100644",
+      "type": "blob",
+      "object": "cffb9ff059c4fffa74f1c6519ab8f49da03e22c8"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "object": "8f110b73a64e7f6f8d96ffe30a75f57535f479a8"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/run.sh",
+      "mode": "100644",
+      "type": "blob",
+      "object": "f0fe1ce7fbcd72f5074b8f79e53d09ca12548b35"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "3b37a55300132a1b0c0a2fe550d99b991fd5d710"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/train_bench_length.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "b8c6a35fbb6a570b2fd0317842c95a72d7a189b3"
+    },
+    {
+      "path": "training/tensor_parallel/hf_integration/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "object": "0d47b5f58bfcbd5ea194beaacfaba64246bcef9e"
+    }
+  ]
+}

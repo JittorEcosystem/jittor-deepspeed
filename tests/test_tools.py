@@ -188,12 +188,12 @@ def test_runtime_inventory_detects_nonbootstrap_change(tmp_path):
 import feature_inventory as features
 
 
-def test_discovery_contains_only_official_tests_and_runnable_cli():
+def test_discovery_contains_official_tests_examples_and_runnable_cli():
     catalog = json.loads((ROOT / 'upstream/catalog.json').read_text())
     discovered = features.discover(catalog)
     covered = {ref for row in discovered for ref in row['catalog_refs']}
     assert {e['id'] for e in catalog['entries'] if e['kind']=='test_file'} <= covered
-    assert all(row['group'] in ('tests','cli') for row in discovered)
+    assert all(row['group'] in ('tests','cli','examples') for row in discovered)
     assert any(row['title']=='deepspeed/launcher/runner.py' for row in discovered)
     assert not any('config.py' in row['title'] and row['group']=='cli' for row in discovered)
     features.check_scope(json.loads((ROOT / 'support/scope.json').read_text()), catalog)
@@ -285,7 +285,7 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     ledger=report.render(matrix.tasks(scope,catalog),results,english)
     anchors=re.findall(r'<a id="([^"]+)"></a>',ledger)
     links=re.findall(r'validation(?:\.en)?\.md#([^)]+)',rendered)
-    assert len(links)==16 and set(links)<=set(anchors)
+    assert len(links)==4 * len(matrix.tasks(scope,catalog)) and set(links)<=set(anchors)
     assert len(anchors)==len(set(anchors))
     assert 'L2' not in rendered and 'Host:' not in rendered
     assert ('| [Unit tests](testing.en.md)' if english else '| [单测](testing.md)') in rendered
@@ -397,3 +397,10 @@ def test_hand_edited_validation_fails_existing_generator_check(tmp_path,monkeypa
     matrix.main()
     p=tmp_path/'docs/validation.md';p.write_text(p.read_text()+'Edited status')
     with pytest.raises(ValueError,match='Validation document is stale'):matrix.main()
+
+
+def test_example_claim_requires_its_own_source_pin():
+    scope, results, catalog = evidence()
+    scope['cases'][0]['group'] = 'examples'
+    with pytest.raises(ValueError, match='DeepSpeedExamples'):
+        matrix.validate(scope, results, catalog)

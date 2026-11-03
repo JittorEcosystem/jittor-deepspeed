@@ -59,6 +59,11 @@ def discover(catalog):
         if entry['kind']=='test_file':
             group='tests'
             detail='pytest '+path
+        elif entry['kind'] == 'example_directory':
+            records.append(dict(id='official-examples:'+path, title=entry['title'], title_en=entry['title_en'],
+                                catalog_refs=[entry['id']], section='official', group='examples',
+                                detail=entry['detail']))
+            continue
         elif entry['kind']=='runtime_source' and path in CLI_GUIDES and runnable_cli(path):
             guide, token = CLI_GUIDES[path]
             if guide not in entries or token not in (SNAPSHOT/guide).read_text():
@@ -69,7 +74,7 @@ def discover(catalog):
             continue
         records.append(dict(id='official-'+group+':'+path, title=path, title_en=path,
                             catalog_refs=[entry['id']] + ([entries[CLI_GUIDES[path][0]]['id']] if group=='cli' else []), section='official', group=group, detail=detail))
-    return sorted(records,key=lambda row:(row['group']!='tests',row['title']))
+    return sorted(records,key=lambda row:(row['group']!='tests',row['group'],row['id']))
 
 
 def reconcile(scope, discovered, reason=None):

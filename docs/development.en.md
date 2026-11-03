@@ -8,6 +8,7 @@ On upgrades, export `tests/`, `docs/_tutorials/`, LICENSE and README from one fi
 
 ```bash
 python tools/upstream_inventory.py --update-catalog
+python tools/feature_inventory.py --update
 python tools/support_matrix.py --update
 python tools/upstream_inventory.py
 python tools/support_matrix.py
@@ -18,4 +19,15 @@ python tools/check_artifacts.py "$STATE/artifacts"
 
 CI runs host contracts, metadata/generated-document validation and wheel/sdist auditing. Build into an empty external directory.
 
-The support table groups official tests and public CLI tasks. `tools/feature_inventory.py --update` adds entries as unverified while preserving evidence; removals require an explicit `--review-removals` reason. CI checks exact discovery coverage.
+The support table groups official tests, DeepSpeedExamples task directories and public CLI tasks. `tools/feature_inventory.py --update` adds entries as unverified while preserving evidence; removals require an explicit `--review-removals` reason. CI checks exact discovery coverage.
+
+DeepSpeedExamples has an independent source pin in `upstream/examples-lock.json`. Its complete Git tree is checked offline, and task directories are discovered from that tree. Review task grouping and bilingual descriptions when updating the pin; every runnable example must be assigned to a task or an explicit exclusion. Example evidence must also record `examples_commit`.
+
+To update the example pin after syncing the official checkout:
+
+```bash
+python tools/examples_inventory.py --checkout "$EXAMPLES_CHECKOUT" --update
+python tools/upstream_inventory.py --update-catalog
+python tools/feature_inventory.py --update
+python tools/support_matrix.py --update
+```

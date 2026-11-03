@@ -16,13 +16,17 @@ def make_tasks(scope, catalog, names, group_cli):
     tests=[c for c in scope['cases'] if c.get('group')=='tests']
     cli=[c for c in scope['cases'] if c.get('group')=='cli']
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
+    for case in scope['cases']:
+        if case.get('group') == 'examples':
+            tasks.append(dict(id=case['id'], title={'zh': case['title'], 'en': case['title_en']},
+                              url=entries[case['catalog_refs'][0]]['url'], cases=[case]))
     for _, cases in group_cli(cli):
         task_id='zero-export' if len(cases)>1 else cases[0]['title']
         title=names.get(task_id)
         if not isinstance(title,dict) or set(title)!={'zh','en'} or any(not isinstance(v,str) or not v.strip() or len(v)>80 or any(c in v for c in '\n|[]<>') for v in title.values()):
             raise ValueError('Task names require concise bilingual titles')
         tasks.append(dict(id=task_id,title=title,url=entries[cases[0]['catalog_refs'][1]]['url'],cases=cases))
-    if set(names)!={task['id'] for task in tasks[1:]}:
+    if set(names)!={task['id'] for task in tasks[1:] if task['cases'][0].get('group') == 'cli'}:
         raise ValueError('Task names must exactly match discovered CLI tasks')
     anchors=[anchor(task['id']) for task in tasks]
     if len(set(anchors))!=len(anchors) or any(not value for value in anchors):

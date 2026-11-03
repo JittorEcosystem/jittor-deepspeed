@@ -9,4 +9,8 @@
 - [ZeRO offload](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/zero-offload.md)
 - [Inference](https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/docs/_tutorials/inference-tutorial.md)
 
-完整发现目录见 [catalog](../upstream/catalog.json)，验收见[支持表](support.md)。原生 Torch 环境先复现官方代码，再在独立环境激活 Jittor 前端。
+## 官方任务示例
+
+DeepSpeed 的可运行示例主要位于独立的 [DeepSpeedExamples 仓库](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746)，本仓为它单独固定源码提交。
+
+在[支持表](support.md)中按任务目录查找示例，点击芯片状态查看[验证记录](validation.md)。沿用对应目录的 README，选择适合硬件的模型、精度和启动脚本，记录该配置与固定 DeepSpeed 版本的验收结果。

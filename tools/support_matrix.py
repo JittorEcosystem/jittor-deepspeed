@@ -29,6 +29,10 @@ def validate(scope, results, catalog):
                 raise ValueError('Invalid support status')
             if claim['status'] in ('supported', 'partial'):
                 run = results['runtime_runs'].get(claim.get('run_id'))
+                if case.get('group') == 'examples':
+                    example_pin = json.loads((ROOT / 'upstream/examples-lock.json').read_text())['commit']
+                    if not run or run.get('examples_commit') != example_pin:
+                        raise ValueError('Example claim lacks matching DeepSpeedExamples source identity')
                 if not run or run.get('kind') != 'official_tests' or run.get('backend') != 'jittor' or run.get('requested_device') != device:
                     raise ValueError('Runtime claim lacks matching real Jittor device evidence')
                 if run.get('probe_device', '').split(':')[0] != device or run.get('fallback_before') is None or run.get('fallback_after') != run.get('fallback_before'):
@@ -145,6 +149,12 @@ def render(scope, catalog, english):
            ('Unverified means matching evidence is absent; partially verified covers selected configurations only. Click a device status for selection, results and limits.' if english else '未验证表示缺少匹配证据；部分验证只覆盖选定配置。点击芯片状态查看选择依据、结果和限制。'), '',
            f"[{'Validation records' if english else '验证记录'}](validation{suffix}.md) · [{'Testing and acceptance' if english else '测试与验收标准'}](testing{suffix}.md)", '',
            '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
+    example_entries = [e for e in catalog['entries'] if e['kind'] == 'example_directory']
+    if example_entries:
+        source_url = example_entries[0]['url'].split('/tree/')[0] + '/tree/' + example_entries[0]['url'].split('/tree/')[1].split('/')[0]
+        overview = (f'Tasks include {len(example_entries)} official [DeepSpeedExamples]({source_url}) directories; select representative scripts within each directory for validation.' if english else
+                    f'包含官方 [DeepSpeedExamples]({source_url}) 的 {len(example_entries)} 个任务目录；每项可选择目录内的代表脚本验收。')
+        lines[8:8] = [overview, '']
     for task in tasks(scope,catalog):
         title=task['title']['en' if english else 'zh']
         url=task['url'] or 'testing'+suffix+'.md'

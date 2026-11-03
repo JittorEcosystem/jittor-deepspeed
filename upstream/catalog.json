@@ -9585,6 +9585,1017 @@
       "category": "zero",
       "source": "tests/unit/v1/zero/test_zero_user_backward.py",
       "url": "https://github.com/deepspeedai/DeepSpeed/blob/f5af15c2b4da10411e340850c00ba0cb5b14fd87/tests/unit/v1/zero/test_zero_user_backward.py"
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat",
+      "title": "Chat \u7aef\u5230\u7aef RLHF",
+      "title_en": "End-to-end Chat RLHF",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat",
+      "scripts": [
+        "applications/DeepSpeed-Chat/chat.py",
+        "applications/DeepSpeed-Chat/e2e_rlhf.py"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat/inference",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat/inference",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/inference",
+      "title": "Chat \u5bf9\u8bdd\u63a8\u7406",
+      "title_en": "Chat inference",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/inference",
+      "scripts": [
+        "applications/DeepSpeed-Chat/inference/chatbot.py"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
+      "title": "Chat \u76d1\u7763\u5fae\u8c03",
+      "title_en": "Chat supervised fine-tuning",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
+      "scripts": [
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/evaluation_scripts/run_prompt.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/main.py",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/prompt_eval.py",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/multi_node/run_66b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_gpu/run_1.3b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_gpu/run_6.7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_1.3b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_1.3b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_13b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_30b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/run_6.7b.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/opt/single_node/sweep/run_step1_sweep.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/other_language/run_chinese.sh",
+        "applications/DeepSpeed-Chat/training/step1_supervised_finetuning/training_scripts/other_language/run_japanese.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
+      "title": "Chat DPO \u504f\u597d\u4f18\u5316",
+      "title_en": "Chat DPO preference optimization",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
+      "scripts": [
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/multi_node/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_gpu/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+        "applications/DeepSpeed-Chat/training/step2_dpo_finetuning/training_scripts/opt/single_node/sweep/run_step2_sweep.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
+      "title": "Chat \u5956\u52b1\u6a21\u578b\u8bad\u7ec3",
+      "title_en": "Chat reward-model training",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
+      "scripts": [
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/evaluation_scripts/run_eval.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/rw_eval.py",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/multi_node/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_gpu/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/run_350m.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/training_scripts/opt/single_node/sweep/run_step2_sweep.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
+      "title": "Chat RLHF \u5f3a\u5316\u5b66\u4e60",
+      "title_en": "Chat RLHF training",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
+      "scripts": [
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/llama2/run_llama2_7b_mixz.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/multi_node/run_66b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_gpu/run_1.3b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_gpu/run_6.7b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_1.3b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_1.3b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_13b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_30b_lora.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/run_6.7b.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/sweep/run_single.sh",
+        "applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/training_scripts/opt/single_node/sweep/run_step3_sweep.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-VisualChat/chat",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-VisualChat/chat",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/chat",
+      "title": "VisualChat \u591a\u6a21\u6001\u5bf9\u8bdd",
+      "title_en": "VisualChat multimodal chat",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-VisualChat/chat",
+      "scripts": [
+        "applications/DeepSpeed-VisualChat/chat/chat.py",
+        "applications/DeepSpeed-VisualChat/chat/chat_scripts/run.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-VisualChat/eval",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-VisualChat/eval",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/eval",
+      "title": "VisualChat \u591a\u6a21\u6001\u8bc4\u4f30",
+      "title_en": "VisualChat multimodal evaluation",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-VisualChat/eval",
+      "scripts": [
+        "applications/DeepSpeed-VisualChat/eval/batch_generation.py",
+        "applications/DeepSpeed-VisualChat/eval/eval_scripts/run_batch.sh"
+      ]
+    },
+    {
+      "id": "example_directory:applications/DeepSpeed-VisualChat/training",
+      "kind": "example_directory",
+      "category": "applications",
+      "source": "applications/DeepSpeed-VisualChat/training",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/applications/DeepSpeed-VisualChat/training",
+      "title": "VisualChat \u591a\u6a21\u6001\u8bad\u7ec3",
+      "title_en": "VisualChat multimodal training",
+      "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-VisualChat/training",
+      "scripts": [
+        "applications/DeepSpeed-VisualChat/training/main.py",
+        "applications/DeepSpeed-VisualChat/training/training_scripts/run_7b.sh"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/autosp",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/autosp",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/autosp",
+      "title": "\u81ea\u52a8\u5e8f\u5217\u5e76\u884c\u6d4b\u901f",
+      "title_en": "Automatic sequence-parallel benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/autosp",
+      "scripts": [
+        "benchmarks/autosp/correctness/correctness.sh",
+        "benchmarks/autosp/correctness/correctness_run.py",
+        "benchmarks/autosp/correctness/validator.py",
+        "benchmarks/autosp/distributed_attention.py",
+        "benchmarks/autosp/ring_attention.py",
+        "benchmarks/autosp/run.py",
+        "benchmarks/autosp/run_autosp.sh",
+        "benchmarks/autosp/sp_dp_registry.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/communication",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/communication",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/communication",
+      "title": "\u5206\u5e03\u5f0f\u901a\u4fe1\u6d4b\u901f",
+      "title_en": "Distributed communication benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/communication",
+      "scripts": [
+        "benchmarks/communication/all_gather.py",
+        "benchmarks/communication/all_reduce.py",
+        "benchmarks/communication/all_to_all.py",
+        "benchmarks/communication/broadcast.py",
+        "benchmarks/communication/constants.py",
+        "benchmarks/communication/pt2pt.py",
+        "benchmarks/communication/run_all.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/deepcompile",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/deepcompile",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile",
+      "title": "DeepCompile \u7f16\u8bd1\u8bad\u7ec3\u6d4b\u901f",
+      "title_en": "DeepCompile training benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/deepcompile",
+      "scripts": [
+        "benchmarks/deepcompile/gen_chart_acc_steps.py",
+        "benchmarks/deepcompile/run.sh",
+        "benchmarks/deepcompile/run_bench.sh",
+        "benchmarks/deepcompile/run_bench_acc.sh",
+        "benchmarks/deepcompile/run_bench_lm.py",
+        "benchmarks/deepcompile/run_bench_offload.sh",
+        "benchmarks/deepcompile/run_bench_z1.sh",
+        "benchmarks/deepcompile/run_multinode.sh"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/inference",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/inference",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference",
+      "title": "Transformer \u63a8\u7406\u6d4b\u901f",
+      "title_en": "Transformer inference benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/inference",
+      "scripts": [
+        "benchmarks/inference/bert-bench.py",
+        "benchmarks/inference/gpt-bench.py",
+        "benchmarks/inference/run_model.sh",
+        "benchmarks/inference/run_triton_benchmark.sh",
+        "benchmarks/inference/sweep.sh",
+        "benchmarks/inference/triton-bert-benchmark.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/inference/deepspeedometer",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/inference/deepspeedometer",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/deepspeedometer",
+      "title": "\u63a8\u7406\u670d\u52a1\u541e\u5410\u4e0e\u5ef6\u8fdf\u6d4b\u901f",
+      "title_en": "Inference-service throughput and latency",
+      "detail": "DeepSpeedExamples task directory: benchmarks/inference/deepspeedometer",
+      "scripts": [
+        "benchmarks/inference/deepspeedometer/run_example.sh",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/arg_parsing.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/benchmark_runner.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/azure_ml_client.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/base.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/dummy_client.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/fastgen_client.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/openai_client.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/clients/vllm_client.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/config.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/prompt.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/response.py",
+        "benchmarks/inference/deepspeedometer/src/deepspeedometer/sample_input.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/inference/mii",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/inference/mii",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/inference/mii",
+      "title": "MII \u63a8\u7406\u6d4b\u901f",
+      "title_en": "MII inference benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/inference/mii",
+      "scripts": [
+        "benchmarks/inference/mii/run_all.sh",
+        "benchmarks/inference/mii/run_aml.sh",
+        "benchmarks/inference/mii/run_benchmark.py",
+        "benchmarks/inference/mii/run_example.sh",
+        "benchmarks/inference/mii/run_fp6.sh",
+        "benchmarks/inference/mii/src/client.py",
+        "benchmarks/inference/mii/src/defaults.py",
+        "benchmarks/inference/mii/src/postprocess_results.py",
+        "benchmarks/inference/mii/src/random_query_generator.py",
+        "benchmarks/inference/mii/src/sample_input.py",
+        "benchmarks/inference/mii/src/server.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/opsd",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/opsd",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/opsd",
+      "title": "\u6df7\u5408\u5f15\u64ce Rollout \u6d4b\u901f",
+      "title_en": "Hybrid-engine rollout benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/opsd",
+      "scripts": [
+        "benchmarks/opsd/benchmark_hybrid_engine_rollout.py"
+      ]
+    },
+    {
+      "id": "example_directory:benchmarks/pin_memory",
+      "kind": "example_directory",
+      "category": "benchmarks",
+      "source": "benchmarks/pin_memory",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/pin_memory",
+      "title": "\u56fa\u5b9a\u5185\u5b58\u4e0e\u5378\u8f7d\u6d4b\u901f",
+      "title_en": "Pinned-memory and offload benchmarks",
+      "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory",
+      "scripts": [
+        "benchmarks/pin_memory/activation_offload/bench.py",
+        "benchmarks/pin_memory/common.py",
+        "benchmarks/pin_memory/cpu_pin/bench.py",
+        "benchmarks/pin_memory/deepcompile_activation/bench.py",
+        "benchmarks/pin_memory/grad_offload/bench.py",
+        "benchmarks/pin_memory/h2d_d2h/bench.py",
+        "benchmarks/pin_memory/model_tensor_offload/bench.py",
+        "benchmarks/pin_memory/zero3_offload_bench.py"
+      ]
+    },
+    {
+      "id": "example_directory:compression/reasoning_aware_compression",
+      "kind": "example_directory",
+      "category": "compression",
+      "source": "compression/reasoning_aware_compression",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/compression/reasoning_aware_compression",
+      "title": "\u63a8\u7406\u80fd\u529b\u611f\u77e5\u6a21\u578b\u538b\u7f29",
+      "title_en": "Reasoning-aware model compression",
+      "detail": "DeepSpeedExamples task directory: compression/reasoning_aware_compression",
+      "scripts": [
+        "compression/reasoning_aware_compression/bash_script/collect_traces_zero_inference.sh",
+        "compression/reasoning_aware_compression/bash_script/eval_math500.sh",
+        "compression/reasoning_aware_compression/bash_script/run_calibration_ablation.sh",
+        "compression/reasoning_aware_compression/bash_script/run_rac_qwen1_5b.sh",
+        "compression/reasoning_aware_compression/collect_traces.py",
+        "compression/reasoning_aware_compression/prune.py"
+      ]
+    },
+    {
+      "id": "example_directory:deepnvme/ds_io",
+      "kind": "example_directory",
+      "category": "deepnvme",
+      "source": "deepnvme/ds_io",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/ds_io",
+      "title": "DeepNVMe \u5b58\u50a8\u5e26\u5bbd\u6d4b\u901f",
+      "title_en": "DeepNVMe storage-bandwidth benchmarks",
+      "detail": "DeepSpeedExamples task directory: deepnvme/ds_io",
+      "scripts": [
+        "deepnvme/ds_io/ds_io_read_sweep.sh",
+        "deepnvme/ds_io/ds_io_sweep.sh",
+        "deepnvme/ds_io/ds_io_write_sweep.sh"
+      ]
+    },
+    {
+      "id": "example_directory:deepnvme/file_access",
+      "kind": "example_directory",
+      "category": "deepnvme",
+      "source": "deepnvme/file_access",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/file_access",
+      "title": "DeepNVMe \u5f20\u91cf\u6587\u4ef6\u8bfb\u5199",
+      "title_en": "DeepNVMe tensor file access",
+      "detail": "DeepSpeedExamples task directory: deepnvme/file_access",
+      "scripts": [
+        "deepnvme/file_access/aio_load_cpu_tensor.py",
+        "deepnvme/file_access/aio_load_gpu_tensor.py",
+        "deepnvme/file_access/aio_store_cpu_tensor.py",
+        "deepnvme/file_access/aio_store_gpu_tensor.py",
+        "deepnvme/file_access/gds_load_gpu_tensor.py",
+        "deepnvme/file_access/gds_store_gpu_tensor.py",
+        "deepnvme/file_access/py_load_cpu_tensor.py",
+        "deepnvme/file_access/py_load_gpu_tensor.py",
+        "deepnvme/file_access/py_store_cpu_tensor.py",
+        "deepnvme/file_access/py_store_gpu_tensor.py",
+        "deepnvme/file_access/run_load_tensor.sh",
+        "deepnvme/file_access/run_store_tensor.sh"
+      ]
+    },
+    {
+      "id": "example_directory:deepnvme/model_checkpoint",
+      "kind": "example_directory",
+      "category": "deepnvme",
+      "source": "deepnvme/model_checkpoint",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/deepnvme/model_checkpoint",
+      "title": "DeepNVMe \u6a21\u578b\u4fdd\u5b58\u4e0e\u6062\u590d",
+      "title_en": "DeepNVMe model checkpoints",
+      "detail": "DeepSpeedExamples task directory: deepnvme/model_checkpoint",
+      "scripts": [
+        "deepnvme/model_checkpoint/deepspeed_save_model.py",
+        "deepnvme/model_checkpoint/save_model_utils.py",
+        "deepnvme/model_checkpoint/torch/serialization_fast_v2.6.0.py",
+        "deepnvme/model_checkpoint/torch/serialization_orig_v2.6.0.py",
+        "deepnvme/model_checkpoint/torch_save_load_model.py",
+        "deepnvme/model_checkpoint/torch_save_model.py",
+        "deepnvme/model_checkpoint/torch_save_tensor.py",
+        "deepnvme/model_checkpoint/torch_save_utils.py"
+      ]
+    },
+    {
+      "id": "example_directory:evaluation/inference/human_eval",
+      "kind": "example_directory",
+      "category": "evaluation",
+      "source": "evaluation/inference/human_eval",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/evaluation/inference/human_eval",
+      "title": "HumanEval \u4ee3\u7801\u751f\u6210\u8bc4\u4f30",
+      "title_en": "HumanEval code-generation evaluation",
+      "detail": "DeepSpeedExamples task directory: evaluation/inference/human_eval",
+      "scripts": [
+        "evaluation/inference/human_eval/run_human_eval.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/automatic-speech-recognition",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/automatic-speech-recognition",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/automatic-speech-recognition",
+      "title": "\u8bed\u97f3\u8bc6\u522b\u63a8\u7406",
+      "title_en": "Speech recognition inference",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/automatic-speech-recognition",
+      "scripts": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/fill-mask",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/fill-mask",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/fill-mask",
+      "title": "\u63a9\u7801\u586b\u5145\u63a8\u7406",
+      "title_en": "Masked-token inference",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/fill-mask",
+      "scripts": [
+        "inference/huggingface/fill-mask/test-bert.py",
+        "inference/huggingface/fill-mask/test-electra.py",
+        "inference/huggingface/fill-mask/test-roberta.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/stable-diffusion",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/stable-diffusion",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/stable-diffusion",
+      "title": "Stable Diffusion \u56fe\u50cf\u751f\u6210",
+      "title_en": "Stable Diffusion image generation",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/stable-diffusion",
+      "scripts": [
+        "inference/huggingface/stable-diffusion/local_pipeline_stable_diffusion.py",
+        "inference/huggingface/stable-diffusion/test-stable-diffusion.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/text-generation",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/text-generation",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text-generation",
+      "title": "\u6587\u672c\u751f\u6210\u63a8\u7406",
+      "title_en": "Text-generation inference",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/text-generation",
+      "scripts": [
+        "inference/huggingface/text-generation/arguments.py",
+        "inference/huggingface/text-generation/ds-hf-compare.py",
+        "inference/huggingface/text-generation/inference-test.py",
+        "inference/huggingface/text-generation/run-generation-script/test-gpt.sh",
+        "inference/huggingface/text-generation/run-generation-script/test-run-generation.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/text2text-generation",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/text2text-generation",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text2text-generation",
+      "title": "\u6587\u672c\u5230\u6587\u672c\u751f\u6210",
+      "title_en": "Text-to-text generation",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/text2text-generation",
+      "scripts": [
+        "inference/huggingface/text2text-generation/test-t5.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/translation",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/translation",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/translation",
+      "title": "\u673a\u5668\u7ffb\u8bd1\u63a8\u7406",
+      "title_en": "Translation inference",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/translation",
+      "scripts": [
+        "inference/huggingface/translation/test-t5-base.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/huggingface/zero_inference",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/huggingface/zero_inference",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/zero_inference",
+      "title": "ZeRO \u5378\u8f7d\u63a8\u7406",
+      "title_en": "ZeRO offloaded inference",
+      "detail": "DeepSpeedExamples task directory: inference/huggingface/zero_inference",
+      "scripts": [
+        "inference/huggingface/zero_inference/run_bloom175b_a6000.sh",
+        "inference/huggingface/zero_inference/run_llama2_70b_a6000.sh",
+        "inference/huggingface/zero_inference/run_model.py",
+        "inference/huggingface/zero_inference/run_model.sh",
+        "inference/huggingface/zero_inference/run_opt175b_a6000.sh",
+        "inference/huggingface/zero_inference/run_opt1p3b_a6000.sh",
+        "inference/huggingface/zero_inference/run_opt30b_a6000.sh",
+        "inference/huggingface/zero_inference/run_opt66b_a6000.sh",
+        "inference/huggingface/zero_inference/timer.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/mii/non-persistent",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/mii/non-persistent",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/non-persistent",
+      "title": "MII \u672c\u5730\u63a8\u7406",
+      "title_en": "MII non-persistent inference",
+      "detail": "DeepSpeedExamples task directory: inference/mii/non-persistent",
+      "scripts": [
+        "inference/mii/non-persistent/falcon.py",
+        "inference/mii/non-persistent/llama2.py",
+        "inference/mii/non-persistent/mixtral.py",
+        "inference/mii/non-persistent/pipeline.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/mii/persistent",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/mii/persistent",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/mii/persistent",
+      "title": "MII \u63a8\u7406\u670d\u52a1",
+      "title_en": "MII persistent inference",
+      "detail": "DeepSpeedExamples task directory: inference/mii/persistent",
+      "scripts": [
+        "inference/mii/persistent/client.py",
+        "inference/mii/persistent/serve.py",
+        "inference/mii/persistent/terminate.py"
+      ]
+    },
+    {
+      "id": "example_directory:inference/sglang",
+      "kind": "example_directory",
+      "category": "inference",
+      "source": "inference/sglang",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/sglang",
+      "title": "SGLang \u5378\u8f7d\u63a8\u7406",
+      "title_en": "SGLang offloaded inference",
+      "detail": "DeepSpeedExamples task directory: inference/sglang",
+      "scripts": [
+        "inference/sglang/run_llama3_1B.sh",
+        "inference/sglang/run_llama3_70B.sh",
+        "inference/sglang/run_llama3_8B.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/BingBertGlue",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/BingBertGlue",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertGlue",
+      "title": "BERT GLUE \u5fae\u8c03",
+      "title_en": "BERT GLUE fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/BingBertGlue",
+      "scripts": [
+        "training/BingBertGlue/nvidia_bert_dataset_provider.py",
+        "training/BingBertGlue/run_glue_bert_base_finetune.sh",
+        "training/BingBertGlue/run_glue_bert_large_finetune.sh",
+        "training/BingBertGlue/run_glue_classifier_bert_base.py",
+        "training/BingBertGlue/run_glue_classifier_bert_large.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/BingBertSquad",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/BingBertSquad",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/BingBertSquad",
+      "title": "BERT \u95ee\u7b54\u5fae\u8c03",
+      "title_en": "BERT question-answering fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/BingBertSquad",
+      "scripts": [
+        "training/BingBertSquad/convert_bert_ckpt_to_deepspeed.py",
+        "training/BingBertSquad/evaluate-v1.1.py",
+        "training/BingBertSquad/evaluate.py",
+        "training/BingBertSquad/nvidia_run_squad_baseline.py",
+        "training/BingBertSquad/nvidia_run_squad_deepspeed.py",
+        "training/BingBertSquad/run_hf.sh",
+        "training/BingBertSquad/run_squad_baseline.sh",
+        "training/BingBertSquad/run_squad_deepspeed.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/DeepSpeed-Domino",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/DeepSpeed-Domino",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-Domino",
+      "title": "Domino \u901a\u4fe1\u8ba1\u7b97\u91cd\u53e0\u8bad\u7ec3",
+      "title_en": "Domino overlapped training",
+      "detail": "DeepSpeedExamples task directory: training/DeepSpeed-Domino",
+      "scripts": [
+        "training/DeepSpeed-Domino/pretrain_gpt.py",
+        "training/DeepSpeed-Domino/pretrain_gpt3_13b.sh",
+        "training/DeepSpeed-Domino/pretrain_gpt3_6.7b.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/DeepSpeed-SuperOffload",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/DeepSpeed-SuperOffload",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-SuperOffload",
+      "title": "SuperOffload \u5927\u6a21\u578b\u5fae\u8c03",
+      "title_en": "SuperOffload model fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/DeepSpeed-SuperOffload",
+      "scripts": [
+        "training/DeepSpeed-SuperOffload/finetune_gpt-oss-20b_1gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_llama-70b_4gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_llama-8b_1gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_phi-4_1gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_qwen3-14b_1gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_qwen3-30b-a3b_2gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_seed-oss-36b_2gpu.sh",
+        "training/DeepSpeed-SuperOffload/finetune_zero3.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/DeepSpeed-ZenFlow/benchmark",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/DeepSpeed-ZenFlow/benchmark",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/benchmark",
+      "title": "ZenFlow \u8bad\u7ec3\u6d4b\u901f",
+      "title_en": "ZenFlow training benchmarks",
+      "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/benchmark",
+      "scripts": [
+        "training/DeepSpeed-ZenFlow/benchmark/output_table.py",
+        "training/DeepSpeed-ZenFlow/benchmark/run_benchmark.sh",
+        "training/DeepSpeed-ZenFlow/benchmark/zf_benchmark.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/DeepSpeed-ZenFlow/finetuning",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/DeepSpeed-ZenFlow/finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/DeepSpeed-ZenFlow/finetuning",
+      "title": "ZenFlow \u5927\u6a21\u578b\u5fae\u8c03",
+      "title_en": "ZenFlow model fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/finetuning",
+      "scripts": [
+        "training/DeepSpeed-ZenFlow/finetuning/finetune_llama.py",
+        "training/DeepSpeed-ZenFlow/finetuning/finetune_llama.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/HelloDeepSpeed",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/HelloDeepSpeed",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/HelloDeepSpeed",
+      "title": "BERT \u8bad\u7ec3\u5165\u95e8",
+      "title_en": "Getting started with BERT training",
+      "detail": "DeepSpeedExamples task directory: training/HelloDeepSpeed",
+      "scripts": [
+        "training/HelloDeepSpeed/run.sh",
+        "training/HelloDeepSpeed/run_ds.sh",
+        "training/HelloDeepSpeed/train_bert.py",
+        "training/HelloDeepSpeed/train_bert_ds.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/autotp_equivalence",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/autotp_equivalence",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotp_equivalence",
+      "title": "\u81ea\u52a8\u5f20\u91cf\u5e76\u884c\u8bad\u7ec3\u5bf9\u6bd4",
+      "title_en": "Automatic tensor-parallel training comparison",
+      "detail": "DeepSpeedExamples task directory: training/autotp_equivalence",
+      "scripts": [
+        "training/autotp_equivalence/compare_loss.py",
+        "training/autotp_equivalence/run_cpu.sh",
+        "training/autotp_equivalence/run_gpu.sh",
+        "training/autotp_equivalence/train.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/autotuning",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/autotuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/autotuning",
+      "title": "\u8bad\u7ec3\u53c2\u6570\u81ea\u52a8\u8c03\u4f18",
+      "title_en": "Training autotuning",
+      "detail": "DeepSpeedExamples task directory: training/autotuning",
+      "scripts": [
+        "training/autotuning/hf/bert-base/test_tune.sh",
+        "training/autotuning/hf/bert-large/test_tune.sh",
+        "training/autotuning/hf/deberta/test_tune.sh",
+        "training/autotuning/hf/distilbert/test_tune.sh",
+        "training/autotuning/hf/gpt2-large/test_tune.sh",
+        "training/autotuning/hf/gpt2-medium/test_tune.sh",
+        "training/autotuning/hf/gpt2-xl/test_tune.sh",
+        "training/autotuning/hf/gpt2/test_tune.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/bf16_master_weight",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/bf16_master_weight",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bf16_master_weight",
+      "title": "BF16 \u4e3b\u6743\u91cd\u8bad\u7ec3",
+      "title_en": "BF16 master-weight training",
+      "detail": "DeepSpeedExamples task directory: training/bf16_master_weight",
+      "scripts": [
+        "training/bf16_master_weight/gather_memory.py",
+        "training/bf16_master_weight/run_comparison.sh",
+        "training/bf16_master_weight/train.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/bing_bert",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/bing_bert",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/bing_bert",
+      "title": "BERT \u9884\u8bad\u7ec3",
+      "title_en": "BERT pretraining",
+      "detail": "DeepSpeedExamples task directory: training/bing_bert",
+      "scripts": [
+        "training/bing_bert/bert_dataset_provider.py",
+        "training/bing_bert/bing_bert_dataset_provider.py",
+        "training/bing_bert/data_worker.py",
+        "training/bing_bert/deepspeed_train.py",
+        "training/bing_bert/ds_train_bert_bsz32k_seq512.sh",
+        "training/bing_bert/ds_train_bert_bsz64k_seq128.sh",
+        "training/bing_bert/ds_train_bert_nvidia_data_bsz32k_seq512.sh",
+        "training/bing_bert/ds_train_bert_nvidia_data_bsz64k_seq128.sh",
+        "training/bing_bert/nvidia_bert_dataset_provider.py",
+        "training/bing_bert/run_glue_bert_base_finetune.sh",
+        "training/bing_bert/run_glue_bert_large_finetune.sh",
+        "training/bing_bert/run_glue_classifier_bert_base.py",
+        "training/bing_bert/run_glue_classifier_bert_large.py",
+        "training/bing_bert/timer.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/cifar",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/cifar",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/cifar",
+      "title": "CIFAR \u56fe\u50cf\u5206\u7c7b\u4e0e MoE",
+      "title_en": "CIFAR image classification and MoE",
+      "detail": "DeepSpeedExamples task directory: training/cifar",
+      "scripts": [
+        "training/cifar/cifar10_deepspeed.py",
+        "training/cifar/cifar10_tutorial.py",
+        "training/cifar/run_ds.sh",
+        "training/cifar/run_ds_moe.sh",
+        "training/cifar/run_ds_prmoe.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/data_efficiency/gpt_finetuning",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/data_efficiency/gpt_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/gpt_finetuning",
+      "title": "GPT \u6570\u636e\u9ad8\u6548\u5fae\u8c03",
+      "title_en": "Data-efficient GPT fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/data_efficiency/gpt_finetuning",
+      "scripts": [
+        "training/data_efficiency/gpt_finetuning/analyze_data.py",
+        "training/data_efficiency/gpt_finetuning/bash_script/run_base_random_ltd.sh",
+        "training/data_efficiency/gpt_finetuning/bash_script/run_medium_random_ltd.sh",
+        "training/data_efficiency/gpt_finetuning/finetune/ds_analyze_gpt_data_map.sh",
+        "training/data_efficiency/gpt_finetuning/finetune/ds_analyze_gpt_data_reduce.sh",
+        "training/data_efficiency/gpt_finetuning/finetune/ds_finetune_gpt2.sh",
+        "training/data_efficiency/gpt_finetuning/finetune/ds_finetune_gpt2_run.sh",
+        "training/data_efficiency/gpt_finetuning/learning_rates.py",
+        "training/data_efficiency/gpt_finetuning/run_clm_no_trainer.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/data_efficiency/variable_batch_size_and_lr",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/data_efficiency/variable_batch_size_and_lr",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/variable_batch_size_and_lr",
+      "title": "\u53ef\u53d8\u6279\u91cf\u4e0e\u5b66\u4e60\u7387\u8bad\u7ec3",
+      "title_en": "Variable batch-size and learning-rate training",
+      "detail": "DeepSpeedExamples task directory: training/data_efficiency/variable_batch_size_and_lr",
+      "scripts": [
+        "training/data_efficiency/variable_batch_size_and_lr/variable_batch_size_and_lr_example.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/data_efficiency/vit_finetuning",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/data_efficiency/vit_finetuning",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/data_efficiency/vit_finetuning",
+      "title": "ViT \u6570\u636e\u9ad8\u6548\u5fae\u8c03",
+      "title_en": "Data-efficient ViT fine-tuning",
+      "detail": "DeepSpeedExamples task directory: training/data_efficiency/vit_finetuning",
+      "scripts": [
+        "training/data_efficiency/vit_finetuning/bash_script/run_cifar_random_ltd.sh",
+        "training/data_efficiency/vit_finetuning/bash_script/run_imagenet_random_ltd.sh",
+        "training/data_efficiency/vit_finetuning/main_cifar.py",
+        "training/data_efficiency/vit_finetuning/main_imagenet.py",
+        "training/data_efficiency/vit_finetuning/models/vit.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/deepspeed_finetune_demo",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/deepspeed_finetune_demo",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo",
+      "title": "\u8bed\u8a00\u6a21\u578b\u5fae\u8c03\u4e0e\u8bc4\u4f30",
+      "title_en": "Language-model fine-tuning and evaluation",
+      "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo",
+      "scripts": [
+        "training/deepspeed_finetune_demo/benchmark.sh",
+        "training/deepspeed_finetune_demo/convert_ds_to_hf.py",
+        "training/deepspeed_finetune_demo/evaluate/gsm8k/eval_gsm8k.py",
+        "training/deepspeed_finetune_demo/evaluate/gsm8k/gen_gsm8k.py",
+        "training/deepspeed_finetune_demo/evaluate/mmlu/eval_mmlu.py",
+        "training/deepspeed_finetune_demo/evaluate/mmlu/gen_mmlu.py",
+        "training/deepspeed_finetune_demo/finetune.sh",
+        "training/deepspeed_finetune_demo/finetune_llama.py",
+        "training/deepspeed_finetune_demo/profile.sh",
+        "training/deepspeed_finetune_demo/run_and_evaluate.sh",
+        "training/deepspeed_finetune_demo/run_autoep_affine_ir_checkpoint_experiment.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/expert_parallel",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/expert_parallel",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/expert_parallel",
+      "title": "MoE \u4e13\u5bb6\u5e76\u884c\u8bad\u7ec3",
+      "title_en": "MoE expert-parallel training",
+      "detail": "DeepSpeedExamples task directory: training/expert_parallel",
+      "scripts": [
+        "training/expert_parallel/data_utils.py",
+        "training/expert_parallel/init_weights.py",
+        "training/expert_parallel/metrics.py",
+        "training/expert_parallel/train.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/gan",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/gan",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/gan",
+      "title": "GAN \u56fe\u50cf\u751f\u6210\u8bad\u7ec3",
+      "title_en": "GAN image-generation training",
+      "detail": "DeepSpeedExamples task directory: training/gan",
+      "scripts": [
+        "training/gan/gan_baseline_run.sh",
+        "training/gan/gan_baseline_train.py",
+        "training/gan/gan_deepspeed_run.sh",
+        "training/gan/gan_deepspeed_train.py",
+        "training/gan/gan_model.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/imagenet",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/imagenet",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/imagenet",
+      "title": "ImageNet \u56fe\u50cf\u5206\u7c7b",
+      "title_en": "ImageNet image classification",
+      "detail": "DeepSpeedExamples task directory: training/imagenet",
+      "scripts": [
+        "training/imagenet/main.py",
+        "training/imagenet/run_ds.sh",
+        "training/imagenet/run_ds_fp16.sh",
+        "training/imagenet/run_ds_fp16_z1.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/offload_states",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/offload_states",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/offload_states",
+      "title": "\u8bad\u7ec3\u72b6\u6001\u5378\u8f7d",
+      "title_en": "Training-state offload",
+      "detail": "DeepSpeedExamples task directory: training/offload_states",
+      "scripts": [
+        "training/offload_states/offload_states.py",
+        "training/offload_states/output_table.py",
+        "training/offload_states/run_benchmark.sh"
+      ]
+    },
+    {
+      "id": "example_directory:training/opsd",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/opsd",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/opsd",
+      "title": "\u5728\u7ebf\u7b56\u7565\u81ea\u84b8\u998f",
+      "title_en": "On-policy self-distillation",
+      "detail": "DeepSpeedExamples task directory: training/opsd",
+      "scripts": [
+        "training/opsd/benchmarks/bench_decode_1p1r.py",
+        "training/opsd/config.py",
+        "training/opsd/data.py",
+        "training/opsd/losses.py",
+        "training/opsd/main.py",
+        "training/opsd/scripts/smoke_autotp.sh",
+        "training/opsd/scripts/train_opsd_hybrid.sh",
+        "training/opsd/teacher.py",
+        "training/opsd/test_student_autotp_zero3.py",
+        "training/opsd/test_teacher_autotp_zero3.py",
+        "training/opsd/trainer.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/pipeline_parallelism",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/pipeline_parallelism",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/pipeline_parallelism",
+      "title": "\u6d41\u6c34\u7ebf\u5e76\u884c\u8bad\u7ec3",
+      "title_en": "Pipeline-parallel training",
+      "detail": "DeepSpeedExamples task directory: training/pipeline_parallelism",
+      "scripts": [
+        "training/pipeline_parallelism/alexnet.py",
+        "training/pipeline_parallelism/run.sh",
+        "training/pipeline_parallelism/train.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/stable_diffusion",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/stable_diffusion",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/stable_diffusion",
+      "title": "Stable Diffusion \u84b8\u998f\u4e0e LoRA",
+      "title_en": "Stable Diffusion distillation and LoRA",
+      "detail": "DeepSpeedExamples task directory: training/stable_diffusion",
+      "scripts": [
+        "training/stable_diffusion/inf_txt2img_loop.py",
+        "training/stable_diffusion/local_pipeline_stable_diffusion.py",
+        "training/stable_diffusion/mytrainbash.sh",
+        "training/stable_diffusion/train_sd_distil_lora.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/tensor_parallel/basic_example",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/tensor_parallel/basic_example",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example",
+      "title": "\u5f20\u91cf\u5e76\u884c\u8bad\u7ec3\u5165\u95e8",
+      "title_en": "Basic tensor-parallel training",
+      "detail": "DeepSpeedExamples task directory: training/tensor_parallel/basic_example",
+      "scripts": [
+        "training/tensor_parallel/basic_example/autotp_example.py",
+        "training/tensor_parallel/basic_example/autotp_memory_compare.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/tensor_parallel/custom_patterns",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/tensor_parallel/custom_patterns",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/custom_patterns",
+      "title": "\u81ea\u5b9a\u4e49\u5f20\u91cf\u5e76\u884c\u6a21\u5f0f",
+      "title_en": "Custom tensor-parallel patterns",
+      "detail": "DeepSpeedExamples task directory: training/tensor_parallel/custom_patterns",
+      "scripts": [
+        "training/tensor_parallel/custom_patterns/autotp_custom_patterns.py"
+      ]
+    },
+    {
+      "id": "example_directory:training/tensor_parallel/hf_integration",
+      "kind": "example_directory",
+      "category": "training",
+      "source": "training/tensor_parallel/hf_integration",
+      "url": "https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/hf_integration",
+      "title": "Hugging Face \u5f20\u91cf\u5e76\u884c\u8bad\u7ec3",
+      "title_en": "Hugging Face tensor-parallel training",
+      "detail": "DeepSpeedExamples task directory: training/tensor_parallel/hf_integration",
+      "scripts": [
+        "training/tensor_parallel/hf_integration/run.sh",
+        "training/tensor_parallel/hf_integration/train.py",
+        "training/tensor_parallel/hf_integration/train_bench_length.py"
+      ]
     }
   ]
 }
