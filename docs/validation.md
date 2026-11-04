@@ -60,7 +60,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 阻塞 | [Jittor — cuda finetune jittor failed 20261103](#execution-cuda-finetune-jittor-failed-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda sft parity jittor 155568](#execution-cuda-sft-parity-jittor-155568) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -68,11 +68,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/deepspeed_finetune_demo` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:training/deepspeed_finetune_demo` | {"models": ["Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; dropout disabled for numerical parity)"], "parameters": {"dtype": "bf16", "input": "40 local Alpaca-format training records for execution; 40 repeats of the same record for fixed-input two-step numerical comparison and checkpoint resume; batch 1, max length 32."}} | Independent native PyTorch DeepSpeed 0.19.7 with the same original script, model weights, BF16 ZeRO-0 config and repeated input.; loss atol=0.015625 rtol=0.01; 37 model tensors and 36 FP32 masters atol=0.0005 rtol=0.01; 36 Adam first moments atol=0.001 rtol=0.01, second moments atol=0.0001 rtol=0.01; optimizer step exact. | 未记录 / 未记录 / 未记录 | One RTX 4090, a tiny local model and locally prepared data; other model sizes, datasets, ZeRO stages and multi-GPU are outside this run. The Jittor checkpoint omits PyTorch's decoupled_weight_decay metadata field, although tested continuation is numerically valid. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/deepspeed_finetune_demo` / cuda | reason: Run unchanged pinned finetune script with a local tiny OPT model, first 40 pinned Alpaca examples, ZeRO stage 0 and one update; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model_name &lt;local-tiny-opt> --dataset_name &lt;local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config &lt;local-config> --skip_weight_export; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model_name &lt;local-tiny-opt> --dataset_name &lt;local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config &lt;local-config> --skip_weight_export | 运行失败; Independent PyTorch reference completed one training update with Transformers 4.36.2. Jittor failed before training: its flash_attn compatibility stub advertises support but lacks index_first_axis required by Transformers. Small local model and first 40 examples only. |
+| `official-examples:training/deepspeed_finetune_demo` / cuda | reason: Run the pinned unchanged supervised fine-tuning script on one RTX 4090 using a local tiny OPT and 40 Alpaca-format records; compare BF16 ZeRO-0 training and checkpoint continuation with native PyTorch on fixed identical samples.; target_level: L3; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-examples>/training/deepspeed_finetune_demo/finetune_llama.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model_name &lt;tiny-opt-no-dropout> --dataset_name &lt;identical-alpaca-samples> --batch_size 1 --max_steps 2 --max_length 32 --save_final_checkpoint --deepspeed_config &lt;bf16-zero0-config>; resume with --resume_tag step_2 --max_steps 3; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/training/deepspeed_finetune_demo/finetune_llama.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model_name &lt;tiny-opt-no-dropout> --dataset_name &lt;identical-alpaca-samples> --batch_size 1 --max_steps 2 --max_length 32 --save_final_checkpoint --deepspeed_config &lt;bf16-zero0-config>; resume with --resume_tag step_2 --max_steps 3 | 已验证; One RTX 4090, a tiny local model and locally prepared data; other model sizes, datasets, ZeRO stages and multi-GPU are outside this run. The Jittor checkpoint omits PyTorch's decoupled_weight_decay metadata field, although tested continuation is numerically valid.; The unchanged script completes two optimizer updates with a local 40-record Alpaca-format dataset on both runtimes. With the same initial model weights, fixed repeated input and dropout disabled, two BF16 ZeRO-0 losses are identical; 37 model tensors, 36 FP32 master parameters, 36 Adam moment/step states meet declared tolerances. Both save checkpoints, restore step_2 and complete step_3 with identical loss and matching numerical state. Jittor reports cuda:0 and zero fallback. PyTorch-only AdamW metadata field decoupled_weight_decay is absent from the Jittor checkpoint, but the tested restore and subsequent update pass. Larger models, other datasets, ZeRO stages and multi-GPU remain untested. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1773,6 +1773,90 @@
 <a id="execution-cuda-hello-real-resume-torch-155520"></a>
 
 ### PyTorch — cuda hello real resume torch 155520
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-first40-jittor-155538"></a>
+
+### Jittor — cuda sft first40 jittor 155538
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-first40-torch-155538"></a>
+
+### PyTorch — cuda sft first40 torch 155538
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-parity-jittor-155568"></a>
+
+### Jittor — cuda sft parity jittor 155568
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-parity-torch-155568"></a>
+
+### PyTorch — cuda sft parity torch 155568
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-resume-jittor-155573"></a>
+
+### Jittor — cuda sft resume jittor 155573
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sft-resume-torch-155573"></a>
+
+### PyTorch — cuda sft resume torch 155573
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|

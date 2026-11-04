@@ -9297,21 +9297,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_finetune_jittor_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_sft_parity_jittor_155568",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
           "selection": {
-            "reason": "Run unchanged pinned finetune script with a local tiny OPT model, first 40 pinned Alpaca examples, ZeRO stage 0 and one update",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model_name <local-tiny-opt> --dataset_name <local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config <local-config> --skip_weight_export",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model_name <local-tiny-opt> --dataset_name <local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config <local-config> --skip_weight_export"
+            "reason": "Run the pinned unchanged supervised fine-tuning script on one RTX 4090 using a local tiny OPT and 40 Alpaca-format records; compare BF16 ZeRO-0 training and checkpoint continuation with native PyTorch on fixed identical samples.",
+            "target_level": "L3",
+            "command": "python tools/run_official_example.py --backend jittor --device cuda --script <pinned-examples>/training/deepspeed_finetune_demo/finetune_llama.py --examples-root <pinned-examples> --evidence <server-state> --model_name <tiny-opt-no-dropout> --dataset_name <identical-alpaca-samples> --batch_size 1 --max_steps 2 --max_length 32 --save_final_checkpoint --deepspeed_config <bf16-zero0-config>; resume with --resume_tag step_2 --max_steps 3",
+            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/training/deepspeed_finetune_demo/finetune_llama.py --examples-root <pinned-examples> --evidence <server-state> --model_name <tiny-opt-no-dropout> --dataset_name <identical-alpaca-samples> --batch_size 1 --max_steps 2 --max_length 32 --save_final_checkpoint --deepspeed_config <bf16-zero0-config>; resume with --resume_tag step_2 --max_steps 3"
           },
-          "scope": "Independent PyTorch reference completed one training update with Transformers 4.36.2. Jittor failed before training: its flash_attn compatibility stub advertises support but lacks index_first_axis required by Transformers. Small local model and first 40 examples only."
+          "scope": "The unchanged script completes two optimizer updates with a local 40-record Alpaca-format dataset on both runtimes. With the same initial model weights, fixed repeated input and dropout disabled, two BF16 ZeRO-0 losses are identical; 37 model tensors, 36 FP32 master parameters, 36 Adam moment/step states meet declared tolerances. Both save checkpoints, restore step_2 and complete step_3 with identical loss and matching numerical state. Jittor reports cuda:0 and zero fallback. PyTorch-only AdamW metadata field decoupled_weight_decay is absent from the Jittor checkpoint, but the tested restore and subsequent update pass. Larger models, other datasets, ZeRO stages and multi-GPU remain untested."
         },
         "rocm": {
           "status": "unverified"
@@ -9319,7 +9324,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; dropout disabled for numerical parity)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "40 local Alpaca-format training records for execution; 40 repeats of the same record for fixed-input two-step numerical comparison and checkpoint resume; batch 1, max length 32."
+      },
+      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 with the same original script, model weights, BF16 ZeRO-0 config and repeated input.",
+      "tolerances": "loss atol=0.015625 rtol=0.01; 37 model tensors and 36 FP32 masters atol=0.0005 rtol=0.01; 36 Adam first moments atol=0.001 rtol=0.01, second moments atol=0.0001 rtol=0.01; optimizer step exact.",
+      "limitations": "One RTX 4090, a tiny local model and locally prepared data; other model sizes, datasets, ZeRO stages and multi-GPU are outside this run. The Jittor checkpoint omits PyTorch's decoupled_weight_decay metadata field, although tested continuation is numerically valid."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo/evaluate/gsm8k",
