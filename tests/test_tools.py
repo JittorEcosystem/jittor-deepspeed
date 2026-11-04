@@ -300,6 +300,19 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     assert all('/DeepSpeedExamples/tree/' in row for row in rows[1:])
 
 
+@pytest.mark.parametrize('english,label', [(False, '已验证'), (True, 'Verified')])
+def test_supported_example_is_visible_without_promoting_unit_subset(english, label):
+    import validation_report as report
+    example = {'group': 'examples', 'test_nodes': ['node'],
+               'backends': {'cuda': {'status': 'supported'}}}
+    unit = {'group': 'tests', 'test_nodes': ['node'],
+            'backends': {'cuda': {'status': 'supported'}}}
+    task = {'id': 'official-examples:training/demo', 'cases': [example]}
+    assert report.status(task['cases'], 'cuda') == 'supported'
+    assert label in report.cell(task, 'cuda', english)
+    assert report.status([unit], 'cuda') == 'partial'
+
+
 def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
     rows=[row for row in features.discover(catalog) if row['group']=='cli']

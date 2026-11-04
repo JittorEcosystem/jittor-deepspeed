@@ -13,7 +13,7 @@
 
 ## 验证记录模板
 
-`tasks.json` 只保存简短双语任务名称，键必须与发现的任务完全一致。`scope.json` 与 `results.json` 同时生成支持页和验证页。每任务有稳定锚点和设备表（有记录时包含 CPU）：选定范围、结果、可读执行证据、未覆盖范围。计划、失败、阻塞及不适用记录保持可见；只有验证过的通过声明才能显示部分验证。新增示例通过声明需要 `selection`（reason、target_level、command、reference_command）、models 及 parameters（dtype、input）。`run_id` 必须匹配实际候选端设备证据。执行 `python tools/support_matrix.py --update`，CI 拒绝手改任一生成页。不要新增日期报告或在正文复制维护运行结果。
+`tasks.json` 只保存简短双语任务名称，键必须与发现的任务完全一致。`scope.json` 与 `results.json` 同时生成支持页和验证页。每任务有稳定锚点和设备表（有记录时包含 CPU）：选定范围、结果、可读执行证据、未覆盖范围。计划、失败、阻塞及不适用记录保持可见；只有验证过的通过声明才能在所记录范围内显示部分验证或已验证。新增示例通过声明需要 `selection`（reason、target_level、command、reference_command）、models 及 parameters（dtype、input）。`run_id` 必须匹配实际候选端设备证据。执行 `python tools/support_matrix.py --update`，CI 拒绝手改任一生成页。不要新增日期报告或在正文复制维护运行结果。
 
 支持表沿用 vLLM 模板：第一行统一为单测，其后列出全部官方示例任务目录。内部 CLI 工具保留在源码记录与教程导航中。展示名称只在 `tasks.json` 维护，目录分组由 `tools/examples_inventory.py` 管理。支持表每行三种加速芯片均链接到对应的稳定验证标题；验证页不展示空执行章节或 host 契约摘要。
 

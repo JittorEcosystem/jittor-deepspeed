@@ -37,6 +37,8 @@ def make_tasks(scope, catalog, names, group_cli):
 
 def status(cases, device):
     states = {c.get('backends', {}).get(device, {}).get('status', 'unverified') for c in cases}
+    if cases and all(c.get('group') == 'examples' for c in cases) and states == {'supported'}:
+        return 'supported'
     if states & {'supported', 'partial'}:
         return 'partial'
     if len(states) == 1 and next(iter(states)) in {'blocked', 'unsupported', 'not_applicable'}:
@@ -87,9 +89,9 @@ def validate_records(tasks, results):
 
 
 def status_label(state, english):
-    return ({'partial': 'Partially verified', 'unverified': 'Unverified',
+    return ({'supported': 'Verified', 'partial': 'Partially verified', 'unverified': 'Unverified',
              'blocked': 'Blocked', 'unsupported': 'Unsupported', 'not_applicable': 'Not applicable'} if english else
-            {'partial': '部分验证', 'unverified': '未验证', 'blocked': '阻塞', 'unsupported': '未支持', 'not_applicable': '不适用'})[state]
+            {'supported': '已验证', 'partial': '部分验证', 'unverified': '未验证', 'blocked': '阻塞', 'unsupported': '未支持', 'not_applicable': '不适用'})[state]
 
 
 def cell(task, device, english):
@@ -207,7 +209,7 @@ def render(tasks, results, english):
                 for case, device, claim in detail_rows:
                     plan = claim.get('selection', {})
                     plan_text = '; '.join(key + ': ' + inline(value, '—') for key, value in plan.items()) or '—'
-                    state = status_label('partial' if claim['status'] == 'supported' else claim['status'], english)
+                    state = status_label(claim['status'], english)
                     run = results['runtime_runs'].get(claim.get('run_id'), {})
                     if run.get('exit_code', 0) != 0:
                         state = 'Failed run' if english else '运行失败'

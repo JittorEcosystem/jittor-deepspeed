@@ -9016,21 +9016,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/HelloDeepSpeed",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_hello_jittor_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_hello_real_jittor_155509",
           "selection": {
-            "reason": "Attempt unchanged pinned MLM tutorial with a local synthetic WikiText-compatible dataset, tiny tokenizer and one RTX 4090",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --checkpoint_dir <outside-checkout> --tokenizer <local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --checkpoint_dir <outside-checkout> --tokenizer <local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16"
+            "reason": "Official pinned BERT training scripts on one RTX 4090 with all 36,718 WikiText-2-v1 train rows and a small local tokenizer/model; DeepSpeed BF16 ZeRO-1 CPU offload is checked through L3 against native PyTorch.",
+            "target_level": "L3",
+            "command": "cd <server-state>/hello-real && python tools/run_official_example.py --backend jittor --device cuda --script <pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root <pinned-examples> --evidence <server-state> --local_rank 0 --checkpoint_dir <server-state> --tokenizer <local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16",
+            "reference_command": "cd <server-state>/hello-real && python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root <pinned-examples> --evidence <server-state> --local_rank 0 --checkpoint_dir <server-state> --tokenizer <local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16"
           },
-          "scope": "Synthetic local dataset substituted for WikiText-2 because network download is unavailable. PyTorch stopped at DeepSpeedCPUAdam extension initialization; Jittor stopped while importing Transformers via the flash_attn compatibility stub. No training update completed."
+          "scope": "Both unchanged BERT training scripts pass on RTX 4090 with the pinned real WikiText-2-v1 train split (36,718 rows), a tiny tokenizer and 1-layer model. For BF16 DeepSpeed ZeRO-1 CPU offload, two optimizer steps match native PyTorch within declared BF16 tolerances across 28 initial parameters, 2 buffers, forward probes, loss, full flat gradients, 56 parameter snapshots, FP32 masters and optimizer states; no nonfinite values. Both save checkpoints and restore global_step2 to global_step3. All model parameters are on cuda:0 with zero fallback. Other model sizes, dtypes and multi-GPU remain untested.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9038,7 +9043,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "Pinned WikiText-2-v1 train split (36,718 rows); batch 2; max sequence 16; 2 updates plus checkpoint resume. Fixed token batches for paired L2/L3 numerical trajectory."
+      },
+      "oracle": "Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.",
+      "tolerances": "BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01.",
+      "limitations": "Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run."
     },
     {
       "id": "official-examples:training/autotp_equivalence",

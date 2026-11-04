@@ -36,7 +36,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda hello jittor failed 20261103](#execution-cuda-hello-jittor-failed-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda hello real jittor 155509](#execution-cuda-hello-real-jittor-155509) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -44,11 +44,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:training/HelloDeepSpeed` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:training/HelloDeepSpeed` | {"models": ["Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"], "parameters": {"dtype": "bf16", "input": "Pinned WikiText-2-v1 train split (36,718 rows); batch 2; max sequence 16; 2 updates plus checkpoint resume. Fixed token batches for paired L2/L3 numerical trajectory."}} | Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.; BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01. | Not rec / Not rec / Not rec | Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:training/HelloDeepSpeed` / cuda | reason: Attempt unchanged pinned MLM tutorial with a local synthetic WikiText-compatible dataset, tiny tokenizer and one RTX 4090; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --checkpoint_dir &lt;outside-checkout> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --checkpoint_dir &lt;outside-checkout> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16 | Failed run; Synthetic local dataset substituted for WikiText-2 because network download is unavailable. PyTorch stopped at DeepSpeedCPUAdam extension initialization; Jittor stopped while importing Transformers via the flash_attn compatibility stub. No training update completed. |
+| `official-examples:training/HelloDeepSpeed` / cuda | reason: Official pinned BERT training scripts on one RTX 4090 with all 36,718 WikiText-2-v1 train rows and a small local tokenizer/model; DeepSpeed BF16 ZeRO-1 CPU offload is checked through L3 against native PyTorch.; target_level: L3; command: cd &lt;server-state>/hello-real && python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --local_rank 0 --checkpoint_dir &lt;server-state> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16; reference_command: cd &lt;server-state>/hello-real && python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --local_rank 0 --checkpoint_dir &lt;server-state> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16 | Verified; Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run.; Both unchanged BERT training scripts pass on RTX 4090 with the pinned real WikiText-2-v1 train split (36,718 rows), a tiny tokenizer and 1-layer model. For BF16 DeepSpeed ZeRO-1 CPU offload, two optimizer steps match native PyTorch within declared BF16 tolerances across 28 initial parameters, 2 buffers, forward probes, loss, full flat gradients, 56 parameter snapshots, FP32 masters and optimizer states; no nonfinite values. Both save checkpoints and restore global_step2 to global_step3. All model parameters are on cuda:0 with zero fallback. Other model sizes, dtypes and multi-GPU remain untested. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -1697,6 +1697,90 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-jittor-155509"></a>
+
+### Jittor — cuda hello real jittor 155509
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-torch-155509"></a>
+
+### PyTorch — cuda hello real torch 155509
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-plain-jittor-155510"></a>
+
+### Jittor — cuda hello real plain jittor 155510
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-plain-torch-155510"></a>
+
+### PyTorch — cuda hello real plain torch 155510
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-resume-jittor-155520"></a>
+
+### Jittor — cuda hello real resume jittor 155520
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-real-resume-torch-155520"></a>
+
+### PyTorch — cuda hello real resume torch 155520
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
