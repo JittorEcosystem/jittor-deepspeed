@@ -108,7 +108,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda chat sft jittor failed 20261103](#execution-cuda-chat-sft-jittor-failed-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda chat sft jittor 155737](#execution-cuda-chat-sft-jittor-155737) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -116,11 +116,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` | {"models": ["Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; fixed 40-token embedding)"], "parameters": {"dtype": "bf16", "input": "64 local train and 16 local eval prompt/chosen/rejected records; phase-1 split yields 12 train and 4 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."}} | Independent native PyTorch DeepSpeed with the same unchanged official script, pinned input files and identical initial 40-token model weights.; All 37 saved model tensors finite with global max absolute error &lt;=0.02; final evaluation loss absolute difference &lt;=0.02; both runs lower evaluation loss after training. | Not rec / Not rec / Not rec | One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` / cuda | reason: Attempt pinned Chat SFT script with a local tiny OPT model and 80 synthetic prompt/chosen/rejected records, one GPU; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-copy> --evidence &lt;outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;local-tiny-opt> --zero_stage 0 --dtype bf16; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-copy> --evidence &lt;outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;local-tiny-opt> --zero_stage 0 --dtype bf16 | Failed run; Script bytes match pinned source; test-only copy supplies local/jsonfile data. PyTorch reached FusedAdam CUDA build but lacked cusparse.h in toolchain include path; Jittor stopped at Transformers/flash_attn index_first_axis import. No matched update. |
+| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat step-1 supervised fine-tuning script on one RTX 4090 with local tiny OPT and prompt/chosen/rejected data, then compare BF16 ZeRO-0 training and saved weights against native PyTorch.; target_level: L2; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path &lt;server-cache> --output_dir &lt;server-output>; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step1_supervised_finetuning/main.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path &lt;server-cache> --output_dir &lt;server-output> | Verified; One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run.; Both unchanged official scripts complete BF16 ZeRO-0 training, evaluation before/after 12 optimizer updates and final model save on RTX 4090. Independent native PyTorch and Jittor use identical initial 40-token weights and pinned local inputs. All 37 saved model tensors are finite, max absolute difference 0.0089112 &lt; 0.02; final evaluation losses are 2.9765625 and 2.9692636, absolute difference 0.007299 &lt; 0.02, and both decrease from their initial evaluation losses. Jittor reports cuda:0 and zero fallback. Per-step losses differ; no stepwise parity claim. Other sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume remain untested. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -1893,6 +1893,34 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-sft-torch-155737"></a>
+
+### PyTorch — cuda chat sft torch 155737
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-sft-jittor-155737"></a>
+
+### Jittor — cuda chat sft jittor 155737
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
