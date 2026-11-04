@@ -84,7 +84,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda textgen jittor 20261103](#execution-cuda-textgen-jittor-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda textgen original jittor 155678](#execution-cuda-textgen-original-jittor-155678) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -92,11 +92,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/text-generation` | {"models": ["Locally initialized GPT-2 (28,672 parameters)"], "parameters": {"dtype": "float32", "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64"}} | Independent native PyTorch 2.11.0+cu128 with the same checkpoint and DeepSpeed 0.19.7; output text matches exactly.; Text output exact; numerical logits and gradients not compared (L1). | f5af15c / 0a23c24 / d5d0f65 | Selected tiny single-GPU FP32 model only; logits, other models, precisions and tensor-parallel inference remain unverified. |
+| `official-examples:inference/huggingface/text-generation` | {"models": ["Locally initialized GPT-2 causal LM (28,672 parameters)"], "parameters": {"dtype": "float32", "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64. Fixed token IDs [2,3,4,5] for logits and parameter comparison."}} | Independent native PyTorch 2.11.0+cu128, DeepSpeed 0.19.7, same model checkpoint and fixed token inputs.; Generated text and token IDs exact; FP32 logits and all 32 model parameter/buffer tensors atol=1e-4, rtol=1e-4; backward not applicable to inference. | f5af15c / Not rec / Not rec | One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:inference/huggingface/text-generation` / cuda | reason: Run pinned official generation script using a small locally initialized checkpoint on one RTX 4090; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1 | Partially verified; Selected tiny single-GPU FP32 model only; logits, other models, precisions and tensor-parallel inference remain unverified. |
+| `official-examples:inference/huggingface/text-generation` / cuda | reason: Run the unchanged pinned text-generation script on one RTX 4090 with a local tiny GPT-2, then compare fixed-token logits, model tensors and generated tokens against native PyTorch.; target_level: L2; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-examples>/inference/huggingface/text-generation/inference-test.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model &lt;tiny-gpt2> --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/inference/huggingface/text-generation/inference-test.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model &lt;tiny-gpt2> --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1 | Verified; One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run.; Both unchanged official scripts complete on RTX 4090 and produce identical generated text. A fixed-input DeepSpeed inference probe compares all 32 model parameters/buffers and generated token IDs exactly within selected semantics; FP32 logits max absolute error is 5.9605e-8, below declared atol=rtol=1e-4. The Jittor probe reports cuda:0 and zero fallback. Gradients do not apply to inference. Larger models, other precisions, sampling and tensor-parallel inference remain untested. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -1857,6 +1857,34 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 <a id="execution-cuda-sft-resume-torch-155573"></a>
 
 ### PyTorch — cuda sft resume torch 155573
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-textgen-original-jittor-155678"></a>
+
+### Jittor — cuda textgen original jittor 155678
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-textgen-original-torch-155678"></a>
+
+### PyTorch — cuda textgen original torch 155678
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
