@@ -460,9 +460,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda imagenet jittor 157944](#execution-cuda-imagenet-jittor-157944) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/imagenet` | {"models": ["ResNet-18, random initialization"], "parameters": {"batch": 4, "dataset": "Imagenette2-160 (10 ImageNet classes), four training and two validation images per class", "epochs": 1, "seed": 817, "selected_image_manifest_sha256": "7e2dbd6f832dbfc722b588e5723399373efaa0be78e8c57beb2dae15280b00af", "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz", "source_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5", "train": 40, "validation": 20}} | Native PyTorch completed ten training batches and evaluated five batches, saved the checkpoint and emitted the metrics workbook. Top-1 accuracy is 10% on the 20 selected validation images.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/imagenet` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: main.py &lt;imagenette-subset> --local_rank 0 --arch resnet18 --epochs 1 --workers 0 --batch-size 4 --seed 817 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type.; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-inference-huggingface-text2text-generation"></a>
 
@@ -4457,5 +4469,51 @@
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-imagenet-torch-157943"></a>
+
+### PyTorch — cuda imagenet torch 157943
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-imagenet-jittor-157944"></a>
+
+### Jittor — cuda imagenet jittor 157944
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-imagenet-jittor-157953"></a>
+
+### Jittor — cuda imagenet jittor 157953
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

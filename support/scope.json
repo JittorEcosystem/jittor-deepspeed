@@ -9984,13 +9984,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/imagenet",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_imagenet_jittor_157944",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "main.py <imagenette-subset> --local_rank 0 --arch resnet18 --epochs 1 --workers 0 --batch-size 4 --seed 817 --deepspeed",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9998,7 +10011,23 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "ResNet-18, random initialization"
+      ],
+      "parameters": {
+        "dataset": "Imagenette2-160 (10 ImageNet classes), four training and two validation images per class",
+        "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz",
+        "source_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5",
+        "selected_image_manifest_sha256": "7e2dbd6f832dbfc722b588e5723399373efaa0be78e8c57beb2dae15280b00af",
+        "train": 40,
+        "validation": 20,
+        "batch": 4,
+        "seed": 817,
+        "epochs": 1
+      },
+      "oracle": "Native PyTorch completed ten training batches and evaluated five batches, saved the checkpoint and emitted the metrics workbook. Top-1 accuracy is 10% on the 20 selected validation images.",
+      "limitations": "The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type."
     },
     {
       "id": "official-examples:training/offload_states",

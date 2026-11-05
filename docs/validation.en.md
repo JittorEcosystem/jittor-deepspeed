@@ -460,9 +460,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda imagenet jittor 157944](#execution-cuda-imagenet-jittor-157944) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/imagenet` | {"models": ["ResNet-18, random initialization"], "parameters": {"batch": 4, "dataset": "Imagenette2-160 (10 ImageNet classes), four training and two validation images per class", "epochs": 1, "seed": 817, "selected_image_manifest_sha256": "7e2dbd6f832dbfc722b588e5723399373efaa0be78e8c57beb2dae15280b00af", "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz", "source_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5", "train": 40, "validation": 20}} | Native PyTorch completed ten training batches and evaluated five batches, saved the checkpoint and emitted the metrics workbook. Top-1 accuracy is 10% on the 20 selected validation images.; Not recorded | Not rec / Not rec / Not rec | The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/imagenet` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: main.py &lt;imagenette-subset> --local_rank 0 --arch resnet18 --epochs 1 --workers 0 --batch-size 4 --seed 817 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | Failed run; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type.; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-inference-huggingface-text2text-generation"></a>
 
@@ -4457,5 +4469,51 @@ Device: NVIDIA GeForce RTX 4090; cuda
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-imagenet-torch-157943"></a>
+
+### PyTorch — cuda imagenet torch 157943
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-imagenet-jittor-157944"></a>
+
+### Jittor — cuda imagenet jittor 157944
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-imagenet-jittor-157953"></a>
+
+### Jittor — cuda imagenet jittor 157953
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 
 Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).
