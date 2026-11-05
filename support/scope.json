@@ -8739,13 +8739,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/fill-mask",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_test_bert_jittor_157436",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs.",
+          "selection": {
+            "reason": "Distinguish the pinned runtime from numerical comparison of the unreleased fix.",
+            "target_level": "L2",
+            "command": "Official test-bert.py, test-roberta.py, test-electra.py with full local checkpoint(s); pin and candidate jobs 157436, 157452, 157504, 157505",
+            "reference_command": "Native CUDA PyTorch with identical weights, original entry points and prompts."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8753,7 +8766,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65",
+        "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."
+      },
+      "oracle": "google-bert/bert-large-cased: 394 parameters, 2 buffers, 318956 FP32 logits, maximum absolute difference 3.3378601e-05; FacebookAI/roberta-large: 394 parameters, 2 buffers, 854505 FP32 logits, maximum absolute difference 6.1035156e-05; google/electra-base-generator: 204 parameters, 2 buffers, 549396 FP32 logits, maximum absolute difference 4.196167e-05. All parameter and buffer hashes and shapes match native PyTorch. Each of the three prompts has identical top-five token IDs, strings and completed sequences.",
+      "limitations": "All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs. Candidate source hashes are recorded per file. ELECTRA uses a weights-only conversion to safetensors, with every tensor checked against the source checkpoint."
     },
     {
       "id": "official-examples:inference/huggingface/stable-diffusion",

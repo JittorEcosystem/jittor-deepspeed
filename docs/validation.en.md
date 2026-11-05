@@ -468,9 +468,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda test bert jittor 157436](#execution-cuda-test-bert-jittor-157436) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/fill-mask` | {"models": ["google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65", "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59", "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"], "parameters": {"dtype": "FP32", "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."}} | google-bert/bert-large-cased: 394 parameters, 2 buffers, 318956 FP32 logits, maximum absolute difference 3.3378601e-05; FacebookAI/roberta-large: 394 parameters, 2 buffers, 854505 FP32 logits, maximum absolute difference 6.1035156e-05; google/electra-base-generator: 204 parameters, 2 buffers, 549396 FP32 logits, maximum absolute difference 4.196167e-05. All parameter and buffer hashes and shapes match native PyTorch. Each of the three prompts has identical top-five token IDs, strings and completed sequences.; Not recorded | Not rec / Not rec / Not rec | All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs. Candidate source hashes are recorded per file. ELECTRA uses a weights-only conversion to safetensors, with every tensor checked against the source checkpoint. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:inference/huggingface/fill-mask` / cuda | reason: Distinguish the pinned runtime from numerical comparison of the unreleased fix.; target_level: L2; command: Official test-bert.py, test-roberta.py, test-electra.py with full local checkpoint(s); pin and candidate jobs 157436, 157452, 157504, 157505; reference_command: Native CUDA PyTorch with identical weights, original entry points and prompts. | Failed run; All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs. Candidate source hashes are recorded per file. ELECTRA uses a weights-only conversion to safetensors, with every tensor checked against the source checkpoint.; All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-inference-huggingface-automatic-speech-recognition"></a>
 
@@ -3161,6 +3173,138 @@ Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 <a id="execution-cuda-test-t5-base-jittor-157462"></a>
 
 ### Jittor — cuda test t5 base jittor 157462
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-bert-torch-157436"></a>
+
+### PyTorch — cuda test bert torch 157436
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-bert-jittor-157436"></a>
+
+### Jittor — cuda test bert jittor 157436
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-test-bert-jittor-157504"></a>
+
+### Jittor — cuda test bert jittor 157504
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-roberta-torch-157436"></a>
+
+### PyTorch — cuda test roberta torch 157436
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-roberta-jittor-157436"></a>
+
+### Jittor — cuda test roberta jittor 157436
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-test-roberta-jittor-157504"></a>
+
+### Jittor — cuda test roberta jittor 157504
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-electra-torch-157452"></a>
+
+### PyTorch — cuda test electra torch 157452
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-electra-jittor-157452"></a>
+
+### Jittor — cuda test electra jittor 157452
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-test-electra-jittor-157505"></a>
+
+### Jittor — cuda test electra jittor 157505
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
