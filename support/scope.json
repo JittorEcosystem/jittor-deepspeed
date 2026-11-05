@@ -8117,14 +8117,14 @@
         },
         "cuda": {
           "status": "partial",
-          "run_id": "cuda_comm_allreduce_jittor_r0_l1_20261103",
+          "run_id": "cuda_comm_jittor_all_reduce_157393_r0",
           "selection": {
-            "reason": "双卡小消息 AllReduce 原脚本 L1 验证",
+            "reason": "Run all five official communication modes and isolate unsupported operations.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-comm-allreduce.sbatch",
-            "reference_command": "comm-allreduce-torch-151179-r0/r1.json"
+            "command": "Jittor ranks 0 and 1 of job 157393; run_all.py with --all-reduce --all-gather --broadcast together, then --all-to-all and --pt2pt separately.",
+            "reference_command": "Independent native PyTorch ranks 0 and 1 of the same job and separate rank-dependent value checks."
           },
-          "scope": "服务器 Slurm 双卡运行，证据为 job 151179 的逐 rank JSON。未通过时仅保留失败记录。",
+          "scope": "Three of five synchronous communication operations completed on both Jittor ranks with zero CUDA fallback. All-to-All and point-to-point failed independently. Both ranks and all outcomes are recorded.",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ]
@@ -8137,12 +8137,14 @@
         }
       },
       "models": [
-        "Two-rank synthetic float32 AllReduce tensors"
+        "Two real CUDA ranks with rank-dependent FP32 tensors"
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Single-node two-GPU AllReduce, 4/8/16 float32 elements; one warmup and two timed calls"
-      }
+        "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size, synchronous APIs."
+      },
+      "oracle": "Independent native PyTorch completed AllReduce, AllGather, Broadcast, All-to-All and point-to-point. A separate two-rank comparison gave exact agreement at all three sizes for sums, rank-ordered gathers and rank-1 broadcasts. No gradient is part of this benchmark.",
+      "limitations": "On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage."
     },
     {
       "id": "official-examples:benchmarks/deepcompile",

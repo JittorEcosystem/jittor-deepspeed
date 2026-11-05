@@ -852,7 +852,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda comm allreduce jittor r0 l1 20261103](#execution-cuda-comm-allreduce-jittor-r0-l1-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda comm jittor all reduce 157393 r0](#execution-cuda-comm-jittor-all-reduce-157393-r0) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -860,11 +860,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:benchmarks/communication` | {"models": ["Two-rank synthetic float32 AllReduce tensors"], "parameters": {"dtype": "float32", "input": "Single-node two-GPU AllReduce, 4/8/16 float32 elements; one warmup and two timed calls"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:benchmarks/communication` | {"models": ["Two real CUDA ranks with rank-dependent FP32 tensors"], "parameters": {"dtype": "float32", "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size, synchronous APIs."}} | Independent native PyTorch completed AllReduce, AllGather, Broadcast, All-to-All and point-to-point. A separate two-rank comparison gave exact agreement at all three sizes for sums, rank-ordered gathers and rank-1 broadcasts. No gradient is part of this benchmark.; Not recorded | Not rec / Not rec / Not rec | On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:benchmarks/communication` / cuda | reason: 双卡小消息 AllReduce 原脚本 L1 验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-comm-allreduce.sbatch; reference_command: comm-allreduce-torch-151179-r0/r1.json | Partially verified; 服务器 Slurm 双卡运行，证据为 job 151179 的逐 rank JSON。未通过时仅保留失败记录。 |
+| `official-examples:benchmarks/communication` / cuda | reason: Run all five official communication modes and isolate unsupported operations.; target_level: L1; command: Jittor ranks 0 and 1 of job 157393; run_all.py with --all-reduce --all-gather --broadcast together, then --all-to-all and --pt2pt separately.; reference_command: Independent native PyTorch ranks 0 and 1 of the same job and separate rank-dependent value checks. | Partially verified; On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage.; Three of five synchronous communication operations completed on both Jittor ranks with zero CUDA fallback. All-to-All and point-to-point failed independently. Both ranks and all outcomes are recorded. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -2655,6 +2655,182 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-reduce-157393-r0"></a>
+
+### Jittor — cuda comm jittor all reduce 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-to-all-157393-r0"></a>
+
+### Jittor — cuda comm jittor all to all 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-jittor-pt2pt-157393-r0"></a>
+
+### Jittor — cuda comm jittor pt2pt 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-torch-all-reduce-157393-r0"></a>
+
+### PyTorch — cuda comm torch all reduce 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-all-to-all-157393-r0"></a>
+
+### PyTorch — cuda comm torch all to all 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-pt2pt-157393-r0"></a>
+
+### PyTorch — cuda comm torch pt2pt 157393 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-reduce-157393-r1"></a>
+
+### Jittor — cuda comm jittor all reduce 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-to-all-157393-r1"></a>
+
+### Jittor — cuda comm jittor all to all 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-jittor-pt2pt-157393-r1"></a>
+
+### Jittor — cuda comm jittor pt2pt 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-torch-all-reduce-157393-r1"></a>
+
+### PyTorch — cuda comm torch all reduce 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-all-to-all-157393-r1"></a>
+
+### PyTorch — cuda comm torch all to all 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-pt2pt-157393-r1"></a>
+
+### PyTorch — cuda comm torch pt2pt 157393 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 

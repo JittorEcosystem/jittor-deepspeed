@@ -852,7 +852,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda comm allreduce jittor r0 l1 20261103](#execution-cuda-comm-allreduce-jittor-r0-l1-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda comm jittor all reduce 157393 r0](#execution-cuda-comm-jittor-all-reduce-157393-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -860,11 +860,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/communication` | {"models": ["Two-rank synthetic float32 AllReduce tensors"], "parameters": {"dtype": "float32", "input": "Single-node two-GPU AllReduce, 4/8/16 float32 elements; one warmup and two timed calls"}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:benchmarks/communication` | {"models": ["Two real CUDA ranks with rank-dependent FP32 tensors"], "parameters": {"dtype": "float32", "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size, synchronous APIs."}} | Independent native PyTorch completed AllReduce, AllGather, Broadcast, All-to-All and point-to-point. A separate two-rank comparison gave exact agreement at all three sizes for sums, rank-ordered gathers and rank-1 broadcasts. No gradient is part of this benchmark.; 未记录 | 未记录 / 未记录 / 未记录 | On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/communication` / cuda | reason: 双卡小消息 AllReduce 原脚本 L1 验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-comm-allreduce.sbatch; reference_command: comm-allreduce-torch-151179-r0/r1.json | 部分验证; 服务器 Slurm 双卡运行，证据为 job 151179 的逐 rank JSON。未通过时仅保留失败记录。 |
+| `official-examples:benchmarks/communication` / cuda | reason: Run all five official communication modes and isolate unsupported operations.; target_level: L1; command: Jittor ranks 0 and 1 of job 157393; run_all.py with --all-reduce --all-gather --broadcast together, then --all-to-all and --pt2pt separately.; reference_command: Independent native PyTorch ranks 0 and 1 of the same job and separate rank-dependent value checks. | 部分验证; On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage.; Three of five synchronous communication operations completed on both Jittor ranks with zero CUDA fallback. All-to-All and point-to-point failed independently. Both ranks and all outcomes are recorded. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -2655,6 +2655,182 @@
 设备：NVIDIA GeForce RTX 4090; cuda
 
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-reduce-157393-r0"></a>
+
+### Jittor — cuda comm jittor all reduce 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-to-all-157393-r0"></a>
+
+### Jittor — cuda comm jittor all to all 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-jittor-pt2pt-157393-r0"></a>
+
+### Jittor — cuda comm jittor pt2pt 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-torch-all-reduce-157393-r0"></a>
+
+### PyTorch — cuda comm torch all reduce 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-all-to-all-157393-r0"></a>
+
+### PyTorch — cuda comm torch all to all 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-pt2pt-157393-r0"></a>
+
+### PyTorch — cuda comm torch pt2pt 157393 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-reduce-157393-r1"></a>
+
+### Jittor — cuda comm jittor all reduce 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-all-to-all-157393-r1"></a>
+
+### Jittor — cuda comm jittor all to all 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-jittor-pt2pt-157393-r1"></a>
+
+### Jittor — cuda comm jittor pt2pt 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-comm-torch-all-reduce-157393-r1"></a>
+
+### PyTorch — cuda comm torch all reduce 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-all-to-all-157393-r1"></a>
+
+### PyTorch — cuda comm torch all to all 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-pt2pt-157393-r1"></a>
+
+### PyTorch — cuda comm torch pt2pt 157393 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
