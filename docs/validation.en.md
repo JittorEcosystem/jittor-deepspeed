@@ -336,7 +336,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda hf tp jittor failed 20261103](#execution-cuda-hf-tp-jittor-failed-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda hf autotp jittor 157256 r0](#execution-cuda-hf-autotp-jittor-157256-r0) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -344,11 +344,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:training/tensor_parallel/hf_integration` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:training/tensor_parallel/hf_integration` | {"models": ["Locally initialized tiny OPT checkpoint, two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"], "parameters": {"dtype": "float32", "input": "Two RTX 4090 ranks, TP=2, DP=1, ZeRO-0; one local Alpaca record, maximum length 32, per-device batch 1, two training steps, constant learning rate 1e-4, seed 42"}} | Independent native PyTorch ran the same pinned script, checkpoint and local sample with Transformers 4.56.1 and Accelerate 1.10.1. Both backends saved 37 finite tensors with the same names and shapes. The maximum elementwise saved-parameter difference was 9.98378e-7, with 35 of 35 comparable tensors changed from initialization in each backend. Detailed comparison: server state/deepspeed-hf-tp-20261105/parameter-compare-157256.json, SHA-256 bcb60e0a95737c81ba1883cac59c5b4c532760c0b52e2cc4782c2240fdc70c4f.; Not recorded | Not rec / Not rec / Not rec | L1 acceptance covers this tiny OPT FP32 TP=2, DP=1, ZeRO-0 two-step configuration. Per-step logits, gradients and optimizer states, checkpoint restart, larger checkpoints, mixed precision and other ZeRO or TP configurations remain unverified. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:training/tensor_parallel/hf_integration` / cuda | reason: Run unchanged pinned HF Trainer + AutoTP script using one sample from pinned local Alpaca JSON, a tiny local OPT model, TP=2 and one update; target_level: L1; command: srun --ntasks=2 run-hf-tp-worker.sh jittor; reference_command: srun --ntasks=2 run-hf-tp-worker.sh torch | Failed run; Jittor stopped at transformers 4.28 resize_token_embeddings(mean_resizing=...) API mismatch. Independent PyTorch reference with transformers 4.51 and accelerate 1.10 failed a CUDA gather index assertion on this tiny model. No matched update completed. |
+| `official-examples:training/tensor_parallel/hf_integration` / cuda | reason: Unchanged pinned Hugging Face Trainer and AutoTP script, locally generated tiny OPT safetensors checkpoint and one local Alpaca sample; TP=2, DP=1, ZeRO-0, FP32, two optimizer updates; target_level: L1; command: sbatch deepspeed-hf-tp-20261105/run.sbatch with Jittor worker (job 157256, ranks 0 and 1); reference_command: Same sbatch script with independent native PyTorch worker (job 157256, ranks 0 and 1) | Verified; L1 acceptance covers this tiny OPT FP32 TP=2, DP=1, ZeRO-0 two-step configuration. Per-step logits, gradients and optimizer states, checkpoint restart, larger checkpoints, mixed precision and other ZeRO or TP configurations remain unverified.; The unchanged pinned Hugging Face AutoTP script completed two FP32 ZeRO-0 optimizer updates and saved a model on both RTX 4090 backends. Both Jittor ranks exited 0 with CUDA fallback 0; both independent native PyTorch ranks exited 0. The saved models have identical 37 tensor names and shapes, all finite, and maximum elementwise absolute difference 9.98378e-7. Among 35 tensors comparable to the initial checkpoint, all 35 changed in both backends. Train losses were 3.3156101704 (Jittor) and 3.3156104088 (PyTorch). Earlier environment failures were resolved by using Transformers 4.56.1, Accelerate 1.10.1, a safetensors checkpoint and a fresh one-sample dataset cache. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -2507,6 +2507,62 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 <a id="execution-cuda-autotp-equivalence-jittor-tp2-157216-r1"></a>
 
 ### Jittor — cuda autotp equivalence jittor tp2 157216 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hf-autotp-torch-157256-r0"></a>
+
+### PyTorch — cuda hf autotp torch 157256 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hf-autotp-torch-157256-r1"></a>
+
+### PyTorch — cuda hf autotp torch 157256 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hf-autotp-jittor-157256-r0"></a>
+
+### Jittor — cuda hf autotp jittor 157256 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hf-autotp-jittor-157256-r1"></a>
+
+### Jittor — cuda hf autotp jittor 157256 r1
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
