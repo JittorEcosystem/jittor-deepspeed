@@ -1048,7 +1048,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 未验证 | [Jittor — cuda activation offload jittor failed 20261103](#execution-cuda-activation-offload-jittor-failed-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda offload activation jittor pin0 157473](#execution-cuda-offload-activation-jittor-pin0-157473) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1056,11 +1056,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/activation_offload` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:benchmarks/pin_memory/activation_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "hidden": 32, "layers": 2, "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/activation_offload` / cuda | reason: Attempt pinned activation-offload benchmark with a small synthetic model and pageable host memory; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1 | 运行失败; Both runs failed before offload: pinned DeepSpeed 0.19.7 calls Transformers GradientCheckpointingLayer, introduced after installed Transformers 4.51/4.28. No benchmark result. |
+| `official-examples:benchmarks/pin_memory/activation_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1}; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings.; Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1084,7 +1084,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 未验证 | [Jittor — cuda benchmarks pin memory model tensor offload jittor l1 20261103](#execution-cuda-benchmarks-pin-memory-model-tensor-offload-jittor-l1-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda offload model jittor pin0 157473](#execution-cuda-offload-model-jittor-pin0-157473) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1092,11 +1092,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/model_tensor_offload` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "hidden": 32, "layers": 2, "pin": [0, 1], "register": 0, "sequence_length": 8, "steps": 3, "warmup": 1, "zero_stage": 3}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/model_tensor_offload` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch; reference_command: pin-model_tensor-torch-151096.json | 运行失败; PyTorch 编译扩展时缺 curand 链接库；Jittor 缺 verify_ninja_availability，均未进入卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1} --zero-stage 3 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability.; Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -3947,5 +3947,125 @@
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-activation-torch-pin0-157473"></a>
+
+### PyTorch — cuda offload activation torch pin0 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-activation-torch-pin1-157473"></a>
+
+### PyTorch — cuda offload activation torch pin1 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-activation-jittor-pin0-157473"></a>
+
+### Jittor — cuda offload activation jittor pin0 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-offload-activation-jittor-pin1-157473"></a>
+
+### Jittor — cuda offload activation jittor pin1 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-offload-model-torch-pin0-157473"></a>
+
+### PyTorch — cuda offload model torch pin0 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-model-torch-pin1-157473"></a>
+
+### PyTorch — cuda offload model torch pin1 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-model-jittor-pin0-157473"></a>
+
+### Jittor — cuda offload model jittor pin0 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-offload-model-jittor-pin1-157473"></a>
+
+### Jittor — cuda offload model jittor pin1 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

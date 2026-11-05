@@ -8387,21 +8387,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/activation_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_activation_offload_jittor_failed_20261103",
+          "status": "blocked",
+          "run_id": "cuda_offload_activation_jittor_pin0_157473",
           "selection": {
-            "reason": "Attempt pinned activation-offload benchmark with a small synthetic model and pageable host memory",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1"
+            "command": "bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1}",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "Both runs failed before offload: pinned DeepSpeed 0.19.7 calls Transformers GradientCheckpointingLayer, introduced after installed Transformers 4.51/4.28. No benchmark result."
+          "scope": "Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8409,7 +8414,24 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Synthetic training model provided by the original benchmark"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "hidden": 32,
+        "layers": 2,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
+      "limitations": "Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/cpu_pin",
@@ -8575,21 +8597,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/model_tensor_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_benchmarks_pin_memory_model_tensor_offload_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_offload_model_jittor_pin0_157473",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch",
-            "reference_command": "pin-model_tensor-torch-151096.json"
+            "command": "bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1} --zero-stage 3 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 编译扩展时缺 curand 链接库；Jittor 缺 verify_ninja_availability，均未进入卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8597,7 +8624,26 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Synthetic training model provided by the original benchmark"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "hidden": 32,
+        "layers": 2,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ],
+        "zero_stage": 3,
+        "register": 0
+      },
+      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
+      "limitations": "Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability."
     },
     {
       "id": "official-examples:compression/reasoning_aware_compression",
