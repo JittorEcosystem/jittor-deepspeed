@@ -472,7 +472,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda test t5 base jittor 157426](#execution-cuda-test-t5-base-jittor-157426) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda pinned 456 test t5 base jittor 157844](#execution-cuda-pinned-456-test-t5-base-jittor-157844) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -480,11 +480,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/translation` | {"models": ["google-t5/t5-base at a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"], "parameters": {"dtype": "FP32", "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."}} | google-t5/t5-base: 258 parameters, 0 buffers, 2570240 FP32 logits, maximum absolute difference 3.0517578e-05. All parameter and buffer hashes and shapes match native PyTorch. All 20 greedy steps agree on the generated IDs and French translation.; 未记录 | 未记录 / 未记录 / 未记录 | The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback. Candidate source hashes are recorded per file. Single original translation prompt. |
+| `official-examples:inference/huggingface/translation` | {"models": ["google-t5/t5-base at a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"], "parameters": {"dtype": "FP32", "input": "Unchanged original English sentence, full T5-base weights and tokenizer. Select num_beams=1 for translation_en_to_fr in the model configuration."}} | test-t5-base: 258 weight tensors, 610432 FP32 logits, max abs 1.5258789e-05. All named weights match exactly; every generated token and the final translation agree. Inference only. Logit tolerances: atol=1e-4, rtol=1e-3.; 未记录 | 未记录 / 未记录 / 未记录 | Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:inference/huggingface/translation` / cuda | reason: Distinguish the pinned runtime from numerical comparison of the unreleased fix.; target_level: L2; command: Official test-t5-base.py with full local checkpoint(s); pin and candidate jobs 157426, 157462; reference_command: Native CUDA PyTorch with identical weights, original entry points and prompts. | 运行失败; The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback. Candidate source hashes are recorded per file. Single original translation prompt.; The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback. |
+| `official-examples:inference/huggingface/translation` / cuda | target_level: L2; reason: Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.; command: CUDA jobs 157844; run test-t5-base.py with translation_en_to_fr.num_beams=1.; reference_command: Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points. | 已验证; Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately.; Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -3803,5 +3803,65 @@
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-pinned-456-test-t5-base-torch-157844"></a>
+
+### PyTorch — cuda pinned 456 test t5 base torch 157844
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-pinned-456-test-t5-base-jittor-157844"></a>
+
+### Jittor — cuda pinned 456 test t5 base jittor 157844
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-456-beam-torch"></a>
+
+### PyTorch — cuda 456 beam torch
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-456-beam-jittor"></a>
+
+### Jittor — cuda 456 beam jittor
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

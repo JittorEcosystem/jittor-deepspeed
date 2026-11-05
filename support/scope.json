@@ -9041,17 +9041,17 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_test_t5_base_jittor_157426",
+          "status": "supported",
+          "run_id": "cuda_pinned_456_test_t5_base_jittor_157844",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "scope": "The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback.",
+          "scope": "Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately.",
           "selection": {
-            "reason": "Distinguish the pinned runtime from numerical comparison of the unreleased fix.",
             "target_level": "L2",
-            "command": "Official test-t5-base.py with full local checkpoint(s); pin and candidate jobs 157426, 157462",
-            "reference_command": "Native CUDA PyTorch with identical weights, original entry points and prompts."
+            "reason": "Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.",
+            "command": "CUDA jobs 157844; run test-t5-base.py with translation_en_to_fr.num_beams=1.",
+            "reference_command": "Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points."
           }
         },
         "rocm": {
@@ -9066,10 +9066,10 @@
       ],
       "parameters": {
         "dtype": "FP32",
-        "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."
+        "input": "Unchanged original English sentence, full T5-base weights and tokenizer. Select num_beams=1 for translation_en_to_fr in the model configuration."
       },
-      "oracle": "google-t5/t5-base: 258 parameters, 0 buffers, 2570240 FP32 logits, maximum absolute difference 3.0517578e-05. All parameter and buffer hashes and shapes match native PyTorch. All 20 greedy steps agree on the generated IDs and French translation.",
-      "limitations": "The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback. Candidate source hashes are recorded per file. Single original translation prompt."
+      "oracle": "test-t5-base: 258 weight tensors, 610432 FP32 logits, max abs 1.5258789e-05. All named weights match exactly; every generated token and the final translation agree. Inference only. Logit tolerances: atol=1e-4, rtol=1e-3.",
+      "limitations": "Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately."
     },
     {
       "id": "official-examples:inference/huggingface/zero_inference",
