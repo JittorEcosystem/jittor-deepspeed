@@ -6406,6 +6406,488 @@
         "sha256": "bba6580d5161da58331bd3e002b1a7c76ae9e153c78e91964b4b60cdebd2efe4"
       },
       "reference_run_id": "cuda_chat_dpo_fixed_torch_156345"
+    },
+    "cuda_chat_reward_default_torch_156349": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "8cdf5644d407af8fe1c60b224ecd4dcbed007b27",
+      "script_args": [
+        "--local_rank",
+        "0",
+        "--data_path",
+        "local/jsonfile",
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-sft-925/tiny-opt-vocab40",
+        "--per_device_train_batch_size",
+        "1",
+        "--per_device_eval_batch_size",
+        "1",
+        "--max_seq_len",
+        "32",
+        "--num_train_epochs",
+        "1",
+        "--zero_stage",
+        "0",
+        "--dtype",
+        "bf16",
+        "--dropout",
+        "0.0",
+        "--data_output_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/cache-torch",
+        "--output_dir",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/out-torch-156349"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_base_commit": "92533e969c719fa9a8b97d48886c85baf58f85a6",
+      "candidate_file_sha256": {
+        "compat/shim/cpp_extension/include/ATen/AccumulateType.h": "4d654ba7f09557b8929c730c1085638ac464e1ab05ea8796e0b3be9f9357ff79",
+        "compat/shim/cpp_extension/include/ATen/cuda/Exceptions.h": "1ee4ad0021ec68fc3d836e79d3e2891b5119c885587222c30b8b28f6528aef88",
+        "compat/shim/cpp_extension/include/torch/extension.h": "6d4fa34d6fad96a4bea11516acad2a1b7fb16efa12f2fd1a840da95659a46ccc",
+        "compat/shim/cpp_extension/src/jtorch_aten.cu": "7c740e2880f409a4ba79d737f2d5287a274499f52135fa8c014d4eeb558b0404",
+        "compat/shim/cpp_extension/torch_utils.py": "c28ce161892dcad18f55f1f8eafc1fa6a79e61d15ba6ae2346e65615a78674a0",
+        "compat/shim/resources/stubs/flash_attn/bert_padding.py": "80ea42710a59147c09cef688f8d6eae36700d57cdd5ffb31fe52b42124c157b6",
+        "compat/tests/torch/test_cpp_mutable_cpu_storage.py": "c2bb7fc3a346c2ac94015f4e7cf96f70582da87f38be7ae2625ee2ac17381dc8",
+        "compat/tests/torch/test_cpp_scalar_types.py": "4080116dc0b8dbde880dd0417ca792f0b1e5bbd300e891cc90c73f3b14eddf2b",
+        "compat/tests/torch/test_cpu_rng_snapshot.py": "6f8a27796ff7413dbbc25ff12662568b0336f8789e7bdadaa14d6b45656db453",
+        "compat/tests/torch/test_custom_optimizer_state.py": "264bbcdd408baba6353647ee36543aa1568ed40e1ef8a9a2ccefba559c51726c",
+        "compat/tests/torch/test_flash_attn_stub_padding.py": "ca8f7f75109d04cf8f2c6b2730e91bdd7613dceda27eee2d9c63e211d25b2bf6",
+        "compat/tests/torch/test_meta_device_factory.py": "3623341558d3f7b7b9f929f05dec80be1680728e184ca5e596f47efbeef68db3",
+        "compat/tests/torch/test_torch_compat_nn.py": "2721f5d1ea0163fd4fca4a9dc649d82512e64b94d62c171d8a5703f4e22a07a2",
+        "compat/tests/torch/test_torch_cpp_extension.py": "e44b1ad8e4dc3a143c05408e193d75311e93b1c773da4bdcdb64d18568825835",
+        "compat/torch/installers/factories.py": "d243bd1f7378b5b9f67ab3643c1dbaf8df76fa6f10c832c1d340311d26b1bb60",
+        "compat/torch/installers/tensor/method_api.py": "af197780f9d316c6fc023fcb3e9308eec1ef41ecf3cab423c8e124f4c8dba992",
+        "compat/torch/optimizer_api.py": "7bf0a463e74e0318c20a3e2cc9cba71b812c5f903d2aa33ce586db16c34e8dce",
+        "python/jittor/nn/functional/embedding.py": "bff9909c4b239ece7ba1dbd400903109dba804bf77927c4781c61bb3c09e9478",
+        "python/jittor/nn/functional/loss.py": "dc0200fd8a2f8d7aa02451b441ccaa02e649d7f2aa9fc132dc97a1587a6f6d3b"
+      },
+      "model_config_sha256": "e4fe3c019d870433260a4a639abad771dcab7b3c27bb8c4e6eccfa0216e4e31a",
+      "model_weights_sha256": "1d425e104481ababf99a743837464542c4f057c1f18222023241e4a6aa4e77e2",
+      "dataset_train_sha256": "c17695ad66349325bab83dd556b7f13e526bb128366c8b16f39c6a17e567ab21",
+      "dataset_eval_sha256": "bd3fe3e985edeb7def8789540ddd700006c6bc52c7d8225d7489cea8e3ff43ae",
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/logs/torch-156349.log",
+      "raw_log_sha256": "ad99d2e70e7d55a9092afaddc0fc3ca4b9cac8eb169fa0e7d47adbcc10fa6f25",
+      "saved_model_sha256": "93bcf28c5a5da32546f60ddb7aefa8852374ad81e1b2e71103683e8ba83ee790",
+      "numerical_parity_report": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/parity-156349.json",
+        "sha256": "e97a54dbb82fae016dcd8e087206791b82635fe2cb525db9328ff24b05135ca7"
+      },
+      "reference_run_id": "cuda_chat_reward_default_torch_156349"
+    },
+    "cuda_chat_reward_default_jittor_156349": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "8cdf5644d407af8fe1c60b224ecd4dcbed007b27",
+      "script_args": [
+        "--local_rank",
+        "0",
+        "--data_path",
+        "local/jsonfile",
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-sft-925/tiny-opt-vocab40",
+        "--per_device_train_batch_size",
+        "1",
+        "--per_device_eval_batch_size",
+        "1",
+        "--max_seq_len",
+        "32",
+        "--num_train_epochs",
+        "1",
+        "--zero_stage",
+        "0",
+        "--dtype",
+        "bf16",
+        "--dropout",
+        "0.0",
+        "--data_output_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/cache-jittor",
+        "--output_dir",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/out-jittor-156349"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-embedding-bf16-20261104/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_base_commit": "92533e969c719fa9a8b97d48886c85baf58f85a6",
+      "candidate_file_sha256": {
+        "compat/shim/cpp_extension/include/ATen/AccumulateType.h": "4d654ba7f09557b8929c730c1085638ac464e1ab05ea8796e0b3be9f9357ff79",
+        "compat/shim/cpp_extension/include/ATen/cuda/Exceptions.h": "1ee4ad0021ec68fc3d836e79d3e2891b5119c885587222c30b8b28f6528aef88",
+        "compat/shim/cpp_extension/include/torch/extension.h": "6d4fa34d6fad96a4bea11516acad2a1b7fb16efa12f2fd1a840da95659a46ccc",
+        "compat/shim/cpp_extension/src/jtorch_aten.cu": "7c740e2880f409a4ba79d737f2d5287a274499f52135fa8c014d4eeb558b0404",
+        "compat/shim/cpp_extension/torch_utils.py": "c28ce161892dcad18f55f1f8eafc1fa6a79e61d15ba6ae2346e65615a78674a0",
+        "compat/shim/resources/stubs/flash_attn/bert_padding.py": "80ea42710a59147c09cef688f8d6eae36700d57cdd5ffb31fe52b42124c157b6",
+        "compat/tests/torch/test_cpp_mutable_cpu_storage.py": "c2bb7fc3a346c2ac94015f4e7cf96f70582da87f38be7ae2625ee2ac17381dc8",
+        "compat/tests/torch/test_cpp_scalar_types.py": "4080116dc0b8dbde880dd0417ca792f0b1e5bbd300e891cc90c73f3b14eddf2b",
+        "compat/tests/torch/test_cpu_rng_snapshot.py": "6f8a27796ff7413dbbc25ff12662568b0336f8789e7bdadaa14d6b45656db453",
+        "compat/tests/torch/test_custom_optimizer_state.py": "264bbcdd408baba6353647ee36543aa1568ed40e1ef8a9a2ccefba559c51726c",
+        "compat/tests/torch/test_flash_attn_stub_padding.py": "ca8f7f75109d04cf8f2c6b2730e91bdd7613dceda27eee2d9c63e211d25b2bf6",
+        "compat/tests/torch/test_meta_device_factory.py": "3623341558d3f7b7b9f929f05dec80be1680728e184ca5e596f47efbeef68db3",
+        "compat/tests/torch/test_torch_compat_nn.py": "2721f5d1ea0163fd4fca4a9dc649d82512e64b94d62c171d8a5703f4e22a07a2",
+        "compat/tests/torch/test_torch_cpp_extension.py": "e44b1ad8e4dc3a143c05408e193d75311e93b1c773da4bdcdb64d18568825835",
+        "compat/torch/installers/factories.py": "d243bd1f7378b5b9f67ab3643c1dbaf8df76fa6f10c832c1d340311d26b1bb60",
+        "compat/torch/installers/tensor/method_api.py": "af197780f9d316c6fc023fcb3e9308eec1ef41ecf3cab423c8e124f4c8dba992",
+        "compat/torch/optimizer_api.py": "7bf0a463e74e0318c20a3e2cc9cba71b812c5f903d2aa33ce586db16c34e8dce",
+        "python/jittor/nn/functional/embedding.py": "bff9909c4b239ece7ba1dbd400903109dba804bf77927c4781c61bb3c09e9478",
+        "python/jittor/nn/functional/loss.py": "dc0200fd8a2f8d7aa02451b441ccaa02e649d7f2aa9fc132dc97a1587a6f6d3b"
+      },
+      "model_config_sha256": "e4fe3c019d870433260a4a639abad771dcab7b3c27bb8c4e6eccfa0216e4e31a",
+      "model_weights_sha256": "1d425e104481ababf99a743837464542c4f057c1f18222023241e4a6aa4e77e2",
+      "dataset_train_sha256": "c17695ad66349325bab83dd556b7f13e526bb128366c8b16f39c6a17e567ab21",
+      "dataset_eval_sha256": "bd3fe3e985edeb7def8789540ddd700006c6bc52c7d8225d7489cea8e3ff43ae",
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/logs/jittor-156349.log",
+      "raw_log_sha256": "586e6ab2b43ccc677ce83688cc0a5545796b5be41c668ede02db998c135e6476",
+      "saved_model_sha256": "50a75cf95174cdba51cb7d2302053873a2e76dc6305b587cdb02b19626ab15b4",
+      "numerical_parity_report": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-925/parity-156349.json",
+        "sha256": "e97a54dbb82fae016dcd8e087206791b82635fe2cb525db9328ff24b05135ca7"
+      },
+      "reference_run_id": "cuda_chat_reward_default_torch_156349"
+    },
+    "cuda_chat_reward_fixed_torch_156353": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "8cdf5644d407af8fe1c60b224ecd4dcbed007b27",
+      "script_args": [
+        "--local_rank",
+        "0",
+        "--data_path",
+        "local/jsonfile",
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-sft-925/tiny-opt-vocab40",
+        "--per_device_train_batch_size",
+        "1",
+        "--per_device_eval_batch_size",
+        "1",
+        "--max_seq_len",
+        "32",
+        "--num_train_epochs",
+        "1",
+        "--zero_stage",
+        "0",
+        "--dtype",
+        "bf16",
+        "--dropout",
+        "0.0",
+        "--data_output_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/cache-torch",
+        "--output_dir",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/out-torch-156353"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_base_commit": "92533e969c719fa9a8b97d48886c85baf58f85a6",
+      "candidate_file_sha256": {
+        "compat/shim/cpp_extension/include/ATen/AccumulateType.h": "4d654ba7f09557b8929c730c1085638ac464e1ab05ea8796e0b3be9f9357ff79",
+        "compat/shim/cpp_extension/include/ATen/cuda/Exceptions.h": "1ee4ad0021ec68fc3d836e79d3e2891b5119c885587222c30b8b28f6528aef88",
+        "compat/shim/cpp_extension/include/torch/extension.h": "6d4fa34d6fad96a4bea11516acad2a1b7fb16efa12f2fd1a840da95659a46ccc",
+        "compat/shim/cpp_extension/src/jtorch_aten.cu": "7c740e2880f409a4ba79d737f2d5287a274499f52135fa8c014d4eeb558b0404",
+        "compat/shim/cpp_extension/torch_utils.py": "c28ce161892dcad18f55f1f8eafc1fa6a79e61d15ba6ae2346e65615a78674a0",
+        "compat/shim/resources/stubs/flash_attn/bert_padding.py": "80ea42710a59147c09cef688f8d6eae36700d57cdd5ffb31fe52b42124c157b6",
+        "compat/tests/torch/test_cpp_mutable_cpu_storage.py": "c2bb7fc3a346c2ac94015f4e7cf96f70582da87f38be7ae2625ee2ac17381dc8",
+        "compat/tests/torch/test_cpp_scalar_types.py": "4080116dc0b8dbde880dd0417ca792f0b1e5bbd300e891cc90c73f3b14eddf2b",
+        "compat/tests/torch/test_cpu_rng_snapshot.py": "6f8a27796ff7413dbbc25ff12662568b0336f8789e7bdadaa14d6b45656db453",
+        "compat/tests/torch/test_custom_optimizer_state.py": "264bbcdd408baba6353647ee36543aa1568ed40e1ef8a9a2ccefba559c51726c",
+        "compat/tests/torch/test_flash_attn_stub_padding.py": "ca8f7f75109d04cf8f2c6b2730e91bdd7613dceda27eee2d9c63e211d25b2bf6",
+        "compat/tests/torch/test_meta_device_factory.py": "3623341558d3f7b7b9f929f05dec80be1680728e184ca5e596f47efbeef68db3",
+        "compat/tests/torch/test_torch_compat_nn.py": "2721f5d1ea0163fd4fca4a9dc649d82512e64b94d62c171d8a5703f4e22a07a2",
+        "compat/tests/torch/test_torch_cpp_extension.py": "e44b1ad8e4dc3a143c05408e193d75311e93b1c773da4bdcdb64d18568825835",
+        "compat/torch/installers/factories.py": "d243bd1f7378b5b9f67ab3643c1dbaf8df76fa6f10c832c1d340311d26b1bb60",
+        "compat/torch/installers/tensor/method_api.py": "af197780f9d316c6fc023fcb3e9308eec1ef41ecf3cab423c8e124f4c8dba992",
+        "compat/torch/optimizer_api.py": "7bf0a463e74e0318c20a3e2cc9cba71b812c5f903d2aa33ce586db16c34e8dce",
+        "python/jittor/nn/functional/embedding.py": "bff9909c4b239ece7ba1dbd400903109dba804bf77927c4781c61bb3c09e9478",
+        "python/jittor/nn/functional/loss.py": "dc0200fd8a2f8d7aa02451b441ccaa02e649d7f2aa9fc132dc97a1587a6f6d3b"
+      },
+      "model_config_sha256": "e4fe3c019d870433260a4a639abad771dcab7b3c27bb8c4e6eccfa0216e4e31a",
+      "model_weights_sha256": "1d425e104481ababf99a743837464542c4f057c1f18222023241e4a6aa4e77e2",
+      "dataset_train_sha256": "c17695ad66349325bab83dd556b7f13e526bb128366c8b16f39c6a17e567ab21",
+      "dataset_eval_sha256": "bd3fe3e985edeb7def8789540ddd700006c6bc52c7d8225d7489cea8e3ff43ae",
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/logs/torch-156353.log",
+      "raw_log_sha256": "4ffadcd925becc2bb325989d87d933023853078eeb3ecd1fb02d0ae20af4074b",
+      "saved_model_sha256": "a4ec2713b0207ff00685124857eb95e448521690e192e97eac88c97956194be9",
+      "numerical_parity_report": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/parity-156353.json",
+        "sha256": "32c4ac32a26b1c5511bb08cc2b17d3e664a7fd268953d5119c8bd27333acc18c"
+      },
+      "test_only_head_init_hook": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/run_reward_fixed_head.py",
+        "sha256": "f7c7694e3b327b35ee6c09cc89c9987d04c0ee4841082cba21d162ddf8ac2d8b",
+        "vector_formula": "((i*7)%11-5)*0.025 for i=0..31"
+      },
+      "reference_run_id": "cuda_chat_reward_fixed_torch_156353"
+    },
+    "cuda_chat_reward_fixed_jittor_156353": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "8cdf5644d407af8fe1c60b224ecd4dcbed007b27",
+      "script_args": [
+        "--local_rank",
+        "0",
+        "--data_path",
+        "local/jsonfile",
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-sft-925/tiny-opt-vocab40",
+        "--per_device_train_batch_size",
+        "1",
+        "--per_device_eval_batch_size",
+        "1",
+        "--max_seq_len",
+        "32",
+        "--num_train_epochs",
+        "1",
+        "--zero_stage",
+        "0",
+        "--dtype",
+        "bf16",
+        "--dropout",
+        "0.0",
+        "--data_output_path",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/cache-jittor",
+        "--output_dir",
+        "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/out-jittor-156353"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-embedding-bf16-20261104/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_base_commit": "92533e969c719fa9a8b97d48886c85baf58f85a6",
+      "candidate_file_sha256": {
+        "compat/shim/cpp_extension/include/ATen/AccumulateType.h": "4d654ba7f09557b8929c730c1085638ac464e1ab05ea8796e0b3be9f9357ff79",
+        "compat/shim/cpp_extension/include/ATen/cuda/Exceptions.h": "1ee4ad0021ec68fc3d836e79d3e2891b5119c885587222c30b8b28f6528aef88",
+        "compat/shim/cpp_extension/include/torch/extension.h": "6d4fa34d6fad96a4bea11516acad2a1b7fb16efa12f2fd1a840da95659a46ccc",
+        "compat/shim/cpp_extension/src/jtorch_aten.cu": "7c740e2880f409a4ba79d737f2d5287a274499f52135fa8c014d4eeb558b0404",
+        "compat/shim/cpp_extension/torch_utils.py": "c28ce161892dcad18f55f1f8eafc1fa6a79e61d15ba6ae2346e65615a78674a0",
+        "compat/shim/resources/stubs/flash_attn/bert_padding.py": "80ea42710a59147c09cef688f8d6eae36700d57cdd5ffb31fe52b42124c157b6",
+        "compat/tests/torch/test_cpp_mutable_cpu_storage.py": "c2bb7fc3a346c2ac94015f4e7cf96f70582da87f38be7ae2625ee2ac17381dc8",
+        "compat/tests/torch/test_cpp_scalar_types.py": "4080116dc0b8dbde880dd0417ca792f0b1e5bbd300e891cc90c73f3b14eddf2b",
+        "compat/tests/torch/test_cpu_rng_snapshot.py": "6f8a27796ff7413dbbc25ff12662568b0336f8789e7bdadaa14d6b45656db453",
+        "compat/tests/torch/test_custom_optimizer_state.py": "264bbcdd408baba6353647ee36543aa1568ed40e1ef8a9a2ccefba559c51726c",
+        "compat/tests/torch/test_flash_attn_stub_padding.py": "ca8f7f75109d04cf8f2c6b2730e91bdd7613dceda27eee2d9c63e211d25b2bf6",
+        "compat/tests/torch/test_meta_device_factory.py": "3623341558d3f7b7b9f929f05dec80be1680728e184ca5e596f47efbeef68db3",
+        "compat/tests/torch/test_torch_compat_nn.py": "2721f5d1ea0163fd4fca4a9dc649d82512e64b94d62c171d8a5703f4e22a07a2",
+        "compat/tests/torch/test_torch_cpp_extension.py": "e44b1ad8e4dc3a143c05408e193d75311e93b1c773da4bdcdb64d18568825835",
+        "compat/torch/installers/factories.py": "d243bd1f7378b5b9f67ab3643c1dbaf8df76fa6f10c832c1d340311d26b1bb60",
+        "compat/torch/installers/tensor/method_api.py": "af197780f9d316c6fc023fcb3e9308eec1ef41ecf3cab423c8e124f4c8dba992",
+        "compat/torch/optimizer_api.py": "7bf0a463e74e0318c20a3e2cc9cba71b812c5f903d2aa33ce586db16c34e8dce",
+        "python/jittor/nn/functional/embedding.py": "bff9909c4b239ece7ba1dbd400903109dba804bf77927c4781c61bb3c09e9478",
+        "python/jittor/nn/functional/loss.py": "dc0200fd8a2f8d7aa02451b441ccaa02e649d7f2aa9fc132dc97a1587a6f6d3b"
+      },
+      "model_config_sha256": "e4fe3c019d870433260a4a639abad771dcab7b3c27bb8c4e6eccfa0216e4e31a",
+      "model_weights_sha256": "1d425e104481ababf99a743837464542c4f057c1f18222023241e4a6aa4e77e2",
+      "dataset_train_sha256": "c17695ad66349325bab83dd556b7f13e526bb128366c8b16f39c6a17e567ab21",
+      "dataset_eval_sha256": "bd3fe3e985edeb7def8789540ddd700006c6bc52c7d8225d7489cea8e3ff43ae",
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/logs/jittor-156353.log",
+      "raw_log_sha256": "36c167c7a6daaa2cedaa2f13ec68b462fab2ab0b415b1ed0dfbdee93a04afaf1",
+      "saved_model_sha256": "484455145b0b3f4ae7b71b001ff37b04e96aced0f2961d0e393070e21d18aea1",
+      "numerical_parity_report": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/parity-156353.json",
+        "sha256": "32c4ac32a26b1c5511bb08cc2b17d3e664a7fd268953d5119c8bd27333acc18c"
+      },
+      "test_only_head_init_hook": {
+        "path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/chat-reward-vector-head-925/run_reward_fixed_head.py",
+        "sha256": "f7c7694e3b327b35ee6c09cc89c9987d04c0ee4841082cba21d162ddf8ac2d8b",
+        "vector_formula": "((i*7)%11-5)*0.025 for i=0..31"
+      },
+      "reference_run_id": "cuda_chat_reward_fixed_torch_156353"
     }
   }
 }

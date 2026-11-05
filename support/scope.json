@@ -7904,13 +7904,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_chat_reward_fixed_jittor_156353",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the unchanged pinned reward-model script on one RTX 4090, then compare BF16 ZeRO-0 training with identical test-only value-head initialization against native PyTorch.",
+            "target_level": "L2",
+            "command": "python <server-test-hook-runner> --backend jittor --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path <tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --data_output_path <server-cache> --output_dir <server-output>",
+            "reference_command": "python <server-test-hook-runner> --backend torch --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path <tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --data_output_path <server-cache> --output_dir <server-output>"
+          },
+          "scope": "Both unchanged pinned reward-model scripts complete 26 BF16 ZeRO-0 updates, before/after reward evaluation and model save on RTX 4090 in the default run. Their newly created random value heads start differently, so that run does not establish numerical parity. A separate test-only runner sets both value-head weight vectors to ((i*7)%11-5)*0.025, with the official script bytes unchanged. Under this aligned start, all 37 saved tensors are finite, max absolute difference is 0.001465 < 0.02; final chosen/rejected score differences are 0.001826 and 0.003348 < 0.02; preference accuracy matches exactly (1.0). Jittor reports cuda:0 and zero fallback. Other model sizes, data, stages and multi-GPU remain untested."
         },
         "rocm": {
           "status": "unverified"
@@ -7918,7 +7931,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT reward model (2-layer backbone, hidden 32, 2 heads, fixed 40-token embedding; test-only deterministic value-head vector for numerical comparison)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
+      },
+      "oracle": "Independent native PyTorch DeepSpeed with the unchanged official script and identical initial backbone; numerical run sets the new value-head weights to ((i*7)%11-5)*0.025 for i=0..31 in both runtimes via a test-only runner hook.",
+      "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final chosen/rejected reward score absolute differences <=0.02; final preference accuracy exactly equal.",
+      "limitations": "One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",

@@ -156,9 +156,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda chat reward fixed jittor 156353](#execution-cuda-chat-reward-fixed-jittor-156353) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning` | {"models": ["Local tiny OPT reward model (2-layer backbone, hidden 32, 2 heads, fixed 40-token embedding; test-only deterministic value-head vector for numerical comparison)"], "parameters": {"dtype": "bf16", "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."}} | Independent native PyTorch DeepSpeed with the unchanged official script and identical initial backbone; numerical run sets the new value-head weights to ((i*7)%11-5)*0.025 for i=0..31 in both runtimes via a test-only runner hook.; All 37 saved model tensors finite with global max absolute error &lt;=0.02; final chosen/rejected reward score absolute differences &lt;=0.02; final preference accuracy exactly equal. | Not rec / Not rec / Not rec | One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning` / cuda | reason: Run the unchanged pinned reward-model script on one RTX 4090, then compare BF16 ZeRO-0 training with identical test-only value-head initialization against native PyTorch.; target_level: L2; command: python &lt;server-test-hook-runner> --backend jittor --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --data_output_path &lt;server-cache> --output_dir &lt;server-output>; reference_command: python &lt;server-test-hook-runner> --backend torch --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step2_reward_model_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --data_output_path &lt;server-cache> --output_dir &lt;server-output> | Verified; One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested.; Both unchanged pinned reward-model scripts complete 26 BF16 ZeRO-0 updates, before/after reward evaluation and model save on RTX 4090 in the default run. Their newly created random value heads start differently, so that run does not establish numerical parity. A separate test-only runner sets both value-head weight vectors to ((i*7)%11-5)*0.025, with the official script bytes unchanged. Under this aligned start, all 37 saved tensors are finite, max absolute difference is 0.001465 &lt; 0.02; final chosen/rejected score differences are 0.001826 and 0.003348 &lt; 0.02; preference accuracy matches exactly (1.0). Jittor reports cuda:0 and zero fallback. Other model sizes, data, stages and multi-GPU remain untested. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-applications-deepspeed-chat-training-step3-rlhf-finetuning"></a>
 
@@ -1981,6 +1993,62 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 <a id="execution-cuda-chat-dpo-fixed-jittor-156345"></a>
 
 ### Jittor — cuda chat dpo fixed jittor 156345
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-reward-default-torch-156349"></a>
+
+### PyTorch — cuda chat reward default torch 156349
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-reward-default-jittor-156349"></a>
+
+### Jittor — cuda chat reward default jittor 156349
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-reward-fixed-torch-156353"></a>
+
+### PyTorch — cuda chat reward fixed torch 156353
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-reward-fixed-jittor-156353"></a>
+
+### Jittor — cuda chat reward fixed jittor 156353
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
