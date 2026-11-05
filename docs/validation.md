@@ -132,9 +132,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat dpo fixed jittor 156345](#execution-cuda-chat-dpo-fixed-jittor-156345) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning` | {"models": ["Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; fixed 40-token embedding)"], "parameters": {"dtype": "bf16", "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."}} | Independent native PyTorch DeepSpeed with unchanged official script, identical initial model and fixed repeated chosen/rejected pairs.; All 37 saved model tensors finite with global max absolute error &lt;=0.02; final evaluation loss absolute difference &lt;=0.02. | 未记录 / 未记录 / 未记录 | Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning` / cuda | reason: Run unchanged pinned DeepSpeed-Chat DPO script on one RTX 4090 with repeated local preference pairs to align sample order; compare BF16 ZeRO-0 updates and saved weights against independent native PyTorch.; target_level: L2; command: python tools/run_official_example.py --backend jittor --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path &lt;server-cache> --output_dir &lt;server-output>; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path &lt;tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path &lt;server-cache> --output_dir &lt;server-output> | 已验证; Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested.; Both unchanged official DPO scripts complete 26 BF16 ZeRO-0 updates, before/after reward evaluation and final model save on RTX 4090. With repeated preference pairs and identical initial weights, all 37 saved tensors are finite and have max absolute difference 0.006714 &lt; 0.02; final evaluation loss is 0.404297 for PyTorch and 0.400162 for Jittor, difference 0.004135 &lt; 0.02. Jittor reports cuda:0 and zero fallback. A separate diverse-sample run completes but fails matched numerical tolerance because Jittor uses Python shuffle and native PyTorch uses torch.randperm in DistributedSampler; that run is not counted as numerical parity. Other sizes, data, ZeRO stages and multi-GPU remain untested. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-applications-deepspeed-chat-training-step2-reward-model-finetuning"></a>
 
@@ -1913,6 +1925,62 @@
 <a id="execution-cuda-chat-sft-jittor-155737"></a>
 
 ### Jittor — cuda chat sft jittor 155737
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-dpo-diverse-torch-156315"></a>
+
+### PyTorch — cuda chat dpo diverse torch 156315
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-dpo-diverse-jittor-156315"></a>
+
+### Jittor — cuda chat dpo diverse jittor 156315
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-dpo-fixed-torch-156345"></a>
+
+### PyTorch — cuda chat dpo fixed torch 156345
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-dpo-fixed-jittor-156345"></a>
+
+### Jittor — cuda chat dpo fixed jittor 156345
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|

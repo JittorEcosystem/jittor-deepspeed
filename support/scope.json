@@ -7855,13 +7855,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_chat_dpo_fixed_jittor_156345",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run unchanged pinned DeepSpeed-Chat DPO script on one RTX 4090 with repeated local preference pairs to align sample order; compare BF16 ZeRO-0 updates and saved weights against independent native PyTorch.",
+            "target_level": "L2",
+            "command": "python tools/run_official_example.py --backend jittor --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path <tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path <server-cache> --output_dir <server-output>",
+            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step2_dpo_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --model_name_or_path <tiny-opt-vocab40> --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --max_seq_len 32 --num_train_epochs 1 --zero_stage 0 --dtype bf16 --dropout 0.0 --print_loss --data_output_path <server-cache> --output_dir <server-output>"
+          },
+          "scope": "Both unchanged official DPO scripts complete 26 BF16 ZeRO-0 updates, before/after reward evaluation and final model save on RTX 4090. With repeated preference pairs and identical initial weights, all 37 saved tensors are finite and have max absolute difference 0.006714 < 0.02; final evaluation loss is 0.404297 for PyTorch and 0.400162 for Jittor, difference 0.004135 < 0.02. Jittor reports cuda:0 and zero fallback. A separate diverse-sample run completes but fails matched numerical tolerance because Jittor uses Python shuffle and native PyTorch uses torch.randperm in DistributedSampler; that run is not counted as numerical parity. Other sizes, data, ZeRO stages and multi-GPU remain untested."
         },
         "rocm": {
           "status": "unverified"
@@ -7869,7 +7882,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; fixed 40-token embedding)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
+      },
+      "oracle": "Independent native PyTorch DeepSpeed with unchanged official script, identical initial model and fixed repeated chosen/rejected pairs.",
+      "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final evaluation loss absolute difference <=0.02.",
+      "limitations": "Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
