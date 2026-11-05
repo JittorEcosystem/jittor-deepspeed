@@ -180,9 +180,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat rlhf controlled jittor 156375](#execution-cuda-chat-rlhf-controlled-jittor-156375) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning` | {"models": ["Local tiny OPT actor (2-layer backbone, hidden 32, 2 heads, 40-token embedding) and prior verified tiny reward-model critic; test-only exact critic checkpoint alignment for numerical comparison"], "parameters": {"dtype": "bf16", "input": "64 repeated train and 16 repeated eval local prompt/chosen/rejected records; batch 1, generation_batches 1, PPO epochs 1, prompt 16, answer 8, actor/critic ZeRO-0, dropout 0, seed 1234."}} | Independent native PyTorch DeepSpeed with unchanged pinned stage-3 main.py. A separate numerical run uses matching actor and critic initial tensors plus test-only greedy generation on both runtimes.; All 37 actor and 37 critic saved tensors finite; global max absolute error &lt;=0.02 for each; 26 paired batch reward-score absolute differences &lt;=0.02; both actor and critic must change from initial weights in both backends. | 未记录 / 未记录 / 未记录 | One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning` / cuda | reason: Run the unchanged pinned Chat RLHF stage-3 script on one RTX 4090 and compare BF16 ZeRO-0 PPO updates against native PyTorch; align critic checkpoint and disable sampling only in a test runner for numerical comparison.; target_level: L2; command: python &lt;server-test-hook-runner> --backend jittor --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --actor_model_name_or_path &lt;tiny-opt-vocab40> --critic_model_name_or_path &lt;aligned-reward-checkpoint> --per_device_generation_batch_size 1 --per_device_training_batch_size 1 --generation_batches 1 --ppo_epochs 1 --max_prompt_seq_len 16 --max_answer_seq_len 8 --num_train_epochs 1 --actor_zero_stage 0 --critic_zero_stage 0 --dtype bf16 --actor_dropout 0.0 --critic_dropout 0.0 --seed 1234; reference_command: python &lt;server-test-hook-runner> --backend torch --device cuda --script &lt;pinned-examples>/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py --examples-root &lt;test-only-copy> --evidence &lt;server-state> --local_rank 0 --data_path local/jsonfile --actor_model_name_or_path &lt;tiny-opt-vocab40> --critic_model_name_or_path &lt;reward-checkpoint> --per_device_generation_batch_size 1 --per_device_training_batch_size 1 --generation_batches 1 --ppo_epochs 1 --max_prompt_seq_len 16 --max_answer_seq_len 8 --num_train_epochs 1 --actor_zero_stage 0 --critic_zero_stage 0 --dtype bf16 --actor_dropout 0.0 --critic_dropout 0.0 --seed 1234 | 已验证; One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested.; Both unchanged pinned stage-3 scripts complete 26 generation/PPO batches and save actor and critic checkpoints on RTX 4090 in the default run. A separate test-only run aligns the initial reward-model critic weights and sets deterministic response generation without modifying official main.py. In that aligned run, all 37 actor and 37 critic tensors are finite; actor max absolute difference 0.0000611, critic 0.0000306, and maximum difference across 26 batch reward scores 0.006652, all below the predeclared 0.02 tolerance. Both backends update actor and critic weights; Jittor reports cuda:0 with zero fallback. Other models, datasets, ZeRO stages and multi-GPU remain untested. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-offload-states"></a>
 
@@ -2049,6 +2061,62 @@
 <a id="execution-cuda-chat-reward-fixed-jittor-156353"></a>
 
 ### Jittor — cuda chat reward fixed jittor 156353
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-rlhf-default-torch-156364"></a>
+
+### PyTorch — cuda chat rlhf default torch 156364
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-rlhf-default-jittor-156364"></a>
+
+### Jittor — cuda chat rlhf default jittor 156364
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-rlhf-controlled-torch-156375"></a>
+
+### PyTorch — cuda chat rlhf controlled torch 156375
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-rlhf-controlled-jittor-156375"></a>
+
+### Jittor — cuda chat rlhf controlled jittor 156375
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|

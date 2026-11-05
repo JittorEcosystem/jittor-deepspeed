@@ -7953,13 +7953,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_chat_rlhf_controlled_jittor_156375",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the unchanged pinned Chat RLHF stage-3 script on one RTX 4090 and compare BF16 ZeRO-0 PPO updates against native PyTorch; align critic checkpoint and disable sampling only in a test runner for numerical comparison.",
+            "target_level": "L2",
+            "command": "python <server-test-hook-runner> --backend jittor --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --actor_model_name_or_path <tiny-opt-vocab40> --critic_model_name_or_path <aligned-reward-checkpoint> --per_device_generation_batch_size 1 --per_device_training_batch_size 1 --generation_batches 1 --ppo_epochs 1 --max_prompt_seq_len 16 --max_answer_seq_len 8 --num_train_epochs 1 --actor_zero_stage 0 --critic_zero_stage 0 --dtype bf16 --actor_dropout 0.0 --critic_dropout 0.0 --seed 1234",
+            "reference_command": "python <server-test-hook-runner> --backend torch --device cuda --script <pinned-examples>/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning/main.py --examples-root <test-only-copy> --evidence <server-state> --local_rank 0 --data_path local/jsonfile --actor_model_name_or_path <tiny-opt-vocab40> --critic_model_name_or_path <reward-checkpoint> --per_device_generation_batch_size 1 --per_device_training_batch_size 1 --generation_batches 1 --ppo_epochs 1 --max_prompt_seq_len 16 --max_answer_seq_len 8 --num_train_epochs 1 --actor_zero_stage 0 --critic_zero_stage 0 --dtype bf16 --actor_dropout 0.0 --critic_dropout 0.0 --seed 1234"
+          },
+          "scope": "Both unchanged pinned stage-3 scripts complete 26 generation/PPO batches and save actor and critic checkpoints on RTX 4090 in the default run. A separate test-only run aligns the initial reward-model critic weights and sets deterministic response generation without modifying official main.py. In that aligned run, all 37 actor and 37 critic tensors are finite; actor max absolute difference 0.0000611, critic 0.0000306, and maximum difference across 26 batch reward scores 0.006652, all below the predeclared 0.02 tolerance. Both backends update actor and critic weights; Jittor reports cuda:0 with zero fallback. Other models, datasets, ZeRO stages and multi-GPU remain untested."
         },
         "rocm": {
           "status": "unverified"
@@ -7967,7 +7980,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT actor (2-layer backbone, hidden 32, 2 heads, 40-token embedding) and prior verified tiny reward-model critic; test-only exact critic checkpoint alignment for numerical comparison"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval local prompt/chosen/rejected records; batch 1, generation_batches 1, PPO epochs 1, prompt 16, answer 8, actor/critic ZeRO-0, dropout 0, seed 1234."
+      },
+      "oracle": "Independent native PyTorch DeepSpeed with unchanged pinned stage-3 main.py. A separate numerical run uses matching actor and critic initial tensors plus test-only greedy generation on both runtimes.",
+      "tolerances": "All 37 actor and 37 critic saved tensors finite; global max absolute error <=0.02 for each; 26 paired batch reward-score absolute differences <=0.02; both actor and critic must change from initial weights in both backends.",
+      "limitations": "One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-VisualChat/chat",
