@@ -9559,20 +9559,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/offload_states",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_offload_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_offload_roundtrip_jittor_156592",
           "selection": {
-            "reason": "Run the unchanged synthetic-data offload example on one RTX 4090",
+            "reason": "Run the unchanged pinned ZeRO-3 state-offload script on one RTX 4090 and verify offload/reload numerical preservation against independent native PyTorch.",
             "target_level": "L1",
-            "command": "python run-example.py --backend jittor --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1",
-            "reference_command": "python run-example.py --backend torch --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1"
-          }
+            "command": "python <server-test-hook-runner> --backend jittor --device cuda --script training/offload_states/offload_states.py --local_rank 0 --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1",
+            "reference_command": "python <server-test-hook-runner> --backend torch --device cuda --script training/offload_states/offload_states.py --local_rank 0 --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1"
+          },
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The unchanged pinned official ZeRO-3 script completes three training/offload/reload iterations and its memory-decrease/recovery assertions on one RTX 4090 in both runtimes. A test-only hook checks the same fixed-input loss immediately before offload and after reload in each iteration: Jittor 4.84375 to 4.84375 in all three; native PyTorch is likewise unchanged. Ten additional state, dtype and transfer variants complete two iterations per backend; all 20 runs pass, with Jittor maximum within-run loss change 4.77e-7 and zero CUDA fallback."
         },
         "rocm": {
           "status": "unverified"
@@ -9582,13 +9588,15 @@
         }
       },
       "models": [
-        "Official SimpleModel, hidden_dim=128, nlayers=1"
+        "Official SimpleModel, one linear layer, hidden_dim=128 for the base run and 1024 for ten option variants"
       ],
       "parameters": {
-        "dtype": "bfloat16",
-        "input": "Random TensorDataset; 3 samples; 1 warmup"
+        "dtype": "bfloat16 base; float16 and float32 variants",
+        "input": "Original random TensorDataset for training; fixed zero input and target for before/after offload loss probe; 3 base iterations and 2 per variant, 1 warmup."
       },
-      "limitations": "Jittor Torch frontend lacks the PyTorch C++ fused Adam extension interface. Official ZeRO-3 state offload requires FusedAdam; the original script failed before training."
+      "limitations": "Selected single-GPU ZeRO-3 SimpleModel configurations and all ten available state/dtype/transfer switches. Cross-framework matched-initialization gradient and optimizer trajectories, larger models and multi-GPU offload are not claimed.",
+      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 executes the same unchanged pinned DeepSpeedExamples script on RTX 4090. Numerical acceptance checks preservation within each backend because independently initialized random models do not share parameter values.",
+      "tolerances": "Each fixed-input loss before and after offload/reload must differ by <=1e-5; all original memory decrease/recovery assertions and training iterations must pass; Jittor CUDA fallback count must remain zero."
     },
     {
       "id": "official-examples:training/opsd",
