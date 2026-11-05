@@ -376,9 +376,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda sst2 jittor 157480](#execution-cuda-sst2-jittor-157480) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/BingBertGlue` | {"models": ["Official randomly initialized BERT-base classifier; BERT cased vocabulary"], "parameters": {"batch_size": 4, "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c", "dev_sha256": "e9844b39bf1c9b9d1f0ce99a2d7bfd99041c51859e4a4cafe8a0f367c62b2b5d", "max_sequence_length": 32, "split": "SST-2: 16 train and 8 development examples", "train_sha256": "5d7764b73e88842fa6df90c5ef5635795c768a10863a03bf03334959d605e48e", "zero_stage": 2}} | Native PyTorch and the FusedAdam integration candidate each completed all four training updates and evaluated eight real SST-2 examples. Both report accuracy 0.5; evaluation loss was 0.816431 (PyTorch) and 0.742311 (Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/BingBertGlue` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: run_glue_classifier_bert_base.py --task_name sst-2 --do_train --do_eval --max_seq_length 32 --num_train_epochs 1 --train_batch_size 4 --eval_batch_size 4 --deepspeed; full per-run arguments and config in the records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark.; Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-bingbertsquad"></a>
 
@@ -3507,6 +3519,80 @@
 <a id="execution-cuda-gan-jittor-157714"></a>
 
 ### Jittor — cuda gan jittor 157714
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sst2-jittor-157480"></a>
+
+### Jittor — cuda sst2 jittor 157480
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-sst2-torch-157644"></a>
+
+### PyTorch — cuda sst2 torch 157644
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sst2-jittor-157650"></a>
+
+### Jittor — cuda sst2 jittor 157650
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-sst2-torch-157733"></a>
+
+### PyTorch — cuda sst2 torch 157733
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sst2-jittor-157734"></a>
+
+### Jittor — cuda sst2 jittor 157734
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|
