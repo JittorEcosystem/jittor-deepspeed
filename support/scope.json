@@ -8889,13 +8889,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/translation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_test_t5_base_jittor_157426",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback.",
+          "selection": {
+            "reason": "Distinguish the pinned runtime from numerical comparison of the unreleased fix.",
+            "target_level": "L2",
+            "command": "Official test-t5-base.py with full local checkpoint(s); pin and candidate jobs 157426, 157462",
+            "reference_command": "Native CUDA PyTorch with identical weights, original entry points and prompts."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8903,7 +8916,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google-t5/t5-base at a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."
+      },
+      "oracle": "google-t5/t5-base: 258 parameters, 0 buffers, 2570240 FP32 logits, maximum absolute difference 3.0517578e-05. All parameter and buffer hashes and shapes match native PyTorch. All 20 greedy steps agree on the generated IDs and French translation.",
+      "limitations": "The package pin fails during local checkpoint loading. The separate candidate completed the official script on CUDA with zero fallback. Candidate source hashes are recorded per file. Single original translation prompt."
     },
     {
       "id": "official-examples:inference/huggingface/zero_inference",
