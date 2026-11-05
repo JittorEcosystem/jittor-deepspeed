@@ -256,9 +256,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda cifar pipeline jittor 157498 r0](#execution-cuda-cifar-pipeline-jittor-157498-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/pipeline_parallelism` | {"models": ["Official AlexNet pipeline, real CIFAR-10 training data"], "parameters": {"pipeline_stages": 2, "ranks": 2, "stage_layer_counts": [19, 3], "steps": 2}} | Native PyTorch and a Jittor development checkout both partitioned AlexNet into 19 and 3 layers and finished two training steps on both GPUs. Final rank-reported loss agrees within each backend (5.242496 in PyTorch and 6.228235 in Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/pipeline_parallelism` / cuda | reason: Compare both ranks of the two-stage AlexNet pipeline on one dual-GPU node.; target_level: L1; command: train.py -s 2 -p 2 --deepspeed --deepspeed_config ds_config.json (two CUDA ranks); reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks.; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-cifar"></a>
 
@@ -4107,6 +4119,190 @@
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|
 | 11 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-torch-157530-r0"></a>
+
+### PyTorch — cuda cifar pipeline torch 157530 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-torch-157530-r1"></a>
+
+### PyTorch — cuda cifar pipeline torch 157530 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-jittor-157498-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157498 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157498-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157498 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157841-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157841 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157841-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157841 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157847-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157847 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157847-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157847 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157857-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157857 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157857-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157857 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157897-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157897 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-jittor-157897-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157897 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
 
 设备：NVIDIA GeForce RTX 4090; cuda
 

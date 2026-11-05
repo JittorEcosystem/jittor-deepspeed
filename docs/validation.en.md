@@ -256,9 +256,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda cifar pipeline jittor 157498 r0](#execution-cuda-cifar-pipeline-jittor-157498-r0) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/pipeline_parallelism` | {"models": ["Official AlexNet pipeline, real CIFAR-10 training data"], "parameters": {"pipeline_stages": 2, "ranks": 2, "stage_layer_counts": [19, 3], "steps": 2}} | Native PyTorch and a Jittor development checkout both partitioned AlexNet into 19 and 3 layers and finished two training steps on both GPUs. Final rank-reported loss agrees within each backend (5.242496 in PyTorch and 6.228235 in Jittor).; Not recorded | Not rec / Not rec / Not rec | The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/pipeline_parallelism` / cuda | reason: Compare both ranks of the two-stage AlexNet pipeline on one dual-GPU node.; target_level: L1; command: train.py -s 2 -p 2 --deepspeed --deepspeed_config ds_config.json (two CUDA ranks); reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | Failed run; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks.; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-cifar"></a>
 
@@ -4107,6 +4119,190 @@ Failed/skipped nodes: ["tests/unit/runtime/zero/test_zero_context.py::TestSerial
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
 | 11 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-torch-157530-r0"></a>
+
+### PyTorch — cuda cifar pipeline torch 157530 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-torch-157530-r1"></a>
+
+### PyTorch — cuda cifar pipeline torch 157530 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-jittor-157498-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157498 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157498-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157498 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157841-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157841 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157841-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157841 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157847-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157847 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157847-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157847 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157857-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157857 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157857-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157857 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-cifar-pipeline-jittor-157897-r0"></a>
+
+### Jittor — cuda cifar pipeline jittor 157897 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-pipeline-jittor-157897-r1"></a>
+
+### Jittor — cuda cifar pipeline jittor 157897 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
 
 Device: NVIDIA GeForce RTX 4090; cuda
 

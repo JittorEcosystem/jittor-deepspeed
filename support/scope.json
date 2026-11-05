@@ -10035,13 +10035,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/pipeline_parallelism",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_cifar_pipeline_jittor_157498_r0",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks.",
+          "selection": {
+            "reason": "Compare both ranks of the two-stage AlexNet pipeline on one dual-GPU node.",
+            "target_level": "L1",
+            "command": "train.py -s 2 -p 2 --deepspeed --deepspeed_config ds_config.json (two CUDA ranks)",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -10049,7 +10062,21 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official AlexNet pipeline, real CIFAR-10 training data"
+      ],
+      "parameters": {
+        "ranks": 2,
+        "pipeline_stages": 2,
+        "steps": 2,
+        "stage_layer_counts": [
+          19,
+          3
+        ]
+      },
+      "oracle": "Native PyTorch and a Jittor development checkout both partitioned AlexNet into 19 and 3 layers and finished two training steps on both GPUs. Final rank-reported loss agrees within each backend (5.242496 in PyTorch and 6.228235 in Jittor).",
+      "limitations": "The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks."
     },
     {
       "id": "official-examples:training/stable_diffusion",
