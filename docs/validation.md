@@ -984,7 +984,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda h2d jittor 20261103](#execution-cuda-h2d-jittor-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — h2d torch jittor 157473](#execution-h2d-torch-jittor-157473) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -992,11 +992,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["1 MiB float32 transfer tensor"], "parameters": {"dtype": "float32", "input": "Pageable host buffer; 1 MiB; one warmup and two timed transfers in each direction"}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."], "parameters": {"arms": ["pageable", "torch", "native-unregistered", "native-registered"], "dtype": "float32", "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.", "iterations": 3, "sizes_mib": [1, 4], "warmup": 1}} | Single RTX 4090. Native PyTorch completed all four arms with both transfer directions at 1 and 4 MiB. The PyTorch-managed pinned arm reported pinned host storage and the pageable arm reported unpinned storage on both backends.; 未记录 | 未记录 / 未记录 / 未记录 | The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | reason: Run pinned host-to-device and device-to-host benchmark in pageable arm with a 1 MiB tensor; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2 | 部分验证; One pageable transfer arm only; pinned and registered memory variants remain untested. This is execution evidence, not a performance comparison. |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | target_level: L1; reason: Run all four official transfer modes on the same RTX 4090.; command: Job 157473, bench.py --arm ARM --sizes-mib 1 4 --warmup 1 --iters 3, separately for each arm.; reference_command: Same job, native PyTorch, same four arm configurations. | 部分验证; The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold.; Pageable and torch-managed pinned H2D/D2H arms completed at 1 and 4 MiB with zero Jittor fallback. Native registered and unregistered arms failed on the pinned framework. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -2873,5 +2873,121 @@
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-pageable-torch-157473"></a>
+
+### PyTorch — h2d pageable torch 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-torch-torch-157473"></a>
+
+### PyTorch — h2d torch torch 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-unregistered-torch-157473"></a>
+
+### PyTorch — h2d native unregistered torch 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-registered-torch-157473"></a>
+
+### PyTorch — h2d native registered torch 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-pageable-jittor-157473"></a>
+
+### Jittor — h2d pageable jittor 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-torch-jittor-157473"></a>
+
+### Jittor — h2d torch jittor 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-unregistered-jittor-157473"></a>
+
+### Jittor — h2d native unregistered jittor 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-h2d-native-registered-jittor-157473"></a>
+
+### Jittor — h2d native registered jittor 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

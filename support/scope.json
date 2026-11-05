@@ -8457,14 +8457,14 @@
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "run_id": "cuda_h2d_jittor_20261103",
+          "run_id": "h2d_torch_jittor_157473",
           "selection": {
-            "reason": "Run pinned host-to-device and device-to-host benchmark in pageable arm with a 1 MiB tensor",
             "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2"
+            "reason": "Run all four official transfer modes on the same RTX 4090.",
+            "command": "Job 157473, bench.py --arm ARM --sizes-mib 1 4 --warmup 1 --iters 3, separately for each arm.",
+            "reference_command": "Same job, native PyTorch, same four arm configurations."
           },
-          "scope": "One pageable transfer arm only; pinned and registered memory variants remain untested. This is execution evidence, not a performance comparison."
+          "scope": "Pageable and torch-managed pinned H2D/D2H arms completed at 1 and 4 MiB with zero Jittor fallback. Native registered and unregistered arms failed on the pinned framework."
         },
         "rocm": {
           "status": "unverified"
@@ -8474,12 +8474,26 @@
         }
       },
       "models": [
-        "1 MiB float32 transfer tensor"
+        "No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Pageable host buffer; 1 MiB; one warmup and two timed transfers in each direction"
-      }
+        "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.",
+        "sizes_mib": [
+          1,
+          4
+        ],
+        "warmup": 1,
+        "iterations": 3,
+        "arms": [
+          "pageable",
+          "torch",
+          "native-unregistered",
+          "native-registered"
+        ]
+      },
+      "oracle": "Single RTX 4090. Native PyTorch completed all four arms with both transfer directions at 1 and 4 MiB. The PyTorch-managed pinned arm reported pinned host storage and the pageable arm reported unpinned storage on both backends.",
+      "limitations": "The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/model_tensor_offload",

@@ -984,7 +984,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda h2d jittor 20261103](#execution-cuda-h2d-jittor-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — h2d torch jittor 157473](#execution-h2d-torch-jittor-157473) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -992,11 +992,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["1 MiB float32 transfer tensor"], "parameters": {"dtype": "float32", "input": "Pageable host buffer; 1 MiB; one warmup and two timed transfers in each direction"}} | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."], "parameters": {"arms": ["pageable", "torch", "native-unregistered", "native-registered"], "dtype": "float32", "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.", "iterations": 3, "sizes_mib": [1, 4], "warmup": 1}} | Single RTX 4090. Native PyTorch completed all four arms with both transfer directions at 1 and 4 MiB. The PyTorch-managed pinned arm reported pinned host storage and the pageable arm reported unpinned storage on both backends.; Not recorded | Not rec / Not rec / Not rec | The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | reason: Run pinned host-to-device and device-to-host benchmark in pageable arm with a 1 MiB tensor; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2 | Partially verified; One pageable transfer arm only; pinned and registered memory variants remain untested. This is execution evidence, not a performance comparison. |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | target_level: L1; reason: Run all four official transfer modes on the same RTX 4090.; command: Job 157473, bench.py --arm ARM --sizes-mib 1 4 --warmup 1 --iters 3, separately for each arm.; reference_command: Same job, native PyTorch, same four arm configurations. | Partially verified; The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold.; Pageable and torch-managed pinned H2D/D2H arms completed at 1 and 4 MiB with zero Jittor fallback. Native registered and unregistered arms failed on the pinned framework. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -2873,5 +2873,121 @@ Device: NVIDIA GeForce RTX 4090; cuda
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-pageable-torch-157473"></a>
+
+### PyTorch — h2d pageable torch 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-torch-torch-157473"></a>
+
+### PyTorch — h2d torch torch 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-unregistered-torch-157473"></a>
+
+### PyTorch — h2d native unregistered torch 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-registered-torch-157473"></a>
+
+### PyTorch — h2d native registered torch 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-pageable-jittor-157473"></a>
+
+### Jittor — h2d pageable jittor 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-torch-jittor-157473"></a>
+
+### Jittor — h2d torch jittor 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-h2d-native-unregistered-jittor-157473"></a>
+
+### Jittor — h2d native unregistered jittor 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-h2d-native-registered-jittor-157473"></a>
+
+### Jittor — h2d native registered jittor 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 
 Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).
