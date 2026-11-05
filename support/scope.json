@@ -8709,13 +8709,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: deepnvme/model_checkpoint",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_gpt2_roundtrip_jittor_157785",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Official torch_save_load_model.py, ordinary ZIP checkpoint save and reload on one RTX 4090, package-pinned Jittor, zero CPU fallback.",
+          "selection": {
+            "target_level": "L2",
+            "reason": "Verify CUDA serialization and reload of a complete causal LM against native PyTorch on the identical published weights and input.",
+            "command": "torch_save_load_model.py --model gpt2-large --gpu --zipfile --regular_torch_save --folder <scratch>; Transformers 4.56.1, one RTX 4090, job 157785.",
+            "reference_command": "Native CUDA PyTorch with identical options and Transformers 4.56.1, job 157784."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8723,7 +8736,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "openai-community/gpt2-large at 32b71b12589c2f8d625668d2335a01cac3249519"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "transformers": "4.56.1",
+        "seed": 42,
+        "input": "I am good",
+        "serialization": "regular GPU torch.save with the ZIP format"
+      },
+      "oracle": "All 437 checkpoint entries have identical names, shapes, dtypes and per-tensor SHA-256 digests versus native PyTorch. Both runtimes reproduced every pre-save logit exactly after reloading more than 3 GB from disk. Across runtimes all 150771 logits agree (atol=1e-4, rtol=1e-3, maximum absolute difference 1.33515e-5); argmax agrees for all three positions. The inference example uses no gradients.",
+      "limitations": "Verified ordinary ZIP checkpointing with Transformers 4.56.1. Native fast/GDS writers and other model tags are outside this configuration. On Transformers 4.28 the package pin fails and the separate checkpoint-loader candidate passes; those runs are recorded separately."
     },
     {
       "id": "official-examples:evaluation/inference/human_eval",

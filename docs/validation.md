@@ -808,9 +808,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda gpt2 roundtrip jittor 157785](#execution-cuda-gpt2-roundtrip-jittor-157785) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:deepnvme/model_checkpoint` | {"models": ["openai-community/gpt2-large at 32b71b12589c2f8d625668d2335a01cac3249519"], "parameters": {"dtype": "FP32", "input": "I am good", "seed": 42, "serialization": "regular GPU torch.save with the ZIP format", "transformers": "4.56.1"}} | All 437 checkpoint entries have identical names, shapes, dtypes and per-tensor SHA-256 digests versus native PyTorch. Both runtimes reproduced every pre-save logit exactly after reloading more than 3 GB from disk. Across runtimes all 150771 logits agree (atol=1e-4, rtol=1e-3, maximum absolute difference 1.33515e-5); argmax agrees for all three positions. The inference example uses no gradients.; 未记录 | 未记录 / 未记录 / 未记录 | Verified ordinary ZIP checkpointing with Transformers 4.56.1. Native fast/GDS writers and other model tags are outside this configuration. On Transformers 4.28 the package pin fails and the separate checkpoint-loader candidate passes; those runs are recorded separately. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:deepnvme/model_checkpoint` / cuda | target_level: L2; reason: Verify CUDA serialization and reload of a complete causal LM against native PyTorch on the identical published weights and input.; command: torch_save_load_model.py --model gpt2-large --gpu --zipfile --regular_torch_save --folder &lt;scratch>; Transformers 4.56.1, one RTX 4090, job 157785.; reference_command: Native CUDA PyTorch with identical options and Transformers 4.56.1, job 157784. | 已验证; Verified ordinary ZIP checkpointing with Transformers 4.56.1. Native fast/GDS writers and other model tags are outside this configuration. On Transformers 4.28 the package pin fails and the separate checkpoint-loader candidate passes; those runs are recorded separately.; Official torch_save_load_model.py, ordinary ZIP checkpoint save and reload on one RTX 4090, package-pinned Jittor, zero CPU fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-deepnvme-file-access"></a>
 
@@ -3603,5 +3615,77 @@
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt2-roundtrip-torch-157737"></a>
+
+### PyTorch — cuda gpt2 roundtrip torch 157737
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt2-roundtrip-jittor-157772"></a>
+
+### Jittor — cuda gpt2 roundtrip jittor 157772
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt2-roundtrip-torch-157784"></a>
+
+### PyTorch — cuda gpt2 roundtrip torch 157784
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt2-roundtrip-jittor-157785"></a>
+
+### Jittor — cuda gpt2 roundtrip jittor 157785
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt2-roundtrip-jittor-157771"></a>
+
+### Jittor — cuda gpt2 roundtrip jittor 157771
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。
