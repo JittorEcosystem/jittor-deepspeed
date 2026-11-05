@@ -936,9 +936,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda gpt bench jittor 157479](#execution-cuda-gpt-bench-jittor-157479) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:benchmarks/inference` | {"models": ["Locally generated tiny OPT safetensors checkpoint and tokenizer, FP32; all six asset digests are in the evidence."], "parameters": {"dtype": "FP32", "input": "Official gpt-bench.py, five trials, six new tokens per trial, single RTX 4090, DeepSpeed enabled."}} | All 36 parameter hashes agree. For the separate Jittor candidate, all five generated sequences and decoded texts matched CUDA PyTorch; maximum absolute difference 5.9604645e-08 over 1260 FP32 logits in 30 steps. Zero CUDA fallback.; Not recorded | Not rec / Not rec / Not rec | The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:benchmarks/inference` / cuda | reason: Run real DeepSpeed generation and distinguish checkpoint compatibility from output parity.; target_level: L2; command: gpt-bench.py --model &lt;local OPT> --deepspeed --trials 5 --max-tokens 6 --dtype fp32; Slurm 157479 (pin), 157484 (candidate).; reference_command: Native CUDA PyTorch in Slurm 157479, identical stock benchmark and model files. | Failed run; The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness.; Pinned checkpoint loading fails before decoding. With the candidate framework fix the stock GPT benchmark completes five trials and tokens match PyTorch. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-benchmarks-inference-deepspeedometer"></a>
 
@@ -3305,6 +3317,50 @@ Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 <a id="execution-cuda-test-electra-jittor-157505"></a>
 
 ### Jittor — cuda test electra jittor 157505
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt-bench-jittor-157479"></a>
+
+### Jittor — cuda gpt bench jittor 157479
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-gpt-bench-torch-157479"></a>
+
+### PyTorch — cuda gpt bench torch 157479
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt-bench-jittor-157484"></a>
+
+### Jittor — cuda gpt bench jittor 157484
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|

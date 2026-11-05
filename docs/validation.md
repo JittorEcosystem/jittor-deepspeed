@@ -936,9 +936,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda gpt bench jittor 157479](#execution-cuda-gpt-bench-jittor-157479) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:benchmarks/inference` | {"models": ["Locally generated tiny OPT safetensors checkpoint and tokenizer, FP32; all six asset digests are in the evidence."], "parameters": {"dtype": "FP32", "input": "Official gpt-bench.py, five trials, six new tokens per trial, single RTX 4090, DeepSpeed enabled."}} | All 36 parameter hashes agree. For the separate Jittor candidate, all five generated sequences and decoded texts matched CUDA PyTorch; maximum absolute difference 5.9604645e-08 over 1260 FP32 logits in 30 steps. Zero CUDA fallback.; 未记录 | 未记录 / 未记录 / 未记录 | The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:benchmarks/inference` / cuda | reason: Run real DeepSpeed generation and distinguish checkpoint compatibility from output parity.; target_level: L2; command: gpt-bench.py --model &lt;local OPT> --deepspeed --trials 5 --max-tokens 6 --dtype fp32; Slurm 157479 (pin), 157484 (candidate).; reference_command: Native CUDA PyTorch in Slurm 157479, identical stock benchmark and model files. | 运行失败; The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness.; Pinned checkpoint loading fails before decoding. With the candidate framework fix the stock GPT benchmark completes five trials and tokens match PyTorch. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-benchmarks-inference-deepspeedometer"></a>
 
@@ -3305,6 +3317,50 @@
 <a id="execution-cuda-test-electra-jittor-157505"></a>
 
 ### Jittor — cuda test electra jittor 157505
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt-bench-jittor-157479"></a>
+
+### Jittor — cuda gpt bench jittor 157479
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-gpt-bench-torch-157479"></a>
+
+### PyTorch — cuda gpt bench torch 157479
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt-bench-jittor-157484"></a>
+
+### Jittor — cuda gpt bench jittor 157484
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|
