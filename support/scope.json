@@ -9573,13 +9573,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/cifar",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_cifar_jittor_157496",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "training/cifar/cifar10_deepspeed.py --epochs 1 --dtype fp32 --stage 0 --deepspeed; repeat with --moe --num-experts 2 --top-k 1 --ep-world-size 1.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9587,7 +9600,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official CIFAR classifier and two-expert top-1 MoE"
+      ],
+      "parameters": {
+        "data": "CIFAR-10 Python archive SHA-256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "epochs": 1,
+        "dtype": "FP32",
+        "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1"
+      },
+      "oracle": "Each complete run trained 3125 batches (50000 images) and evaluated 10000 images across all ten labels. Correct test predictions, Jittor candidate / PyTorch: ordinary 5023 / 4925; MoE 2707 / 2739. Separately matching all initial tensors and minibatches for four ordinary updates gave identical losses; largest absolute differences were 2.98e-8 for gradients and 7.45e-9 for updated weights.",
+      "limitations": "The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights."
     },
     {
       "id": "official-examples:training/data_efficiency/gpt_finetuning",

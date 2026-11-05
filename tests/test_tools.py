@@ -458,6 +458,8 @@ def test_planned_configuration_does_not_link_to_absent_execution_summary(english
     # Isolate the planned task from real runs recorded by other tasks.
     results['runtime_runs'].clear()
     task=next(t for t in tasks if t["id"]=="official-examples:training/cifar")
+    for case in task["cases"]:
+        case["backends"] = {device: {"status": "unverified"} for device in case["backends"]}
     task['cases'][0]['backends']['cpu']['selection']=dict(reason='fits CPU',target_level='L1',command='candidate',reference_command='reference')
     text=report.render([task],results,english)
     assert 'fits CPU' in text
