@@ -9306,13 +9306,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/BingBertSquad",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_squad_jittor_157932",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "nvidia_run_squad_deepspeed.py --do_train --do_predict --num_train_epochs 1 --max_seq_length 128 --doc_stride 32 --train_batch_size 4 --predict_batch_size 4 --deepspeed",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9320,7 +9333,27 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Randomly initialized two-layer BERT (hidden 64, four attention heads); official cased vocabulary"
+      ],
+      "parameters": {
+        "train_questions": 16,
+        "eval_questions": 8,
+        "sequence_length": 128,
+        "stride": 32,
+        "max_query_length": 32,
+        "micro_batch": 4,
+        "dataset": "SQuAD v1.1",
+        "distribution": "https://rajpurkar.github.io/SQuAD-explorer/",
+        "train_sha256": "ca96c7f2cb7c4f0a977b210f7e970d73496efb17cec6111a57e7495fe987a721",
+        "eval_sha256": "af323b5196f2e4464ce5f9c3503f18f61873f01232b4b8032bd1223857974e42",
+        "source_train_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+        "source_dev_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+        "zero_stage": 2
+      },
+      "oracle": "Both native PyTorch and the development checkout completed five mini-batches then produced predictions and finite ranked answer probabilities for all eight question IDs. Official exact match is zero for both; F1 is 4.837 and 0.0, respectively.",
+      "limitations": "The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established."
     },
     {
       "id": "official-examples:training/DeepSpeed-Domino",
