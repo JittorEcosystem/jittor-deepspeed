@@ -16506,6 +16506,349 @@
         }
       },
       "weights_manifest_sha256": "b29cd65f7a66a7c27c3664752fa4a280be397193c84f39349f8cd46c38f455b9"
+    },
+    "cuda_gan_torch_157631": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/gan/gan_deepspeed_train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "ffaf5937569a8594fba06575561030c20ff595e6",
+      "script_args": [
+        "--dataset",
+        "cifar10",
+        "--dataroot",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-cifar-20261106/data",
+        "--cuda",
+        "--local_rank",
+        "0",
+        "--ngf",
+        "8",
+        "--ndf",
+        "8",
+        "--nz",
+        "16",
+        "--workers",
+        "0",
+        "--batchSize",
+        "64",
+        "--epochs",
+        "1",
+        "--outf",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/torch-157631/images",
+        "--tensorboard_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/torch-157631/tensorboard",
+        "--deepspeed",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/gan/gan_deepspeed_config.json"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "f56cee38dd3e309708ffbedf0d65aac35086c925fc8a6c8eeffb6132b0130d08",
+      "log_sha256": "22f8cc56e6c619fee0a1a4c4d9408389d6241d20be88be208ccd911f97488e76",
+      "training": {
+        "g_steps": 782,
+        "d_steps": 782,
+        "dataset": 50000,
+        "last_batch_index": 781,
+        "g_loss": 9.958648681640625,
+        "d_loss": 0.00022004714992363006,
+        "devices": [
+          "cuda:0",
+          "cuda:0"
+        ]
+      },
+      "sample_images": {
+        "fake_samples_epoch_000.png": {
+          "size": [
+            530,
+            530
+          ],
+          "mode": "RGB",
+          "sha256": "95bb2fcf3e930fc5818e01f0cf29e1fc45511d8850087340867cfd8ded59082a"
+        },
+        "real_samples.png": {
+          "size": [
+            530,
+            530
+          ],
+          "mode": "RGB",
+          "sha256": "ef9a795cd9b8776955a08715a9a8c615b02972f57aa562f8deda7b6bbece58b6"
+        }
+      },
+      "tensorboard_events_sha256": [
+        "32538637b6a9e145b4298caa22fac84292479554d3d8eb9870a71a3c65ff79d9"
+      ],
+      "observation_sha256": "4edc7770c750d30b8182919e583d1c8938e23ee45469d2dbe3b89324709195a4"
+    },
+    "cuda_gan_jittor_157713": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/gan/gan_deepspeed_train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "ffaf5937569a8594fba06575561030c20ff595e6",
+      "script_args": [
+        "--dataset",
+        "cifar10",
+        "--dataroot",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-cifar-20261106/data",
+        "--cuda",
+        "--local_rank",
+        "0",
+        "--ngf",
+        "8",
+        "--ndf",
+        "8",
+        "--nz",
+        "16",
+        "--workers",
+        "0",
+        "--batchSize",
+        "64",
+        "--epochs",
+        "1",
+        "--outf",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/jittor-157713/images",
+        "--tensorboard_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/jittor-157713/tensorboard",
+        "--deepspeed",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/gan/gan_deepspeed_config.json"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "CIFAR10 from the pinned frontend does not provide the indexed dataset consumed by the training loader."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "7b4e3782c5387448011685258bbf62cfcdcc29206abfd3a033eb7c861c50afc3",
+      "log_sha256": "7f4205e595b09d9f7a6f91484211140de3e62b787d92cd0bbb262d57c59d6cb8",
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      }
+    },
+    "cuda_gan_jittor_157714": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/gan/gan_deepspeed_train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "ffaf5937569a8594fba06575561030c20ff595e6",
+      "script_args": [
+        "--dataset",
+        "cifar10",
+        "--dataroot",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-cifar-20261106/data",
+        "--cuda",
+        "--local_rank",
+        "0",
+        "--ngf",
+        "8",
+        "--ndf",
+        "8",
+        "--nz",
+        "16",
+        "--workers",
+        "0",
+        "--batchSize",
+        "64",
+        "--epochs",
+        "1",
+        "--outf",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/jittor-157714/images",
+        "--tensorboard_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-gan-cifar-20261106/jittor-157714/tensorboard",
+        "--deepspeed",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/gan/gan_deepspeed_config.json"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-torchvision-cifar/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "b2999aae151106f5336c082d387476cd7cad3f7fe33073420a92c47e32101c34",
+      "log_sha256": "788c49f32e5755ee7e270a7dc3c769e4f5a0d6ea8cf12ac2820b9f15453e9e78",
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/shim/resources/stubs/torchvision/__init__.py": "7d447b8bfb848c0c117a073a3c231f4a984b0e218f5a99b78bceebcef578e26f"
+        }
+      },
+      "training": {
+        "g_steps": 782,
+        "d_steps": 782,
+        "dataset": 50000,
+        "last_batch_index": 781,
+        "g_loss": 0.7188501358032227,
+        "d_loss": 0.7978547811508179,
+        "devices": [
+          "cuda:0",
+          "cuda:0"
+        ]
+      },
+      "sample_images": {
+        "fake_samples_epoch_000.png": {
+          "size": [
+            530,
+            530
+          ],
+          "mode": "RGB",
+          "sha256": "366c258674e7b8c74f529742503de7fccb426858345dce4bb457a1809aabe336"
+        },
+        "real_samples.png": {
+          "size": [
+            530,
+            530
+          ],
+          "mode": "RGB",
+          "sha256": "779dd17ffa26ef733a82ae522d37c3107e7b25f17b58620065812f90c67a3c85"
+        }
+      },
+      "tensorboard_events_sha256": [
+        "44653a5a1a279dd83c01eb517767175d0dcb9acea9d1dfc00e5e2d5df4493a83"
+      ],
+      "observation_sha256": "99c2420cfcfaaf8ebf4beaf98248d022a9ceaae519f5fba094829a10405d43bb"
     }
   }
 }

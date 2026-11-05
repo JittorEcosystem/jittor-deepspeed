@@ -892,9 +892,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda gan jittor 157713](#execution-cuda-gan-jittor-157713) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/gan` | {"models": ["DCGAN with CIFAR-10"], "parameters": {"batch_size": 64, "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "discriminator_channels": 8, "epochs": 1, "generator_channels": 8, "latent_size": 16}} | Native CUDA PyTorch and the frontend dataset candidate each completed the entire 50,000-image training epoch. Both generator and discriminator performed 782 updates and wrote TensorBoard events plus real and generated image grids.; Not recorded | Not rec / Not rec / Not rec | Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/gan` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: training/gan/gan_deepspeed_train.py --dataset cifar10 --cuda --ngf 8 --ndf 8 --nz 16 --batchSize 64 --epochs 1 --deepspeed; exact arguments in the runtime records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | Failed run; Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim.; Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-deepspeed-finetune-demo-evaluate-gsm8k"></a>
 
@@ -3459,6 +3471,50 @@ Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gan-torch-157631"></a>
+
+### PyTorch — cuda gan torch 157631
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gan-jittor-157713"></a>
+
+### Jittor — cuda gan jittor 157713
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-gan-jittor-157714"></a>
+
+### Jittor — cuda gan jittor 157714
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
