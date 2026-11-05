@@ -420,9 +420,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda test t5 jittor 157426](#execution-cuda-test-t5-jittor-157426) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/text2text-generation` | {"models": ["google/t5-v1_1-small official pretrained checkpoint at 8a88af75516269158a3aa488d1abdfd3d5e4ee49; pytorch_model.bin SHA-256 7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163"], "parameters": {"dtype": "float32", "input": "Unmodified prompt, tokenizer and generation defaults from the official test-t5.py script, world size 1, single RTX 4090, full published model weights."}} | Independent native CUDA PyTorch on the same checkpoint. All 190 named parameter tensors and 0 buffers matched exactly. All 19 generation steps matched across 610432 FP32 logits (maximum absolute difference 4.0054321e-05, atol=1e-4 and rtol=1e-3); token IDs and decoded output matched exactly. Inference-only case without backward.; Not recorded | Not rec / Not rec / Not rec | Single-GPU FP32 inference, official prompt and generation settings. Other prompts, beam configurations, precisions, tensor-parallel devices and performance remain outside scope. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:inference/huggingface/text2text-generation` / cuda | reason: Use the complete official pretrained weights, stock example and package-pinned Jittor, with per-step CUDA logits compared to independent PyTorch.; target_level: L2; command: CUDA Jittor, Slurm job 157426, official.sbatch text2text-generation/test-t5.py with the pinned model available offline; reference_command: Native PyTorch, same job 157426, script, weights and tokenizer. | Verified; Single-GPU FP32 inference, official prompt and generation settings. Other prompts, beam configurations, precisions, tensor-parallel devices and performance remain outside scope.; Official test-t5.py ran on one RTX 4090 under both backends. The measured generation logits were on CUDA and Jittor fallback was zero. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-inference-huggingface-translation"></a>
 
@@ -2831,6 +2843,34 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-t5-torch-157426"></a>
+
+### PyTorch — cuda test t5 torch 157426
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-test-t5-jittor-157426"></a>
+
+### Jittor — cuda test t5 jittor 157426
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 

@@ -8783,13 +8783,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/text2text-generation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "run_id": "cuda_test_t5_jittor_157426",
+          "selection": {
+            "reason": "Use the complete official pretrained weights, stock example and package-pinned Jittor, with per-step CUDA logits compared to independent PyTorch.",
+            "target_level": "L2",
+            "command": "CUDA Jittor, Slurm job 157426, official.sbatch text2text-generation/test-t5.py with the pinned model available offline",
+            "reference_command": "Native PyTorch, same job 157426, script, weights and tokenizer."
+          },
+          "scope": "Official test-t5.py ran on one RTX 4090 under both backends. The measured generation logits were on CUDA and Jittor fallback was zero."
         },
         "rocm": {
           "status": "unverified"
@@ -8797,7 +8810,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google/t5-v1_1-small official pretrained checkpoint at 8a88af75516269158a3aa488d1abdfd3d5e4ee49; pytorch_model.bin SHA-256 7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Unmodified prompt, tokenizer and generation defaults from the official test-t5.py script, world size 1, single RTX 4090, full published model weights."
+      },
+      "oracle": "Independent native CUDA PyTorch on the same checkpoint. All 190 named parameter tensors and 0 buffers matched exactly. All 19 generation steps matched across 610432 FP32 logits (maximum absolute difference 4.0054321e-05, atol=1e-4 and rtol=1e-3); token IDs and decoded output matched exactly. Inference-only case without backward.",
+      "limitations": "Single-GPU FP32 inference, official prompt and generation settings. Other prompts, beam configurations, precisions, tensor-parallel devices and performance remain outside scope."
     },
     {
       "id": "official-examples:inference/huggingface/translation",

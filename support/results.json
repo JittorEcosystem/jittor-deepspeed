@@ -11851,6 +11851,216 @@
       "raw_log_sha256": "f3e0e83aac205925336c8fd9f9a280f4fc57aac5781fbf5e1dfeb3de5baeed71",
       "rank": 1,
       "job_id": 157393
+    },
+    "cuda_test_t5_torch_157426": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/text2text-generation/test-t5.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1bb0a00f8bb45b1863d04ea2c4abc2c38bbdbc97",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "e77d9ef7387826c2d6a6fbce4d425114debbabd781aa94d258e1c37d0b763d79",
+      "log_sha256": "a2b948133fd5fae9726011b20a7f8a575357e7e92540fa38f93214ca56230d3f",
+      "observation_sha256": "e1aee86bf7c0bce73b7ca88ef38f18f5aa12929911625a43441d02efc7d2a86e",
+      "arrays_sha256": "1f9ee9eb11f773234fb4cbd600b02d1bda6dd9e92ee24eb368707adfeb89a58c",
+      "model_revision": "8a88af75516269158a3aa488d1abdfd3d5e4ee49",
+      "weights_sha256": "7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163",
+      "comparison": {
+        "parameter_tensors": 190,
+        "buffers": 0,
+        "logit_arrays": 19,
+        "logit_values": 610432,
+        "max_absolute_difference": 4.00543212890625e-05,
+        "atol": 0.0001,
+        "rtol": 0.001,
+        "generated_ids": [
+          [
+            0,
+            32099,
+            26,
+            1132,
+            10,
+            48,
+            19,
+            8,
+            200,
+            4061,
+            3575,
+            22869,
+            5,
+            1651,
+            1132,
+            55,
+            1651,
+            1132,
+            55,
+            1651
+          ]
+        ],
+        "output": [
+          {
+            "generated_text": "d review: this is the best cast iron skillet. Great review! Great review! Great"
+          }
+        ]
+      }
+    },
+    "cuda_test_t5_jittor_157426": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/text2text-generation/test-t5.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1bb0a00f8bb45b1863d04ea2c4abc2c38bbdbc97",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "904dd477011159f4fc48e0c901cd19905731fe50b3dffa9c4890c1884ac2bf54",
+      "log_sha256": "7bfe4fa39024b540aa1f3c1d6098d5069f1bbdda7e5f8967d0d70ddf6fe69708",
+      "observation_sha256": "e1aee86bf7c0bce73b7ca88ef38f18f5aa12929911625a43441d02efc7d2a86e",
+      "arrays_sha256": "924ebed18ea2a100d7e24936f4fa623b0831f623ababea72623c9fa63f96c46c",
+      "model_revision": "8a88af75516269158a3aa488d1abdfd3d5e4ee49",
+      "weights_sha256": "7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163",
+      "comparison": {
+        "parameter_tensors": 190,
+        "buffers": 0,
+        "logit_arrays": 19,
+        "logit_values": 610432,
+        "max_absolute_difference": 4.00543212890625e-05,
+        "atol": 0.0001,
+        "rtol": 0.001,
+        "generated_ids": [
+          [
+            0,
+            32099,
+            26,
+            1132,
+            10,
+            48,
+            19,
+            8,
+            200,
+            4061,
+            3575,
+            22869,
+            5,
+            1651,
+            1132,
+            55,
+            1651,
+            1132,
+            55,
+            1651
+          ]
+        ],
+        "output": [
+          {
+            "generated_text": "d review: this is the best cast iron skillet. Great review! Great review! Great"
+          }
+        ]
+      }
     }
   }
 }
