@@ -12,19 +12,23 @@ Representative configurations and validation results by task and device. Ordered
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 24 nodes; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda config jittor 20261103](#execution-cuda-config-jittor-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 46 nodes; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda config jittor 20261103](#execution-cuda-config-jittor-20261103)<br>[Jittor — cuda upstream engine nodes jittor 157643](#execution-cuda-upstream-engine-nodes-jittor-157643)<br>[Jittor — cuda upstream zero nodes jittor 157642](#execution-cuda-upstream-zero-nodes-jittor-157642) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
 | Test scope | Selected nodes | Device record |
 |---|---|---|
 | tests/unit/runtime/test_ds_config_model.py | 15 | NVIDIA / CUDA |
+| tests/unit/runtime/test_ds_initialize.py | 15 | NVIDIA / CUDA |
 | tests/unit/runtime/zero/test_zero_config.py | 9 | NVIDIA / CUDA |
+| tests/unit/runtime/zero/test_zero_context.py | 7 | NVIDIA / CUDA |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
 | `official-tests:tests/unit/runtime/test_ds_config_model.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | Partially verified; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
+| `official-tests:tests/unit/runtime/test_ds_initialize.py` / cuda | reason: Run the entire original file in both backends, then repeat exactly the common passing nodes.; target_level: L1; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite engine [--node ID ...] --evidence &lt;outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite engine --evidence &lt;outside-checkout>/reference.json | Partially verified; The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls.; The complete file collected 89 tests. PyTorch passed 77 and skipped 12. Jittor passed 21, failed 39 and skipped 29. 15 nodes passed on both. The 39 Jittor failures reported the native extension interface (37) or bounded Tensor.random_ (2). All 15 common nodes passed setup, call and teardown again in Jittor. |
 | `official-tests:tests/unit/runtime/zero/test_zero_config.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | Partially verified; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
+| `official-tests:tests/unit/runtime/zero/test_zero_context.py` / cuda | reason: Run the entire original file in both backends, then repeat exactly the common passing nodes.; target_level: L1; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite zero [--node ID ...] --evidence &lt;outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite zero --evidence &lt;outside-checkout>/reference.json | Partially verified; The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls.; The complete file collected 11 tests. PyTorch passed all 11. With dynamic NCCL initialization enabled, Jittor passed 7 and failed 4 (missing native extension interface, parameter version or leaf semantics). All 7 common nodes passed setup, call and teardown again in Jittor. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -3365,6 +3369,34 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
 | 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-upstream-zero-nodes-jittor-157642"></a>
+
+### Jittor — cuda upstream zero nodes jittor 157642
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 7 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-upstream-engine-nodes-jittor-157643"></a>
+
+### Jittor — cuda upstream engine nodes jittor 157643
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 15 | 0 | 0 | 0 | 0 |
 
 Device: NVIDIA GeForce RTX 4090; cuda
 

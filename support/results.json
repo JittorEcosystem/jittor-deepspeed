@@ -15419,6 +15419,850 @@
           ]
         ]
       }
+    },
+    "cuda_upstream_zero_nodes_jittor_157642": {
+      "kind": "official_tests",
+      "suite": "zero",
+      "selected_files": [
+        "tests/unit/runtime/zero/test_zero_context.py"
+      ],
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "collected": [
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "requested_nodes": [
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword"
+      ],
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0,1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "55abce22433cfab93eef6663dfbebc2779728a85ec7f034613dc232110d16cba",
+      "log_sha256": "1a3dc2d2cff1fce484c58958cb985b3c3c0ee70a792b7b25ad2c00bd234548f2",
+      "compared_full_attempts": {
+        "zero-torch-157564": {
+          "raw_sha256": "3b00f52e80ba6806c921082b0747eecbc716bc8451f0cd3ec10cc91ce8174ae4",
+          "log_sha256": "59d23b2df68cfe75e94163765639f517e051f39769449ee6536cc5a676260e72",
+          "exit_code": 0,
+          "collected": 11,
+          "counts": {
+            "passed": 11
+          },
+          "node_outcomes": {
+            "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test": "passed"
+          }
+        },
+        "zero-jittor-157639": {
+          "raw_sha256": "fa3efffdb3c1693916eeaea1e268270edc0c9507a9a72b42f29cdd4f6e30980d",
+          "log_sha256": "e903cea9b8dd5c52e483cb504c7e7c3ded3704a03a29468685f2bbbb808a6646",
+          "exit_code": 1,
+          "collected": 11,
+          "counts": {
+            "passed": 7,
+            "failed": 4
+          },
+          "node_outcomes": {
+            "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test": "failed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param": "failed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation": "failed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr": "failed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test": "passed",
+            "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test": "passed"
+          }
+        }
+      }
+    },
+    "cuda_upstream_engine_nodes_jittor_157643": {
+      "kind": "official_tests",
+      "suite": "engine",
+      "selected_files": [
+        "tests/unit/runtime/test_ds_initialize.py"
+      ],
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "collected": [
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "requested_nodes": [
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]"
+      ],
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "ef536b009afd0cbc6c9a66773d7e5320620e365211f6cab91c087c734fbde9da",
+      "log_sha256": "0f09816ccd2aa0bd0fecb69fd046f2b7af054ebcc5c94f2cc02610e3cbfaf1e9",
+      "compared_full_attempts": {
+        "engine-torch-157603": {
+          "raw_sha256": "b194288ff4710a2b41d967bacd467bd26b82b1b3e716b64ed72811dd9740b089",
+          "log_sha256": "dbee4a3fb10775b56561513265b41ca24104855a63262cddb9d07a92f390150b",
+          "exit_code": 0,
+          "collected": 89,
+          "counts": {
+            "passed": 77,
+            "skipped": 12
+          },
+          "node_outcomes": {
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestNoOptim::test[0]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestNoOptim::test[3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestConfigOptimizer::test[True]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestConfigOptimizer::test[False]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero1]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero2]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero3]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestBf16ZeRO0UnfusedOptimizer::test_static_scale_and_zero_grad_after_step": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[_LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]": "passed"
+          }
+        },
+        "engine-jittor-157604": {
+          "raw_sha256": "f5b000655d16dbeaf11684b2920ef51e9beee939f9339e0aea256056ff6bf373",
+          "log_sha256": "8c4dd8579711d323e4daced1e22b1c9c9a6f7363b2983e96cb3375d2f4bf0eef",
+          "exit_code": 1,
+          "collected": 89,
+          "counts": {
+            "passed": 21,
+            "failed": 39,
+            "skipped": 29
+          },
+          "node_outcomes": {
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestNoOptim::test[0]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestNoOptim::test[3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestConfigOptimizer::test[True]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestConfigOptimizer::test[False]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp16-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero1]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero2]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-zero3]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-bf16-None]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[None-fp32-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp16-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero1]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero2]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-zero3]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-bf16-None]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp16-fp32-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp16-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero1]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero2]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-zero3]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-bf16-None]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[bf16-fp32-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp16-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero1]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero2]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-zero3]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-bf16-None]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero1]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero2]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-zero3]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-amp]": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestOptimizerImplementation::test[fp32-fp32-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestBf16ZeRO0UnfusedOptimizer::test_static_scale_and_zero_grad_after_step": "skipped",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-None]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[None-Callable]": "failed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[LRScheduler]": "passed",
+            "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]": "passed"
+          }
+        }
+      }
     }
   }
 }

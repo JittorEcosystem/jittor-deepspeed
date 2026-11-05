@@ -490,3 +490,27 @@ def test_accelerator_evidence_does_not_require_cpu_acceptance():
     scope['cases'][0]['backends'].update(cpu={'status':'unverified'},cuda=claim)
     results['runtime_runs']['run'].update(requested_device='cuda',probe_device='cuda:0',hardware='NVIDIA test device')
     matrix.validate(scope,results,catalog)
+
+
+def test_official_node_selection_preserves_suite_boundary():
+    from run_upstream_tests import suite_targets
+    files = ['tests/unit/runtime/test_ds_initialize.py']
+    node = files[0] + '::TestClientOptimizer::test[None]'
+    assert suite_targets(files, []) == files
+    assert suite_targets(files, [node]) == [node]
+    for invalid in ([node, node], [files[0]], [files[0] + '::'],
+                    [files[0] + '::Class::'], ['../elsewhere.py::test']):
+        with pytest.raises(ValueError):
+            suite_targets(files, invalid)
+
+
+def test_selected_nodes_require_a_real_complete_pass():
+    from run_upstream_tests import all_nodes_passed
+    phases = [{'nodeid': 'test_x', 'when': phase, 'outcome': 'passed'}
+              for phase in ('setup', 'call', 'teardown')]
+    record = {'collected': ['test_x'], 'reports': phases}
+    assert all_nodes_passed(['test_x'], record)
+    assert not all_nodes_passed(['test_x', 'test_y'], record)
+    for failure in ({'outcome': 'skipped'}, {'wasxfail': 'expected failure'}):
+        assert not all_nodes_passed(['test_x'], dict(record, reports=[phases[0], dict(phases[1], **failure), phases[2]]))
+    assert not all_nodes_passed(['test_x'], dict(record, reports=phases[:2]))

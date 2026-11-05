@@ -8,7 +8,7 @@
 
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
-| [单测](testing.md) | [部分验证](validation.md#unit-tests)<br>24 个选定节点 | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [部分验证](validation.md#unit-tests)<br>46 个选定节点 | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [BERT 训练入门](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/HelloDeepSpeed) | [已验证](validation.md#official-examples-training-hellodeepspeed)<br>1 个选定配置 | [未验证](validation.md#official-examples-training-hellodeepspeed) | [未验证](validation.md#official-examples-training-hellodeepspeed) |
 | [语言模型监督微调](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/deepspeed_finetune_demo) | [已验证](validation.md#official-examples-training-deepspeed-finetune-demo)<br>1 个选定配置 | [未验证](validation.md#official-examples-training-deepspeed-finetune-demo) | [未验证](validation.md#official-examples-training-deepspeed-finetune-demo) |
 | [文本生成推理](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/inference/huggingface/text-generation) | [已验证](validation.md#official-examples-inference-huggingface-text-generation)<br>1 个选定配置 | [未验证](validation.md#official-examples-inference-huggingface-text-generation) | [未验证](validation.md#official-examples-inference-huggingface-text-generation) |
