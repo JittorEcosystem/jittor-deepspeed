@@ -636,7 +636,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 未验证 | [Jittor — cuda training tensor parallel custom patterns jittor l1 20261103](#execution-cuda-training-tensor-parallel-custom-patterns-jittor-l1-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda autotp custom patterns jittor 157095 r0](#execution-cuda-autotp-custom-patterns-jittor-157095-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -644,11 +644,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/tensor_parallel/custom_patterns` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:training/tensor_parallel/custom_patterns` | {"models": ["Locally initialized tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text dataset, batch=1, sequence length=16, seed=42, two optimizer updates"}} | Independent native PyTorch ranks ran the same pinned original script and checkpoint with the same distributed configuration. A separate fixed-input single-GPU GPT-NeoX backward compared the same checkpoint and 16 parameter-gradient tensors: both losses were 4.2481169701 and the maximum elementwise gradient difference was 2.38e-7. The distributed L1 runs use separate random-sampler implementations, so their printed first-step losses are not a same-input numerical comparison.; 未记录 | 未记录 / 未记录 / 未记录 | L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/tensor_parallel/custom_patterns` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-more-synthetic.sbatch; reference_command: more-custom_tp-torch-151152.json | 运行失败; PyTorch 当前 Transformers 版本拒绝原脚本的 dtype 参数；Jittor 的 Sampler 类型不能下标化，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+| `official-examples:training/tensor_parallel/custom_patterns` / cuda | reason: Pinned custom-pattern AutoTP script with a locally initialized tiny GPT-NeoX checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; target_level: L1; command: sbatch autotp-custom-patterns-20261105/candidate-run.sbatch (Jittor, job 157095); reference_command: sbatch autotp-custom-patterns-20261105/run.sbatch with BACKEND=torch (native PyTorch, job 156992) | 已验证; L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified.; The unchanged pinned custom-pattern training script completed two FP32 ZeRO-2 updates on both RTX 4090 ranks. Jittor ranks 0 and 1 exited 0 with CUDA fallback 0 (job 157095); independent native PyTorch ranks 0 and 1 exited 0 with the same checkpoint and settings (job 156992). The earlier Jittor backward failure (job 156993) was reproduced without DeepSpeed and fixed in Jittor saved-storage validation; the corrected single-GPU GPT-NeoX backward and genuine in-place mutation rejection also passed. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -2367,6 +2367,62 @@
 <a id="execution-cuda-autotp-stage2-memory-traditional-torch-156933-r1"></a>
 
 ### PyTorch — cuda autotp stage2 memory traditional torch 156933 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-jittor-157095-r0"></a>
+
+### Jittor — cuda autotp custom patterns jittor 157095 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-jittor-157095-r1"></a>
+
+### Jittor — cuda autotp custom patterns jittor 157095 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-torch-156992-r0"></a>
+
+### PyTorch — cuda autotp custom patterns torch 156992 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-torch-156992-r1"></a>
+
+### PyTorch — cuda autotp custom patterns torch 156992 r1
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|

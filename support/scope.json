@@ -9734,21 +9734,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/tensor_parallel/custom_patterns",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_tensor_parallel_custom_patterns_jittor_l1_20261103",
+          "status": "supported",
+          "run_id": "cuda_autotp_custom_patterns_jittor_157095_r0",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Pinned custom-pattern AutoTP script with a locally initialized tiny GPT-NeoX checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-more-synthetic.sbatch",
-            "reference_command": "more-custom_tp-torch-151152.json"
+            "command": "sbatch autotp-custom-patterns-20261105/candidate-run.sbatch (Jittor, job 157095)",
+            "reference_command": "sbatch autotp-custom-patterns-20261105/run.sbatch with BACKEND=torch (native PyTorch, job 156992)"
           },
-          "scope": "PyTorch 当前 Transformers 版本拒绝原脚本的 dtype 参数；Jittor 的 Sampler 类型不能下标化，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The unchanged pinned custom-pattern training script completed two FP32 ZeRO-2 updates on both RTX 4090 ranks. Jittor ranks 0 and 1 exited 0 with CUDA fallback 0 (job 157095); independent native PyTorch ranks 0 and 1 exited 0 with the same checkpoint and settings (job 156992). The earlier Jittor backward failure (job 156993) was reproduced without DeepSpeed and fixed in Jittor saved-storage validation; the corrected single-GPU GPT-NeoX backward and genuine in-place mutation rejection also passed.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9756,7 +9761,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text dataset, batch=1, sequence length=16, seed=42, two optimizer updates"
+      },
+      "oracle": "Independent native PyTorch ranks ran the same pinned original script and checkpoint with the same distributed configuration. A separate fixed-input single-GPU GPT-NeoX backward compared the same checkpoint and 16 parameter-gradient tensors: both losses were 4.2481169701 and the maximum elementwise gradient difference was 2.38e-7. The distributed L1 runs use separate random-sampler implementations, so their printed first-step losses are not a same-input numerical comparison.",
+      "limitations": "L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified."
     },
     {
       "id": "official-examples:training/tensor_parallel/hf_integration",
