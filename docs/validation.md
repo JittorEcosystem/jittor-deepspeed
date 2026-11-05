@@ -756,9 +756,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda file load jittor 157465](#execution-cuda-file-load-jittor-157465) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:deepnvme/file_access` | {"models": ["No model. Stock Python CUDA file readers and writers."], "parameters": {"dtype": "uint8", "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script."}} | On each of three reads, compare every byte of the resulting CUDA tensor with the deterministic file. PyTorch also wrote three files matching its live GPU tensor byte for byte. Jittor completed all reads with zero fallback.; 未记录 | 未记录 / 未记录 / 未记录 | The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:deepnvme/file_access` / cuda | reason: Test both ordinary Python file paths using the pinned runtime and a real GPU.; target_level: L1; command: Slurm 157465, py_load_gpu_tensor.py --input_file &lt;1 MiB fixture> --loop 3; writer reproduced without instrumentation in 157478, py_store_gpu_tensor.py --nvme_folder &lt;job-local> --mb_size 1 --loop 3.; reference_command: Native PyTorch, same scripts and options on a single RTX 4090 in 157465. | 部分验证; The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection.; Ordinary CUDA file read passed three byte comparisons. The original writer failed on its NumPy export. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-autotuning"></a>
 
@@ -2977,6 +2989,64 @@
 <a id="execution-h2d-native-registered-jittor-157473"></a>
 
 ### Jittor — h2d native registered jittor 157473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-file-load-torch-157465"></a>
+
+### PyTorch — cuda file load torch 157465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-store-torch-157465"></a>
+
+### PyTorch — cuda file store torch 157465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-load-jittor-157465"></a>
+
+### Jittor — cuda file load jittor 157465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-store-jittor-157478"></a>
+
+### Jittor — cuda file store jittor 157478
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|

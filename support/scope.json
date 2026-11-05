@@ -8591,13 +8591,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: deepnvme/file_access",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "partial",
+          "run_id": "cuda_file_load_jittor_157465",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Ordinary CUDA file read passed three byte comparisons. The original writer failed on its NumPy export.",
+          "selection": {
+            "reason": "Test both ordinary Python file paths using the pinned runtime and a real GPU.",
+            "target_level": "L1",
+            "command": "Slurm 157465, py_load_gpu_tensor.py --input_file <1 MiB fixture> --loop 3; writer reproduced without instrumentation in 157478, py_store_gpu_tensor.py --nvme_folder <job-local> --mb_size 1 --loop 3.",
+            "reference_command": "Native PyTorch, same scripts and options on a single RTX 4090 in 157465."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8605,7 +8618,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "No model. Stock Python CUDA file readers and writers."
+      ],
+      "parameters": {
+        "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script.",
+        "dtype": "uint8"
+      },
+      "oracle": "On each of three reads, compare every byte of the resulting CUDA tensor with the deterministic file. PyTorch also wrote three files matching its live GPU tensor byte for byte. Jittor completed all reads with zero fallback.",
+      "limitations": "The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection."
     },
     {
       "id": "official-examples:deepnvme/model_checkpoint",

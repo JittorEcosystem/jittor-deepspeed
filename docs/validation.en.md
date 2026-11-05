@@ -756,9 +756,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Partially verified | [Jittor — cuda file load jittor 157465](#execution-cuda-file-load-jittor-157465) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:deepnvme/file_access` | {"models": ["No model. Stock Python CUDA file readers and writers."], "parameters": {"dtype": "uint8", "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script."}} | On each of three reads, compare every byte of the resulting CUDA tensor with the deterministic file. PyTorch also wrote three files matching its live GPU tensor byte for byte. Jittor completed all reads with zero fallback.; Not recorded | Not rec / Not rec / Not rec | The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:deepnvme/file_access` / cuda | reason: Test both ordinary Python file paths using the pinned runtime and a real GPU.; target_level: L1; command: Slurm 157465, py_load_gpu_tensor.py --input_file &lt;1 MiB fixture> --loop 3; writer reproduced without instrumentation in 157478, py_store_gpu_tensor.py --nvme_folder &lt;job-local> --mb_size 1 --loop 3.; reference_command: Native PyTorch, same scripts and options on a single RTX 4090 in 157465. | Partially verified; The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection.; Ordinary CUDA file read passed three byte comparisons. The original writer failed on its NumPy export. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-autotuning"></a>
 
@@ -2977,6 +2989,64 @@ Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 <a id="execution-h2d-native-registered-jittor-157473"></a>
 
 ### Jittor — h2d native registered jittor 157473
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-file-load-torch-157465"></a>
+
+### PyTorch — cuda file load torch 157465
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-store-torch-157465"></a>
+
+### PyTorch — cuda file store torch 157465
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-load-jittor-157465"></a>
+
+### Jittor — cuda file load jittor 157465
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-store-jittor-157478"></a>
+
+### Jittor — cuda file store jittor 157478
 
 | Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
 |---|---|---|---|---|
