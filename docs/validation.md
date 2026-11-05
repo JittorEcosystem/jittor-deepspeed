@@ -520,9 +520,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda sd jittor 157548](#execution-cuda-sd-jittor-157548) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/stable-diffusion` | {"models": ["prompthero/openjourney at f4572661b028c732b2b97c8fbdc32fa5db3afe03"], "parameters": {"dtype": "FP16", "guidance_scale": 7.5, "prompt": "A dog on a rocket", "seed": "0xABEDABE7", "steps": 50}} | Native PyTorch produced baseline.png and deepspeed.png (512 x 512 RGB); all measured diffusion components held CUDA parameters. The triangular-mask candidate completed the original baseline image on CUDA.; 未记录 | 未记录 / 未记录 / 未记录 | Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:inference/huggingface/stable-diffusion` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: test-stable-diffusion.py --name &lt;local full OpenJourney checkpoint> --prompt "A dog on a rocket"; jobs 157548, 157565 and 157736.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established.; Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-stable-diffusion"></a>
 
@@ -3401,6 +3413,52 @@
 设备：NVIDIA GeForce RTX 4090; cuda
 
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sd-jittor-157548"></a>
+
+### Jittor — cuda sd jittor 157548
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-sd-jittor-157565"></a>
+
+### Jittor — cuda sd jittor 157565
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-sd-torch-157736"></a>
+
+### PyTorch — cuda sd torch 157736
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 

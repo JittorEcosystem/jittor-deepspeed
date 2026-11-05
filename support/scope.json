@@ -8859,13 +8859,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/stable-diffusion",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_sd_jittor_157548",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "test-stable-diffusion.py --name <local full OpenJourney checkpoint> --prompt \"A dog on a rocket\"; jobs 157548, 157565 and 157736.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8873,7 +8886,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "prompthero/openjourney at f4572661b028c732b2b97c8fbdc32fa5db3afe03"
+      ],
+      "parameters": {
+        "dtype": "FP16",
+        "seed": "0xABEDABE7",
+        "guidance_scale": 7.5,
+        "steps": 50,
+        "prompt": "A dog on a rocket"
+      },
+      "oracle": "Native PyTorch produced baseline.png and deepspeed.png (512 x 512 RGB); all measured diffusion components held CUDA parameters. The triangular-mask candidate completed the original baseline image on CUDA.",
+      "limitations": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established."
     },
     {
       "id": "official-examples:inference/huggingface/text-generation",

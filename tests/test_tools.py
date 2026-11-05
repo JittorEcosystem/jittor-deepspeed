@@ -514,3 +514,15 @@ def test_selected_nodes_require_a_real_complete_pass():
     for failure in ({'outcome': 'skipped'}, {'wasxfail': 'expected failure'}):
         assert not all_nodes_passed(['test_x'], dict(record, reports=[phases[0], dict(phases[1], **failure), phases[2]]))
     assert not all_nodes_passed(['test_x'], dict(record, reports=phases[:2]))
+
+
+def test_example_pipeline_device_evidence():
+    from run_official_example import pipeline_parameter_devices
+    model = SimpleNamespace(parameters=lambda: [SimpleNamespace(device="cuda:0")])
+    cpu = SimpleNamespace(parameters=lambda: [SimpleNamespace(device="cpu")])
+    diffusion = SimpleNamespace(components={"unet": model, "tokenizer": object(), "vae": cpu})
+    assert pipeline_parameter_devices(None) == []
+    assert pipeline_parameter_devices(SimpleNamespace(model=model)) == ["cuda"]
+    assert pipeline_parameter_devices(SimpleNamespace(module=diffusion)) == ["cpu", "cuda"]
+    with pytest.raises(ValueError, match="No pipeline parameters"):
+        pipeline_parameter_devices(SimpleNamespace(components={"tokenizer": object()}))

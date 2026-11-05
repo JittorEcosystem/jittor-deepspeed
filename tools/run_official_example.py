@@ -11,6 +11,21 @@ from runtime_support import ROOT, execution, finish, prepare_output, write_recor
 def blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
+def pipeline_parameter_devices(pipe):
+    if pipe is None:
+        return []
+    model = getattr(pipe, "model", None)
+    if model is not None:
+        modules = [model]
+    else:
+        pipeline = getattr(pipe, "module", pipe)
+        modules = [part for part in pipeline.components.values() if hasattr(part, "parameters")]
+    devices = {str(param.device).split(":")[0] for module in modules for param in module.parameters()}
+    if not devices:
+        raise ValueError("No pipeline parameters found for device verification")
+    return sorted(devices)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--backend",choices=("torch","jittor"),required=True)
@@ -56,7 +71,8 @@ def main():
     sys.argv=[script, *{script_args!r}]
     values=runpy.run_path(script,run_name="__main__")
     pipe=values.get("pipe")
-    devices=sorted({{str(p.device).split(":")[0] for p in pipe.model.parameters()}}) if pipe is not None else []
+    from run_official_example import pipeline_parameter_devices
+    devices=pipeline_parameter_devices(pipe)
     assert not devices or devices==["cuda"], devices
     outputs=values.get("outputs")
     if outputs is not None:
