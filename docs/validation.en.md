@@ -468,9 +468,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda librispeech jittor smoke 157461](#execution-cuda-librispeech-jittor-smoke-157461) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:inference/huggingface/automatic-speech-recognition` | {"models": ["facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."], "parameters": {"dtype": "FP32", "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."}} | Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.; Not recorded | Not rec / Not rec / Not rec | The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:inference/huggingface/automatic-speech-recognition` / cuda | reason: Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.; target_level: L1; command: Official test-wav2vec2.py on CUDA; Slurm 157461 (pin, four utterances) and 157485 (candidate, smoke plus full split).; reference_command: Native PyTorch on the same complete split, checkpoint and RTX 4090; Slurm 157460. | Failed run; The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only.; The published framework pin fails before inference. On a separately identified Jittor candidate, the original script completed the complete test-clean split; both the candidate and PyTorch produced identical text for every utterance. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-inference-huggingface-stable-diffusion"></a>
 
@@ -3059,5 +3071,49 @@ Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1"
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-librispeech-jittor-smoke-157461"></a>
+
+### Jittor — cuda librispeech jittor smoke 157461
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-librispeech-torch-full-157460"></a>
+
+### PyTorch — cuda librispeech torch full 157460
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-librispeech-jittor-full-157485"></a>
+
+### Jittor — cuda librispeech jittor full 157485
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).

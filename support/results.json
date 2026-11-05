@@ -13076,6 +13076,383 @@
       "fallback_after": 0,
       "raw_evidence_sha256": "f7c2e4127e677e3b0039a69c2dd31d605196305427ef02fddbb8af56bf624297",
       "log_sha256": "c4ef44bb131a2bfbc8f5618a9fc27168ecbf8e7543cf7afa59c2d79a0aad9906"
+    },
+    "cuda_librispeech_jittor_smoke_157461": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "Wav2Vec2ForCTC initialization failed changing requires_grad on a non-leaf legacy typed tensor."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "f701ea35f94a677b42fe811e3f0841feeeead526b61c2686b25241959cfa363f",
+      "log_sha256": "fbf4fc795a96324e56490b34ef3c54d7c82cd77dcfa619b66c24c36b4a4239dc",
+      "framework_base_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+    },
+    "cuda_librispeech_torch_full_157460": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+      "log_sha256": "3040a8fa4e5451f040588e3665adfddb84eab1e9f8c20d8d48777dbfee6fc52d",
+      "full_split": {
+        "samples": 2620,
+        "identical_transcripts": 2620,
+        "diff_ids": [],
+        "wer": {
+          "torch": 0.03383673158855752,
+          "jittor": 0.03383673158855752
+        },
+        "parameters": 213,
+        "different_parameters": [
+          "module.wav2vec2.masked_spec_embed"
+        ],
+        "first_four_logits": [
+          {
+            "values": 5600,
+            "max_abs": 0.1489086151123047,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 22752,
+            "max_abs": 0.011697769165039062,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 8032,
+            "max_abs": 0.00567626953125,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 37280,
+            "max_abs": 0.20790672302246094,
+            "argmax_mismatch": 0
+          }
+        ],
+        "sha256": {
+          "torch": [
+            "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+            "10eea44e82337736584f0448b848ff2f977b334da0fab29b60a2c49bd80afa74",
+            "55cc10cc0b41cbb0eaf50bdcaf2b7d7cb245b4d74204414408b61e46c6bdac69"
+          ],
+          "jittor": [
+            "f75c30eaf73b86f1a74505a8ced0280d862ab27c7b12f474b93cab403709e7e6",
+            "a436201cef69bf5f9cc9cb14a18ddd559ec9a98646c355cb51b92db90eee1ad4",
+            "d1dab2dd2b409bc0c3ca39adfde3920cbc32fb7513a5c18407d3476712800cf7"
+          ]
+        }
+      },
+      "fixture_manifest": [
+        {
+          "repo": "facebook/wav2vec2-base-960h",
+          "dir": "facebook/wav2vec2-base-960h",
+          "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "files": [
+            {
+              "name": "config.json",
+              "size": 1596,
+              "blobId": "8ca9cc7496e145e37d09cec17d0c3bf9b8523c8e",
+              "sha256": null
+            },
+            {
+              "name": "model.safetensors",
+              "size": 377607901,
+              "blobId": "942562678fb28df86c055027c18216fa2a7cb5dd",
+              "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "size": 159,
+              "blobId": "3f24dc078fcba55ee1d417a413847ead40c093a3",
+              "sha256": null
+            },
+            {
+              "name": "special_tokens_map.json",
+              "size": 85,
+              "blobId": "25bc39604f72700b3b8e10bd69bb2f227157edd1",
+              "sha256": null
+            },
+            {
+              "name": "tokenizer_config.json",
+              "size": 163,
+              "blobId": "978a15a96dbb2d23e2afbc70137cae6c5ce38c8d",
+              "sha256": null
+            },
+            {
+              "name": "vocab.json",
+              "size": 291,
+              "blobId": "88181b954aa14df68be9b444b3c36585f3078c0a",
+              "sha256": null
+            }
+          ]
+        }
+      ]
+    },
+    "cuda_librispeech_jittor_full_157485": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec2-checkpoint/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "f75c30eaf73b86f1a74505a8ced0280d862ab27c7b12f474b93cab403709e7e6",
+      "log_sha256": "36ab5268f75d346bc3cda06563791ebe0595b883089069647f69297b21ff0ac6",
+      "full_split": {
+        "samples": 2620,
+        "identical_transcripts": 2620,
+        "diff_ids": [],
+        "wer": {
+          "torch": 0.03383673158855752,
+          "jittor": 0.03383673158855752
+        },
+        "parameters": 213,
+        "different_parameters": [
+          "module.wav2vec2.masked_spec_embed"
+        ],
+        "first_four_logits": [
+          {
+            "values": 5600,
+            "max_abs": 0.1489086151123047,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 22752,
+            "max_abs": 0.011697769165039062,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 8032,
+            "max_abs": 0.00567626953125,
+            "argmax_mismatch": 0
+          },
+          {
+            "values": 37280,
+            "max_abs": 0.20790672302246094,
+            "argmax_mismatch": 0
+          }
+        ],
+        "sha256": {
+          "torch": [
+            "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+            "10eea44e82337736584f0448b848ff2f977b334da0fab29b60a2c49bd80afa74",
+            "55cc10cc0b41cbb0eaf50bdcaf2b7d7cb245b4d74204414408b61e46c6bdac69"
+          ],
+          "jittor": [
+            "f75c30eaf73b86f1a74505a8ced0280d862ab27c7b12f474b93cab403709e7e6",
+            "a436201cef69bf5f9cc9cb14a18ddd559ec9a98646c355cb51b92db90eee1ad4",
+            "d1dab2dd2b409bc0c3ca39adfde3920cbc32fb7513a5c18407d3476712800cf7"
+          ]
+        }
+      },
+      "fixture_manifest": [
+        {
+          "repo": "facebook/wav2vec2-base-960h",
+          "dir": "facebook/wav2vec2-base-960h",
+          "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "files": [
+            {
+              "name": "config.json",
+              "size": 1596,
+              "blobId": "8ca9cc7496e145e37d09cec17d0c3bf9b8523c8e",
+              "sha256": null
+            },
+            {
+              "name": "model.safetensors",
+              "size": 377607901,
+              "blobId": "942562678fb28df86c055027c18216fa2a7cb5dd",
+              "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "size": 159,
+              "blobId": "3f24dc078fcba55ee1d417a413847ead40c093a3",
+              "sha256": null
+            },
+            {
+              "name": "special_tokens_map.json",
+              "size": 85,
+              "blobId": "25bc39604f72700b3b8e10bd69bb2f227157edd1",
+              "sha256": null
+            },
+            {
+              "name": "tokenizer_config.json",
+              "size": 163,
+              "blobId": "978a15a96dbb2d23e2afbc70137cae6c5ce38c8d",
+              "sha256": null
+            },
+            {
+              "name": "vocab.json",
+              "size": 291,
+              "blobId": "88181b954aa14df68be9b444b3c36585f3078c0a",
+              "sha256": null
+            }
+          ]
+        }
+      ],
+      "framework_base_commit": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+      "framework_candidate_files_sha256": {
+        "compat/torch/installers/nn/module_methods.py": "819372a0afe2d80ec098523d067030a4ffaf021265c4d79484c453d9b4131efc",
+        "compat/torch/installers/tensor/__init__.py": "27d97e37815b424e27f9f90df3be1f1ce9bb8e02a8754599e197ea60d81cf490",
+        "python/jittor/_core/state_dict_hooks.py": "0f21e42d508d5aa719bf065b2e8b091faf34254f6a5feb52e24dc30646bab83e"
+      },
+      "framework_scope": "Unreleased experimental source with local module checkpoint loading and legacy typed tensor construction. Separate from the package pin."
     }
   }
 }

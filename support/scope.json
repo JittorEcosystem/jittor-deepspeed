@@ -8691,13 +8691,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/automatic-speech-recognition",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_librispeech_jittor_smoke_157461",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The published framework pin fails before inference. On a separately identified Jittor candidate, the original script completed the complete test-clean split; both the candidate and PyTorch produced identical text for every utterance.",
+          "selection": {
+            "reason": "Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.",
+            "target_level": "L1",
+            "command": "Official test-wav2vec2.py on CUDA; Slurm 157461 (pin, four utterances) and 157485 (candidate, smoke plus full split).",
+            "reference_command": "Native PyTorch on the same complete split, checkpoint and RTX 4090; Slurm 157460."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8705,7 +8718,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."
+      },
+      "oracle": "Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.",
+      "limitations": "The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only."
     },
     {
       "id": "official-examples:inference/huggingface/fill-mask",
