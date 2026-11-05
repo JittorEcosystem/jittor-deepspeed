@@ -276,7 +276,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 未验证 | [Jittor — cuda zero infer jittor failed 20261103](#execution-cuda-zero-infer-jittor-failed-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda zero inference jittor 157384](#execution-cuda-zero-inference-jittor-157384) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -284,11 +284,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/zero_inference` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:inference/huggingface/zero_inference` | {"models": ["Local tiny OPT, two decoder layers, hidden size 32, two attention heads, vocabulary 36; safetensors checkpoint SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"], "parameters": {"dtype": "float32", "input": "One RTX 4090; ZeRO-3 CPU parameter offload, batch size 1, original Paris prompt padded to 8 tokens, three greedy generation steps. One local tokenizer supplied all prompt words; special-token IDs 0/1/2 suppressed in that configuration."}} | Independent native PyTorch on CUDA loaded the same checkpoint and tokenizer. Matched 36 CPU-resident parameter partitions exactly, prefill and two decode logit arrays (360 values, maximum absolute difference 1.1921e-7), and the three generated token IDs. FP32 atol=1e-6, rtol=1e-5. This inference-only example runs without gradients.; 未记录 | 未记录 / 未记录 / 未记录 | Single-GPU FP32 CPU parameter offload and a tiny OPT checkpoint. NVMe, quantization, KV cache offload, mixed precision, multiple devices and larger checkpoints are outside this result. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:inference/huggingface/zero_inference` / cuda | reason: Attempt pinned ZeRO inference script with a local tiny OPT checkpoint, one loop and two generated tokens; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2 | 运行失败; Both attempts failed before a valid matched inference run: PyTorch rejected tokenizer token_type_ids for the tiny OPT model; Jittor hit a torch.fx._pytree compatibility import error and transaction rollback. Offload path was not exercised. |
+| `official-examples:inference/huggingface/zero_inference` / cuda | reason: Verify the unchanged ZeRO-3 CPU parameter offload inference example with a local checkpoint on the package-pinned Jittor revision 0a23c241.; target_level: L2; command: Jittor worker of Slurm job 157384: weights.sbatch, --cpu-offload --local_rank 0 --batch-size 1 --loops 1 --prompt-len 8 --gen-len 3.; reference_command: Same pinned official script, observation probe, inputs and GPU using independent native PyTorch, job 157384. | 已验证; Single-GPU FP32 CPU parameter offload and a tiny OPT checkpoint. NVMe, quantization, KV cache offload, mixed precision, multiple devices and larger checkpoints are outside this result.; Both backends completed the original program; observed logits on CUDA and all 36 parameter partitions on CPU. Jittor fallback count stayed zero. Job 157374 also exercised the original small-vocabulary tokenizer. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -2599,6 +2599,62 @@
 设备：NVIDIA GeForce RTX 4090; cuda
 
 版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zero-inference-torch-157374"></a>
+
+### PyTorch — cuda zero inference torch 157374
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zero-inference-jittor-157374"></a>
+
+### Jittor — cuda zero inference jittor 157374
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zero-inference-torch-157384"></a>
+
+### PyTorch — cuda zero inference torch 157384
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zero-inference-jittor-157384"></a>
+
+### Jittor — cuda zero inference jittor 157384
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
