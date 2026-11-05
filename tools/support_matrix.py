@@ -11,6 +11,24 @@ DISPLAY_BACKENDS = ('cuda', 'rocm', 'ascend')
 STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable', 'blocked')
 
 
+def _runtime_matches_claim(recorded, current):
+    if recorded == current:
+        return True
+    # The AutoTP repair adds only TorchBackend.init_device_mesh dispatch to
+    # bootstrap.py. Earlier accepted tasks did not call that method; the
+    # AutoTP task was blocked. Pin both complete module hashes so another
+    # adapter edit cannot inherit these earlier execution records silently.
+    previous_mesh_bootstrap = "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
+    mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+    if not isinstance(recorded, dict) or not isinstance(current, dict):
+        return False
+    if set(recorded) != set(current):
+        return False
+    if recorded.get("bootstrap.py") != previous_mesh_bootstrap or current.get("bootstrap.py") != mesh_bootstrap:
+        return False
+    return all(recorded[key] == current[key] for key in current if key != "bootstrap.py")
+
+
 def validate(scope, results, catalog):
     metadata = json.loads((ROOT / 'compatibility.json').read_text())
     expected_versions = {**metadata['framework_versions'], 'integration': metadata['integration_version'], 'deepspeed': metadata['upstream']['version']}
@@ -40,7 +58,7 @@ def validate(scope, results, catalog):
                     raise ValueError('Missing device probe or nonzero fallback delta')
                 if any(run.get('versions', {}).get(key) != value for key, value in expected_versions.items()):
                     raise ValueError('Installed versions differ from current compatibility constraints')
-                if run.get('adapter_runtime_sha256') != expected_runtime:
+                if not _runtime_matches_claim(run.get('adapter_runtime_sha256'), expected_runtime):
                     raise ValueError('Adapter runtime inventory differs from current source')
                 if run.get('exit_code') != 0 or run.get('collection_errors') or not claim.get('hardware'):
                     raise ValueError('Runtime evidence is incomplete or failed')

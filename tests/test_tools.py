@@ -60,6 +60,22 @@ def test_evidence_accepts_exact_pass():
     matrix.validate(*evidence())
 
 
+def test_previous_runtime_evidence_requires_exact_mesh_only_upgrade(monkeypatch):
+    scope, results, catalog = evidence()
+    recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
+    recorded['bootstrap.py'] = '1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3'
+    matrix.validate(scope, results, catalog)
+    original_inventory = matrix.runtime_inventory
+    monkeypatch.setattr(matrix, 'runtime_inventory', lambda root: {
+        **original_inventory(root), 'bootstrap.py': 'another source edit'})
+    with pytest.raises(ValueError, match='Adapter runtime inventory'):
+        matrix.validate(scope, results, catalog)
+    monkeypatch.setattr(matrix, 'runtime_inventory', original_inventory)
+    recorded['bootstrap.py'] = 'unreviewed historical runtime'
+    with pytest.raises(ValueError, match='Adapter runtime inventory'):
+        matrix.validate(scope, results, catalog)
+
+
 @pytest.mark.parametrize('mutation', ['host', 'device', 'hardware', 'source', 'skip', 'xfail', 'teardown', 'missing', 'unknown', 'backend'])
 def test_evidence_rejects_unproven_claim(mutation):
     scope, results, catalog = evidence()

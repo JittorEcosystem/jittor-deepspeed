@@ -9686,21 +9686,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/tensor_parallel/basic_example",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "supported",
           "selection": {
-            "reason": "Run the pinned AutoTP script with a local small OPT checkpoint, two ranks, TP=2, DP=1 and two updates",
+            "reason": "Both pinned AutoTP scripts with a locally initialized small OPT checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; memory script config and traditional modes",
             "target_level": "L1",
-            "command": "srun --ntasks=2 run-autotp-opt-worker.sh jittor",
-            "reference_command": "srun --ntasks=2 run-autotp-opt-worker.sh torch"
+            "command": "srun --ntasks=2 main2_worker.sh jittor official; srun --ntasks=2 memory_config_worker.sh jittor official config; srun --ntasks=2 memory_config_worker.sh jittor official traditional",
+            "reference_command": "Identical native PyTorch commands for all three runs"
           },
-          "scope": "PyTorch reference completed two updates on both ranks; Jittor reached DeepSpeed AutoTP then failed because torch.distributed.device_mesh is unavailable in the pinned compatibility runtime. A separate first attempt also hit Slurm/MPI environment detection; JT_MPI=0 passed that point.",
-          "run_id": "cuda_autotp_jittor_rank0_failed_20261103"
+          "scope": "Both unchanged scripts in this task directory completed on two RTX 4090 GPUs. The training script and both memory-comparison modes ran two ZeRO-2 FP32 updates on both ranks; all Jittor probes reported CUDA and zero fallback. Independent native PyTorch ranks completed the same three runs. Successful evidence: Jittor jobs 156962, 156956, 156932 and PyTorch jobs 156963, 156931, 156933. The first cold Jittor config attempt hit a two-minute batch time limit; a later unchanged four-minute official run completed.",
+          "run_id": "cuda_autotp_stage2_main_jittor_156962_r0",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9714,15 +9719,10 @@
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Two ranks, TP=2, DP=1, ZeRO=0; synthetic token batch=1, sequence=8, 2 updates"
+        "input": "Two ranks, TP=2, DP=1, ZeRO-2; synthetic token batch=1, sequence=8, 2 updates; config and traditional memory modes"
       },
-      "oracle": "Independent native PyTorch ranks 0 and 1 completed the unchanged official example on two RTX 4090 GPUs.",
-      "limitations": "Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run.",
-      "configuration_limit": {
-        "zh": "双卡 Jittor 在 Slurm 启动时于 NCCL 初始化阶段触发 mpi_compile_flags 未定义，官方示例尚未进入训练。",
-        "en": "Two-rank Jittor under Slurm raises an undefined mpi_compile_flags during NCCL initialization before the official example trains.",
-        "source": "https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/python/jittor/build/compile_extern.py#L1079"
-      }
+      "oracle": "Independent native PyTorch ranks 0 and 1 completed both pinned scripts with identical small OPT weights and ZeRO-2 settings. The earlier ZeRO-0 fixed-input probe compared two losses and all 36 updated parameters; the present ZeRO-2 acceptance is L1 execution.",
+      "limitations": "L1 acceptance covers the selected tiny OPT FP32 TP=2, DP=1, ZeRO-2 configuration. Larger checkpoints, BF16/FP16, DP>1, checkpoint restart and direct ZeRO-2 gradient/parameter numerical parity remain unverified."
     },
     {
       "id": "official-examples:training/tensor_parallel/custom_patterns",

@@ -68,6 +68,29 @@ def _register_grad_hook(parameter, hook):
     return parameter.register_post_accumulate_grad_hook(hook)
 
 
+def _init_device_mesh_by_capability(module):
+    """Use the installed mesh implementation, not Torch's version number.
+
+    Jittor reports its own compatibility release, while its DeviceMesh
+    implementation supports real process groups independently of that number.
+    """
+    original = module.TorchBackend.init_device_mesh
+
+    @wraps(original)
+    def init_device_mesh(self, mesh_shape, mesh_dim_names):
+        mesh_api = module.torch.distributed.device_mesh.init_device_mesh
+        if not callable(mesh_api):
+            raise RuntimeError("DeepSpeed AutoTP requires a device mesh implementation")
+        mesh = mesh_api(module.get_accelerator().device_name(), mesh_shape,
+                        mesh_dim_names=mesh_dim_names)
+        for name in mesh_dim_names:
+            if mesh.get_group(mesh_dim=name) is None:
+                raise RuntimeError("DeepSpeed AutoTP device mesh has no process group for " + name)
+        return mesh
+
+    replace(module.TorchBackend, "init_device_mesh", init_device_mesh, original)
+
+
 def _count_used_parameters(parameters):
     from jittor.compat.torch.gradient_task import participating_tensors
     return len(participating_tensors(parameters))
@@ -224,6 +247,8 @@ class _Loader(importlib.abc.Loader):
                         "deepspeed.utils.torch": ("register_grad_hook", _register_grad_hook),
                     }[self.name]
                     replace(module, name, replacement, getattr(module, name))
+                    if self.name == "deepspeed.comm.torch":
+                        _init_device_mesh_by_capability(module)
         finally:
             if self.name == "deepspeed":
                 _record_imports(module, before)

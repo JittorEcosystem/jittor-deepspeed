@@ -226,11 +226,9 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 [Official example](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/training/tensor_parallel/basic_example)
 
-Two-rank Jittor under Slurm raises an undefined mpi_compile_flags during NCCL initialization before the official example trains. [Code](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/python/jittor/build/compile_extern.py#L1079)
-
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations;  | Blocked | [Jittor — cuda autotp jittor rank0 failed 20261103](#execution-cuda-autotp-jittor-rank0-failed-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda autotp stage2 main jittor 156962 r0](#execution-cuda-autotp-stage2-main-jittor-156962-r0) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -238,11 +236,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:training/tensor_parallel/basic_example` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO=0; synthetic token batch=1, sequence=8, 2 updates"}} | Independent native PyTorch ranks 0 and 1 completed the unchanged official example on two RTX 4090 GPUs.; Not recorded | Not rec / Not rec / Not rec | Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run. |
+| `official-examples:training/tensor_parallel/basic_example` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO-2; synthetic token batch=1, sequence=8, 2 updates; config and traditional memory modes"}} | Independent native PyTorch ranks 0 and 1 completed both pinned scripts with identical small OPT weights and ZeRO-2 settings. The earlier ZeRO-0 fixed-input probe compared two losses and all 36 updated parameters; the present ZeRO-2 acceptance is L1 execution.; Not recorded | Not rec / Not rec / Not rec | L1 acceptance covers the selected tiny OPT FP32 TP=2, DP=1, ZeRO-2 configuration. Larger checkpoints, BF16/FP16, DP>1, checkpoint restart and direct ZeRO-2 gradient/parameter numerical parity remain unverified. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:training/tensor_parallel/basic_example` / cuda | reason: Run the pinned AutoTP script with a local small OPT checkpoint, two ranks, TP=2, DP=1 and two updates; target_level: L1; command: srun --ntasks=2 run-autotp-opt-worker.sh jittor; reference_command: srun --ntasks=2 run-autotp-opt-worker.sh torch | Failed run; Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run.; PyTorch reference completed two updates on both ranks; Jittor reached DeepSpeed AutoTP then failed because torch.distributed.device_mesh is unavailable in the pinned compatibility runtime. A separate first attempt also hit Slurm/MPI environment detection; JT_MPI=0 passed that point. |
+| `official-examples:training/tensor_parallel/basic_example` / cuda | reason: Both pinned AutoTP scripts with a locally initialized small OPT checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; memory script config and traditional modes; target_level: L1; command: srun --ntasks=2 main2_worker.sh jittor official; srun --ntasks=2 memory_config_worker.sh jittor official config; srun --ntasks=2 memory_config_worker.sh jittor official traditional; reference_command: Identical native PyTorch commands for all three runs | Verified; L1 acceptance covers the selected tiny OPT FP32 TP=2, DP=1, ZeRO-2 configuration. Larger checkpoints, BF16/FP16, DP>1, checkpoint restart and direct ZeRO-2 gradient/parameter numerical parity remain unverified.; Both unchanged scripts in this task directory completed on two RTX 4090 GPUs. The training script and both memory-comparison modes ran two ZeRO-2 FP32 updates on both ranks; all Jittor probes reported CUDA and zero fallback. Independent native PyTorch ranks completed the same three runs. Successful evidence: Jittor jobs 156962, 156956, 156932 and PyTorch jobs 156963, 156931, 156933. The first cold Jittor config attempt hit a two-minute batch time limit; a later unchanged four-minute official run completed. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -2153,6 +2151,230 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-default-torch-156887-r0"></a>
+
+### PyTorch — cuda autotp default torch 156887 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-default-torch-156887-r1"></a>
+
+### PyTorch — cuda autotp default torch 156887 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-default-jittor-156874-r0"></a>
+
+### Jittor — cuda autotp default jittor 156874 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-default-jittor-156874-r1"></a>
+
+### Jittor — cuda autotp default jittor 156874 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-main-jittor-156962-r0"></a>
+
+### Jittor — cuda autotp stage2 main jittor 156962 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-main-jittor-156962-r1"></a>
+
+### Jittor — cuda autotp stage2 main jittor 156962 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-main-torch-156963-r0"></a>
+
+### PyTorch — cuda autotp stage2 main torch 156963 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-main-torch-156963-r1"></a>
+
+### PyTorch — cuda autotp stage2 main torch 156963 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-config-jittor-156956-r0"></a>
+
+### Jittor — cuda autotp stage2 memory config jittor 156956 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-config-jittor-156956-r1"></a>
+
+### Jittor — cuda autotp stage2 memory config jittor 156956 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-config-torch-156931-r0"></a>
+
+### PyTorch — cuda autotp stage2 memory config torch 156931 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-config-torch-156931-r1"></a>
+
+### PyTorch — cuda autotp stage2 memory config torch 156931 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-traditional-jittor-156932-r0"></a>
+
+### Jittor — cuda autotp stage2 memory traditional jittor 156932 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-traditional-jittor-156932-r1"></a>
+
+### Jittor — cuda autotp stage2 memory traditional jittor 156932 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-traditional-torch-156933-r0"></a>
+
+### PyTorch — cuda autotp stage2 memory traditional torch 156933 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-stage2-memory-traditional-torch-156933-r1"></a>
+
+### PyTorch — cuda autotp stage2 memory traditional torch 156933 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
