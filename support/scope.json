@@ -7768,18 +7768,18 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "partial",
+          "status": "supported",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "run_id": "cuda_chat_infer_jittor_20261103",
+          "run_id": "cuda_chat_inference_jittor_157365",
           "selection": {
-            "reason": "Run unchanged pinned chatbot with one local tiny OPT checkpoint and one interactive turn on one RTX 4090; PyTorch reference and Jittor both completed the call",
-            "target_level": "L1",
-            "command": "printf 'hello\\nquit\\n' | python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2",
-            "reference_command": "printf 'hello\\nquit\\n' | python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2"
+            "reason": "Exercise multi-turn generation, clear and quit through the unchanged official chatbot with the package-pinned Jittor revision.",
+            "target_level": "L2",
+            "command": "Slurm job 157365, pinned.sbatch: Jittor official chatbot plus parity.py, fixed tiny OPT checkpoint",
+            "reference_command": "Same inputs and official script plus parity.py using native CUDA PyTorch 2.11.0, job 157365."
           },
-          "scope": "Single interactive inference turn with a tiny local OPT model; no trained DeepSpeed-Chat actor or response-quality comparison."
+          "scope": "Both backends returned identical transcripts. Rounds 1, 2 and 1 show the conversation history was retained, then cleared. All model parameters and measured logits were on CUDA; Jittor fallback count stayed at zero."
         },
         "rocm": {
           "status": "unverified"
@@ -7789,12 +7789,14 @@
         }
       },
       "models": [
-        "Locally initialized OPT (20,416 parameters)"
+        "Two-layer local OPT causal LM, width 32, two attention heads, 36-token vocabulary; checkpoint SHA-256 4dee0a84281c53d81903e62cd63ee62a00a7eb2bf8e2ce70054fdeb560dbd16e"
       ],
       "parameters": {
         "dtype": "float16",
-        "input": "One interactive turn: hello; max_new_tokens=2; then quit"
-      }
+        "input": "One RTX 4090; three prompts across two conversations, history cleared after the second response, two greedy tokens per response; special-token IDs 0, 1 and 2 suppressed."
+      },
+      "oracle": "The unchanged official interactive script and a separate probe using its get_generator() ran in independent processes on both backends. All 36 named parameter tensors and all three token sequences matched exactly. Against native CUDA PyTorch the six FP16 logit arrays (all prompt positions and vocabulary entries) had maximum absolute error 0.00024176389 with atol=1e-3 and rtol=1e-3. No registered buffers. Backward is inapplicable to this inference-only case.",
+      "limitations": "One small local checkpoint with greedy decoding. Larger trained actors, sampling, response quality and timing were outside the selected scope."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning",

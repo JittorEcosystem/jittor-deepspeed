@@ -312,7 +312,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda chat infer jittor 20261103](#execution-cuda-chat-infer-jittor-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat inference jittor 157365](#execution-cuda-chat-inference-jittor-157365) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -320,11 +320,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/inference` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float16", "input": "One interactive turn: hello; max_new_tokens=2; then quit"}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:applications/DeepSpeed-Chat/inference` | {"models": ["Two-layer local OPT causal LM, width 32, two attention heads, 36-token vocabulary; checkpoint SHA-256 4dee0a84281c53d81903e62cd63ee62a00a7eb2bf8e2ce70054fdeb560dbd16e"], "parameters": {"dtype": "float16", "input": "One RTX 4090; three prompts across two conversations, history cleared after the second response, two greedy tokens per response; special-token IDs 0, 1 and 2 suppressed."}} | The unchanged official interactive script and a separate probe using its get_generator() ran in independent processes on both backends. All 36 named parameter tensors and all three token sequences matched exactly. Against native CUDA PyTorch the six FP16 logit arrays (all prompt positions and vocabulary entries) had maximum absolute error 0.00024176389 with atol=1e-3 and rtol=1e-3. No registered buffers. Backward is inapplicable to this inference-only case.; 未记录 | 未记录 / 未记录 / 未记录 | One small local checkpoint with greedy decoding. Larger trained actors, sampling, response quality and timing were outside the selected scope. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/inference` / cuda | reason: Run unchanged pinned chatbot with one local tiny OPT checkpoint and one interactive turn on one RTX 4090; PyTorch reference and Jittor both completed the call; target_level: L1; command: printf 'hello\nquit\n' / python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2; reference_command: printf 'hello\nquit\n' / python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2 | 部分验证; Single interactive inference turn with a tiny local OPT model; no trained DeepSpeed-Chat actor or response-quality comparison. |
+| `official-examples:applications/DeepSpeed-Chat/inference` / cuda | reason: Exercise multi-turn generation, clear and quit through the unchanged official chatbot with the package-pinned Jittor revision.; target_level: L2; command: Slurm job 157365, pinned.sbatch: Jittor official chatbot plus parity.py, fixed tiny OPT checkpoint; reference_command: Same inputs and official script plus parity.py using native CUDA PyTorch 2.11.0, job 157365. | 已验证; One small local checkpoint with greedy decoding. Larger trained actors, sampling, response quality and timing were outside the selected scope.; Both backends returned identical transcripts. Rounds 1, 2 and 1 show the conversation history was retained, then cleared. All model parameters and measured logits were on CUDA; Jittor fallback count stayed at zero. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -2571,6 +2571,34 @@
 设备：NVIDIA GeForce RTX 4090; cuda
 
 版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-inference-jittor-157365"></a>
+
+### Jittor — cuda chat inference jittor 157365
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-inference-torch-157365"></a>
+
+### PyTorch — cuda chat inference torch 157365
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
