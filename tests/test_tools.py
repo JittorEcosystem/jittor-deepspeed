@@ -528,3 +528,21 @@ def test_example_pipeline_device_evidence():
     assert pipeline_parameter_devices(SimpleNamespace(module=diffusion)) == ["cpu", "cuda"]
     with pytest.raises(ValueError, match="No pipeline parameters"):
         pipeline_parameter_devices(SimpleNamespace(components={"tokenizer": object()}))
+
+
+def test_example_outputs_distinguishes_training_and_generation():
+    from types import SimpleNamespace
+    from run_official_example import example_outputs
+
+    torch = SimpleNamespace(is_tensor=lambda obj: isinstance(obj, SimpleNamespace))
+    tensor = SimpleNamespace(device="cuda:0", dtype="torch.float32", shape=(4,))
+    assert example_outputs(torch, tensor) == {
+        "output_tensor": {"shape": [4], "dtype": "torch.float32", "device": "cuda:0"}
+    }
+    assert example_outputs(torch, ["bonjour"]) == {"outputs": ["bonjour"]}
+    assert example_outputs(torch, None) == {"outputs": None}
+    with pytest.raises(ValueError, match="nonempty"):
+        example_outputs(torch, [])
+    tensor.device = "cpu"
+    with pytest.raises(ValueError, match="CUDA"):
+        example_outputs(torch, tensor)

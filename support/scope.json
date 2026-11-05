@@ -9728,21 +9728,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/data_efficiency/variable_batch_size_and_lr",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_data_efficiency_variable_batch_size_and_lr_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_dynamic_batch_jittor_157781",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch",
-            "reference_command": "train-variable-torch-151116.json"
+            "command": "variable_batch_size_and_lr_example.py --pipeline-num-stages 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 构建 FusedAdam 扩展失败；Jittor 缺 verify_ninja_availability，均未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9750,7 +9755,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official variable-batch-size example model"
+      ],
+      "parameters": {
+        "samples": 1000,
+        "filtered": 499,
+        "epochs": 2,
+        "batches_per_epoch": 13,
+        "pipeline_stages": 0
+      },
+      "oracle": "Native PyTorch and the development checkout each completed 26 updates on CUDA. Both selected 499 sequences from 1000 inputs and returned a four-element CUDA float32 tensor. Final losses were 5.02844 and 5.04668.",
+      "limitations": "The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched."
     },
     {
       "id": "official-examples:training/data_efficiency/vit_finetuning",
