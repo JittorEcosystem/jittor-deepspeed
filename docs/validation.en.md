@@ -612,7 +612,7 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 configurations;  | Unverified | [Jittor — cuda training autotp equivalence jittor l1 20261103](#execution-cuda-training-autotp-equivalence-jittor-l1-20261103) | Other nodes, models and devices |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda autotp equivalence jittor tp2 157216 r0](#execution-cuda-autotp-equivalence-jittor-tp2-157216-r0) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -620,11 +620,11 @@ Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:training/autotp_equivalence` | Not recorded | Not recorded; Not recorded | Not rec / Not rec / Not rec | Not recorded |
+| `official-examples:training/autotp_equivalence` | {"models": ["Locally initialized tiny OPT checkpoint: two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"], "parameters": {"dtype": "float32", "input": "One/two RTX 4090 ranks, TP=1/2, DP=1, ZeRO-0, batch=1, sequence length=8, seed=42, two optimizer updates"}} | Independent native PyTorch ran the same pinned script and checkpoint at TP=1 and TP=2. Its two-step losses were 3.6597895622 and 3.5480945110 at both TP sizes. Jittor's two-step losses were 3.6136066914 and 3.5182681084 at TP=1, and 3.6136066914 and 3.5182683468 at TP=2. The random inputs are generated independently by each backend, so cross-backend printed losses are not a same-input parity test.; Not recorded | Not rec / Not rec / Not rec | L1 acceptance covers the selected tiny OPT FP32 ZeRO-0 configuration at TP=1 and TP=2. Same-input cross-backend logits, gradients, parameters and optimizer trajectories, larger checkpoints, mixed precision, ZeRO stages and checkpoint restart remain unverified. Legacy pickle checkpoint loading through meta storage is not covered. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:training/autotp_equivalence` / cuda | reason: 服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证; target_level: L1; command: sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-autotp-eq.sbatch; reference_command: more-autotp_eq-torch-151158.json | Failed run; 零 dropout 小模型已生成；两端均因原脚本传入 dtype 参数而被 OPTForCausalLM 拒绝，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。 |
+| `official-examples:training/autotp_equivalence` / cuda | reason: Unchanged pinned AutoTP equivalence script; locally generated tiny OPT safetensors checkpoint; FP32, ZeRO-0, seed 42, two training steps; compare TP=1 with TP=2; target_level: L1; command: sbatch deepspeed-autotp-eq-20261105/run-single.sbatch (Jittor job 157202); sbatch deepspeed-autotp-eq-20261105/run-tp2.sbatch (Jittor job 157216); reference_command: Same two sbatch scripts with independent native PyTorch (jobs 157202 and 157216) | Verified; L1 acceptance covers the selected tiny OPT FP32 ZeRO-0 configuration at TP=1 and TP=2. Same-input cross-backend logits, gradients, parameters and optimizer trajectories, larger checkpoints, mixed precision, ZeRO stages and checkpoint restart remain unverified. Legacy pickle checkpoint loading through meta storage is not covered.; With Transformers 4.56.1 and the same local safetensors checkpoint, the unchanged pinned script completed two FP32 ZeRO-0 updates. Jittor TP=1 and both TP=2 ranks exited 0 on RTX 4090 with CUDA fallback 0. The TP=1 versus TP=2 Jittor loss curves differ by at most 2.384185791015625e-7. Independent native PyTorch completed both configurations and its two curves matched exactly. Earlier attempts using Transformers 4.28.1/4.51.3 stopped at the script's dtype keyword, while a legacy pickle checkpoint used an unsupported meta load in the compatibility layer; the accepted run uses the supported 4.56.1 API and safetensors fixture. The pinned compare_loss.py accepted both backend-specific TP=1 versus TP=2 curves; Jittor first-step relative gap was 0 and worst relative gap was 6.78e-8. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -2431,6 +2431,90 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-torch-tp1-157202"></a>
+
+### PyTorch — cuda autotp equivalence torch tp1 157202
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-jittor-tp1-157202"></a>
+
+### Jittor — cuda autotp equivalence jittor tp1 157202
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-torch-tp2-157216-r0"></a>
+
+### PyTorch — cuda autotp equivalence torch tp2 157216 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-torch-tp2-157216-r1"></a>
+
+### PyTorch — cuda autotp equivalence torch tp2 157216 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-jittor-tp2-157216-r0"></a>
+
+### Jittor — cuda autotp equivalence jittor tp2 157216 r0
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-equivalence-jittor-tp2-157216-r1"></a>
+
+### Jittor — cuda autotp equivalence jittor tp2 157216 r1
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 

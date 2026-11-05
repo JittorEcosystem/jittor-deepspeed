@@ -9148,21 +9148,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/autotp_equivalence",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_autotp_equivalence_jittor_l1_20261103",
+          "status": "supported",
+          "run_id": "cuda_autotp_equivalence_jittor_tp2_157216_r0",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Unchanged pinned AutoTP equivalence script; locally generated tiny OPT safetensors checkpoint; FP32, ZeRO-0, seed 42, two training steps; compare TP=1 with TP=2",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-autotp-eq.sbatch",
-            "reference_command": "more-autotp_eq-torch-151158.json"
+            "command": "sbatch deepspeed-autotp-eq-20261105/run-single.sbatch (Jittor job 157202); sbatch deepspeed-autotp-eq-20261105/run-tp2.sbatch (Jittor job 157216)",
+            "reference_command": "Same two sbatch scripts with independent native PyTorch (jobs 157202 and 157216)"
           },
-          "scope": "零 dropout 小模型已生成；两端均因原脚本传入 dtype 参数而被 OPTForCausalLM 拒绝，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "With Transformers 4.56.1 and the same local safetensors checkpoint, the unchanged pinned script completed two FP32 ZeRO-0 updates. Jittor TP=1 and both TP=2 ranks exited 0 on RTX 4090 with CUDA fallback 0. The TP=1 versus TP=2 Jittor loss curves differ by at most 2.384185791015625e-7. Independent native PyTorch completed both configurations and its two curves matched exactly. Earlier attempts using Transformers 4.28.1/4.51.3 stopped at the script's dtype keyword, while a legacy pickle checkpoint used an unsupported meta load in the compatibility layer; the accepted run uses the supported 4.56.1 API and safetensors fixture. The pinned compare_loss.py accepted both backend-specific TP=1 versus TP=2 curves; Jittor first-step relative gap was 0 and worst relative gap was 6.78e-8.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9170,7 +9175,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny OPT checkpoint: two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "One/two RTX 4090 ranks, TP=1/2, DP=1, ZeRO-0, batch=1, sequence length=8, seed=42, two optimizer updates"
+      },
+      "oracle": "Independent native PyTorch ran the same pinned script and checkpoint at TP=1 and TP=2. Its two-step losses were 3.6597895622 and 3.5480945110 at both TP sizes. Jittor's two-step losses were 3.6136066914 and 3.5182681084 at TP=1, and 3.6136066914 and 3.5182683468 at TP=2. The random inputs are generated independently by each backend, so cross-backend printed losses are not a same-input parity test.",
+      "limitations": "L1 acceptance covers the selected tiny OPT FP32 ZeRO-0 configuration at TP=1 and TP=2. Same-input cross-backend logits, gradients, parameters and optimizer trajectories, larger checkpoints, mixed precision, ZeRO stages and checkpoint restart remain unverified. Legacy pickle checkpoint loading through meta storage is not covered."
     },
     {
       "id": "official-examples:training/autotuning",

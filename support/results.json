@@ -9415,6 +9415,504 @@
       "hardware": "NVIDIA GeForce RTX 4090",
       "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-cuda-20261104/autotp-custom-patterns-20261105/logs/custom-torch-156992-r1.log",
       "raw_log_sha256": "fb8454d4246b40ef038eb5b9f23b2793ff5b4039287a8909b0dffb42842b80d4"
+    },
+    "cuda_autotp_equivalence_torch_tp1_157202": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/autotp_equivalence/configs/autotp1.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/torch-157202.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "steps": [
+          {
+            "step": 0,
+            "loss": 3.659789562225342,
+            "autotp_size": 1
+          },
+          {
+            "step": 1,
+            "loss": 3.5480945110321045,
+            "autotp_size": 1
+          }
+        ]
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/torch-157202.log",
+      "raw_log_sha256": "4864809a9804456de9b0e4273a0e5f69d8012b66d191678fd455891f9e2c8f43",
+      "transformers_version": "4.56.1",
+      "metrics_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/torch-157202.jsonl",
+      "metrics_sha256": "ac185bccb1c0fc8ab3d81166d97fe37e23d2d80c3e3da9a3bcf6c0fa54a7e720"
+    },
+    "cuda_autotp_equivalence_jittor_tp1_157202": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/autotp_equivalence/configs/autotp1.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/jittor-157202.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-gptneox-attention-autograd/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "steps": [
+          {
+            "step": 0,
+            "loss": 3.6136066913604736,
+            "autotp_size": 1
+          },
+          {
+            "step": 1,
+            "loss": 3.51826810836792,
+            "autotp_size": 1
+          }
+        ]
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/jittor-157202.log",
+      "raw_log_sha256": "6f6e01b4606bd31565cca008170e9d169c72f6b92c77e3ff5578b93dec0bec1f",
+      "transformers_version": "4.56.1",
+      "metrics_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/jittor-157202.jsonl",
+      "metrics_sha256": "6f608a84008d484c2457fc692c34231a1f73944ddd2eb9bcd5495932013db040"
+    },
+    "cuda_autotp_equivalence_torch_tp2_157216_r0": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/autotp2.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/torch-tp2-157216-r0.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "steps": [
+          {
+            "step": 0,
+            "loss": 3.659789562225342,
+            "autotp_size": 2
+          },
+          {
+            "step": 1,
+            "loss": 3.5480945110321045,
+            "autotp_size": 2
+          }
+        ]
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/torch-tp2-157216-r0.log",
+      "raw_log_sha256": "24f0e8838a9bbbe31233ed64e73e5fb86799749fa7fcbb5b8a73e3191c25a608",
+      "transformers_version": "4.56.1",
+      "metrics_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/torch-tp2-157216-r0.jsonl",
+      "metrics_sha256": "79427c6bfcc4949b2b5804e2e6779038c9118dfda9e2690174b2ac7cab42b84b"
+    },
+    "cuda_autotp_equivalence_torch_tp2_157216_r1": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/autotp2.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/torch-tp2-157216-r1.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/torch-tp2-157216-r1.log",
+      "raw_log_sha256": "2825c0e63c17b74d03498cc7b5f553aa06fe302a7466b035a5abfed9cbb512ca",
+      "transformers_version": "4.56.1"
+    },
+    "cuda_autotp_equivalence_jittor_tp2_157216_r0": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/autotp2.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/jittor-tp2-157216-r0.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-gptneox-attention-autograd/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "steps": [
+          {
+            "step": 0,
+            "loss": 3.6136066913604736,
+            "autotp_size": 2
+          },
+          {
+            "step": 1,
+            "loss": 3.518268346786499,
+            "autotp_size": 2
+          }
+        ]
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/jittor-tp2-157216-r0.log",
+      "raw_log_sha256": "189cb6291308a2d8fb62c7cfaa14d8b017fbe1be8e89ac184745f6b953411a7d",
+      "transformers_version": "4.56.1",
+      "metrics_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/jittor-tp2-157216-r0.jsonl",
+      "metrics_sha256": "645da0da30407eedbf9738b84c7378c8904d9a0e07db2336dcd5fc7a118fc2e2"
+    },
+    "cuda_autotp_equivalence_jittor_tp2_157216_r1": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/autotp_equivalence/train.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "49b08d4f0a433967f5303c8062bad9cb65cdc161",
+      "script_args": [
+        "--model_name_or_path",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/model-safetensors",
+        "--deepspeed_config",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/autotp2.json",
+        "--metrics_file",
+        "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/jittor-tp2-157216-r1.jsonl",
+        "--steps",
+        "2",
+        "--seq_len",
+        "8",
+        "--micro_batch_size",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-gptneox-attention-autograd/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_log_path": "/home/zjx/jittor-eval-20261020/_state/deepspeed-autotp-eq-20261105/logs/jittor-tp2-157216-r1.log",
+      "raw_log_sha256": "c7434ed63cbd617a4dd698af06e7fc98e4a19c036da6b179bb531c8dfdc9c75c",
+      "transformers_version": "4.56.1"
     }
   }
 }
