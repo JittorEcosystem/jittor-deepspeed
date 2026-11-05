@@ -19032,6 +19032,789 @@
       "fallback_after": 0,
       "raw_evidence_sha256": "bd78ae5c992a465d22b9a8737769270f0a507bbed50cb65fa95a72d57a259429",
       "log_sha256": "2f474d00a18f1f31ad6dcc9d301f94121ef9e32992069719eaff49811c5e6ec2"
+    },
+    "cuda_pinned_456_test_bert_torch_157834": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-bert.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "fb2af691a5ae992410dcb72870c82884a0be345b",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "4eff42f6e8d2088fe0b87d1df10d331a30a5cf187080dfaddc8c748ea8d8907f",
+      "log_sha256": "115945b1b0afa384b9528d26c38a2e06d0272edef81a31839b5ff62bc16aa3df",
+      "observation_sha256": "ca4c44ca6a634cf43ebb9f46f9413b8f8e26efa4a30173791ac311cfd0f10427",
+      "arrays_sha256": "49d797fb46f9f0cafeb8db64d6c91a191831bc9f278ec25999a262cc94b4e97d",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "comparison": {
+        "model": "test-bert",
+        "parameters": 394,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.bert.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "5738153ec97595b1c1e4dc027f7b7fb4534f19ed2ce9f9ee712e6d34a384cde7"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "d1db81dae1e4b4104680a50b8db0a91c7880c6cdc0040917d5a8a168a0e44439"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 318956,
+        "max_abs": 2.6702880859375e-05,
+        "output": [
+          {
+            "score": 0.8333388566970825,
+            "token": 2972,
+            "token_str": "leaves",
+            "sequence": "In Autumn the leaves fall from the trees."
+          },
+          {
+            "score": 0.03514508903026581,
+            "token": 5020,
+            "token_str": "branches",
+            "sequence": "In Autumn the branches fall from the trees."
+          },
+          {
+            "score": 0.034002117812633514,
+            "token": 4637,
+            "token_str": "flowers",
+            "sequence": "In Autumn the flowers fall from the trees."
+          },
+          {
+            "score": 0.03363775834441185,
+            "token": 22888,
+            "token_str": "apples",
+            "sequence": "In Autumn the apples fall from the trees."
+          },
+          {
+            "score": 0.009878575801849365,
+            "token": 11669,
+            "token_str": "fruits",
+            "sequence": "In Autumn the fruits fall from the trees."
+          }
+        ]
+      }
+    },
+    "cuda_pinned_456_test_bert_jittor_157834": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-bert.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "fb2af691a5ae992410dcb72870c82884a0be345b",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "ae83232dfdc417fc010e8edbc7328819c75577f9b44722820e91c55f1f532527",
+      "log_sha256": "e55620de88c87f6e10f2d6227f468fec76faa92ced2ea22e006f81f785b75789",
+      "observation_sha256": "59d000796a0a2b7f3f4c6c553e9c95fa60f00a121a08ec2569998757b168b1e0",
+      "arrays_sha256": "7e97afa4f15e3b4bdf79b1f25e5e40d6eb4bbbdc5382090248fe54abc53ecdf3",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "framework_base_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "comparison": {
+        "model": "test-bert",
+        "parameters": 394,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.bert.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "5738153ec97595b1c1e4dc027f7b7fb4534f19ed2ce9f9ee712e6d34a384cde7"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "d1db81dae1e4b4104680a50b8db0a91c7880c6cdc0040917d5a8a168a0e44439"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 318956,
+        "max_abs": 2.6702880859375e-05,
+        "output": [
+          {
+            "score": 0.8333388566970825,
+            "token": 2972,
+            "token_str": "leaves",
+            "sequence": "In Autumn the leaves fall from the trees."
+          },
+          {
+            "score": 0.03514508903026581,
+            "token": 5020,
+            "token_str": "branches",
+            "sequence": "In Autumn the branches fall from the trees."
+          },
+          {
+            "score": 0.034002117812633514,
+            "token": 4637,
+            "token_str": "flowers",
+            "sequence": "In Autumn the flowers fall from the trees."
+          },
+          {
+            "score": 0.03363775834441185,
+            "token": 22888,
+            "token_str": "apples",
+            "sequence": "In Autumn the apples fall from the trees."
+          },
+          {
+            "score": 0.009878575801849365,
+            "token": 11669,
+            "token_str": "fruits",
+            "sequence": "In Autumn the fruits fall from the trees."
+          }
+        ]
+      }
+    },
+    "cuda_pinned_456_test_roberta_torch_157834": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-roberta.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "c625e6cf42f8288fc155b5a74b361847521c6925",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "4b1de31d1fcf976acadc6fe4a5919b38a26d24c59ea084fe20c000a4fbb0d86f",
+      "log_sha256": "b94016da9904ae2071d9adecfcb91f4c19f36c2db0940f6a3138fd9d9e177c72",
+      "observation_sha256": "3f69745d567b4f5a0f265623735c6a7fbe8ebd4c299bbad1c9daaa0f956157bf",
+      "arrays_sha256": "421d5b01c58797afed7aae52bd1658ca081770f0ea00ea5a0f1802ecac36ccff",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "comparison": {
+        "model": "test-roberta",
+        "parameters": 394,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.roberta.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                514
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "67cddbd6f620b2f430208cfa70fd7bdc85f04f7f11fec0cbe6388fa1c1e0f357"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                514
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "dc8e90a024b176013378422caee726034e2394711310876f439c1b0743b33d5b"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 854505,
+        "max_abs": 6.866455078125e-05,
+        "output": [
+          {
+            "score": 0.40290889143943787,
+            "token": 3742,
+            "token_str": " Internet",
+            "sequence": "The invention of the Internet revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.2031463235616684,
+            "token": 7377,
+            "token_str": " telephone",
+            "sequence": "The invention of the telephone revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.1765282303094864,
+            "token": 2888,
+            "token_str": " internet",
+            "sequence": "The invention of the internet revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.06900745630264282,
+            "token": 4368,
+            "token_str": " smartphone",
+            "sequence": "The invention of the smartphone revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.03270043805241585,
+            "token": 3034,
+            "token_str": " computer",
+            "sequence": "The invention of the computer revolutionized the way we communicate with each other."
+          }
+        ]
+      }
+    },
+    "cuda_pinned_456_test_roberta_jittor_157834": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-roberta.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "c625e6cf42f8288fc155b5a74b361847521c6925",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "e230a86e7f1459551a35133d4dbdd051e6af15e3b977a82f1f813496c77e35db",
+      "log_sha256": "16b59074bc182ec8b41e4c1042cf49bd668d9831ae2a475188d766627dde2469",
+      "observation_sha256": "842c88150e7197c0f4ea307214dedfcfc2e8a85ae4356f194ffda3a4d505f7ab",
+      "arrays_sha256": "0048a924905a157c9ef3195b0fa74e1927b913581e9c612a01b137df54314a9e",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "framework_base_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "comparison": {
+        "model": "test-roberta",
+        "parameters": 394,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.roberta.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                514
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "67cddbd6f620b2f430208cfa70fd7bdc85f04f7f11fec0cbe6388fa1c1e0f357"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                514
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "dc8e90a024b176013378422caee726034e2394711310876f439c1b0743b33d5b"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 854505,
+        "max_abs": 6.866455078125e-05,
+        "output": [
+          {
+            "score": 0.40290889143943787,
+            "token": 3742,
+            "token_str": " Internet",
+            "sequence": "The invention of the Internet revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.2031463235616684,
+            "token": 7377,
+            "token_str": " telephone",
+            "sequence": "The invention of the telephone revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.1765282303094864,
+            "token": 2888,
+            "token_str": " internet",
+            "sequence": "The invention of the internet revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.06900745630264282,
+            "token": 4368,
+            "token_str": " smartphone",
+            "sequence": "The invention of the smartphone revolutionized the way we communicate with each other."
+          },
+          {
+            "score": 0.03270043805241585,
+            "token": 3034,
+            "token_str": " computer",
+            "sequence": "The invention of the computer revolutionized the way we communicate with each other."
+          }
+        ]
+      }
+    },
+    "cuda_pinned_456_test_electra_torch_157835": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-electra.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "28760f9f62ae3de3314eadf1c6898d2570f6df65",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "f4a2e54c9141836533b784e13e4f2dc18a679a2ef38f6b89d30b5edc2c49987a",
+      "log_sha256": "4338241ac9068bf2ec17d05d56b7dd4f01613555af0ed61f604f57508e2ecd9b",
+      "observation_sha256": "08c2dd8e0889a798afd4d09606688c03b52998d8919d2ddc0ff317ea63170653",
+      "arrays_sha256": "444f8c012f7a0ddcedbf28efb69fe282be07482f442f4cd56628e34371b7f0cd",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "comparison": {
+        "model": "test-electra",
+        "parameters": 204,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.electra.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "5738153ec97595b1c1e4dc027f7b7fb4534f19ed2ce9f9ee712e6d34a384cde7"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "d1db81dae1e4b4104680a50b8db0a91c7880c6cdc0040917d5a8a168a0e44439"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 549396,
+        "max_abs": 4.1961669921875e-05,
+        "output": [
+          {
+            "score": 0.1563270390033722,
+            "token": 6994,
+            "token_str": "tool",
+            "sequence": "huggingface is creating a tool that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.09474663436412811,
+            "token": 2291,
+            "token_str": "system",
+            "sequence": "huggingface is creating a system that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.06264473497867584,
+            "token": 7809,
+            "token_str": "database",
+            "sequence": "huggingface is creating a database that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.053403761237859726,
+            "token": 7705,
+            "token_str": "framework",
+            "sequence": "huggingface is creating a framework that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.04601887986063957,
+            "token": 2565,
+            "token_str": "program",
+            "sequence": "huggingface is creating a program that the community uses to solve nlp tasks."
+          }
+        ]
+      }
+    },
+    "cuda_pinned_456_test_electra_jittor_157835": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/fill-mask/test-electra.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "28760f9f62ae3de3314eadf1c6898d2570f6df65",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [
+          "cuda"
+        ],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "6672a614c4d0779d895b5ba1697877fb17a5e6d26defcbfa1001e015ecd64da8",
+      "log_sha256": "8d1cb3c264bb9ceaebfbcd4c3b502242bc428886cb6401643040b6bc8d7c6a40",
+      "observation_sha256": "b0330088e5c4b76831ad02e4593a8f8ae889f97f73f05b9204ba86d43f26f0c0",
+      "arrays_sha256": "93e2acb37a34e9c670c81dad70d1d679e714b342e3fc1259ade2380bd132becb",
+      "transformers": "4.56.1",
+      "model_manifest_sha256": "8d7549e0a1b696370e5abcd71d5a6e1e23c7259c74d3339b4b424ba1ddde8540",
+      "framework_base_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "comparison": {
+        "model": "test-electra",
+        "parameters": 204,
+        "buffers": 2,
+        "buffer_mismatches": [
+          {
+            "name": "module.electra.embeddings.position_ids",
+            "torch": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int64",
+              "device": "cuda:0",
+              "hash": "5738153ec97595b1c1e4dc027f7b7fb4534f19ed2ce9f9ee712e6d34a384cde7"
+            },
+            "jittor": {
+              "shape": [
+                1,
+                512
+              ],
+              "dtype": "int32",
+              "device": "cuda:0",
+              "hash": "d1db81dae1e4b4104680a50b8db0a91c7880c6cdc0040917d5a8a168a0e44439"
+            }
+          }
+        ],
+        "steps": 1,
+        "logits": 549396,
+        "max_abs": 4.1961669921875e-05,
+        "output": [
+          {
+            "score": 0.1563270390033722,
+            "token": 6994,
+            "token_str": "tool",
+            "sequence": "huggingface is creating a tool that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.09474663436412811,
+            "token": 2291,
+            "token_str": "system",
+            "sequence": "huggingface is creating a system that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.06264473497867584,
+            "token": 7809,
+            "token_str": "database",
+            "sequence": "huggingface is creating a database that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.053403761237859726,
+            "token": 7705,
+            "token_str": "framework",
+            "sequence": "huggingface is creating a framework that the community uses to solve nlp tasks."
+          },
+          {
+            "score": 0.04601887986063957,
+            "token": 2565,
+            "token_str": "program",
+            "sequence": "huggingface is creating a program that the community uses to solve nlp tasks."
+          }
+        ]
+      }
     }
   }
 }

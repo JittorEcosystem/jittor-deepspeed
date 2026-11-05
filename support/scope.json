@@ -8842,17 +8842,17 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_test_bert_jittor_157436",
+          "status": "partial",
+          "run_id": "cuda_pinned_456_test_bert_jittor_157834",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "scope": "All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs.",
+          "scope": "All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin.",
           "selection": {
-            "reason": "Distinguish the pinned runtime from numerical comparison of the unreleased fix.",
             "target_level": "L2",
-            "command": "Official test-bert.py, test-roberta.py, test-electra.py with full local checkpoint(s); pin and candidate jobs 157436, 157452, 157504, 157505",
-            "reference_command": "Native CUDA PyTorch with identical weights, original entry points and prompts."
+            "reason": "Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.",
+            "command": "CUDA jobs 157834, 157835; run test-bert.py, test-roberta.py, test-electra.py with original arguments.",
+            "reference_command": "Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points."
           }
         },
         "rocm": {
@@ -8869,10 +8869,10 @@
       ],
       "parameters": {
         "dtype": "FP32",
-        "input": "Original prompts and tokenizer on the full pretrained checkpoints; one RTX 4090."
+        "input": "Original BERT, RoBERTa and ELECTRA fill-mask prompts with Transformers 4.56.1 on a single RTX 4090."
       },
-      "oracle": "google-bert/bert-large-cased: 394 parameters, 2 buffers, 318956 FP32 logits, maximum absolute difference 3.3378601e-05; FacebookAI/roberta-large: 394 parameters, 2 buffers, 854505 FP32 logits, maximum absolute difference 6.1035156e-05; google/electra-base-generator: 204 parameters, 2 buffers, 549396 FP32 logits, maximum absolute difference 4.196167e-05. All parameter and buffer hashes and shapes match native PyTorch. Each of the three prompts has identical top-five token IDs, strings and completed sequences.",
-      "limitations": "All three scripts fail checkpoint loading on the package pin. The separate candidate completed BERT, RoBERTa and ELECTRA on CUDA with zero fallback, including int64 position IDs. Candidate source hashes are recorded per file. ELECTRA uses a weights-only conversion to safetensors, with every tensor checked against the source checkpoint."
+      "oracle": "test-bert: 394 weight tensors, 318956 FP32 logits, max abs 2.6702881e-05; test-roberta: 394 weight tensors, 854505 FP32 logits, max abs 6.8664551e-05; test-electra: 204 weight tensors, 549396 FP32 logits, max abs 4.196167e-05. All named parameters, top-five token IDs, strings and filled sequences agree. Logit tolerances: atol=1e-3, rtol=1e-3. The position_ids buffer discrepancy is recorded per model.",
+      "limitations": "All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin."
     },
     {
       "id": "official-examples:inference/huggingface/stable-diffusion",
