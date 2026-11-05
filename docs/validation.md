@@ -28,7 +28,7 @@
 | `official-tests:tests/unit/runtime/test_ds_config_model.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | 部分验证; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
 | `official-tests:tests/unit/runtime/test_ds_initialize.py` / cuda | reason: Run the entire original file in both backends, then repeat exactly the common passing nodes.; target_level: L1; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite engine [--node ID ...] --evidence &lt;outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite engine --evidence &lt;outside-checkout>/reference.json | 部分验证; The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls.; The complete file collected 89 tests. PyTorch passed 77 and skipped 12. Jittor passed 21, failed 39 and skipped 29. 15 nodes passed on both. The 39 Jittor failures reported the native extension interface (37) or bounded Tensor.random_ (2). All 15 common nodes passed setup, call and teardown again in Jittor. |
 | `official-tests:tests/unit/runtime/zero/test_zero_config.py` / cuda | reason: 先验证 pinned DeepSpeed 0.19.7 的配置解析单测; target_level: Host; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite config --evidence &lt;output>; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite config --evidence &lt;output> | 部分验证; 仅配置解析断言与 CUDA 设备探针；未覆盖引擎、ZeRO 训练和全部官方单测。 |
-| `official-tests:tests/unit/runtime/zero/test_zero_context.py` / cuda | reason: Run the entire original file in both backends, then repeat exactly the common passing nodes.; target_level: L1; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite zero [--node ID ...] --evidence &lt;outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite zero --evidence &lt;outside-checkout>/reference.json | 部分验证; The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls.; The complete file collected 11 tests. PyTorch passed all 11. With dynamic NCCL initialization enabled, Jittor passed 7 and failed 4 (missing native extension interface, parameter version or leaf semantics). All 7 common nodes passed setup, call and teardown again in Jittor. |
+| `official-tests:tests/unit/runtime/zero/test_zero_context.py` / cuda | reason: Run the entire original file in both backends, then repeat exactly the common passing nodes.; target_level: L1; command: python tools/run_upstream_tests.py --backend jittor --device cuda --suite zero [--node ID ...] --evidence &lt;outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.; reference_command: python tools/run_upstream_tests.py --backend torch --device cuda --suite zero --evidence &lt;outside-checkout>/reference.json | 部分验证; The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls. A separate development checkout with storage-version handling, external parameter lookup and released-shard gradient handling passed all 11 original tests (job 157849). The pinned selection remains seven tests.; The complete file collected 11 tests. PyTorch passed all 11. With dynamic NCCL initialization enabled, Jittor passed 7 and failed 4 (missing native extension interface, parameter version or leaf semantics). All 7 common nodes passed setup, call and teardown again in Jittor. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -4067,5 +4067,51 @@
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zero-context-diagnostic-157730"></a>
+
+### Jittor — cuda zero context diagnostic 157730
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 10 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr"]
+
+<a id="execution-cuda-zero-context-diagnostic-157777"></a>
+
+### Jittor — cuda zero context diagnostic 157777
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 10 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr"]
+
+<a id="execution-cuda-zero-context-diagnostic-157849"></a>
+
+### Jittor — cuda zero context diagnostic 157849
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 11 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

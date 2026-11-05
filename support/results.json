@@ -20495,6 +20495,902 @@
       "framework_source": {
         "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
       }
+    },
+    "cuda_zero_context_diagnostic_157730": {
+      "kind": "official_tests",
+      "suite": "zero",
+      "selected_files": [
+        "tests/unit/runtime/zero/test_zero_context.py"
+      ],
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "collected": [
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "call",
+          "outcome": "failed",
+          "wasxfail": null,
+          "detail": "External parameter lookup or gradient accumulation failed on the released ZeRO parameter. The full trace is identified by the raw evidence hash."
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
+      },
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-zero-context-cuda/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0,1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "510b2aaed6547ab3f92740236f56f328fff3dde5847f08c8b71dc92b30659227",
+      "log_sha256": "8a3b7c080f3fcb89bbb6539312dd29d4b575d38c54c2d5f048b53b9a91d3a05c",
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/tensor/__init__.py": "27d97e37815b424e27f9f90df3be1f1ce9bb8e02a8754599e197ea60d81cf490",
+          "compat/torch/installers/tensor/methods.py": "ed71777102dbd997ac33b11d4887d327cc814b075d8fb7a2207d30955a691294",
+          "compat/torch/optim_frontend.py": "0e7c32f57649a35584ff1bff0bfb986482b238126d00828c2982e9422a574840",
+          "compat/torch/optimizer_api.py": "e6ce39ca11a8be942565a92b63e5685e6841d2c32f03085052aa3498c03a3efd",
+          "compat/torch/optimizers.py": "9b45696cf8e58a471fa366965827aac64af4dbcc73912fc9bd2923a93e192400"
+        }
+      },
+      "counts": {
+        "passed": 10,
+        "failed": 1
+      }
+    },
+    "cuda_zero_context_diagnostic_157777": {
+      "kind": "official_tests",
+      "suite": "zero",
+      "selected_files": [
+        "tests/unit/runtime/zero/test_zero_context.py"
+      ],
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "collected": [
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "call",
+          "outcome": "failed",
+          "wasxfail": null,
+          "detail": "External parameter lookup or gradient accumulation failed on the released ZeRO parameter. The full trace is identified by the raw evidence hash."
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
+      },
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-zero-external-read/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0,1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "9d8a459b699ac21acf385029fd42644b0ebe8e759db32b203f9496ebd533e3e6",
+      "log_sha256": "4a1f71100f636c05dec57576865b4e432a82ba705c1851986a451e4502865e43",
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/module_methods.py": "446b87053bed13ff94d347a61f5987c5039004d8085c24f559ba3550f2e22d5d",
+          "compat/torch/installers/tensor/__init__.py": "27d97e37815b424e27f9f90df3be1f1ce9bb8e02a8754599e197ea60d81cf490",
+          "compat/torch/installers/tensor/methods.py": "ed71777102dbd997ac33b11d4887d327cc814b075d8fb7a2207d30955a691294",
+          "compat/torch/optim_frontend.py": "0e7c32f57649a35584ff1bff0bfb986482b238126d00828c2982e9422a574840",
+          "compat/torch/optimizer_api.py": "e6ce39ca11a8be942565a92b63e5685e6841d2c32f03085052aa3498c03a3efd",
+          "compat/torch/optimizers.py": "9b45696cf8e58a471fa366965827aac64af4dbcc73912fc9bd2923a93e192400"
+        }
+      },
+      "counts": {
+        "passed": 10,
+        "failed": 1
+      }
+    },
+    "cuda_zero_context_diagnostic_157849": {
+      "kind": "official_tests",
+      "suite": "zero",
+      "selected_files": [
+        "tests/unit/runtime/zero/test_zero_context.py"
+      ],
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "collected": [
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatheredParametersAllRanksErrorOnModification::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_subclass_param",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_throughput_calculation",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_ext_param_getattr",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
+      },
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-zero-external-grad/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0,1",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_evidence_sha256": "28fd19e45aa8892a3f996b09415b8e64cac785ce4dedbbb958bb582ff0d34d23",
+      "log_sha256": "b936d544b114eafa76bd03640358b54851ea61ecfb0e55f213b173ec32fd9b48",
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/module_methods.py": "446b87053bed13ff94d347a61f5987c5039004d8085c24f559ba3550f2e22d5d",
+          "compat/torch/installers/tensor/__init__.py": "27d97e37815b424e27f9f90df3be1f1ce9bb8e02a8754599e197ea60d81cf490",
+          "compat/torch/installers/tensor/autograd_api.py": "b92ca0bbaaa62215bdabfcd954613c57a1e1b524775a0842fdce5670794b3fa6",
+          "compat/torch/installers/tensor/methods.py": "ed71777102dbd997ac33b11d4887d327cc814b075d8fb7a2207d30955a691294",
+          "compat/torch/optim_frontend.py": "0e7c32f57649a35584ff1bff0bfb986482b238126d00828c2982e9422a574840",
+          "compat/torch/optimizer_api.py": "e6ce39ca11a8be942565a92b63e5685e6841d2c32f03085052aa3498c03a3efd",
+          "compat/torch/optimizers.py": "9b45696cf8e58a471fa366965827aac64af4dbcc73912fc9bd2923a93e192400"
+        }
+      },
+      "counts": {
+        "passed": 11
+      }
     }
   }
 }

@@ -4932,7 +4932,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls."
+      "limitations": "The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls. A separate development checkout with storage-version handling, external parameter lookup and released-shard gradient handling passed all 11 original tests (job 157849). The pinned selection remains seven tests."
     },
     {
       "id": "official-tests:tests/unit/runtime/zero/test_zero_context_ancestry.py",
