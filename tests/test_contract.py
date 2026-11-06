@@ -34,7 +34,7 @@ def fake_package(tmp_path, monkeypatch):
         "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None):\n  self.config=config_class\n def eager(self):\n  return self.config.sentinel\n",
         "compile/__init__.py": "from .util import pad_tensors\n",
         "comm/__init__.py": "",
-        "comm/torch.py": "def build_shm_op():\n raise AssertionError('binary Torch extension unavailable')\n",
+        "comm/torch.py": "import torch\nfrom types import SimpleNamespace\nclass TorchBackend:\n def init_device_mesh(self, mesh_shape, mesh_dim_names):\n  raise RuntimeError('version-gated')\ndef get_accelerator():\n return SimpleNamespace(device_name=lambda: 'cuda')\ndef build_shm_op():\n raise AssertionError('binary Torch extension unavailable')\n",
         "elasticity/__init__.py": "",
         "elasticity/utils.py": "def is_torch_elastic_compatible():\n return True\n",
         "utils/__init__.py": "",
@@ -76,6 +76,41 @@ def test_eager_engine_body_is_preserved_and_optional_calls_refuse(fake_package):
     compile_module = importlib.import_module("deepspeed.compile")
     with pytest.raises(NotImplementedError, match="DeepCompile"):
         compile_module.pad_tensors([])
+
+
+def test_autotp_mesh_uses_real_groups_without_rewriting_torch_version(fake_package, monkeypatch):
+    bootstrap.arm()
+    comm = importlib.import_module("deepspeed.comm.torch")
+    monkeypatch.setattr(comm.torch, "__version__", "2.0.2", raising=False)
+    monkeypatch.setattr(comm.torch, "distributed",
+                        SimpleNamespace(device_mesh=SimpleNamespace()), raising=False)
+    original_version = comm.torch.__version__
+    group = object()
+    calls = []
+
+    class Mesh:
+        def get_group(self, mesh_dim=None):
+            return group if mesh_dim in ("data_parallel", "tensor_parallel") else None
+
+    def make_mesh(device, shape, *, mesh_dim_names):
+        calls.append((device, shape, mesh_dim_names))
+        return Mesh()
+
+    monkeypatch.setattr(comm.torch.distributed.device_mesh, "init_device_mesh", make_mesh,
+                        raising=False)
+    mesh = comm.TorchBackend().init_device_mesh((1, 2), ("data_parallel", "tensor_parallel"))
+    assert mesh.get_group(mesh_dim="tensor_parallel") is group
+    assert calls == [("cuda", (1, 2), ("data_parallel", "tensor_parallel"))]
+    assert comm.torch.__version__ == original_version
+
+    class MissingGroup:
+        def get_group(self, mesh_dim=None):
+            return None
+
+    monkeypatch.setattr(comm.torch.distributed.device_mesh, "init_device_mesh",
+                        lambda *a, **k: MissingGroup())
+    with pytest.raises(RuntimeError, match="no process group"):
+        comm.TorchBackend().init_device_mesh((1, 2), ("data_parallel", "tensor_parallel"))
 
 
 def test_unknown_version_and_changed_source_fail_before_activation(fake_package):

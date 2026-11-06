@@ -60,6 +60,22 @@ def test_evidence_accepts_exact_pass():
     matrix.validate(*evidence())
 
 
+def test_previous_runtime_evidence_requires_exact_mesh_only_upgrade(monkeypatch):
+    scope, results, catalog = evidence()
+    recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
+    recorded['bootstrap.py'] = '1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3'
+    matrix.validate(scope, results, catalog)
+    original_inventory = matrix.runtime_inventory
+    monkeypatch.setattr(matrix, 'runtime_inventory', lambda root: {
+        **original_inventory(root), 'bootstrap.py': 'another source edit'})
+    with pytest.raises(ValueError, match='Adapter runtime inventory'):
+        matrix.validate(scope, results, catalog)
+    monkeypatch.setattr(matrix, 'runtime_inventory', original_inventory)
+    recorded['bootstrap.py'] = 'unreviewed historical runtime'
+    with pytest.raises(ValueError, match='Adapter runtime inventory'):
+        matrix.validate(scope, results, catalog)
+
+
 @pytest.mark.parametrize('mutation', ['host', 'device', 'hardware', 'source', 'skip', 'xfail', 'teardown', 'missing', 'unknown', 'backend'])
 def test_evidence_rejects_unproven_claim(mutation):
     scope, results, catalog = evidence()
@@ -300,6 +316,19 @@ def test_support_is_concise_and_links_every_chip_to_validation(english):
     assert all('/DeepSpeedExamples/tree/' in row for row in rows[1:])
 
 
+@pytest.mark.parametrize('english,label', [(False, '已验证'), (True, 'Verified')])
+def test_supported_example_is_visible_without_promoting_unit_subset(english, label):
+    import validation_report as report
+    example = {'group': 'examples', 'test_nodes': ['node'],
+               'backends': {'cuda': {'status': 'supported'}}}
+    unit = {'group': 'tests', 'test_nodes': ['node'],
+            'backends': {'cuda': {'status': 'supported'}}}
+    task = {'id': 'official-examples:training/demo', 'cases': [example]}
+    assert report.status(task['cases'], 'cuda') == 'supported'
+    assert label in report.cell(task, 'cuda', english)
+    assert report.status([unit], 'cuda') == 'partial'
+
+
 def test_public_cli_rows_require_tutorial_usage_and_exclude_diagnostics():
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
     rows=[row for row in features.discover(catalog) if row['group']=='cli']
@@ -429,6 +458,8 @@ def test_planned_configuration_does_not_link_to_absent_execution_summary(english
     # Isolate the planned task from real runs recorded by other tasks.
     results['runtime_runs'].clear()
     task=next(t for t in tasks if t["id"]=="official-examples:training/cifar")
+    for case in task["cases"]:
+        case["backends"] = {device: {"status": "unverified"} for device in case["backends"]}
     task['cases'][0]['backends']['cpu']['selection']=dict(reason='fits CPU',target_level='L1',command='candidate',reference_command='reference')
     text=report.render([task],results,english)
     assert 'fits CPU' in text
@@ -461,3 +492,57 @@ def test_accelerator_evidence_does_not_require_cpu_acceptance():
     scope['cases'][0]['backends'].update(cpu={'status':'unverified'},cuda=claim)
     results['runtime_runs']['run'].update(requested_device='cuda',probe_device='cuda:0',hardware='NVIDIA test device')
     matrix.validate(scope,results,catalog)
+
+
+def test_official_node_selection_preserves_suite_boundary():
+    from run_upstream_tests import suite_targets
+    files = ['tests/unit/runtime/test_ds_initialize.py']
+    node = files[0] + '::TestClientOptimizer::test[None]'
+    assert suite_targets(files, []) == files
+    assert suite_targets(files, [node]) == [node]
+    for invalid in ([node, node], [files[0]], [files[0] + '::'],
+                    [files[0] + '::Class::'], ['../elsewhere.py::test']):
+        with pytest.raises(ValueError):
+            suite_targets(files, invalid)
+
+
+def test_selected_nodes_require_a_real_complete_pass():
+    from run_upstream_tests import all_nodes_passed
+    phases = [{'nodeid': 'test_x', 'when': phase, 'outcome': 'passed'}
+              for phase in ('setup', 'call', 'teardown')]
+    record = {'collected': ['test_x'], 'reports': phases}
+    assert all_nodes_passed(['test_x'], record)
+    assert not all_nodes_passed(['test_x', 'test_y'], record)
+    for failure in ({'outcome': 'skipped'}, {'wasxfail': 'expected failure'}):
+        assert not all_nodes_passed(['test_x'], dict(record, reports=[phases[0], dict(phases[1], **failure), phases[2]]))
+    assert not all_nodes_passed(['test_x'], dict(record, reports=phases[:2]))
+
+
+def test_example_pipeline_device_evidence():
+    from run_official_example import pipeline_parameter_devices
+    model = SimpleNamespace(parameters=lambda: [SimpleNamespace(device="cuda:0")])
+    cpu = SimpleNamespace(parameters=lambda: [SimpleNamespace(device="cpu")])
+    diffusion = SimpleNamespace(components={"unet": model, "tokenizer": object(), "vae": cpu})
+    assert pipeline_parameter_devices(None) == []
+    assert pipeline_parameter_devices(SimpleNamespace(model=model)) == ["cuda"]
+    assert pipeline_parameter_devices(SimpleNamespace(module=diffusion)) == ["cpu", "cuda"]
+    with pytest.raises(ValueError, match="No pipeline parameters"):
+        pipeline_parameter_devices(SimpleNamespace(components={"tokenizer": object()}))
+
+
+def test_example_outputs_distinguishes_training_and_generation():
+    from types import SimpleNamespace
+    from run_official_example import example_outputs
+
+    torch = SimpleNamespace(is_tensor=lambda obj: isinstance(obj, SimpleNamespace))
+    tensor = SimpleNamespace(device="cuda:0", dtype="torch.float32", shape=(4,))
+    assert example_outputs(torch, tensor) == {
+        "output_tensor": {"shape": [4], "dtype": "torch.float32", "device": "cuda:0"}
+    }
+    assert example_outputs(torch, ["bonjour"]) == {"outputs": ["bonjour"]}
+    assert example_outputs(torch, None) == {"outputs": None}
+    with pytest.raises(ValueError, match="nonempty"):
+        example_outputs(torch, [])
+    tensor.device = "cpu"
+    with pytest.raises(ValueError, match="CUDA"):
+        example_outputs(torch, tensor)

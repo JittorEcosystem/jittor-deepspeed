@@ -11,6 +11,32 @@ from runtime_support import ROOT, execution, finish, prepare_output, write_recor
 def blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
+def pipeline_parameter_devices(pipe):
+    if pipe is None:
+        return []
+    model = getattr(pipe, "model", None)
+    if model is not None:
+        modules = [model]
+    else:
+        pipeline = getattr(pipe, "module", pipe)
+        modules = [part for part in pipeline.components.values() if hasattr(part, "parameters")]
+    devices = {str(param.device).split(":")[0] for module in modules for param in module.parameters()}
+    if not devices:
+        raise ValueError("No pipeline parameters found for device verification")
+    return sorted(devices)
+
+
+def example_outputs(torch, outputs):
+    if torch.is_tensor(outputs):
+        device = str(outputs.device)
+        if device.split(":")[0] != "cuda":
+            raise ValueError(f"Expected CUDA output tensor, found {device}")
+        return {"output_tensor": {"shape": list(outputs.shape), "dtype": str(outputs.dtype), "device": device}}
+    if outputs is not None and (not isinstance(outputs, list) or not outputs):
+        raise ValueError("Expected a nonempty output list or a CUDA tensor")
+    return {"outputs": outputs}
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--backend",choices=("torch","jittor"),required=True)
@@ -56,12 +82,12 @@ def main():
     sys.argv=[script, *{script_args!r}]
     values=runpy.run_path(script,run_name="__main__")
     pipe=values.get("pipe")
-    devices=sorted({{str(p.device).split(":")[0] for p in pipe.model.parameters()}}) if pipe is not None else []
+    from run_official_example import example_outputs, pipeline_parameter_devices
+    devices=pipeline_parameter_devices(pipe)
     assert not devices or devices==["cuda"], devices
-    outputs=values.get("outputs")
-    if outputs is not None:
-        assert isinstance(outputs,list) and outputs
-    Path({str(result)!r}).write_text(json.dumps({{"parameter_devices":devices,"outputs":outputs}},ensure_ascii=False))
+    observed=example_outputs(torch, values.get("outputs"))
+    observed["parameter_devices"]=devices
+    Path({str(result)!r}).write_text(json.dumps(observed,ensure_ascii=False))
 """
             (scratch/"test_selected_example.py").write_text(code)
             sys.path.insert(0,str(scratch))

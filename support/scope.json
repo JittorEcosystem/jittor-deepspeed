@@ -4147,13 +4147,40 @@
       "section": "official",
       "group": "tests",
       "detail": "pytest tests/unit/runtime/test_ds_initialize.py",
-      "test_nodes": [],
+      "test_nodes": [
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Callable-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrScheduler::test[Optimizer-None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_diff_lrscheler_and_callable_onecyclelr_steplr[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientLrSchedulerInit::test_same_lrscheler_and_callable[None]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Callable]",
+        "tests/unit/runtime/test_ds_initialize.py::TestClientOptimizer::test[Optimizer]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[fork]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[forkserver]",
+        "tests/unit/runtime/test_ds_initialize.py::test_start_method_safety[spawn]"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "partial",
+          "run_id": "cuda_upstream_engine_nodes_jittor_157643",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the entire original file in both backends, then repeat exactly the common passing nodes.",
+            "target_level": "L1",
+            "command": "python tools/run_upstream_tests.py --backend jittor --device cuda --suite engine [--node ID ...] --evidence <outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.",
+            "reference_command": "python tools/run_upstream_tests.py --backend torch --device cuda --suite engine --evidence <outside-checkout>/reference.json"
+          },
+          "scope": "The complete file collected 89 tests. PyTorch passed 77 and skipped 12. Jittor passed 21, failed 39 and skipped 29. 15 nodes passed on both. The 39 Jittor failures reported the native extension interface (37) or bounded Tensor.random_ (2). All 15 common nodes passed setup, call and teardown again in Jittor."
         },
         "rocm": {
           "status": "unverified"
@@ -4161,7 +4188,8 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "limitations": "The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls."
     },
     {
       "id": "official-tests:tests/unit/runtime/test_engine_attribute_delegation.py",
@@ -4870,13 +4898,32 @@
       "section": "official",
       "group": "tests",
       "detail": "pytest tests/unit/runtime/zero/test_zero_context.py",
-      "test_nodes": [],
+      "test_nodes": [
+        "tests/unit/runtime/zero/test_zero_context.py::TestGatherUpdate::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestPartitionWithoutFreeingData::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestScatterGather::test",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scatter_halftype",
+        "tests/unit/runtime/zero/test_zero_context.py::TestSerialContext::test_scattered_init_dist",
+        "tests/unit/runtime/zero/test_zero_context.py::TestZeroGatheredParametersFree::test",
+        "tests/unit/runtime/zero/test_zero_context.py::test_multiple_all_gather_handles_wait_passes_dependency_by_keyword"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "partial",
+          "run_id": "cuda_upstream_zero_nodes_jittor_157642",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the entire original file in both backends, then repeat exactly the common passing nodes.",
+            "target_level": "L1",
+            "command": "python tools/run_upstream_tests.py --backend jittor --device cuda --suite zero [--node ID ...] --evidence <outside-checkout>/results.json; supply each requested_nodes entry from this evidence once.",
+            "reference_command": "python tools/run_upstream_tests.py --backend torch --device cuda --suite zero --evidence <outside-checkout>/reference.json"
+          },
+          "scope": "The complete file collected 11 tests. PyTorch passed all 11. With dynamic NCCL initialization enabled, Jittor passed 7 and failed 4 (missing native extension interface, parameter version or leaf semantics). All 7 common nodes passed setup, call and teardown again in Jittor."
         },
         "rocm": {
           "status": "unverified"
@@ -4884,7 +4931,8 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "limitations": "The CUDA probe and zero fallback counters cover the runner process; spawned upstream workers have no independent fallback instrumentation. Counts exclude skipped or xfailed calls. A separate development checkout with storage-version handling, external parameter lookup and released-shard gradient handling passed all 11 original tests (job 157849). The pinned selection remains seven tests."
     },
     {
       "id": "official-tests:tests/unit/runtime/zero/test_zero_context_ancestry.py",
@@ -7768,18 +7816,18 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "partial",
+          "status": "supported",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "run_id": "cuda_chat_infer_jittor_20261103",
+          "run_id": "cuda_chat_inference_jittor_157365",
           "selection": {
-            "reason": "Run unchanged pinned chatbot with one local tiny OPT checkpoint and one interactive turn on one RTX 4090; PyTorch reference and Jittor both completed the call",
-            "target_level": "L1",
-            "command": "printf 'hello\\nquit\\n' | python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2",
-            "reference_command": "printf 'hello\\nquit\\n' | python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/applications/DeepSpeed-Chat/inference/chatbot.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --path /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt-chat --max_new_tokens 2"
+            "reason": "Exercise multi-turn generation, clear and quit through the unchanged official chatbot with the package-pinned Jittor revision.",
+            "target_level": "L2",
+            "command": "Slurm job 157365, pinned.sbatch: Jittor official chatbot plus parity.py, fixed tiny OPT checkpoint",
+            "reference_command": "Same inputs and official script plus parity.py using native CUDA PyTorch 2.11.0, job 157365."
           },
-          "scope": "Single interactive inference turn with a tiny local OPT model; no trained DeepSpeed-Chat actor or response-quality comparison."
+          "scope": "Both backends returned identical transcripts. Rounds 1, 2 and 1 show the conversation history was retained, then cleared. All model parameters and measured logits were on CUDA; Jittor fallback count stayed at zero."
         },
         "rocm": {
           "status": "unverified"
@@ -7789,12 +7837,14 @@
         }
       },
       "models": [
-        "Locally initialized OPT (20,416 parameters)"
+        "Two-layer local OPT causal LM, width 32, two attention heads, 36-token vocabulary; checkpoint SHA-256 4dee0a84281c53d81903e62cd63ee62a00a7eb2bf8e2ce70054fdeb560dbd16e"
       ],
       "parameters": {
         "dtype": "float16",
-        "input": "One interactive turn: hello; max_new_tokens=2; then quit"
-      }
+        "input": "One RTX 4090; three prompts across two conversations, history cleared after the second response, two greedy tokens per response; special-token IDs 0, 1 and 2 suppressed."
+      },
+      "oracle": "The unchanged official interactive script and a separate probe using its get_generator() ran in independent processes on both backends. All 36 named parameter tensors and all three token sequences matched exactly. Against native CUDA PyTorch the six FP16 logit arrays (all prompt positions and vocabulary entries) had maximum absolute error 0.00024176389 with atol=1e-3 and rtol=1e-3. No registered buffers. Backward is inapplicable to this inference-only case.",
+      "limitations": "One small local checkpoint with greedy decoding. Larger trained actors, sampling, response quality and timing were outside the selected scope."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
@@ -7806,21 +7856,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_chat_sft_jittor_failed_20261103",
+          "status": "blocked",
+          "run_id": "cuda_pinned_chat_158025",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
           "selection": {
-            "reason": "Attempt pinned Chat SFT script with a local tiny OPT model and 80 synthetic prompt/chosen/rejected records, one GPU",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script <pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root <pinned-copy> --evidence <outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path <local-tiny-opt> --zero_stage 0 --dtype bf16",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script <pinned-chat-copy>/training/step1_supervised_finetuning/main.py --examples-root <pinned-copy> --evidence <outside-checkout> --local_rank 0 --data_path local/jsonfile --model_name_or_path <local-tiny-opt> --zero_stage 0 --dtype bf16"
+            "reason": "Run the unchanged pinned DeepSpeed-Chat step-1 supervised fine-tuning script on one RTX 4090 with local tiny OPT and prompt/chosen/rejected data, then compare BF16 ZeRO-0 training and saved weights against native PyTorch.",
+            "target_level": "L2",
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 158025.",
+            "reference_command": "Native PyTorch original script with recorded inputs; Slurm 158035, exit 0."
           },
-          "scope": "Script bytes match pinned source; test-only copy supplies local/jsonfile data. PyTorch reached FusedAdam CUDA build but lacked cusparse.h in toolchain include path; Jittor stopped at Transformers/flash_attn index_first_axis import. No matched update."
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint."
         },
         "rocm": {
           "status": "unverified"
@@ -7828,7 +7883,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; fixed 40-token embedding)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 local train and 16 local eval prompt/chosen/rejected records; phase-1 split yields 12 train and 4 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
+      },
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with the same unchanged official script, pinned input files and identical initial 40-token model weights.",
+      "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final evaluation loss absolute difference <=0.02; both runs lower evaluation loss after training.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_sft_jittor_155737. One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
@@ -7840,13 +7905,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_pinned_dpo_158026",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run unchanged pinned DeepSpeed-Chat DPO script on one RTX 4090 with repeated local preference pairs to align sample order; compare BF16 ZeRO-0 updates and saved weights against independent native PyTorch.",
+            "target_level": "L2",
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 158026.",
+            "reference_command": "Native PyTorch original script with recorded inputs; Slurm 158036, exit 0."
+          },
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint."
         },
         "rocm": {
           "status": "unverified"
@@ -7854,7 +7932,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; fixed 40-token embedding)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
+      },
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with unchanged official script, identical initial model and fixed repeated chosen/rejected pairs.",
+      "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final evaluation loss absolute difference <=0.02.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_dpo_fixed_jittor_156345. Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
@@ -7866,13 +7954,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_pinned_reward_158026",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the unchanged pinned reward-model script on one RTX 4090, then compare BF16 ZeRO-0 training with identical test-only value-head initialization against native PyTorch.",
+            "target_level": "L2",
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 158026.",
+            "reference_command": "Native PyTorch original script with recorded inputs; Slurm 158036, exit 0."
+          },
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint."
         },
         "rocm": {
           "status": "unverified"
@@ -7880,7 +7981,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT reward model (2-layer backbone, hidden 32, 2 heads, fixed 40-token embedding; test-only deterministic value-head vector for numerical comparison)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
+      },
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with the unchanged official script and identical initial backbone; numerical run sets the new value-head weights to ((i*7)%11-5)*0.025 for i=0..31 in both runtimes via a test-only runner hook.",
+      "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final chosen/rejected reward score absolute differences <=0.02; final preference accuracy exactly equal.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_reward_fixed_jittor_156353. One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
@@ -7892,13 +8003,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_pinned_rlhf_158027",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "selection": {
+            "reason": "Run the unchanged pinned Chat RLHF stage-3 script on one RTX 4090 and compare BF16 ZeRO-0 PPO updates against native PyTorch; align critic checkpoint and disable sampling only in a test runner for numerical comparison.",
+            "target_level": "L2",
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 158027.",
+            "reference_command": "Native PyTorch original script with recorded inputs; Slurm 158043, exit 0."
+          },
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint."
         },
         "rocm": {
           "status": "unverified"
@@ -7906,7 +8030,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT actor (2-layer backbone, hidden 32, 2 heads, 40-token embedding) and prior verified tiny reward-model critic; test-only exact critic checkpoint alignment for numerical comparison"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "64 repeated train and 16 repeated eval local prompt/chosen/rejected records; batch 1, generation_batches 1, PPO epochs 1, prompt 16, answer 8, actor/critic ZeRO-0, dropout 0, seed 1234."
+      },
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with unchanged pinned stage-3 main.py. A separate numerical run uses matching actor and critic initial tensors plus test-only greedy generation on both runtimes.",
+      "tolerances": "All 37 actor and 37 critic saved tensors finite; global max absolute error <=0.02 for each; 26 paired batch reward-score absolute differences <=0.02; both actor and critic must change from initial weights in both backends.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_rlhf_controlled_jittor_156375. One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested."
     },
     {
       "id": "official-examples:applications/DeepSpeed-VisualChat/chat",
@@ -8031,14 +8165,14 @@
         },
         "cuda": {
           "status": "partial",
-          "run_id": "cuda_comm_allreduce_jittor_r0_l1_20261103",
+          "run_id": "cuda_comm_jittor_all_reduce_157393_r0",
           "selection": {
-            "reason": "双卡小消息 AllReduce 原脚本 L1 验证",
+            "reason": "Run all five official communication modes and isolate unsupported operations.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-comm-allreduce.sbatch",
-            "reference_command": "comm-allreduce-torch-151179-r0/r1.json"
+            "command": "Jittor ranks 0 and 1 of job 157393; run_all.py with --all-reduce --all-gather --broadcast together, then --all-to-all and --pt2pt separately.",
+            "reference_command": "Independent native PyTorch ranks 0 and 1 of the same job and separate rank-dependent value checks."
           },
-          "scope": "服务器 Slurm 双卡运行，证据为 job 151179 的逐 rank JSON。未通过时仅保留失败记录。",
+          "scope": "Three of five synchronous communication operations completed on both Jittor ranks with zero CUDA fallback. All-to-All and point-to-point failed independently. Both ranks and all outcomes are recorded.",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ]
@@ -8051,12 +8185,14 @@
         }
       },
       "models": [
-        "Two-rank synthetic float32 AllReduce tensors"
+        "Two real CUDA ranks with rank-dependent FP32 tensors"
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Single-node two-GPU AllReduce, 4/8/16 float32 elements; one warmup and two timed calls"
-      }
+        "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size, synchronous APIs."
+      },
+      "oracle": "Independent native PyTorch completed AllReduce, AllGather, Broadcast, All-to-All and point-to-point. A separate two-rank comparison gave exact agreement at all three sizes for sums, rank-ordered gathers and rank-1 broadcasts. No gradient is part of this benchmark.",
+      "limitations": "On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage."
     },
     {
       "id": "official-examples:benchmarks/deepcompile",
@@ -8099,13 +8235,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/inference",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "run_id": "cuda_gpt_bench_jittor_157479",
+          "scope": "Pinned checkpoint loading fails before decoding. With the candidate framework fix the stock GPT benchmark completes five trials and tokens match PyTorch.",
+          "selection": {
+            "reason": "Run real DeepSpeed generation and distinguish checkpoint compatibility from output parity.",
+            "target_level": "L2",
+            "command": "gpt-bench.py --model <local OPT> --deepspeed --trials 5 --max-tokens 6 --dtype fp32; Slurm 157479 (pin), 157484 (candidate).",
+            "reference_command": "Native CUDA PyTorch in Slurm 157479, identical stock benchmark and model files."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8113,7 +8262,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally generated tiny OPT safetensors checkpoint and tokenizer, FP32; all six asset digests are in the evidence."
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Official gpt-bench.py, five trials, six new tokens per trial, single RTX 4090, DeepSpeed enabled."
+      },
+      "oracle": "All 36 parameter hashes agree. For the separate Jittor candidate, all five generated sequences and decoded texts matched CUDA PyTorch; maximum absolute difference 5.9604645e-08 over 1260 FP32 logits in 30 steps. Zero CUDA fallback.",
+      "limitations": "The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness."
     },
     {
       "id": "official-examples:benchmarks/inference/deepspeedometer",
@@ -8203,13 +8361,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_root_pin0_jittor_158054",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original benchmarks/pin_memory/zero3_offload_bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8217,7 +8388,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.",
+      "limitations": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/activation_offload",
@@ -8229,21 +8415,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/activation_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_activation_offload_jittor_failed_20261103",
+          "status": "blocked",
+          "run_id": "cuda_offload_activation_jittor_pin0_157473",
           "selection": {
-            "reason": "Attempt pinned activation-offload benchmark with a small synthetic model and pageable host memory",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/activation_offload/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --pin 0 --hidden 32 --layers 1 --batch 1 --seq 8 --steps 2 --warmup 1"
+            "command": "bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1}",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "Both runs failed before offload: pinned DeepSpeed 0.19.7 calls Transformers GradientCheckpointingLayer, introduced after installed Transformers 4.51/4.28. No benchmark result."
+          "scope": "Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8251,7 +8442,24 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Synthetic training model provided by the original benchmark"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "hidden": 32,
+        "layers": 2,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
+      "limitations": "Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/cpu_pin",
@@ -8297,21 +8505,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/deepcompile_activation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_benchmarks_pin_memory_deepcompile_activation_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_deepcompile_pin0_jittor_158055",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch",
-            "reference_command": "pin-deepcompile-torch-151096.json"
+            "command": "Original benchmarks/pin_memory/deepcompile_activation/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "两端均在 DeepSpeed 配置解析时拒绝 enabled 字段，未进入激活卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "DeepSpeedExamples supplies compile.enabled=True. Locked DeepSpeed 0.19.7 rejects this field for both pin settings, including on native PyTorch.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8319,7 +8532,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "Independent Jittor and PyTorch CUDA runs failed on the same CompileConfig validation before the benchmark started.",
+      "limitations": "DeepSpeedExamples supplies compile.enabled=True. Locked DeepSpeed 0.19.7 rejects this field for both pin settings, including on native PyTorch."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/grad_offload",
@@ -8331,13 +8559,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/grad_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_grad_pin0_jittor_158053",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original benchmarks/pin_memory/grad_offload/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8345,7 +8586,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.",
+      "limitations": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/h2d_d2h",
@@ -8369,14 +8625,14 @@
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "run_id": "cuda_h2d_jittor_20261103",
+          "run_id": "h2d_torch_jittor_157473",
           "selection": {
-            "reason": "Run pinned host-to-device and device-to-host benchmark in pageable arm with a 1 MiB tensor",
             "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/h2d_d2h/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --arm pageable --sizes-mib 1 --warmup 1 --iters 2"
+            "reason": "Run all four official transfer modes on the same RTX 4090.",
+            "command": "Job 157473, bench.py --arm ARM --sizes-mib 1 4 --warmup 1 --iters 3, separately for each arm.",
+            "reference_command": "Same job, native PyTorch, same four arm configurations."
           },
-          "scope": "One pageable transfer arm only; pinned and registered memory variants remain untested. This is execution evidence, not a performance comparison."
+          "scope": "Pageable and torch-managed pinned H2D/D2H arms completed at 1 and 4 MiB with zero Jittor fallback. Native registered and unregistered arms failed on the pinned framework."
         },
         "rocm": {
           "status": "unverified"
@@ -8386,12 +8642,26 @@
         }
       },
       "models": [
-        "1 MiB float32 transfer tensor"
+        "No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Pageable host buffer; 1 MiB; one warmup and two timed transfers in each direction"
-      }
+        "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.",
+        "sizes_mib": [
+          1,
+          4
+        ],
+        "warmup": 1,
+        "iterations": 3,
+        "arms": [
+          "pageable",
+          "torch",
+          "native-unregistered",
+          "native-registered"
+        ]
+      },
+      "oracle": "Single RTX 4090. Native PyTorch completed all four arms with both transfer directions at 1 and 4 MiB. The PyTorch-managed pinned arm reported pinned host storage and the pageable arm reported unpinned storage on both backends.",
+      "limitations": "The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/model_tensor_offload",
@@ -8403,21 +8673,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/model_tensor_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_benchmarks_pin_memory_model_tensor_offload_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_offload_model_jittor_pin0_157473",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch",
-            "reference_command": "pin-model_tensor-torch-151096.json"
+            "command": "bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1} --zero-stage 3 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 编译扩展时缺 curand 链接库；Jittor 缺 verify_ninja_availability，均未进入卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8425,7 +8700,26 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Synthetic training model provided by the original benchmark"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "hidden": 32,
+        "layers": 2,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ],
+        "zero_stage": 3,
+        "register": 0
+      },
+      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
+      "limitations": "Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability."
     },
     {
       "id": "official-examples:compression/reasoning_aware_compression",
@@ -8489,13 +8783,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: deepnvme/file_access",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "partial",
+          "run_id": "cuda_file_load_jittor_157465",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Ordinary CUDA file read passed three byte comparisons. The original writer failed on its NumPy export.",
+          "selection": {
+            "reason": "Test both ordinary Python file paths using the pinned runtime and a real GPU.",
+            "target_level": "L1",
+            "command": "Slurm 157465, py_load_gpu_tensor.py --input_file <1 MiB fixture> --loop 3; writer reproduced without instrumentation in 157478, py_store_gpu_tensor.py --nvme_folder <job-local> --mb_size 1 --loop 3.",
+            "reference_command": "Native PyTorch, same scripts and options on a single RTX 4090 in 157465."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8503,7 +8810,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "No model. Stock Python CUDA file readers and writers."
+      ],
+      "parameters": {
+        "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script.",
+        "dtype": "uint8"
+      },
+      "oracle": "On each of three reads, compare every byte of the resulting CUDA tensor with the deterministic file. PyTorch also wrote three files matching its live GPU tensor byte for byte. Jittor completed all reads with zero fallback.",
+      "limitations": "The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection."
     },
     {
       "id": "official-examples:deepnvme/model_checkpoint",
@@ -8515,13 +8831,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: deepnvme/model_checkpoint",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_gpt2_roundtrip_jittor_157785",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Official torch_save_load_model.py, ordinary ZIP checkpoint save and reload on one RTX 4090, package-pinned Jittor, zero CPU fallback.",
+          "selection": {
+            "target_level": "L2",
+            "reason": "Verify CUDA serialization and reload of a complete causal LM against native PyTorch on the identical published weights and input.",
+            "command": "torch_save_load_model.py --model gpt2-large --gpu --zipfile --regular_torch_save --folder <scratch>; Transformers 4.56.1, one RTX 4090, job 157785.",
+            "reference_command": "Native CUDA PyTorch with identical options and Transformers 4.56.1, job 157784."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8529,7 +8858,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "openai-community/gpt2-large at 32b71b12589c2f8d625668d2335a01cac3249519"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "transformers": "4.56.1",
+        "seed": 42,
+        "input": "I am good",
+        "serialization": "regular GPU torch.save with the ZIP format"
+      },
+      "oracle": "All 437 checkpoint entries have identical names, shapes, dtypes and per-tensor SHA-256 digests versus native PyTorch. Both runtimes reproduced every pre-save logit exactly after reloading more than 3 GB from disk. Across runtimes all 150771 logits agree (atol=1e-4, rtol=1e-3, maximum absolute difference 1.33515e-5); argmax agrees for all three positions. The inference example uses no gradients.",
+      "limitations": "Verified ordinary ZIP checkpointing with Transformers 4.56.1. Native fast/GDS writers and other model tags are outside this configuration. On Transformers 4.28 the package pin fails and the separate checkpoint-loader candidate passes; those runs are recorded separately."
     },
     {
       "id": "official-examples:evaluation/inference/human_eval",
@@ -8567,13 +8908,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/automatic-speech-recognition",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_asr_456_jittor_smoke_157837",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The package pin stops in the CPU/CUDA setitem during model placement on Transformers 4.56.1. Two separately fingerprinted Jittor candidates and an independent native run were compared on all 2620 real utterances. See the per-shard evidence and the single-utterance replay.",
+          "selection": {
+            "reason": "Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.",
+            "target_level": "L1",
+            "command": "Official test-wav2vec2.py; fixed runtime 157837; separate source candidates 157933–157936 and 157954–157957; replay 158047.",
+            "reference_command": "Native PyTorch on the full split 157836; single-utterance replay 158046."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8581,7 +8935,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."
+      },
+      "oracle": "Transformers 4.56.1, full LibriSpeech test-clean / native PyTorch: 2620 utterances, WER 3.383673%. The CUDA storage-only candidate returned 2619 empty transcripts (WER 100%). After preserving the modern parametrization weight names on load, 2619/2620 transcripts matched PyTorch exactly; WER 3.385575%. One utterance differed by one word (CONSUMER / CONSUMEN). A separate run on that utterance isolated one differing argmax in 707 frames: R versus N at frame 465. Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.",
+      "limitations": "The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. The 4.56.1 test uses four consecutive 655-utterance shards on the candidates. Complete transcripts are compared; detailed logits were captured for selected utterances. These candidate fixes are not included in the downstream dependency pin."
     },
     {
       "id": "official-examples:inference/huggingface/fill-mask",
@@ -8593,13 +8956,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/fill-mask",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "partial",
+          "run_id": "cuda_pinned_456_test_bert_jittor_157834",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin.",
+          "selection": {
+            "target_level": "L2",
+            "reason": "Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.",
+            "command": "CUDA jobs 157834, 157835; run test-bert.py, test-roberta.py, test-electra.py with original arguments.",
+            "reference_command": "Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8607,7 +8983,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65",
+        "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59",
+        "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Original BERT, RoBERTa and ELECTRA fill-mask prompts with Transformers 4.56.1 on a single RTX 4090."
+      },
+      "oracle": "test-bert: 394 weight tensors, 318956 FP32 logits, max abs 2.6702881e-05; test-roberta: 394 weight tensors, 854505 FP32 logits, max abs 6.8664551e-05; test-electra: 204 weight tensors, 549396 FP32 logits, max abs 4.196167e-05. All named parameters, top-five token IDs, strings and filled sequences agree. Logit tolerances: atol=1e-3, rtol=1e-3. The position_ids buffer discrepancy is recorded per model.",
+      "limitations": "All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin."
     },
     {
       "id": "official-examples:inference/huggingface/stable-diffusion",
@@ -8619,13 +9006,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/stable-diffusion",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_sd_jittor_157548",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "test-stable-diffusion.py --name <local full OpenJourney checkpoint> --prompt \"A dog on a rocket\"; jobs 157548, 157565 and 157736.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8633,7 +9033,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "prompthero/openjourney at f4572661b028c732b2b97c8fbdc32fa5db3afe03"
+      ],
+      "parameters": {
+        "dtype": "FP16",
+        "seed": "0xABEDABE7",
+        "guidance_scale": 7.5,
+        "steps": 50,
+        "prompt": "A dog on a rocket"
+      },
+      "oracle": "Native PyTorch produced baseline.png and deepspeed.png (512 x 512 RGB); all measured diffusion components held CUDA parameters. The triangular-mask candidate completed the original baseline image on CUDA.",
+      "limitations": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established."
     },
     {
       "id": "official-examples:inference/huggingface/text-generation",
@@ -8653,17 +9065,18 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "partial",
+          "status": "supported",
+          "run_id": "cuda_pinned_textgen_jittor_157987",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ],
-          "run_id": "cuda_textgen_jittor_20261103",
           "selection": {
-            "reason": "Run pinned official generation script using a small locally initialized checkpoint on one RTX 4090",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/text-generation/inference-test.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-gpt2 --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1"
-          }
+            "reason": "Run the unchanged pinned text-generation script on one RTX 4090 with a local tiny GPT-2, then compare fixed-token logits, model tensors and generated tokens against native PyTorch.",
+            "target_level": "L2",
+            "command": "Original inference-test.py and fixed-input comparison, Slurm 157987 (Transformers 4.56.1).",
+            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/inference/huggingface/text-generation/inference-test.py --examples-root <pinned-examples> --evidence <server-state> --model <tiny-gpt2> --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1"
+          },
+          "scope": "Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used."
         },
         "rocm": {
           "status": "unverified"
@@ -8673,18 +9086,16 @@
         }
       },
       "models": [
-        "Locally initialized GPT-2 (28,672 parameters)"
+        "Locally initialized GPT-2 causal LM (28,672 parameters)"
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64"
+        "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64. Fixed token IDs [2,3,4,5] for logits and parameter comparison."
       },
-      "oracle": "Independent native PyTorch 2.11.0+cu128 with the same checkpoint and DeepSpeed 0.19.7; output text matches exactly.",
-      "tolerances": "Text output exact; numerical logits and gradients not compared (L1).",
-      "limitations": "Selected tiny single-GPU FP32 model only; logits, other models, precisions and tensor-parallel inference remain unverified.",
-      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
-      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-      "adapter_commit": "d5d0f658180d0fbeef20d6468859f9ece0fe94fc"
+      "oracle": "Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used.",
+      "tolerances": "Generated text and token IDs exact; FP32 logits and all 32 model parameter/buffer tensors atol=1e-4, rtol=1e-4; backward not applicable to inference.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. Previous configuration and comparison: cuda_textgen_original_jittor_155678. One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run.",
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
     },
     {
       "id": "official-examples:inference/huggingface/text2text-generation",
@@ -8696,13 +9107,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/text2text-generation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "run_id": "cuda_test_t5_jittor_157426",
+          "selection": {
+            "reason": "Use the complete official pretrained weights, stock example and package-pinned Jittor, with per-step CUDA logits compared to independent PyTorch.",
+            "target_level": "L2",
+            "command": "CUDA Jittor, Slurm job 157426, official.sbatch text2text-generation/test-t5.py with the pinned model available offline",
+            "reference_command": "Native PyTorch, same job 157426, script, weights and tokenizer."
+          },
+          "scope": "Official test-t5.py ran on one RTX 4090 under both backends. The measured generation logits were on CUDA and Jittor fallback was zero."
         },
         "rocm": {
           "status": "unverified"
@@ -8710,7 +9134,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google/t5-v1_1-small official pretrained checkpoint at 8a88af75516269158a3aa488d1abdfd3d5e4ee49; pytorch_model.bin SHA-256 7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Unmodified prompt, tokenizer and generation defaults from the official test-t5.py script, world size 1, single RTX 4090, full published model weights."
+      },
+      "oracle": "Independent native CUDA PyTorch on the same checkpoint. All 190 named parameter tensors and 0 buffers matched exactly. All 19 generation steps matched across 610432 FP32 logits (maximum absolute difference 4.0054321e-05, atol=1e-4 and rtol=1e-3); token IDs and decoded output matched exactly. Inference-only case without backward.",
+      "limitations": "Single-GPU FP32 inference, official prompt and generation settings. Other prompts, beam configurations, precisions, tensor-parallel devices and performance remain outside scope."
     },
     {
       "id": "official-examples:inference/huggingface/translation",
@@ -8722,13 +9155,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/translation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_pinned_456_test_t5_base_jittor_157844",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately.",
+          "selection": {
+            "target_level": "L2",
+            "reason": "Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.",
+            "command": "CUDA jobs 157844; run test-t5-base.py with translation_en_to_fr.num_beams=1.",
+            "reference_command": "Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8736,7 +9182,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "google-t5/t5-base at a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"
+      ],
+      "parameters": {
+        "dtype": "FP32",
+        "input": "Unchanged original English sentence, full T5-base weights and tokenizer. Select num_beams=1 for translation_en_to_fr in the model configuration."
+      },
+      "oracle": "test-t5-base: 258 weight tensors, 610432 FP32 logits, max abs 1.5258789e-05. All named weights match exactly; every generated token and the final translation agree. Inference only. Logit tolerances: atol=1e-4, rtol=1e-3.",
+      "limitations": "Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately."
     },
     {
       "id": "official-examples:inference/huggingface/zero_inference",
@@ -8748,21 +9203,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/huggingface/zero_inference",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_zero_infer_jittor_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_zero_inference_jittor_157384",
           "selection": {
-            "reason": "Attempt pinned ZeRO inference script with a local tiny OPT checkpoint, one loop and two generated tokens",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/inference/huggingface/zero_inference/run_model.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/models/tiny-opt --loops 1 --batch-size 1 --prompt-len 8 --gen-len 2"
+            "reason": "Verify the unchanged ZeRO-3 CPU parameter offload inference example with a local checkpoint on the package-pinned Jittor revision 0a23c241.",
+            "target_level": "L2",
+            "command": "Jittor worker of Slurm job 157384: weights.sbatch, --cpu-offload --local_rank 0 --batch-size 1 --loops 1 --prompt-len 8 --gen-len 3.",
+            "reference_command": "Same pinned official script, observation probe, inputs and GPU using independent native PyTorch, job 157384."
           },
-          "scope": "Both attempts failed before a valid matched inference run: PyTorch rejected tokenizer token_type_ids for the tiny OPT model; Jittor hit a torch.fx._pytree compatibility import error and transaction rollback. Offload path was not exercised."
+          "scope": "Both backends completed the original program; observed logits on CUDA and all 36 parameter partitions on CPU. Jittor fallback count stayed zero. Job 157374 also exercised the original small-vocabulary tokenizer.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8770,7 +9230,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT, two decoder layers, hidden size 32, two attention heads, vocabulary 36; safetensors checkpoint SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "One RTX 4090; ZeRO-3 CPU parameter offload, batch size 1, original Paris prompt padded to 8 tokens, three greedy generation steps. One local tokenizer supplied all prompt words; special-token IDs 0/1/2 suppressed in that configuration."
+      },
+      "oracle": "Independent native PyTorch on CUDA loaded the same checkpoint and tokenizer. Matched 36 CPU-resident parameter partitions exactly, prefill and two decode logit arrays (360 values, maximum absolute difference 1.1921e-7), and the three generated token IDs. FP32 atol=1e-6, rtol=1e-5. This inference-only example runs without gradients.",
+      "limitations": "Single-GPU FP32 CPU parameter offload and a tiny OPT checkpoint. NVMe, quantization, KV cache offload, mixed precision, multiple devices and larger checkpoints are outside this result."
     },
     {
       "id": "official-examples:inference/mii/non-persistent",
@@ -8860,13 +9329,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/BingBertGlue",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_sst2_jittor_157480",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "run_glue_classifier_bert_base.py --task_name sst-2 --do_train --do_eval --max_seq_length 32 --num_train_epochs 1 --train_batch_size 4 --eval_batch_size 4 --deepspeed; full per-run arguments and config in the records.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8874,7 +9356,21 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official randomly initialized BERT-base classifier; BERT cased vocabulary"
+      ],
+      "parameters": {
+        "split": "SST-2: 16 train and 8 development examples",
+        "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+        "train_sha256": "5d7764b73e88842fa6df90c5ef5635795c768a10863a03bf03334959d605e48e",
+        "dev_sha256": "e9844b39bf1c9b9d1f0ce99a2d7bfd99041c51859e4a4cafe8a0f367c62b2b5d",
+        "batch_size": 4,
+        "max_sequence_length": 32,
+        "zero_stage": 2
+      },
+      "oracle": "Native PyTorch and the FusedAdam integration candidate each completed all four training updates and evaluated eight real SST-2 examples. Both report accuracy 0.5; evaluation loss was 0.816431 (PyTorch) and 0.742311 (Jittor).",
+      "limitations": "Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark."
     },
     {
       "id": "official-examples:training/BingBertSquad",
@@ -8886,13 +9382,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/BingBertSquad",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_squad_jittor_157932",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "nvidia_run_squad_deepspeed.py --do_train --do_predict --num_train_epochs 1 --max_seq_length 128 --doc_stride 32 --train_batch_size 4 --predict_batch_size 4 --deepspeed",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8900,7 +9409,27 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Randomly initialized two-layer BERT (hidden 64, four attention heads); official cased vocabulary"
+      ],
+      "parameters": {
+        "train_questions": 16,
+        "eval_questions": 8,
+        "sequence_length": 128,
+        "stride": 32,
+        "max_query_length": 32,
+        "micro_batch": 4,
+        "dataset": "SQuAD v1.1",
+        "distribution": "https://rajpurkar.github.io/SQuAD-explorer/",
+        "train_sha256": "ca96c7f2cb7c4f0a977b210f7e970d73496efb17cec6111a57e7495fe987a721",
+        "eval_sha256": "af323b5196f2e4464ce5f9c3503f18f61873f01232b4b8032bd1223857974e42",
+        "source_train_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+        "source_dev_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+        "zero_stage": 2
+      },
+      "oracle": "Both native PyTorch and the development checkout completed five mini-batches then produced predictions and finite ranked answer probabilities for all eight question IDs. Official exact match is zero for both; F1 is 4.837 and 0.0, respectively.",
+      "limitations": "The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established."
     },
     {
       "id": "official-examples:training/DeepSpeed-Domino",
@@ -8964,13 +9493,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/benchmark",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_zenflow_benchmark_arm0_jittor_158070",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "zf_benchmark.py --hidden_dim 128 --nlayers 2 --iteration 12 --pin_memory_opts {0,1} --overlap_steps {0,1} --topk_ratios 0.1 --update_intervals 4",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8978,7 +9520,28 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Original synthetic two-layer MLP, width 128"
+      ],
+      "parameters": {
+        "dtype": "bfloat16",
+        "iteration": 12,
+        "topk_ratio": 0.1,
+        "update_interval": 4,
+        "pin_memory_and_overlap": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle": "The native CUDA benchmark recorded 48 finite positive step times for each of the two selected pinned-memory and overlap configurations.",
+      "limitations": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout."
     },
     {
       "id": "official-examples:training/DeepSpeed-ZenFlow/finetuning",
@@ -8990,13 +9553,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_zenflow_finetuning_finetune_jittor_158078",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "finetune_llama.py --model_name <tiny-opt-512> --batch_size 8 --lr 0.00002 --num_train_epochs 1 --deepspeed --deepspeed_config zf_config.json",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9004,7 +9580,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny OPT (512 position slots), official ZenFlow ZeRO-2 configuration, first 64 authentic Alpaca records."
+      ],
+      "parameters": {
+        "batch_size": 8,
+        "epochs": 1,
+        "data": "tatsu-lab/alpaca at dce01c9b08f8; rows 0–63 inclusive",
+        "max_sequence_length": 512
+      },
+      "oracle": "Native PyTorch completed one epoch, printed eight finite batch losses and saved ZeRO model and optimizer files under global_step2. The original configuration requests BF16 and CPU optimizer offload with ZenFlow enabled.",
+      "limitations": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout."
     },
     {
       "id": "official-examples:training/HelloDeepSpeed",
@@ -9016,21 +9603,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/HelloDeepSpeed",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_hello_jittor_failed_20261103",
+          "status": "blocked",
+          "run_id": "cuda_pinned_hello_157984",
           "selection": {
-            "reason": "Attempt unchanged pinned MLM tutorial with a local synthetic WikiText-compatible dataset, tiny tokenizer and one RTX 4090",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --checkpoint_dir <outside-checkout> --tokenizer <local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/HelloDeepSpeed/train_bert_ds.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --checkpoint_dir <outside-checkout> --tokenizer <local-tiny-tokenizer> --num_iterations 2 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16"
+            "reason": "Official pinned BERT training scripts on one RTX 4090 with all 36,718 WikiText-2-v1 train rows and a small local tokenizer/model; DeepSpeed BF16 ZeRO-1 CPU offload is checked through L3 against native PyTorch.",
+            "target_level": "L3",
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 157984.",
+            "reference_command": "cd <server-state>/hello-real && python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root <pinned-examples> --evidence <server-state> --local_rank 0 --checkpoint_dir <server-state> --tokenizer <local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16"
           },
-          "scope": "Synthetic local dataset substituted for WikiText-2 because network download is unavailable. PyTorch stopped at DeepSpeedCPUAdam extension initialization; Jittor stopped while importing Transformers via the flash_attn compatibility stub. No training update completed."
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location)",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9038,7 +9630,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "Pinned WikiText-2-v1 train split (36,718 rows); batch 2; max sequence 16; 2 updates plus checkpoint resume. Fixed token batches for paired L2/L3 numerical trajectory."
+      },
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.",
+      "tolerances": "BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_hello_real_jittor_155509. Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run."
     },
     {
       "id": "official-examples:training/autotp_equivalence",
@@ -9050,21 +9652,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/autotp_equivalence",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_autotp_equivalence_jittor_l1_20261103",
+          "status": "supported",
+          "run_id": "cuda_pinned_tp_equiv_158016_r0",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Unchanged pinned AutoTP equivalence script; locally generated tiny OPT safetensors checkpoint; FP32, ZeRO-0, seed 42, two training steps; compare TP=1 with TP=2",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-autotp-eq.sbatch",
-            "reference_command": "more-autotp_eq-torch-151158.json"
+            "command": "Original train.py using TP=1 in Slurm 158038 and TP=2 in Slurm 158016; official compare_loss.py on both frameworks.",
+            "reference_command": "Same two sbatch scripts with independent native PyTorch (jobs 157202 and 157216)"
           },
-          "scope": "零 dropout 小模型已生成；两端均因原脚本传入 dtype 参数而被 OPTForCausalLM 拒绝，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "On the published pin, the official two-step FP32 TP=1 and TP=2 scripts and compare_loss.py passed. The first Jittor loss matched exactly, and the maximum TP=1 versus TP=2 absolute difference was 2.38e-7 (relative 6.78e-8). The original PyTorch reference curves matched exactly. All three Jittor processes reported CUDA with zero fallback. This measures equivalence within each framework; cross-framework gradients were not measured.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9072,7 +9679,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny OPT checkpoint: two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "One/two RTX 4090 ranks, TP=1/2, DP=1, ZeRO-0, batch=1, sequence length=8, seed=42, two optimizer updates"
+      },
+      "oracle": "On the published pin, the official two-step FP32 TP=1 and TP=2 scripts and compare_loss.py passed. The first Jittor loss matched exactly, and the maximum TP=1 versus TP=2 absolute difference was 2.38e-7 (relative 6.78e-8). The original PyTorch reference curves matched exactly. All three Jittor processes reported CUDA with zero fallback. This measures equivalence within each framework; cross-framework gradients were not measured.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: On the published pin, the official two-step FP32 TP=1 and TP=2 scripts and compare_loss.py passed. The first Jittor loss matched exactly, and the maximum TP=1 versus TP=2 absolute difference was 2.38e-7 (relative 6.78e-8). The original PyTorch reference curves matched exactly. All three Jittor processes reported CUDA with zero fallback. This measures equivalence within each framework; cross-framework gradients were not measured. Previous configuration and comparison: cuda_autotp_equivalence_jittor_tp2_157216_r0. L1 acceptance covers the selected tiny OPT FP32 ZeRO-0 configuration at TP=1 and TP=2. Same-input cross-backend logits, gradients, parameters and optimizer trajectories, larger checkpoints, mixed precision, ZeRO stages and checkpoint restart remain unverified. Legacy pickle checkpoint loading through meta storage is not covered."
     },
     {
       "id": "official-examples:training/autotuning",
@@ -9110,21 +9726,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/bf16_master_weight",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_bf16_master_weight_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_bf16_master_exact_baseline_jittor_158058",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch",
-            "reference_command": "train-bf16-torch-151116.json"
+            "command": "Original train.py, configs/baseline.json and configs/bf16_full.json on RTX 4090, Slurm 158058; controlled comparisons 158084–158085 and 158091/158093.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 单卡小模型完成 1 步；Jittor 线性层权重为空而产生形状错误，未完成更新。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9132,7 +9753,23 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official small Transformer, one block, width 32, four attention heads, vocabulary 128."
+      ],
+      "parameters": {
+        "sequence_length": 8,
+        "steps": 3,
+        "official_config_microbatch": 4,
+        "controlled_microbatch": 1,
+        "seed": 42,
+        "precisions": [
+          "FP32 master and moments",
+          "BF16 master and moments"
+        ]
+      },
+      "oracle": "Native PyTorch completed both original configurations with their original optimizer. In separate three-step Torch AdamW comparisons, an experimental Jittor source also completed both modes on CUDA with zero fallback. The controlled tests used 16 identical initial tensors and 6 identical input/label arrays. Maximum loss gaps were 0.010076 (FP32 masters) and 0.015625 (BF16 masters); all 16 gathered final weights had maximum absolute difference at most 0.000244141. Both backends saved FP32 masters and moments in baseline mode and BF16 masters and moments with both BF16 switches enabled; their optimizer step was exactly 3. Per-tensor moment differences are retained in the evidence.",
+      "limitations": "The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency."
     },
     {
       "id": "official-examples:training/bing_bert",
@@ -9170,13 +9807,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/cifar",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_cifar_jittor_157496",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "training/cifar/cifar10_deepspeed.py --epochs 1 --dtype fp32 --stage 0 --deepspeed; repeat with --moe --num-experts 2 --top-k 1 --ep-world-size 1.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9184,7 +9834,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official CIFAR classifier and two-expert top-1 MoE"
+      ],
+      "parameters": {
+        "data": "CIFAR-10 Python archive SHA-256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "epochs": 1,
+        "dtype": "FP32",
+        "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1"
+      },
+      "oracle": "Each complete run trained 3125 batches (50000 images) and evaluated 10000 images across all ten labels. Correct test predictions, Jittor candidate / PyTorch: ordinary 5023 / 4925; MoE 2707 / 2739. Separately matching all initial tensors and minibatches for four ordinary updates gave identical losses; largest absolute differences were 2.98e-8 for gradients and 7.45e-9 for updated weights.",
+      "limitations": "The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights."
     },
     {
       "id": "official-examples:training/data_efficiency/gpt_finetuning",
@@ -9196,13 +9857,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/data_efficiency/gpt_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_wiki_gpt_jittor_157940",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend stops on the tied output weight during checkpoint loading. Subsequent development runs uncovered optimizer defaults and missing in-place AdamW operations. Independent training trajectories and checkpoint formats differ; no cross-runtime resume claim.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "run_clm_no_trainer.py --max_train_steps 4 --block_size 32 --per_device_train_batch_size 2 --learning_rate 0.0001 --deepspeed",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9210,7 +9884,24 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "GPT-2, two layers and hidden size 32; shared initial checkpoint (1,635,744 parameters) and full GPT-2 tokenizer"
+      ],
+      "parameters": {
+        "train_passages": 16,
+        "evaluation_passages": 4,
+        "corpus": "WikiText-2; nonoverlapping selections from train",
+        "train_sha256": "7191ad3c82bd127683731c5226a469d60cc95b87bf51c60ab379ff6f05aefae8",
+        "evaluation_sha256": "806f3f925c08576c681ad3d20a08756bfa6edd76abed00c59c7b622b0452b2e6",
+        "model_sha256": "eba7618e5285e4c798ef03e089dd7116c78d178351271f585f48bad3845f43b5",
+        "steps": 4,
+        "sequence_length": 32,
+        "batch_size": 2,
+        "seed": 928
+      },
+      "oracle": "Both backends completed four training updates (256 tokens), evaluation and saving. All 33 saved tensors have matching shapes and finite values. Maximum absolute difference after training is 0.00076051. Final best perplexity was 50143.8104 (PyTorch) and 50164.9654 (development Jittor).",
+      "limitations": "The pinned frontend stops on the tied output weight during checkpoint loading. Subsequent development runs uncovered optimizer defaults and missing in-place AdamW operations. Independent training trajectories and checkpoint formats differ; no cross-runtime resume claim."
     },
     {
       "id": "official-examples:training/data_efficiency/variable_batch_size_and_lr",
@@ -9222,21 +9913,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/data_efficiency/variable_batch_size_and_lr",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_data_efficiency_variable_batch_size_and_lr_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_dynamic_batch_jittor_157781",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch",
-            "reference_command": "train-variable-torch-151116.json"
+            "command": "variable_batch_size_and_lr_example.py --pipeline-num-stages 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 构建 FusedAdam 扩展失败；Jittor 缺 verify_ninja_availability，均未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9244,7 +9940,19 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official variable-batch-size example model"
+      ],
+      "parameters": {
+        "samples": 1000,
+        "filtered": 499,
+        "epochs": 2,
+        "batches_per_epoch": 13,
+        "pipeline_stages": 0
+      },
+      "oracle": "Native PyTorch and the development checkout each completed 26 updates on CUDA. Both selected 499 sequences from 1000 inputs and returned a four-element CUDA float32 tensor. Final losses were 5.02844 and 5.04668.",
+      "limitations": "The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched."
     },
     {
       "id": "official-examples:training/data_efficiency/vit_finetuning",
@@ -9256,13 +9964,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/data_efficiency/vit_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_vit_random_ltd_jittor_158066",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original main_imagenet.py --arch vits16r224 --random_ltd --epochs 1 --batch-size 2 --workers 0 --seed 817 --deepspeed; native 158065 and locked Jittor 158066.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9270,7 +9991,24 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Pretrained timm ViT-B/16 AugReg, 224 pixel inputs; original vits16r224 entry point."
+      ],
+      "parameters": {
+        "epochs": 1,
+        "batch_size": 2,
+        "seed": 817,
+        "dataset": "ImageNette, ten classes",
+        "train": 40,
+        "val": 20,
+        "random_ltd": true,
+        "pretrained": true,
+        "training_batches": 20,
+        "precision": "fp32"
+      },
+      "oracle": "Native PyTorch ran the unchanged main_imagenet.py on an RTX 4090 with RandomLTD active for all 20 training batches, ran validation and saved 152 model tensors and 152 optimizer entries. The checkpoint records epoch 1 and validation top-1 of 10% on this small real-image subset.",
+      "limitations": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo",
@@ -9282,21 +10020,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_finetune_jittor_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_pinned_sft_158019",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
           "selection": {
-            "reason": "Run unchanged pinned finetune script with a local tiny OPT model, first 40 pinned Alpaca examples, ZeRO stage 0 and one update",
-            "target_level": "L1",
-            "command": "python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model_name <local-tiny-opt> --dataset_name <local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config <local-config> --skip_weight_export",
-            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/training/deepspeed_finetune_demo/finetune_llama.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence <outside-checkout> --model_name <local-tiny-opt> --dataset_name <local-alpaca> --batch_size 1 --max_steps 1 --max_length 32 --deepspeed_config <local-config> --skip_weight_export"
+            "reason": "Run the pinned unchanged supervised fine-tuning script on one RTX 4090 using a local tiny OPT and 40 Alpaca-format records; compare BF16 ZeRO-0 training and checkpoint continuation with native PyTorch on fixed identical samples.",
+            "target_level": "L3",
+            "command": "Original finetune_llama.py; Jittor Slurm 158019 then 158034, native PyTorch 158035 then 158037. Each restores its own step_2 checkpoint.",
+            "reference_command": "python tools/run_official_example.py --backend torch --device cuda --script <pinned-examples>/training/deepspeed_finetune_demo/finetune_llama.py --examples-root <pinned-examples> --evidence <server-state> --model_name <tiny-opt-no-dropout> --dataset_name <identical-alpaca-samples> --batch_size 1 --max_steps 2 --max_length 32 --save_final_checkpoint --deepspeed_config <bf16-zero0-config>; resume with --resume_tag step_2 --max_steps 3"
           },
-          "scope": "Independent PyTorch reference completed one training update with Transformers 4.36.2. Jittor failed before training: its flash_attn compatibility stub advertises support but lacks index_first_axis required by Transformers. Small local model and first 40 examples only."
+          "scope": "Published runtime and native PyTorch ran two BF16 ZeRO-0 updates, saved and independently reloaded step_2, then reached step_3. Loss differences never exceeded 0.0004 at displayed precision. At steps 2 and 3 all 37 model tensors, 36 FP32 masters, 36 Adam first and second moments and step counts met the declared tolerances. The maximum saved model difference was 0.000122071 at both checkpoints. Jittor CUDA fallback was zero."
         },
         "rocm": {
           "status": "unverified"
@@ -9304,7 +10047,17 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; dropout disabled for numerical parity)"
+      ],
+      "parameters": {
+        "dtype": "bf16",
+        "input": "40 local Alpaca-format training records for execution; 40 repeats of the same record for fixed-input two-step numerical comparison and checkpoint resume; batch 1, max length 32."
+      },
+      "oracle": "Published runtime and native PyTorch ran two BF16 ZeRO-0 updates, saved and independently reloaded step_2, then reached step_3. Loss differences never exceeded 0.0004 at displayed precision. At steps 2 and 3 all 37 model tensors, 36 FP32 masters, 36 Adam first and second moments and step counts met the declared tolerances. The maximum saved model difference was 0.000122071 at both checkpoints. Jittor CUDA fallback was zero.",
+      "tolerances": "loss atol=0.015625 rtol=0.01; 37 model tensors and 36 FP32 masters atol=0.0005 rtol=0.01; 36 Adam first moments atol=0.001 rtol=0.01, second moments atol=0.0001 rtol=0.01; optimizer step exact.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Published runtime and native PyTorch ran two BF16 ZeRO-0 updates, saved and independently reloaded step_2, then reached step_3. Loss differences never exceeded 0.0004 at displayed precision. At steps 2 and 3 all 37 model tensors, 36 FP32 masters, 36 Adam first and second moments and step counts met the declared tolerances. The maximum saved model difference was 0.000122071 at both checkpoints. Jittor CUDA fallback was zero. Previous configuration and comparison: cuda_sft_parity_jittor_155568. One RTX 4090, a tiny local model and locally prepared data; other model sizes, datasets, ZeRO stages and multi-GPU are outside this run. The Jittor checkpoint omits PyTorch's decoupled_weight_decay metadata field, although tested continuation is numerically valid."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo/evaluate/gsm8k",
@@ -9394,13 +10147,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/gan",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_gan_jittor_157713",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "training/gan/gan_deepspeed_train.py --dataset cifar10 --cuda --ngf 8 --ndf 8 --nz 16 --batchSize 64 --epochs 1 --deepspeed; exact arguments in the runtime records.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9408,7 +10174,20 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "DCGAN with CIFAR-10"
+      ],
+      "parameters": {
+        "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "batch_size": 64,
+        "epochs": 1,
+        "generator_channels": 8,
+        "discriminator_channels": 8,
+        "latent_size": 16
+      },
+      "oracle": "Native CUDA PyTorch and the frontend dataset candidate each completed the entire 50,000-image training epoch. Both generator and discriminator performed 782 updates and wrote TensorBoard events plus real and generated image grids.",
+      "limitations": "Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim."
     },
     {
       "id": "official-examples:training/imagenet",
@@ -9420,13 +10199,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/imagenet",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_imagenet_jittor_157944",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "main.py <imagenette-subset> --local_rank 0 --arch resnet18 --epochs 1 --workers 0 --batch-size 4 --seed 817 --deepspeed",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9434,7 +10226,23 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "ResNet-18, random initialization"
+      ],
+      "parameters": {
+        "dataset": "Imagenette2-160 (10 ImageNet classes), four training and two validation images per class",
+        "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz",
+        "source_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5",
+        "selected_image_manifest_sha256": "7e2dbd6f832dbfc722b588e5723399373efaa0be78e8c57beb2dae15280b00af",
+        "train": 40,
+        "validation": 20,
+        "batch": 4,
+        "seed": 817,
+        "epochs": 1
+      },
+      "oracle": "Native PyTorch completed ten training batches and evaluated five batches, saved the checkpoint and emitted the metrics workbook. Top-1 accuracy is 10% on the 20 selected validation images.",
+      "limitations": "The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type."
     },
     {
       "id": "official-examples:training/offload_states",
@@ -9446,20 +10254,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/offload_states",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_offload_failed_20261103",
+          "status": "blocked",
+          "run_id": "cuda_pinned_offload_157984",
           "selection": {
-            "reason": "Run the unchanged synthetic-data offload example on one RTX 4090",
+            "reason": "Run the unchanged pinned ZeRO-3 state-offload script on one RTX 4090 and verify offload/reload numerical preservation against independent native PyTorch.",
             "target_level": "L1",
-            "command": "python run-example.py --backend jittor --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1",
-            "reference_command": "python run-example.py --backend torch --device cuda --script training/offload_states/offload_states.py --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1"
-          }
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 157984.",
+            "reference_command": "python <server-test-hook-runner> --backend torch --device cuda --script training/offload_states/offload_states.py --local_rank 0 --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1"
+          },
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location)"
         },
         "rocm": {
           "status": "unverified"
@@ -9469,13 +10283,15 @@
         }
       },
       "models": [
-        "Official SimpleModel, hidden_dim=128, nlayers=1"
+        "Official SimpleModel, one linear layer, hidden_dim=128 for the base run and 1024 for ten option variants"
       ],
       "parameters": {
-        "dtype": "bfloat16",
-        "input": "Random TensorDataset; 3 samples; 1 warmup"
+        "dtype": "bfloat16 base; float16 and float32 variants",
+        "input": "Original random TensorDataset for training; fixed zero input and target for before/after offload loss probe; 3 base iterations and 2 per variant, 1 warmup."
       },
-      "limitations": "Jittor Torch frontend lacks the PyTorch C++ fused Adam extension interface. Official ZeRO-3 state offload requires FusedAdam; the original script failed before training."
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_offload_roundtrip_jittor_156592. Selected single-GPU ZeRO-3 SimpleModel configurations and all ten available state/dtype/transfer switches. Cross-framework matched-initialization gradient and optimizer trajectories, larger models and multi-GPU offload are not claimed.",
+      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed 0.19.7 executes the same unchanged pinned DeepSpeedExamples script on RTX 4090. Numerical acceptance checks preservation within each backend because independently initialized random models do not share parameter values.",
+      "tolerances": "Each fixed-input loss before and after offload/reload must differ by <=1e-5; all original memory decrease/recovery assertions and training iterations must pass; Jittor CUDA fallback count must remain zero."
     },
     {
       "id": "official-examples:training/opsd",
@@ -9513,13 +10329,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/pipeline_parallelism",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_cifar_pipeline_jittor_157498_r0",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks.",
+          "selection": {
+            "reason": "Compare both ranks of the two-stage AlexNet pipeline on one dual-GPU node.",
+            "target_level": "L1",
+            "command": "train.py -s 2 -p 2 --deepspeed --deepspeed_config ds_config.json (two CUDA ranks)",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9527,7 +10356,21 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official AlexNet pipeline, real CIFAR-10 training data"
+      ],
+      "parameters": {
+        "ranks": 2,
+        "pipeline_stages": 2,
+        "steps": 2,
+        "stage_layer_counts": [
+          19,
+          3
+        ]
+      },
+      "oracle": "Native PyTorch and a Jittor development checkout both partitioned AlexNet into 19 and 3 layers and finished two training steps on both GPUs. Final rank-reported loss agrees within each backend (5.242496 in PyTorch and 6.228235 in Jittor).",
+      "limitations": "The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks."
     },
     {
       "id": "official-examples:training/stable_diffusion",
@@ -9565,7 +10408,9 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/tensor_parallel/basic_example",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
@@ -9573,13 +10418,16 @@
         "cuda": {
           "status": "blocked",
           "selection": {
-            "reason": "Run the pinned AutoTP script with a local small OPT checkpoint, two ranks, TP=2, DP=1 and two updates",
+            "reason": "Both pinned AutoTP scripts with a locally initialized small OPT checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; memory script config and traditional modes",
             "target_level": "L1",
-            "command": "srun --ntasks=2 run-autotp-opt-worker.sh jittor",
-            "reference_command": "srun --ntasks=2 run-autotp-opt-worker.sh torch"
+            "command": "Original two-rank scripts on the published pin, warmed retry in Slurm 158016.",
+            "reference_command": "Identical native PyTorch commands for all three runs"
           },
-          "scope": "PyTorch reference completed two updates on both ranks; Jittor reached DeepSpeed AutoTP then failed because torch.distributed.device_mesh is unavailable in the pinned compatibility runtime. A separate first attempt also hit Slurm/MPI environment detection; JT_MPI=0 passed that point.",
-          "run_id": "cuda_autotp_jittor_rank0_failed_20261103"
+          "scope": "Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. A third run captured both rank stacks in the object collective of DeepSpeedEngine.broadcast_and_check.",
+          "run_id": "cuda_pinned_tp_basic_158016_r0",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9593,15 +10441,10 @@
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Two ranks, TP=2, DP=1, ZeRO=0; synthetic token batch=1, sequence=8, 2 updates"
+        "input": "Two ranks, TP=2, DP=1, ZeRO-2; synthetic token batch=1, sequence=8, 2 updates; config and traditional memory modes"
       },
-      "oracle": "Independent native PyTorch ranks 0 and 1 completed the unchanged official example on two RTX 4090 GPUs.",
-      "limitations": "Jittor core 0a23c24 raises NameError(mpi_compile_flags) during two-rank NCCL bootstrap under Slurm before the official example can run.",
-      "configuration_limit": {
-        "zh": "双卡 Jittor 在 Slurm 启动时于 NCCL 初始化阶段触发 mpi_compile_flags 未定义，官方示例尚未进入训练。",
-        "en": "Two-rank Jittor under Slurm raises an undefined mpi_compile_flags during NCCL initialization before the official example trains.",
-        "source": "https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/python/jittor/build/compile_extern.py#L1079"
-      }
+      "oracle": "On the current package pin: Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. Earlier configuration only: Independent native PyTorch ranks 0 and 1 completed both pinned scripts with identical small OPT weights and ZeRO-2 settings. The earlier ZeRO-0 fixed-input probe compared two losses and all 36 updated parameters; the present ZeRO-2 acceptance is L1 execution.",
+      "limitations": "Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. A third run captured both rank stacks in the object collective of DeepSpeedEngine.broadcast_and_check. Historical progress on a different framework revision is recorded separately."
     },
     {
       "id": "official-examples:training/tensor_parallel/custom_patterns",
@@ -9613,21 +10456,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/tensor_parallel/custom_patterns",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_tensor_parallel_custom_patterns_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_pinned_tp_custom_157978_r0",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Pinned custom-pattern AutoTP script with a locally initialized tiny GPT-NeoX checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-more-synthetic.sbatch",
-            "reference_command": "more-custom_tp-torch-151152.json"
+            "command": "Original selected script with recorded arguments on the published framework, Slurm 157978.",
+            "reference_command": "sbatch autotp-custom-patterns-20261105/run.sbatch with BACKEND=torch (native PyTorch, job 156992)"
           },
-          "scope": "PyTorch 当前 Transformers 版本拒绝原脚本的 dtype 参数；Jittor 的 Sampler 类型不能下标化，未进入训练。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The official script stopped: TypeError: type '_Sampler' is not subscriptable",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9635,7 +10483,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text dataset, batch=1, sequence length=16, seed=42, two optimizer updates"
+      },
+      "oracle": "On the current package pin: The official script stopped: TypeError: type '_Sampler' is not subscriptable Earlier configuration only: Independent native PyTorch ranks ran the same pinned original script and checkpoint with the same distributed configuration. A separate fixed-input single-GPU GPT-NeoX backward compared the same checkpoint and 16 parameter-gradient tensors: both losses were 4.2481169701 and the maximum elementwise gradient difference was 2.38e-7. The distributed L1 runs use separate random-sampler implementations, so their printed first-step losses are not a same-input numerical comparison.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: TypeError: type '_Sampler' is not subscriptable Previous configuration and comparison: cuda_autotp_custom_patterns_jittor_157095_r0. L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified."
     },
     {
       "id": "official-examples:training/tensor_parallel/hf_integration",
@@ -9647,21 +10504,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/tensor_parallel/hf_integration",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_hf_tp_jittor_failed_20261103",
+          "status": "supported",
+          "run_id": "cuda_pinned_hf_autotp_jittor_157979_r0",
           "selection": {
-            "reason": "Run unchanged pinned HF Trainer + AutoTP script using one sample from pinned local Alpaca JSON, a tiny local OPT model, TP=2 and one update",
+            "reason": "Unchanged pinned Hugging Face Trainer and AutoTP script, locally generated tiny OPT safetensors checkpoint and one local Alpaca sample; TP=2, DP=1, ZeRO-0, FP32, two optimizer updates",
             "target_level": "L1",
-            "command": "srun --ntasks=2 run-hf-tp-worker.sh jittor",
-            "reference_command": "srun --ntasks=2 run-hf-tp-worker.sh torch"
+            "command": "tp_hf: Slurm 157979, ranks 0 and 1; native PyTorch reference 157256.",
+            "reference_command": "Same sbatch script with independent native PyTorch worker (job 157256, ranks 0 and 1)"
           },
-          "scope": "Jittor stopped at transformers 4.28 resize_token_embeddings(mean_resizing=...) API mismatch. Independent PyTorch reference with transformers 4.51 and accelerate 1.10 failed a CUDA gather index assertion on this tiny model. No matched update completed."
+          "scope": "Both ranks of the unchanged Hugging Face AutoTP script completed two steps and saved the model. All 37 saved tensors matched the independent native PyTorch reference in names, shapes and dtypes; maximum absolute difference 9.984e-7. Both Jittor ranks recorded zero fallback.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9669,7 +10531,16 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny OPT checkpoint, two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Two RTX 4090 ranks, TP=2, DP=1, ZeRO-0; one local Alpaca record, maximum length 32, per-device batch 1, two training steps, constant learning rate 1e-4, seed 42"
+      },
+      "oracle": "Both ranks of the unchanged Hugging Face AutoTP script completed two steps and saved the model. All 37 saved tensors matched the independent native PyTorch reference in names, shapes and dtypes; maximum absolute difference 9.984e-7. Both Jittor ranks recorded zero fallback.",
+      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Both ranks of the unchanged Hugging Face AutoTP script completed two steps and saved the model. All 37 saved tensors matched the independent native PyTorch reference in names, shapes and dtypes; maximum absolute difference 9.984e-7. Both Jittor ranks recorded zero fallback. Previous configuration and comparison: cuda_hf_autotp_jittor_157256_r0. L1 acceptance covers this tiny OPT FP32 TP=2, DP=1, ZeRO-0 two-step configuration. Per-step logits, gradients and optimizer states, checkpoint restart, larger checkpoints, mixed precision and other ZeRO or TP configurations remain unverified."
     }
   ]
 }
