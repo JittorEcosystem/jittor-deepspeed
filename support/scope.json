@@ -9726,21 +9726,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/bf16_master_weight",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_training_bf16_master_weight_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_bf16_master_exact_baseline_jittor_158058",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-synthetic-training.sbatch",
-            "reference_command": "train-bf16-torch-151116.json"
+            "command": "Original train.py, configs/baseline.json and configs/bf16_full.json on RTX 4090, Slurm 158058; controlled comparisons 158084–158085 and 158091/158093.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "PyTorch 单卡小模型完成 1 步；Jittor 线性层权重为空而产生形状错误，未完成更新。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9748,7 +9753,23 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official small Transformer, one block, width 32, four attention heads, vocabulary 128."
+      ],
+      "parameters": {
+        "sequence_length": 8,
+        "steps": 3,
+        "official_config_microbatch": 4,
+        "controlled_microbatch": 1,
+        "seed": 42,
+        "precisions": [
+          "FP32 master and moments",
+          "BF16 master and moments"
+        ]
+      },
+      "oracle": "Native PyTorch completed both original configurations with their original optimizer. In separate three-step Torch AdamW comparisons, an experimental Jittor source also completed both modes on CUDA with zero fallback. The controlled tests used 16 identical initial tensors and 6 identical input/label arrays. Maximum loss gaps were 0.010076 (FP32 masters) and 0.015625 (BF16 masters); all 16 gathered final weights had maximum absolute difference at most 0.000244141. Both backends saved FP32 masters and moments in baseline mode and BF16 masters and moments with both BF16 switches enabled; their optimizer step was exactly 3. Per-tensor moment differences are retained in the evidence.",
+      "limitations": "The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency."
     },
     {
       "id": "official-examples:training/bing_bert",
