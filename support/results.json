@@ -28282,6 +28282,1096 @@
       "transformers": "4.56.1",
       "output_sha256": "7e07f066fef3fef0fa0d72df767412c7348906f549f115d9e78e6854b830d28b",
       "independent_capture": "All 655 first-shard transcripts also matched via the datasets output observer."
+    },
+    "cuda_grad_pin0_torch_158053": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/grad_offload/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "20e421b8806031adbbd53043629bac3ee9df2987",
+      "script_args": [
+        "--pin",
+        "0",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "outputs": null,
+        "parameter_devices": []
+      },
+      "raw_evidence_sha256": "e551cdd485a7e24691460507b123ccfffc606f9261a3645a25b34be818d4c68c",
+      "log_sha256": "033e5923d3281ddf7ac8476dc1598d4ea7351f155b6e93a2eb1bc3ccbb894088",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 0,
+        "device": "cuda:0",
+        "fallback_before": null,
+        "fallback_after": null,
+        "raw_sha256": "b0aebdd8e54f01652fdefa61f55bb5d17a2bdfb5a68b9d43812377c34ee89293",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "824df17f3f395263191312eb63df1c68022fc82feb04694aaf73b61ca268780e",
+        "literal_launch_job": 158056
+      },
+      "literal_benchmark_result": {
+        "experiment": "model_tensor_offload",
+        "zero_stage": 3,
+        "pin_memory": false,
+        "register": null,
+        "device": "cuda",
+        "model": "synthetic-h32-l2",
+        "params_b": 0.002,
+        "batch": 1,
+        "seq": 8,
+        "tokens_per_step": 8,
+        "steps": 3,
+        "step_avg_s": 0.015459155004161099,
+        "step_min_s": 0.014117501094006002,
+        "gpu_peak_gb": 1.03
+      }
+    },
+    "cuda_grad_pin0_jittor_158053": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/grad_offload/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "20e421b8806031adbbd53043629bac3ee9df2987",
+      "script_args": [
+        "--pin",
+        "0",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "Child model_tensor_offload/bench.py failed to import verify_ninja_availability from torch.utils.cpp_extension while initializing DeepSpeedCPUAdam."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "d2888090b5ada0607d23c5497bfc712a06f62f73acf2e0bae4ed79d723c365f3",
+      "log_sha256": "ba6bca8023e045fa9adabdd13875071a86aab7ffbdc7f8e311c916a787455b92",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 1,
+        "device": "cuda:0",
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "raw_sha256": "ed46cdc07274b7186929d78642529fb5f614476c296cc75e1a5bc065f6cacc01",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "a22614362789b59cc2c3c05637082a4f7a8d207a660e7b95dcdd2d0cd3eb4b11",
+        "literal_launch_job": 158056
+      }
+    },
+    "cuda_grad_pin1_torch_158053": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/grad_offload/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "20e421b8806031adbbd53043629bac3ee9df2987",
+      "script_args": [
+        "--pin",
+        "1",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "outputs": null,
+        "parameter_devices": []
+      },
+      "raw_evidence_sha256": "b7256acfcbdb878b44f913e92739491e979cb670b0b42c98bcf6cc11cff1cb86",
+      "log_sha256": "04f7a8d7bbe553986688e8d971b5ee01c4da3485e34732f502886d955007bbbc",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 0,
+        "device": "cuda:0",
+        "fallback_before": null,
+        "fallback_after": null,
+        "raw_sha256": "8d43e7ad88e5df6b7e059a643d1edaf5499e8ccb1a8377bb4e8cb6c4d35be4a7",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "a110d0be2ac731b797afb0b9503634ff419a660a8cbdc1dcb7c8973cfc1f3846",
+        "literal_launch_job": 158056
+      },
+      "literal_benchmark_result": {
+        "experiment": "model_tensor_offload",
+        "zero_stage": 3,
+        "pin_memory": true,
+        "register": false,
+        "device": "cuda",
+        "model": "synthetic-h32-l2",
+        "params_b": 0.002,
+        "batch": 1,
+        "seq": 8,
+        "tokens_per_step": 8,
+        "steps": 3,
+        "step_avg_s": 0.014470291362764934,
+        "step_min_s": 0.013247024966403842,
+        "gpu_peak_gb": 1.03
+      }
+    },
+    "cuda_grad_pin1_jittor_158053": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/grad_offload/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "20e421b8806031adbbd53043629bac3ee9df2987",
+      "script_args": [
+        "--pin",
+        "1",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "Child model_tensor_offload/bench.py failed to import verify_ninja_availability from torch.utils.cpp_extension while initializing DeepSpeedCPUAdam."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "9732708489ed9a5f7482ce08e1b87b7d7f667fbf87eba5b9294520892ff717ca",
+      "log_sha256": "1182e212867eb0dc704bf399638f0b3a2cefc173bd7919c0e280f70cd8c0de4e",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 1,
+        "device": "cuda:0",
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "raw_sha256": "8ff95059ed5b3bcb30abdedd02bab1e779fb0aeab0a14751a93ff6dfcca0067b",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "5be652f1bb98049c54b64581ecb22b9f2a50e9d9c6fae0d778d41d6057254eb4",
+        "literal_launch_job": 158056
+      }
+    },
+    "cuda_root_pin0_torch_158054": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/zero3_offload_bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "12857859ae0316573c02bb5c4037d2da3c24ca57",
+      "script_args": [
+        "--pin",
+        "0",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "outputs": null,
+        "parameter_devices": []
+      },
+      "raw_evidence_sha256": "cbba4b21ce0177c1693f20d0a359c19a40d4b744cec955b2a12acbed81aabbfa",
+      "log_sha256": "110abef82210e0041825190383b318e86b4f1a412cad4c36f53dc51ee4ab1608",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 0,
+        "device": "cuda:0",
+        "fallback_before": null,
+        "fallback_after": null,
+        "raw_sha256": "b0aebdd8e54f01652fdefa61f55bb5d17a2bdfb5a68b9d43812377c34ee89293",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "60db15e3c5eb1887b637c63aaf4268e4b56b460e1f0874050525d778dbdb919c",
+        "literal_launch_job": 158057
+      },
+      "literal_benchmark_result": {
+        "experiment": "model_tensor_offload",
+        "zero_stage": 3,
+        "pin_memory": false,
+        "register": null,
+        "device": "cuda",
+        "model": "synthetic-h32-l2",
+        "params_b": 0.002,
+        "batch": 1,
+        "seq": 8,
+        "tokens_per_step": 8,
+        "steps": 3,
+        "step_avg_s": 0.014534636633470654,
+        "step_min_s": 0.013498650980181992,
+        "gpu_peak_gb": 1.03
+      }
+    },
+    "cuda_root_pin0_jittor_158054": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/zero3_offload_bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "12857859ae0316573c02bb5c4037d2da3c24ca57",
+      "script_args": [
+        "--pin",
+        "0",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "Child model_tensor_offload/bench.py failed to import verify_ninja_availability from torch.utils.cpp_extension while initializing DeepSpeedCPUAdam."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "7defdced3547cf203f5fc800ffd18e3d78738bb4d12d5ba275c48f2b89cef4d8",
+      "log_sha256": "b6220dc14402e976ccd1e36f5981b0316fc69afbac0a8d1e26404f7724fcf81e",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 1,
+        "device": "cuda:0",
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "raw_sha256": "5aa7ec0126ecfbca8fb0bbd03afdfe86dfd209a21a6ad3e244514986ad7259e0",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "79fe93c0f5ff65e7e85776cb02b1f3cd1fd848e4297ce0e5a7e0faed12736691",
+        "literal_launch_job": 158057
+      }
+    },
+    "cuda_root_pin1_torch_158054": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/zero3_offload_bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "12857859ae0316573c02bb5c4037d2da3c24ca57",
+      "script_args": [
+        "--pin",
+        "1",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "outputs": null,
+        "parameter_devices": []
+      },
+      "raw_evidence_sha256": "8b3bd48cd021718493e8bf3ee3dfa23aec43fe4e45519109b3d8d991ac66e8d1",
+      "log_sha256": "1860f75c26b63aafb32c2904c93710b2312643e79f39d1216e8e17d93746613a",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 0,
+        "device": "cuda:0",
+        "fallback_before": null,
+        "fallback_after": null,
+        "raw_sha256": "8d43e7ad88e5df6b7e059a643d1edaf5499e8ccb1a8377bb4e8cb6c4d35be4a7",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "dc6898ce62f1f0df8a59230087b7f1a31ea777bab00f6a8ad51ecfe3e74dbf97",
+        "literal_launch_job": 158057
+      },
+      "literal_benchmark_result": {
+        "experiment": "model_tensor_offload",
+        "zero_stage": 3,
+        "pin_memory": true,
+        "register": false,
+        "device": "cuda",
+        "model": "synthetic-h32-l2",
+        "params_b": 0.002,
+        "batch": 1,
+        "seq": 8,
+        "tokens_per_step": 8,
+        "steps": 3,
+        "step_avg_s": 0.0148657593720903,
+        "step_min_s": 0.013401397038251162,
+        "gpu_peak_gb": 1.03
+      }
+    },
+    "cuda_root_pin1_jittor_158054": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/zero3_offload_bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "12857859ae0316573c02bb5c4037d2da3c24ca57",
+      "script_args": [
+        "--pin",
+        "1",
+        "--register",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "Child model_tensor_offload/bench.py failed to import verify_ninja_availability from torch.utils.cpp_extension while initializing DeepSpeedCPUAdam."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "028e5adffb03c53a7b79324e827930ae034ee24a19579e1f49f53ca132142604",
+      "log_sha256": "9b8322e072b1051e2ce5e85f6b10fa45e3166f5fdc3c7ae1a9112186a1f723b7",
+      "delegated_process": {
+        "selected_files": [
+          "benchmarks/pin_memory/model_tensor_offload/bench.py"
+        ],
+        "pinned_example_blob": "b2383dc366fb5f7be60880220686655024b443b1",
+        "exit_code": 1,
+        "device": "cuda:0",
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "raw_sha256": "54983866d4e2398ff806a6fd7131f77ca9a453f0ec2b3e369780cd38f82d0776",
+        "observer_sha256": "5e04a8033f3675d4df9bcfe7a04ac4402ee06634fae1d31a732d9152e6c30fa1",
+        "literal_launch_log_sha256": "dd77f4f7d12dee98079b2d7ea82a361dc1822b446e9a428415ec6334f9efc212",
+        "literal_launch_job": 158057
+      }
+    },
+    "cuda_deepcompile_pin0_torch_158055": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/deepcompile_activation/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1f435e5326a3befe13409195b0cef1002e4a5cdb",
+      "script_args": [
+        "--pin",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "DeepSpeed 0.19.7 CompileConfig rejected enabled=True: extra_forbidden."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "raw_evidence_sha256": "643170d3bdc1275c21b63e3f63951d95fc977d3e6f2f404d6d59342cb6ee3bc3",
+      "log_sha256": "1c7c1bacd778e734d5651010bc3f6159944f6e28548d0478ad349845483effda"
+    },
+    "cuda_deepcompile_pin0_jittor_158055": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/deepcompile_activation/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1f435e5326a3befe13409195b0cef1002e4a5cdb",
+      "script_args": [
+        "--pin",
+        "0",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "DeepSpeed 0.19.7 CompileConfig rejected enabled=True: extra_forbidden."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "958d26b1ff2d980227652219a19a01c63603d7c51b5b34a9ab43a79b3e57b63e",
+      "log_sha256": "35150db66fc712b34c907a0de3e3dbeedf8db53b0ad94c0af2b6e1643fb24698"
+    },
+    "cuda_deepcompile_pin1_torch_158055": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/deepcompile_activation/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1f435e5326a3befe13409195b0cef1002e4a5cdb",
+      "script_args": [
+        "--pin",
+        "1",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "DeepSpeed 0.19.7 CompileConfig rejected enabled=True: extra_forbidden."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "raw_evidence_sha256": "78b56d39fc3dca81f93704d27a1fb3318541e5b417566bd754bc9839fc174dc0",
+      "log_sha256": "099736d332a83a0b83a2990016eafffc7586c67be621d6d8831f80450cb159f1"
+    },
+    "cuda_deepcompile_pin1_jittor_158055": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/pin_memory/deepcompile_activation/bench.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "1f435e5326a3befe13409195b0cef1002e4a5cdb",
+      "script_args": [
+        "--pin",
+        "1",
+        "--hidden",
+        "32",
+        "--layers",
+        "2",
+        "--batch",
+        "1",
+        "--seq",
+        "8",
+        "--steps",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "DeepSpeed 0.19.7 CompileConfig rejected enabled=True: extra_forbidden."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf"
+      },
+      "raw_evidence_sha256": "8cfdbfa5cd14704141fffa98a5ad7f402dac63cf8ec31715ff881c07e97fc879",
+      "log_sha256": "0f892506cdc8f497241352af857cc3971f87f0318d1cc3fe94c16c5394a52e30"
     }
   }
 }

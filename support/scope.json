@@ -8361,13 +8361,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_root_pin0_jittor_158054",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original benchmarks/pin_memory/zero3_offload_bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8375,7 +8388,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.",
+      "limitations": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/activation_offload",
@@ -8477,21 +8505,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/deepcompile_activation",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
-          "run_id": "cuda_benchmarks_pin_memory_deepcompile_activation_jittor_l1_20261103",
+          "status": "blocked",
+          "run_id": "cuda_deepcompile_pin0_jittor_158055",
           "selection": {
-            "reason": "服务器生成小模型/样本的 CUDA L1 代表配置原脚本验证",
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
             "target_level": "L1",
-            "command": "sbatch /home/zjx/jittor-eval-20261020/_state/jittor-deepspeed-validation-20261103/run-pin-more.sbatch",
-            "reference_command": "pin-deepcompile-torch-151096.json"
+            "command": "Original benchmarks/pin_memory/deepcompile_activation/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
           },
-          "scope": "两端均在 DeepSpeed 配置解析时拒绝 enabled 字段，未进入激活卸载。 仅本项小配置，原始日志与 JSON 证据保存在服务器 state 目录。"
+          "scope": "DeepSpeedExamples supplies compile.enabled=True. Locked DeepSpeed 0.19.7 rejects this field for both pin settings, including on native PyTorch.",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8499,7 +8532,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "Independent Jittor and PyTorch CUDA runs failed on the same CompileConfig validation before the benchmark started.",
+      "limitations": "DeepSpeedExamples supplies compile.enabled=True. Locked DeepSpeed 0.19.7 rejects this field for both pin settings, including on native PyTorch."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/grad_offload",
@@ -8511,13 +8559,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/pin_memory/grad_offload",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_grad_pin0_jittor_158053",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original benchmarks/pin_memory/grad_offload/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -8525,7 +8586,22 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Official synthetic training model, hidden size 32, 2 layers"
+      ],
+      "parameters": {
+        "batch": 1,
+        "sequence_length": 8,
+        "steps": 3,
+        "warmup": 1,
+        "pin": [
+          0,
+          1
+        ]
+      },
+      "oracle": "The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.",
+      "limitations": "The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/h2d_d2h",
