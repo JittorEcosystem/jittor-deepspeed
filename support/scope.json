@@ -9493,13 +9493,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/benchmark",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_zenflow_benchmark_arm0_jittor_158070",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "zf_benchmark.py --hidden_dim 128 --nlayers 2 --iteration 12 --pin_memory_opts {0,1} --overlap_steps {0,1} --topk_ratios 0.1 --update_intervals 4",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9507,7 +9520,28 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Original synthetic two-layer MLP, width 128"
+      ],
+      "parameters": {
+        "dtype": "bfloat16",
+        "iteration": 12,
+        "topk_ratio": 0.1,
+        "update_interval": 4,
+        "pin_memory_and_overlap": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle": "The native CUDA benchmark recorded 48 finite positive step times for each of the two selected pinned-memory and overlap configurations.",
+      "limitations": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout."
     },
     {
       "id": "official-examples:training/DeepSpeed-ZenFlow/finetuning",
@@ -9519,13 +9553,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/DeepSpeed-ZenFlow/finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_zenflow_finetuning_finetune_jittor_158078",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "finetune_llama.py --model_name <tiny-opt-512> --batch_size 8 --lr 0.00002 --num_train_epochs 1 --deepspeed --deepspeed_config zf_config.json",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9533,7 +9580,18 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Locally initialized tiny OPT (512 position slots), official ZenFlow ZeRO-2 configuration, first 64 authentic Alpaca records."
+      ],
+      "parameters": {
+        "batch_size": 8,
+        "epochs": 1,
+        "data": "tatsu-lab/alpaca at dce01c9b08f8; rows 0–63 inclusive",
+        "max_sequence_length": 512
+      },
+      "oracle": "Native PyTorch completed one epoch, printed eight finite batch losses and saved ZeRO model and optimizer files under global_step2. The original configuration requests BF16 and CPU optimizer offload with ZenFlow enabled.",
+      "limitations": "The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout."
     },
     {
       "id": "official-examples:training/HelloDeepSpeed",

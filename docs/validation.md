@@ -808,9 +808,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda zenflow finetuning finetune jittor 158078](#execution-cuda-zenflow-finetuning-finetune-jittor-158078) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` | {"models": ["Locally initialized tiny OPT (512 position slots), official ZenFlow ZeRO-2 configuration, first 64 authentic Alpaca records."], "parameters": {"batch_size": 8, "data": "tatsu-lab/alpaca at dce01c9b08f8; rows 0–63 inclusive", "epochs": 1, "max_sequence_length": 512}} | Native PyTorch completed one epoch, printed eight finite batch losses and saved ZeRO model and optimizer files under global_step2. The original configuration requests BF16 and CPU optimizer offload with ZenFlow enabled.; 未记录 | 未记录 / 未记录 / 未记录 | The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: finetune_llama.py --model_name &lt;tiny-opt-512> --batch_size 8 --lr 0.00002 --num_train_epochs 1 --deepspeed --deepspeed_config zf_config.json; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-deepspeed-domino"></a>
 
@@ -928,9 +940,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda zenflow benchmark arm0 jittor 158070](#execution-cuda-zenflow-benchmark-arm0-jittor-158070) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/DeepSpeed-ZenFlow/benchmark` | {"models": ["Original synthetic two-layer MLP, width 128"], "parameters": {"dtype": "bfloat16", "iteration": 12, "pin_memory_and_overlap": [[0, 0], [1, 1]], "topk_ratio": 0.1, "update_interval": 4}} | The native CUDA benchmark recorded 48 finite positive step times for each of the two selected pinned-memory and overlap configurations.; 未记录 | 未记录 / 未记录 / 未记录 | The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/DeepSpeed-ZenFlow/benchmark` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: zf_benchmark.py --hidden_dim 128 --nlayers 2 --iteration 12 --pin_memory_opts {0,1} --overlap_steps {0,1} --topk_ratios 0.1 --update_intervals 4; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-deepnvme-ds-io"></a>
 
@@ -5543,6 +5567,96 @@
 <a id="execution-cuda-deepcompile-pin1-jittor-158055"></a>
 
 ### Jittor — cuda deepcompile pin1 jittor 158055
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zenflow-benchmark-arm0-torch-158070"></a>
+
+### PyTorch — cuda zenflow benchmark arm0 torch 158070
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-benchmark-arm0-jittor-158070"></a>
+
+### Jittor — cuda zenflow benchmark arm0 jittor 158070
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zenflow-benchmark-arm1-torch-158070"></a>
+
+### PyTorch — cuda zenflow benchmark arm1 torch 158070
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-benchmark-arm1-jittor-158070"></a>
+
+### Jittor — cuda zenflow benchmark arm1 jittor 158070
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zenflow-finetuning-finetune-torch-158077"></a>
+
+### PyTorch — cuda zenflow finetuning finetune torch 158077
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-finetuning-finetune-jittor-158078"></a>
+
+### Jittor — cuda zenflow finetuning finetune jittor 158078
 
 | 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
 |---|---|---|---|---|
