@@ -688,9 +688,21 @@ Test selection, original source baselines and results: [execution summary](#exec
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Blocked | [Jittor — cuda vit random ltd jittor 158066](#execution-cuda-vit-random-ltd-jittor-158066) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/data_efficiency/vit_finetuning` | {"models": ["Pretrained timm ViT-B/16 AugReg, 224 pixel inputs; original vits16r224 entry point."], "parameters": {"batch_size": 2, "dataset": "ImageNette, ten classes", "epochs": 1, "precision": "fp32", "pretrained": true, "random_ltd": true, "seed": 817, "train": 40, "training_batches": 20, "val": 20}} | Native PyTorch ran the unchanged main_imagenet.py on an RTX 4090 with RandomLTD active for all 20 training batches, ran validation and saved 152 model tensors and 152 optimizer entries. The checkpoint records epoch 1 and validation top-1 of 10% on this small real-image subset.; Not recorded | Not rec / Not rec / Not rec | The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/data_efficiency/vit_finetuning` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: Original main_imagenet.py --arch vits16r224 --random_ltd --epochs 1 --batch-size 2 --workers 0 --seed 817 --deepspeed; native 158065 and locked Jittor 158066.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | Failed run; The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement.; The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-data-efficiency-variable-batch-size-and-lr"></a>
 
@@ -5933,5 +5945,115 @@ Device: NVIDIA GeForce RTX 4090; cuda
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-vit-random-ltd-torch-158065"></a>
+
+### PyTorch — cuda vit random ltd torch 158065
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-vit-random-ltd-jittor-158066"></a>
+
+### Jittor — cuda vit random ltd jittor 158066
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-vit-random-ltd-jittor-158067"></a>
+
+### Jittor — cuda vit random ltd jittor 158067
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-vit-random-ltd-jittor-158073"></a>
+
+### Jittor — cuda vit random ltd jittor 158073
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-vit-random-ltd-jittor-158083"></a>
+
+### Jittor — cuda vit random ltd jittor 158083
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-vit-random-ltd-jittor-158086"></a>
+
+### Jittor — cuda vit random ltd jittor 158086
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-vit-random-ltd-jittor-158097"></a>
+
+### Jittor — cuda vit random ltd jittor 158097
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+Device: NVIDIA GeForce RTX 4090; cuda
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
 
 Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).

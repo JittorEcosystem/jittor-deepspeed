@@ -9964,13 +9964,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/data_efficiency/vit_finetuning",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "run_id": "cuda_vit_random_ltd_jittor_158066",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "scope": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement.",
+          "selection": {
+            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
+            "target_level": "L1",
+            "command": "Original main_imagenet.py --arch vits16r224 --random_ltd --epochs 1 --batch-size 2 --workers 0 --seed 817 --deepspeed; native 158065 and locked Jittor 158066.",
+            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -9978,7 +9991,24 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "Pretrained timm ViT-B/16 AugReg, 224 pixel inputs; original vits16r224 entry point."
+      ],
+      "parameters": {
+        "epochs": 1,
+        "batch_size": 2,
+        "seed": 817,
+        "dataset": "ImageNette, ten classes",
+        "train": 40,
+        "val": 20,
+        "random_ltd": true,
+        "pretrained": true,
+        "training_batches": 20,
+        "precision": "fp32"
+      },
+      "oracle": "Native PyTorch ran the unchanged main_imagenet.py on an RTX 4090 with RandomLTD active for all 20 training batches, ran validation and saved 152 model tensors and 152 optimizer entries. The checkpoint records epoch 1 and validation top-1 of 10% on this small real-image subset.",
+      "limitations": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo",
