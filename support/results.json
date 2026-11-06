@@ -27013,6 +27013,1275 @@
       },
       "raw_evidence_sha256": "55cf074d563874cc327f4cba74504e36251db6964407c24a1896e7b18956b421",
       "log_sha256": "9f49f0afd8b83f82d55b23f921cf66d97ef49ef37f9a5102a4feba257cad4ea0"
+    },
+    "cuda_asr_456_torch_full_157836": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+      "log_sha256": "a841d6d27a86393e0164a2ef12f441dd124ae5c3bcec72a6b4aae6ce3b9f4745",
+      "transformers": "4.56.1",
+      "output_sha256": "e83db9c7a7bf8597cddc99412b0db4d772c5774de09bce3bba29ca1f0667118f",
+      "logits_archive_sha256": "ce2a6486ac47ef3ead9a34995bce33da3d03c6adf192c59a22fcf2c50a488359"
+    },
+    "cuda_asr_456_jittor_smoke_157837": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "failed",
+          "detail": "jittor.JittorError: Expected all tensor inputs on the same backend and device for setitem ; use an explicit device copy before mixing CPU and accelerator tensors (op.cc:327)"
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 1,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/ecosystem/framework-0a23/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "framework_source": {
+        "base": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+        "archive_audit_sha256": "9c9e425a367b1c24dce143e23fab2ae044fb99f9ed54756ee1f56b0018913819"
+      },
+      "raw_evidence_sha256": "16acacbfad4a9b403047e245c40c2dc5ccd5faff34420ea89866452f13e5962b",
+      "log_sha256": "dd1ce2ef012bb25cc246535166671f95ad6c0947d73291bb65ae458c2f9b89ce",
+      "transformers": "4.56.1",
+      "output_sha256": "6d1c68f01ebb454e0dca05a0a511db2b0c0980646b56464222cc63ef9034deed",
+      "logits_archive_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "older_transformers_run": "cuda_librispeech_jittor_smoke_157461"
+    },
+    "cuda_asr_456_torch_smoke_157836": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+      "log_sha256": "d8ab84929e1df3633a852b35924a539c70601ba9ddebae3281cf28ea0e7ca3a2",
+      "transformers": "4.56.1",
+      "output_sha256": "86127e372029e6a425ef9483a7340d66e414d2f7c7fd2f8a719f0ace71f32e8c",
+      "logits_archive_sha256": "ce2a6486ac47ef3ead9a34995bce33da3d03c6adf192c59a22fcf2c50a488359"
+    },
+    "cuda_asr_456_jittor_smoke_157845": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-module-cuda-storage-rebind/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/tests/torch/test_module_cuda_storage_rebind.py": "75fc57d6546158263fee1ac30629b7857caeb2860df84176f7530420d5c81114",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "a71934d7971ed20b1827b6b46a97262acca8aac4ad011d626b18587de5629fef",
+      "log_sha256": "7326db5e089d6a7359aa1c57e359e2e3be856d9238ff6a72be7d9f0d4879e0bc",
+      "transformers": "4.56.1",
+      "output_sha256": "4cb393c39e4f0efe4da0502f045a9d797597988f873de9f24d75ed42893fa7dd",
+      "logits_archive_sha256": "f772edc8a38926109a29b3e9f719b0299633f39f33c9ac8060b7f4f5200c5772"
+    },
+    "cuda_asr_456_jittor_smoke_157949": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "a3559fb1c5f91f6f6fdc1b5b197d2ce3641d020bd5b6057b2a03491c0170ac60",
+      "transformers": "4.56.1",
+      "output_sha256": "654a3855268ca4ff24c4cd697ec57152c09a56e3a120e60714464c22f2fcd877",
+      "logits_archive_sha256": "3048f8a94dd586f09b7d5eb28c84d3a5f8a8c4107f7ec67a9e54f62671a67b3e"
+    },
+    "cuda_asr_456_jittor_part0_157933": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-module-cuda-storage-rebind/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/tests/torch/test_module_cuda_storage_rebind.py": "75fc57d6546158263fee1ac30629b7857caeb2860df84176f7530420d5c81114",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "a71934d7971ed20b1827b6b46a97262acca8aac4ad011d626b18587de5629fef",
+      "log_sha256": "895b38f9cf0fb1a336258f2814e120fbfdab3f0a244888de18cd82cf25b71eb8",
+      "transformers": "4.56.1",
+      "output_sha256": "5eff3f43868e4143ddae7212e5ebbf2826d3e70648c8b6a23635486724cbfc5e",
+      "logits_archive_sha256": "d50c31519fb383ceda6c5e7e2545ba0d3db3271bdd5d37f0c36da41f96e7da2b",
+      "semantic_oracle": "failed",
+      "shard": 0,
+      "samples": 655,
+      "comparison_sha256": "3ff9462e4e0faee8b8b3288648b5e5fd9f7ebcc62a0bfc7e44ad21a84efb75f5",
+      "observations": {
+        "empty": 2619,
+        "wer": 1.0,
+        "identical": 0
+      },
+      "first_four_logits": []
+    },
+    "cuda_asr_456_jittor_part1_157934": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-module-cuda-storage-rebind/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/tests/torch/test_module_cuda_storage_rebind.py": "75fc57d6546158263fee1ac30629b7857caeb2860df84176f7530420d5c81114",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "a71934d7971ed20b1827b6b46a97262acca8aac4ad011d626b18587de5629fef",
+      "log_sha256": "e53e7f23e17fd915fce68451c95719e650169cb86d6dacb1f8aa7bd4fd311a4a",
+      "transformers": "4.56.1",
+      "output_sha256": "d2a3bf44105c610c7df604937357a5eb0ad451b25e95bbfccc90002c50ba6a81",
+      "logits_archive_sha256": "7398c77fa7e1fc82f924ea67582edd8992f2a40e2476faa0cd7656ebee3aaa3e",
+      "semantic_oracle": "failed",
+      "shard": 1,
+      "samples": 655
+    },
+    "cuda_asr_456_jittor_part2_157935": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-module-cuda-storage-rebind/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/tests/torch/test_module_cuda_storage_rebind.py": "75fc57d6546158263fee1ac30629b7857caeb2860df84176f7530420d5c81114",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "a71934d7971ed20b1827b6b46a97262acca8aac4ad011d626b18587de5629fef",
+      "log_sha256": "cd4d9ad145ba05627c3f9327d8336c566ba859cd30ae9b43d5dd73aa9d96e3a1",
+      "transformers": "4.56.1",
+      "output_sha256": "21d23fb38b53709877b067ac2de813dea49b5b82c1772d6a42ceb87e4044ac67",
+      "logits_archive_sha256": "90598bc1a879bea50e19acb913950ed8aa8c34fb809e8301fea5d22face5ae2d",
+      "semantic_oracle": "failed",
+      "shard": 2,
+      "samples": 655
+    },
+    "cuda_asr_456_jittor_part3_157936": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/fix-module-cuda-storage-rebind/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/tests/torch/test_module_cuda_storage_rebind.py": "75fc57d6546158263fee1ac30629b7857caeb2860df84176f7530420d5c81114",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "a71934d7971ed20b1827b6b46a97262acca8aac4ad011d626b18587de5629fef",
+      "log_sha256": "64e05ed314eccea8c6d61a91a4cb5ef91dd4289e50cf7a496f1469a9eb168cb3",
+      "transformers": "4.56.1",
+      "output_sha256": "2f0b79d92dbebec0e75e0d4ac1b79237a79337f0643e5236d3b85354bef412ea",
+      "logits_archive_sha256": "0efc8f9ac7ac0f28037b8169a4d7de450fe2a0a637ac8597e3d55574445b09d3",
+      "semantic_oracle": "failed",
+      "shard": 3,
+      "samples": 655
+    },
+    "cuda_asr_456_jittor_part0_157954": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "b783e65ae84b92b93ff62e2b2701761ed3e16ae2e80cab17dc8a43948644d147",
+      "transformers": "4.56.1",
+      "output_sha256": "05db73aae3a57060e7832e21641143d80f5b7db90d48d33bd6faee36ffff14cc",
+      "logits_archive_sha256": "95380535c67202f13d17256f8e31057abc86f96fcd393ecac02a470b6f342f87",
+      "semantic_oracle": "compared",
+      "shard": 0,
+      "samples": 655,
+      "comparison_sha256": "3ff9462e4e0faee8b8b3288648b5e5fd9f7ebcc62a0bfc7e44ad21a84efb75f5",
+      "observations": {
+        "empty": 0,
+        "wer": 0.0338557516737675,
+        "identical": 2619
+      },
+      "first_four_logits": [
+        {
+          "frames": 175,
+          "values": 5600,
+          "max_abs": 0.10023880004882812,
+          "argmax_mismatch": 0
+        },
+        {
+          "frames": 711,
+          "values": 22752,
+          "max_abs": 0.0068073272705078125,
+          "argmax_mismatch": 0
+        },
+        {
+          "frames": 251,
+          "values": 8032,
+          "max_abs": 0.00701904296875,
+          "argmax_mismatch": 0
+        },
+        {
+          "frames": 1165,
+          "values": 37280,
+          "max_abs": 0.6906070709228516,
+          "argmax_mismatch": 0
+        }
+      ]
+    },
+    "cuda_asr_456_jittor_part1_157955": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "8c70b75e54bcb8c602d9c03b3f8a35e020cc30f506b7828453430f2dadd27987",
+      "transformers": "4.56.1",
+      "output_sha256": "24d81a25a685f59276ce3db9e235577de7fdca4b20bd9669f2c23245a0f71487",
+      "logits_archive_sha256": "50557ee594a2deca18d33caaa0016db003b4c0aead129c8b3bb395d6980b8ee7",
+      "semantic_oracle": "compared",
+      "shard": 1,
+      "samples": 655
+    },
+    "cuda_asr_456_jittor_part2_157956": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "d8000fdc3841762e491731934f04270f078132b7b518bab0cdee3f023732ccd6",
+      "transformers": "4.56.1",
+      "output_sha256": "5951f22db318cf23682aa8b4ca128521adf40fcac9953c6b9e020c398ecf18c3",
+      "logits_archive_sha256": "fafbaea7d36b7ab8f93c55e1bd9e18dd7ec8cd31d4309a6afd6ff7b41083d626",
+      "semantic_oracle": "compared",
+      "shard": 2,
+      "samples": 655
+    },
+    "cuda_asr_456_jittor_part3_157957": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "a4ba5fa3da3513c17d47158935cd5fa4776fb8f0cc4ba14ba752c3ab8374d103",
+      "transformers": "4.56.1",
+      "output_sha256": "3befca0042b38f2017d4f527f0f8a2b964cbe780320d24eb0f6712acb6943fc4",
+      "logits_archive_sha256": "295cc7900155dc1ebbda6e450737e4a0a95c679db8013e01af365bc097dd0305",
+      "semantic_oracle": "compared",
+      "shard": 3,
+      "samples": 655
+    },
+    "cuda_asr_456_torch_mismatch_158046": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "torch",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.11.0+cu128",
+        "deepspeed": "0.19.7"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/oracle/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "raw_evidence_sha256": "14a1ff9dcd040f5628d4e1e6cac47237d6ae93cd3378ba39d54bf5ff02d953e7",
+      "log_sha256": "71fb8c6878d957b718bea44ae804b62fdf887515822d7de867a0c11fcd7c1b7a",
+      "transformers": "4.56.1",
+      "output_sha256": "bcf57e78c59e82bea27d4dbeee1cba2aa76be9e01e8778d1162556142a5e701e",
+      "logits_archive_sha256": "ee8f084bd38e2f72b2a4fb166ab442bcdfe4a09e88a6b18feabf100ecbedc8c4",
+      "frame_comparison": {
+        "id": "3570-5694-0016",
+        "frames": 707,
+        "different_frame": 465,
+        "native_top": 13,
+        "candidate_top": 9,
+        "native_logits_13_9": [
+          8.963682174682617,
+          8.963630676269531
+        ],
+        "candidate_logits_13_9": [
+          8.963499069213867,
+          8.96418571472168
+        ]
+      }
+    },
+    "cuda_asr_456_jittor_mismatch_158047": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "ca45e94dab33d41458cd0d52cee7fb79e046885a1c6b4c6f9f7540b2f096425e",
+      "transformers": "4.56.1",
+      "output_sha256": "cf4c09cefb651961c2354dd697729b3251eab205b124d3b7b93abe993f708316",
+      "logits_archive_sha256": "59791d3c529670e7eca7db2b7eeb73d97ca367c44ba280afe931e583e07a3dae",
+      "frame_comparison": {
+        "id": "3570-5694-0016",
+        "frames": 707,
+        "different_frame": 465,
+        "native_top": 13,
+        "candidate_top": 9,
+        "native_logits_13_9": [
+          8.963682174682617,
+          8.963630676269531
+        ],
+        "candidate_logits_13_9": [
+          8.963499069213867,
+          8.96418571472168
+        ]
+      }
+    },
+    "cuda_asr_456_jittor_part0_158023": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/automatic-speech-recognition/test-wav2vec2.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "18b5406bc9345310b84e203ec639ff51db7bbca4",
+      "script_args": [],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/worktrees/diag-wav2vec-modern-norm/compat/shim/resources/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Current process probe and fallback counters; subprocesses require independent device evidence.",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "observed": {
+        "parameter_devices": [],
+        "outputs": null
+      },
+      "framework_source": {
+        "base": "fbf990864a34ffd75878c7c5a70cc847060fed68",
+        "changed_files_sha256": {
+          "compat/torch/installers/nn/extra_api.py": "c59dfa85f03dac0450eabe415e72919412cc391b22877d0961303c96baaff534",
+          "compat/torch/installers/nn/extras.py": "c10449d63db0b1f3fe0498d505d9e0e4af2e5ccaf15cb82553d3eef8f7ef2880",
+          "compat/torch/types.py": "0ce540b11949a0f47ac62fad6160c047f78f57cb84d30a202cf1127f44fecebf"
+        }
+      },
+      "raw_evidence_sha256": "c22ce2f56bfed7b3fd5c4a8a99455191d090fd2def878eebd78e8cf48f8dd618",
+      "log_sha256": "bf90edb0a7bec2b2428fbe5752982ba51933e715869a82a9319f007e043c2ddf",
+      "transformers": "4.56.1",
+      "output_sha256": "7e07f066fef3fef0fa0d72df767412c7348906f549f115d9e78e6854b830d28b",
+      "independent_capture": "All 655 first-shard transcripts also matched via the datasets output observer."
     }
   }
 }

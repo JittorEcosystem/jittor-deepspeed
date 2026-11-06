@@ -556,7 +556,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda librispeech jittor smoke 157461](#execution-cuda-librispeech-jittor-smoke-157461) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda asr 456 jittor smoke 157837](#execution-cuda-asr-456-jittor-smoke-157837) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -564,11 +564,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/automatic-speech-recognition` | {"models": ["facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."], "parameters": {"dtype": "FP32", "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."}} | Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.; 未记录 | 未记录 / 未记录 / 未记录 | The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. |
+| `official-examples:inference/huggingface/automatic-speech-recognition` | {"models": ["facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."], "parameters": {"dtype": "FP32", "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."}} | Transformers 4.56.1, full LibriSpeech test-clean / native PyTorch: 2620 utterances, WER 3.383673%. The CUDA storage-only candidate returned 2619 empty transcripts (WER 100%). After preserving the modern parametrization weight names on load, 2619/2620 transcripts matched PyTorch exactly; WER 3.385575%. One utterance differed by one word (CONSUMER / CONSUMEN). A separate run on that utterance isolated one differing argmax in 707 frames: R versus N at frame 465. Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.; 未记录 | 未记录 / 未记录 / 未记录 | The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. The 4.56.1 test uses four consecutive 655-utterance shards on the candidates. Complete transcripts are compared; detailed logits were captured for selected utterances. These candidate fixes are not included in the downstream dependency pin. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:inference/huggingface/automatic-speech-recognition` / cuda | reason: Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.; target_level: L1; command: Official test-wav2vec2.py on CUDA; Slurm 157461 (pin, four utterances) and 157485 (candidate, smoke plus full split).; reference_command: Native PyTorch on the same complete split, checkpoint and RTX 4090; Slurm 157460. | 运行失败; The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only.; The published framework pin fails before inference. On a separately identified Jittor candidate, the original script completed the complete test-clean split; both the candidate and PyTorch produced identical text for every utterance. |
+| `official-examples:inference/huggingface/automatic-speech-recognition` / cuda | reason: Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.; target_level: L1; command: Official test-wav2vec2.py; fixed runtime 157837; separate source candidates 157933–157936 and 157954–157957; replay 158047.; reference_command: Native PyTorch on the full split 157836; single-utterance replay 158046. | 运行失败; The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. The 4.56.1 test uses four consecutive 655-utterance shards on the candidates. Complete transcripts are compared; detailed logits were captured for selected utterances. These candidate fixes are not included in the downstream dependency pin.; The package pin stops in the CPU/CUDA setitem during model placement on Transformers 4.56.1. Two separately fingerprinted Jittor candidates and an independent native run were compared on all 2620 real utterances. See the per-shard evidence and the single-utterance replay. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -5119,6 +5119,232 @@
 设备：NVIDIA GeForce RTX 4090; cuda
 
 版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-torch-full-157836"></a>
+
+### PyTorch — cuda asr 456 torch full 157836
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-smoke-157837"></a>
+
+### Jittor — cuda asr 456 jittor smoke 157837
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-asr-456-torch-smoke-157836"></a>
+
+### PyTorch — cuda asr 456 torch smoke 157836
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-smoke-157845"></a>
+
+### Jittor — cuda asr 456 jittor smoke 157845
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-smoke-157949"></a>
+
+### Jittor — cuda asr 456 jittor smoke 157949
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part0-157933"></a>
+
+### Jittor — cuda asr 456 jittor part0 157933
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part1-157934"></a>
+
+### Jittor — cuda asr 456 jittor part1 157934
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part2-157935"></a>
+
+### Jittor — cuda asr 456 jittor part2 157935
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part3-157936"></a>
+
+### Jittor — cuda asr 456 jittor part3 157936
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part0-157954"></a>
+
+### Jittor — cuda asr 456 jittor part0 157954
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part1-157955"></a>
+
+### Jittor — cuda asr 456 jittor part1 157955
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part2-157956"></a>
+
+### Jittor — cuda asr 456 jittor part2 157956
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part3-157957"></a>
+
+### Jittor — cuda asr 456 jittor part3 157957
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-torch-mismatch-158046"></a>
+
+### PyTorch — cuda asr 456 torch mismatch 158046
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-mismatch-158047"></a>
+
+### Jittor — cuda asr 456 jittor mismatch 158047
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-asr-456-jittor-part0-158023"></a>
+
+### Jittor — cuda asr 456 jittor part0 158023
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
 
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
