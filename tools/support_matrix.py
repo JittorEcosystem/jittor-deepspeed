@@ -14,19 +14,35 @@ STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable
 def _runtime_matches_claim(recorded, current):
     if recorded == current:
         return True
-    # The AutoTP repair adds only TorchBackend.init_device_mesh dispatch to
-    # bootstrap.py. Earlier accepted tasks did not call that method; the
-    # AutoTP task was blocked. Pin both complete module hashes so another
-    # adapter edit cannot inherit these earlier execution records silently.
+    # AutoTP, CUDA FusedAdam and ZenFlow added disjoint guarded paths. Earlier
+    # accepted tasks call at most one of them. Pin every complete bootstrap and
+    # optional-module hash in that audited chain; every other runtime file must
+    # match, so an unrelated adapter edit still invalidates inherited evidence.
     previous_mesh_bootstrap = "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
     mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+    fused_bootstrap = "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
+    zenflow_bootstrap = "4682618874e12496ff6b1137ff3159202071ef26ecfc5c339696d7f80140e07a"
+    combined_bootstrap = "aed5a9b7694951a8a03d93594f11e54d59abc0b0e90f4495630cba83471ae0c4"
+    fused_module = "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if set(recorded) != set(current):
+    if current.get("bootstrap.py") != combined_bootstrap:
         return False
-    if recorded.get("bootstrap.py") != previous_mesh_bootstrap or current.get("bootstrap.py") != mesh_bootstrap:
+    if current.get("_fused_adam.py") != fused_module:
         return False
-    return all(recorded[key] == current[key] for key in current if key != "bootstrap.py")
+    if recorded.get("bootstrap.py") not in {
+            previous_mesh_bootstrap, mesh_bootstrap, fused_bootstrap,
+            zenflow_bootstrap, combined_bootstrap}:
+        return False
+    expected_keys = set(current)
+    if "_fused_adam.py" not in recorded:
+        expected_keys.remove("_fused_adam.py")
+    elif recorded.get("_fused_adam.py") != fused_module:
+        return False
+    if set(recorded) != expected_keys:
+        return False
+    ignored = {"bootstrap.py", "_fused_adam.py"}
+    return all(recorded[key] == current[key] for key in expected_keys - ignored)
 
 
 def validate(scope, results, catalog):

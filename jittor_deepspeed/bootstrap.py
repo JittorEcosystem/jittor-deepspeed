@@ -27,12 +27,15 @@ from ._norm import make_global_norm
 SUPPORTED_VERSIONS = frozenset(("0.19.7",))
 UPSTREAM_COMMIT = "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
 SOURCE_SHA256 = {
+    "deepspeed.ops.adam.fused_adam": "e7f24193f52f04572738bd3f84faf94951404e69a6287148955491d5a9beb017",
     "deepspeed.compile": "f838aeb1b3edfc152d1c80e3c55b4c88b12e14351be80366ebbd6a7cbb945d56",
     "deepspeed.runtime.engine": "2ec177075887663b31be6e14cf1d519e26fcb98fff2524b8160197bcc45ab216",
     "deepspeed.comm.torch": "5a926f19355689ae145b976f831e2e8c066d64bd8949a2ad3b80a6876a021451",
     "deepspeed.elasticity.utils": "fa66cffd55fe492b2d64aac4a748641707b3aa5f6990012fc71dc1c4c3b6fa27",
     "deepspeed.utils.torch": "3482342c7dbbb1d2aade2a937ea0e93d51dbf12371c014ba534beee34f66dc46",
     "deepspeed.runtime.utils": "7abe78ded0be93f1ac41bc6cfde6035ac594cf8857784d96027e910236db9c67",
+    "deepspeed.runtime.zenflow.engine": "bd70373b80bbf5bed911ad3f590d9bf73d986c9e43384d423f19ed594f2f62a7",
+    "deepspeed.ops.adam.zenflow_torch_adam": "b8e896fb5bbcd37c9c7e9f810e310bfacdd940540b5a96c41ff41864de3d34ee",
 }
 _OWNER = "deepspeed.activation"
 
@@ -101,6 +104,22 @@ def _has_participation_query():
     return callable(participating_tensors)
 
 
+def _zenflow_api_version(min_version=None, max_version=None):
+    """Report the verified ZenFlow hook capability without rewriting Torch's version."""
+    from packaging import version as pkg_version
+    import torch
+
+    assert min_version or max_version, "Must provide a min_version or max_version argument"
+    capability_version = pkg_version.parse("2.1")
+    if not callable(getattr(torch.Tensor, "register_post_accumulate_grad_hook", None)):
+        return False
+    if min_version and pkg_version.parse(str(min_version)) > capability_version:
+        return False
+    if max_version and pkg_version.parse(str(max_version)) < capability_version:
+        return False
+    return True
+
+
 def _cuda_norm_allowed(capability):
     cuda = capability.accelerator("cuda")
     return bool(cuda.enabled and cuda.evidence.get("build_backend") == "cuda")
@@ -156,11 +175,22 @@ def _transform(name, source, filename):
                   (name == "deepspeed.runtime.engine" and
                    (node.module or "").startswith("deepspeed.compile") and
                    node.module != "deepspeed.compile.z3_eager_fallback"))
-        if target:
+        zenflow_version = (
+            name == "deepspeed.ops.adam.zenflow_torch_adam"
+            and node.module == "deepspeed.utils.torch"
+            and len(node.names) == 1
+            and node.names[0].name == "required_torch_version"
+        )
+        if target or zenflow_version:
             for alias in node.names:
                 binding = alias.asname or alias.name
-                unavailable[binding] = (_unavailable_capability if binding == "is_deepcompile_supported"
-                                        else _Unavailable(node.module + "." + alias.name))
+                if zenflow_version:
+                    unavailable[binding] = _zenflow_api_version
+                else:
+                    unavailable[binding] = (
+                        _unavailable_capability if binding == "is_deepcompile_supported"
+                        else _Unavailable(node.module + "." + alias.name)
+                    )
             tree.body[index] = ast.copy_location(ast.Pass(), node)
     return compile(tree, filename, "exec"), unavailable
 
@@ -225,7 +255,8 @@ class _Loader(importlib.abc.Loader):
             else:
                 source = self.original.get_source(self.name)
                 _check_source(self.name, source)
-                if self.name in ("deepspeed.compile", "deepspeed.runtime.engine"):
+                if self.name in ("deepspeed.compile", "deepspeed.runtime.engine",
+                                  "deepspeed.ops.adam.zenflow_torch_adam"):
                     code, bindings = _transform(self.name, source, module.__file__)
                     vars(module).update(bindings)
                     exec(code, vars(module))
@@ -233,6 +264,12 @@ class _Loader(importlib.abc.Loader):
                         _guard_engine(module)
                 else:
                     self.original.exec_module(module)
+                    if self.name == "deepspeed.ops.adam.fused_adam":
+                        from ._fused_adam import cuda_fused_adam_builder
+                        builder = module.FusedAdamBuilder
+                        replace(module, "FusedAdamBuilder",
+                                cuda_fused_adam_builder(builder), builder)
+                        return
                     if self.name == "deepspeed.runtime.utils":
                         replace(module, "count_used_parameters_in_backward", _count_used_parameters,
                                 module.count_used_parameters_in_backward)
@@ -242,6 +279,10 @@ class _Loader(importlib.abc.Loader):
                         _install_global_norm(module)
                         return
                     name, replacement = {
+                        "deepspeed.runtime.zenflow.engine": (
+                            "required_torch_version",
+                            _zenflow_api_version,
+                        ),
                         "deepspeed.comm.torch": ("build_shm_op", _unavailable_shm),
                         "deepspeed.elasticity.utils": ("is_torch_elastic_compatible", _unavailable_capability),
                         "deepspeed.utils.torch": ("register_grad_hook", _register_grad_hook),
