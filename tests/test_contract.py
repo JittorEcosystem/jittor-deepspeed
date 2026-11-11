@@ -30,6 +30,13 @@ def fake_package(tmp_path, monkeypatch):
         "runtime/utils.py": "import torch\ndef count_used_parameters_in_backward(parameters):\n raise AssertionError('private graph task unavailable')\ndef check_internal_apis_for_count_used_parameters():\n return False\ndef get_global_norm_of_tensors(input_tensors, **kwargs):\n return (input_tensors, kwargs)\ndef mask_nan_or_inf_with_val_inplace(input, **kwargs):\n return None\ndef has_inf_or_nan(input):\n return False\n",
         "runtime/bf16_optimizer.py": "from .utils import get_global_norm_of_tensors\n",
         "runtime/zero/__init__.py": "",
+        "runtime/zenflow/__init__.py": "",
+        "runtime/zenflow/engine.py": "from deepspeed.utils.torch import required_torch_version\n",
+        "ops/__init__.py": "",
+        "ops/adam/__init__.py": "",
+        "ops/adam/fused_adam.py": "class FusedAdamBuilder:\n def load(self, *args, **kwargs): raise AssertionError('native fused Adam unavailable')\n",
+        "ops/adam/zenflow_torch_adam.py": "from deepspeed.utils.torch import required_torch_version\n_ZENFLOW_AVAILABLE = required_torch_version(min_version=2.1)\n",
+        "accelerator/__init__.py": "from types import SimpleNamespace\ndef get_accelerator(): return SimpleNamespace(device_name=lambda: 'cuda')\n",
         "runtime/zero/stage_1_and_2.py": "import torch\nclass DeepSpeedZeroOptimizer:\n def independent_gradient_partition_epilogue(self): return None\n def allreduce_bucket(self, *args, **kwargs): return None\n def allreduce_and_copy(self, *args, **kwargs): return None\n def get_grad_norm_direct(self, *args, **kwargs): return None\n def has_overflow_partitioned_grads_serial(self): return None\n def has_overflow(self, partition_gradients=True): return False\n def _update_model_bit16_weights(self, group_index): return None\n",
         "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None):\n  self.config=config_class\n def eager(self):\n  return self.config.sentinel\n",
         "compile/__init__.py": "from .util import pad_tensors\n",
@@ -38,7 +45,7 @@ def fake_package(tmp_path, monkeypatch):
         "elasticity/__init__.py": "",
         "elasticity/utils.py": "def is_torch_elastic_compatible():\n return True\n",
         "utils/__init__.py": "",
-        "utils/torch.py": "def register_grad_hook(parameter, hook):\n raise AssertionError('private AccumulateGrad unavailable')\n",
+        "utils/torch.py": "def required_torch_version(min_version=None, max_version=None):\n return False\ndef register_grad_hook(parameter, hook):\n raise AssertionError('private AccumulateGrad unavailable')\n",
     }
     for relative, source in sources.items():
         file = root / relative
@@ -111,6 +118,29 @@ def test_autotp_mesh_uses_real_groups_without_rewriting_torch_version(fake_packa
                         lambda *a, **k: MissingGroup())
     with pytest.raises(RuntimeError, match="no process group"):
         comm.TorchBackend().init_device_mesh((1, 2), ("data_parallel", "tensor_parallel"))
+
+
+def test_cuda_fused_adam_uses_tensor_fallback_with_source_guard(fake_package):
+    bootstrap.arm()
+    module = importlib.import_module("deepspeed.ops.adam.fused_adam")
+    binding = module.FusedAdamBuilder().load()
+    assert callable(binding.multi_tensor_adam)
+
+
+def test_zenflow_uses_scoped_hook_capability_without_rewriting_version(fake_package, monkeypatch):
+    import torch
+    monkeypatch.setattr(torch.Tensor, "register_post_accumulate_grad_hook",
+                        lambda self, hook: None, raising=False)
+    bootstrap.arm()
+    zenflow = importlib.import_module("deepspeed.runtime.zenflow.engine")
+    adam = importlib.import_module("deepspeed.ops.adam.zenflow_torch_adam")
+    utils = importlib.import_module("deepspeed.utils.torch")
+    assert zenflow.required_torch_version(min_version=2.1)
+    assert not zenflow.required_torch_version(min_version=2.2)
+    assert adam._ZENFLOW_AVAILABLE
+    assert adam.required_torch_version(min_version=2.1)
+    assert utils.required_torch_version is not zenflow.required_torch_version
+    assert utils.required_torch_version is not adam.required_torch_version
 
 
 def test_unknown_version_and_changed_source_fail_before_activation(fake_package):
