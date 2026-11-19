@@ -32482,6 +32482,117 @@
       "compiler_diagnostics": [
         "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/ops/csrc/includes/cublas_wrappers.h:20:10: fatal error: torch/version.h: No such file or directory"
       ]
+    },
+    "ascend_textgen_jittor_11921": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "inference/huggingface/text-generation/inference-test.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "0ba3b20cd6cd7ced32072e3026279f62429fdf6f",
+      "script_args": [
+        "--model",
+        "<local-qwen2-tiny>",
+        "--batch_size",
+        "1",
+        "--dtype",
+        "float32",
+        "--max_tokens",
+        "32",
+        "--max_new_tokens",
+        "2",
+        "--greedy",
+        "--local_rank",
+        "0",
+        "--world_size",
+        "1"
+      ],
+      "backend": "jittor",
+      "requested_device": "ascend",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": "The unchanged text-generation script completed FP32 greedy inference on one Ascend 910B3; generated text and all 1,024 compared logits matched independent native torch_npu exactly."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1",
+        "native_torch": "2.7.1+cpu",
+        "native_torch_npu": "2.7.1.post4"
+      },
+      "python": "3.11.16",
+      "probe_device": "ascend:0",
+      "hardware": "Huawei Ascend 910B3",
+      "placement_scope": "One physical Ascend 910B3 in Slurm 11921; the Jittor process used the ACL backend with fallback forbidden, and native torch_npu ran on the same allocated device.",
+      "raw_evidence_sha256": "4c4d4bf4a9276fcb2024706ddbcd16f6b93ac4ba70eea7621387c2011e5fbd9b",
+      "evidence_files_sha256": {
+        "oracle_log": "b9662a794710f6502317029adc3c4ca61734f9fd23595508a3ab638ff7ca6fa1",
+        "oracle_numeric": "14b5253d6682615b0f33d421efb5d451dcf8dc33cec808145d160b49fe25d8a9",
+        "jittor_log": "2fa6b8bf7ac69314143acba948d2381a9bb10f0ac611464d3ff11df8d7709969",
+        "jittor_numeric": "14b5253d6682615b0f33d421efb5d451dcf8dc33cec808145d160b49fe25d8a9",
+        "comparison": "e82e8c10adfce4f85e99f066555deee908f1118d2c17ed7291cb12dfb72e72ba",
+        "job_log": "87601806ac601e4815fd00ab8d176fee64b4cc19efeb752f4b2846d78446ec3b",
+        "hardware_log": "d799f6c3f5559fd3f9ee0e5d52d41900d80ca8a4c8ce2f0377a11f935e162165",
+        "meta": "2a9184c1cf2a9f58ffa1e03afcbc83ebbb2fe1b7d8f27f364698ad61f8cce15c"
+      },
+      "selected_model_sha256": {
+        "config.json": "b40c59fd406a210f1bcccece8dc6d7149f09d1d5c2c51d4a27a3d56ec0c4aa79",
+        "generation_config.json": "d93b4e56dcacb4437711d72ce459146b38ebc615058263dd56c7fd9256fbb53f",
+        "model.safetensors": "606ed26a3065bde8164c969f224e9b1135f5cf8269ac560957d0635ccfca2486",
+        "special_tokens_map.json": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793",
+        "tokenizer_config.json": "4767fe350ae59cca0e3e1f9c7aaf1ed919cd17849efd191049b168a63df54da3",
+        "tokenizer.json": "759741f5be17514f02ebec60cf3a8d10e8c5ecbf8a521f5fee6e221f6f8d25f1"
+      },
+      "official_script_sha256": "230e75d31dc3d406400065ad317128f58f820e5c0efc81575a65e8cf8246cdd9",
+      "slurm_job": 11921,
+      "metrics": {
+        "generated_text": "tok199 tok86",
+        "generated_text_exact": true,
+        "logits_shape": [
+          1,
+          4,
+          256
+        ],
+        "compared_logits": 1024,
+        "logits_max_abs": 0.0,
+        "last_argmax_oracle": 60,
+        "last_argmax_jittor": 60
+      },
+      "backward_applicability": "Not applicable: this official task is inference-only and its token-ID inputs are integer tensors."
     }
   }
 }

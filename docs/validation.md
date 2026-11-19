@@ -90,17 +90,18 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda pinned textgen jittor 157987](#execution-cuda-pinned-textgen-jittor-157987) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 1 个配置; Huawei Ascend 910B3 | 已验证 | [Jittor — ascend textgen jittor 11921](#execution-ascend-textgen-jittor-11921) | 其他节点、模型及芯片 |
 
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/text-generation` | {"models": ["Locally initialized GPT-2 causal LM (28,672 parameters)"], "parameters": {"dtype": "float32", "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64. Fixed token IDs [2,3,4,5] for logits and parameter comparison."}} | Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used.; Generated text and token IDs exact; FP32 logits and all 32 model parameter/buffer tensors atol=1e-4, rtol=1e-4; backward not applicable to inference. | f5af15c / 未记录 / 未记录 | Published Jittor 0a23c2410cf3 on CUDA: Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. Previous configuration and comparison: cuda_textgen_original_jittor_155678. One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run. |
+| `official-examples:inference/huggingface/text-generation` | {"models": ["Locally initialized GPT-2 causal LM (28,672 parameters)", "Local two-layer Qwen2 causal LM, hidden size 32, four attention heads, vocabulary 256; model.safetensors SHA-256 606ed26a3065bde8164c969f224e9b1135f5cf8269ac560957d0635ccfca2486"], "parameters": {"dtype": "float32", "input": "CUDA: batch 1 prompt 'DeepSpeed is a machine learning framework', greedy, max_new_tokens=2, max_tokens=64, fixed token IDs [2,3,4,5]. Ascend: the same prompt, batch 1, greedy, max_new_tokens=2, max_tokens=32, and fixed token IDs [2,3,4,5] for logits."}} | CUDA: both official scripts returned identical generated text; all 32 model tensors and generated token IDs matched exactly, with maximum FP32 logit difference 5.96e-8. Ascend: independent native PyTorch/torch_npu used the same pinned script, Qwen2 checkpoint, prompt and FP32 inputs; generated text was 'tok199 tok86' on both backends and all 1,024 logits matched exactly (maximum absolute difference 0).; Generated text, token IDs and argmax exact; CUDA FP32 logits and all 32 model parameter/buffer tensors atol=1e-4, rtol=1e-4; Ascend FP32 logits atol=1e-6, rtol=1e-6. Backward is not applicable to this inference-only task and token IDs are integer inputs. | f5af15c / 未记录 / 未记录 | Published Jittor 0a23c2410cf3 on CUDA: identical generated text, exact model tensors and maximum FP32 logit difference 5.96e-8. Ascend L2 acceptance covers one tiny local FP32 Qwen2 model, one prompt, greedy decoding and one Ascend 910B3. Larger models, other prompts and precisions, sampling, tensor-parallel inference, quality and performance remain outside these runs. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:inference/huggingface/text-generation` / cuda | reason: Run the unchanged pinned text-generation script on one RTX 4090 with a local tiny GPT-2, then compare fixed-token logits, model tensors and generated tokens against native PyTorch.; target_level: L2; command: Original inference-test.py and fixed-input comparison, Slurm 157987 (Transformers 4.56.1).; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/inference/huggingface/text-generation/inference-test.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model &lt;tiny-gpt2> --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1 | 已验证; Published Jittor 0a23c2410cf3 on CUDA: Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. Previous configuration and comparison: cuda_textgen_original_jittor_155678. One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run.; Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. |
+| `official-examples:inference/huggingface/text-generation` / cuda | reason: Run the unchanged pinned text-generation script on one RTX 4090 with a local tiny GPT-2, then compare fixed-token logits, model tensors and generated tokens against native PyTorch.; target_level: L2; command: Original inference-test.py and fixed-input comparison, Slurm 157987 (Transformers 4.56.1).; reference_command: python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/inference/huggingface/text-generation/inference-test.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --model &lt;tiny-gpt2> --dtype float32 --max_tokens 64 --max_new_tokens 2 --greedy --batch_size 1 | 已验证; Published Jittor 0a23c2410cf3 on CUDA: identical generated text, exact model tensors and maximum FP32 logit difference 5.96e-8. Ascend L2 acceptance covers one tiny local FP32 Qwen2 model, one prompt, greedy decoding and one Ascend 910B3. Larger models, other prompts and precisions, sampling, tensor-parallel inference, quality and performance remain outside these runs.; Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. |
+| `official-examples:inference/huggingface/text-generation` / ascend | reason: Run the unchanged pinned text-generation script with a local two-layer Qwen2 checkpoint on one Ascend NPU, then compare generated tokens and fixed-token logits against independent native PyTorch/torch_npu.; target_level: L2; command: DeepSpeedExamples inference/huggingface/text-generation/inference-test.py with the local Qwen2 checkpoint; one Ascend NPU in Slurm 11921, Jittor 2.0.2 with ACL and fallback disabled.; reference_command: The same pinned inference-test.py, checkpoint, prompt, FP32 dtype and generation arguments using native PyTorch/torch_npu in Slurm 11921. | 已验证; Published Jittor 0a23c2410cf3 on CUDA: identical generated text, exact model tensors and maximum FP32 logit difference 5.96e-8. Ascend L2 acceptance covers one tiny local FP32 Qwen2 model, one prompt, greedy decoding and one Ascend 910B3. Larger models, other prompts and precisions, sampling, tensor-parallel inference, quality and performance remain outside these runs.; The unchanged text-generation entry point completed greedy inference on one Ascend 910B3. Generated text and token IDs matched native torch_npu exactly, all 1,024 compared FP32 logits matched exactly, and both Jittor executions reported zero backend fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -6055,5 +6056,19 @@
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-ascend-textgen-jittor-11921"></a>
+
+### Jittor — ascend textgen jittor 11921
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：Huawei Ascend 910B3; ascend
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "native_torch": "2.7.1+cpu", "native_torch_npu": "2.7.1.post4", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。
