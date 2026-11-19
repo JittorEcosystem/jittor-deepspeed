@@ -654,7 +654,19 @@ Test selection, original source baselines and results: [execution summary](#exec
 |---|---|---|---|---|
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | 1 configurations; Huawei Ascend 910B3 | Verified | [Jittor — ascend opsd jittor 11918 11919](#execution-ascend-opsd-jittor-11918-11919) | Other nodes, models and devices |
+
+Selected configurations:
+
+| Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
+|---|---|---|---|---|
+| `official-examples:training/opsd` | {"models": ["Local two-layer Llama causal LM, hidden size 32, two attention heads, vocabulary 36; pytorch_model.bin SHA-256 a2d87991728dc027260c9057eccbbe968ee4d28e57806e4949b584cb19fb43c1"], "parameters": {"dtype": "float32", "input": "Pinned prompts.jsonl, batch 1, seed 42, maximum prompt length 16, maximum response length 4, greedy rollout, reverse-KL distillation, two optimizer updates; world size 1 and AutoTP world size 2."}} | Independent native PyTorch/torch_npu used the same pinned scripts, checkpoint, prompts, configs, seed and Ascend hardware. Single-rank loss maximum absolute difference was 9.61154e-8 and the maximum final-parameter difference over all 21 tensors was 1.37642e-4. At two ranks the loss maximum absolute difference was 1.90819e-7; rank 0 and rank 1 final-parameter maxima were 1.05613e-4 and 1.38733e-4. Response-token counts matched exactly.; Two-step FP32 loss atol=2e-7 and all 21 final student parameter tensors atol=2e-4; response-token counts exact; every measured Jittor worker must report zero fallback and update all 21 tensors. | Not rec / Not rec / Not rec | L1 acceptance covers the selected tiny FP32 OPSD configuration on one Ascend 910B3 and two-rank AutoTP. Larger checkpoints, mixed precision, ZeRO-3/offload, optimizer-state parity, checkpoint restart, quality and performance remain outside this run. The Jittor execution requires the fixes tracked by main-repository PRs #18195 and #18196. |
+
+| Configuration / device | Selection and commands | State / limitation |
+|---|---|---|
+| `official-examples:training/opsd` / ascend | reason: Run the unchanged pinned OPSD training entry point with a local two-layer Llama checkpoint on one and two Ascend NPUs; compare two optimizer updates with independent native torch_npu executions.; target_level: L1; command: DeepSpeedExamples training/opsd/main.py --config &lt;opsd-small.json>; one Ascend NPU in Slurm 11918 and two-rank AutoTP in Slurm 11919, Jittor 2.0.2 with ACL and fallback disabled.; reference_command: The same pinned main.py, checkpoint, prompts, seed, FP32 configs and process counts using native PyTorch/torch_npu in Slurm 11918 and 11919. | Verified; L1 acceptance covers the selected tiny FP32 OPSD configuration on one Ascend 910B3 and two-rank AutoTP. Larger checkpoints, mixed precision, ZeRO-3/offload, optimizer-state parity, checkpoint restart, quality and performance remain outside this run. The Jittor execution requires the fixes tracked by main-repository PRs #18195 and #18196.; The unchanged OPSD entry point completed two training steps on one Ascend NPU and on two-rank AutoTP. All 21 student parameter tensors updated on every measured rank, both Jittor runs had zero backend fallback, and both process counts agreed with native torch_npu within the declared loss and parameter tolerances. |
+
+Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
 <a id="official-examples-training-data-efficiency-gpt-finetuning"></a>
 
@@ -6055,5 +6067,19 @@ Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1"
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 Failed/skipped nodes: ["test_selected_example.py::test_original_script"]
+
+<a id="execution-ascend-opsd-jittor-11918-11919"></a>
+
+### Jittor — ascend opsd jittor 11918 11919
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: Huawei Ascend 910B3; ascend
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 Reproduction and acceptance: [testing](testing.en.md). Source hashes and raw-log references: [maintenance record format](../support/README.en.md).

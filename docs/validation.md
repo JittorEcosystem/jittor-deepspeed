@@ -654,7 +654,19 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 1 个配置; Huawei Ascend 910B3 | 已验证 | [Jittor — ascend opsd jittor 11918 11919](#execution-ascend-opsd-jittor-11918-11919) | 其他节点、模型及芯片 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/opsd` | {"models": ["Local two-layer Llama causal LM, hidden size 32, two attention heads, vocabulary 36; pytorch_model.bin SHA-256 a2d87991728dc027260c9057eccbbe968ee4d28e57806e4949b584cb19fb43c1"], "parameters": {"dtype": "float32", "input": "Pinned prompts.jsonl, batch 1, seed 42, maximum prompt length 16, maximum response length 4, greedy rollout, reverse-KL distillation, two optimizer updates; world size 1 and AutoTP world size 2."}} | Independent native PyTorch/torch_npu used the same pinned scripts, checkpoint, prompts, configs, seed and Ascend hardware. Single-rank loss maximum absolute difference was 9.61154e-8 and the maximum final-parameter difference over all 21 tensors was 1.37642e-4. At two ranks the loss maximum absolute difference was 1.90819e-7; rank 0 and rank 1 final-parameter maxima were 1.05613e-4 and 1.38733e-4. Response-token counts matched exactly.; Two-step FP32 loss atol=2e-7 and all 21 final student parameter tensors atol=2e-4; response-token counts exact; every measured Jittor worker must report zero fallback and update all 21 tensors. | 未记录 / 未记录 / 未记录 | L1 acceptance covers the selected tiny FP32 OPSD configuration on one Ascend 910B3 and two-rank AutoTP. Larger checkpoints, mixed precision, ZeRO-3/offload, optimizer-state parity, checkpoint restart, quality and performance remain outside this run. The Jittor execution requires the fixes tracked by main-repository PRs #18195 and #18196. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/opsd` / ascend | reason: Run the unchanged pinned OPSD training entry point with a local two-layer Llama checkpoint on one and two Ascend NPUs; compare two optimizer updates with independent native torch_npu executions.; target_level: L1; command: DeepSpeedExamples training/opsd/main.py --config &lt;opsd-small.json>; one Ascend NPU in Slurm 11918 and two-rank AutoTP in Slurm 11919, Jittor 2.0.2 with ACL and fallback disabled.; reference_command: The same pinned main.py, checkpoint, prompts, seed, FP32 configs and process counts using native PyTorch/torch_npu in Slurm 11918 and 11919. | 已验证; L1 acceptance covers the selected tiny FP32 OPSD configuration on one Ascend 910B3 and two-rank AutoTP. Larger checkpoints, mixed precision, ZeRO-3/offload, optimizer-state parity, checkpoint restart, quality and performance remain outside this run. The Jittor execution requires the fixes tracked by main-repository PRs #18195 and #18196.; The unchanged OPSD entry point completed two training steps on one Ascend NPU and on two-rank AutoTP. All 21 student parameter tensors updated on every measured rank, both Jittor runs had zero backend fallback, and both process counts agreed with native torch_npu within the declared loss and parameter tolerances. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-data-efficiency-gpt-finetuning"></a>
 
@@ -6055,5 +6067,19 @@
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-ascend-opsd-jittor-11918-11919"></a>
+
+### Jittor — ascend opsd jittor 11918 11919
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：Huawei Ascend 910B3; ascend
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

@@ -10303,7 +10303,9 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/opsd",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
@@ -10315,9 +10317,30 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_opsd_jittor_11918_11919",
+          "hardware": [
+            "Huawei Ascend 910B3"
+          ],
+          "selection": {
+            "reason": "Run the unchanged pinned OPSD training entry point with a local two-layer Llama checkpoint on one and two Ascend NPUs; compare two optimizer updates with independent native torch_npu executions.",
+            "target_level": "L1",
+            "command": "DeepSpeedExamples training/opsd/main.py --config <opsd-small.json>; one Ascend NPU in Slurm 11918 and two-rank AutoTP in Slurm 11919, Jittor 2.0.2 with ACL and fallback disabled.",
+            "reference_command": "The same pinned main.py, checkpoint, prompts, seed, FP32 configs and process counts using native PyTorch/torch_npu in Slurm 11918 and 11919."
+          },
+          "scope": "The unchanged OPSD entry point completed two training steps on one Ascend NPU and on two-rank AutoTP. All 21 student parameter tensors updated on every measured rank, both Jittor runs had zero backend fallback, and both process counts agreed with native torch_npu within the declared loss and parameter tolerances."
         }
-      }
+      },
+      "models": [
+        "Local two-layer Llama causal LM, hidden size 32, two attention heads, vocabulary 36; pytorch_model.bin SHA-256 a2d87991728dc027260c9057eccbbe968ee4d28e57806e4949b584cb19fb43c1"
+      ],
+      "parameters": {
+        "dtype": "float32",
+        "input": "Pinned prompts.jsonl, batch 1, seed 42, maximum prompt length 16, maximum response length 4, greedy rollout, reverse-KL distillation, two optimizer updates; world size 1 and AutoTP world size 2."
+      },
+      "oracle": "Independent native PyTorch/torch_npu used the same pinned scripts, checkpoint, prompts, configs, seed and Ascend hardware. Single-rank loss maximum absolute difference was 9.61154e-8 and the maximum final-parameter difference over all 21 tensors was 1.37642e-4. At two ranks the loss maximum absolute difference was 1.90819e-7; rank 0 and rank 1 final-parameter maxima were 1.05613e-4 and 1.38733e-4. Response-token counts matched exactly.",
+      "tolerances": "Two-step FP32 loss atol=2e-7 and all 21 final student parameter tensors atol=2e-4; response-token counts exact; every measured Jittor worker must report zero fallback and update all 21 tensors.",
+      "limitations": "L1 acceptance covers the selected tiny FP32 OPSD configuration on one Ascend 910B3 and two-rank AutoTP. Larger checkpoints, mixed precision, ZeRO-3/offload, optimizer-state parity, checkpoint restart, quality and performance remain outside this run. The Jittor execution requires the fixes tracked by main-repository PRs #18195 and #18196."
     },
     {
       "id": "official-examples:training/pipeline_parallelism",

@@ -32482,6 +32482,130 @@
       "compiler_diagnostics": [
         "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/ops/csrc/includes/cublas_wrappers.h:20:10: fatal error: torch/version.h: No such file or directory"
       ]
+    },
+    "ascend_opsd_jittor_11918_11919": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/opsd/main.py",
+        "training/opsd/trainer.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "script_args": [
+        "--config",
+        "opsd-small.json",
+        "--config",
+        "opsd-small-autotp.json"
+      ],
+      "backend": "jittor",
+      "requested_device": "ascend",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": "Unchanged OPSD main.py completed two FP32 updates in single-rank and two-rank AutoTP runs; all 21 student parameter tensors updated and independent native torch_npu comparisons met the declared tolerances."
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.16 (main, Sep 2 2026, 23:41:26) [GCC 15.3.0]",
+      "probe_device": "ascend:0",
+      "hardware": "Huawei Ascend 910B3",
+      "placement_scope": "One physical Ascend NPU in Slurm 11918 and two physical Ascend NPUs in Slurm 11919; every Jittor worker used the ACL backend with fallback forbidden.",
+      "raw_evidence_sha256": "9071fea00deb328a8cc7fbf5f3e7c68b3f46817a90a6b72dd7c13d85d11de2f0",
+      "evidence_files_sha256": {
+        "single_jittor_log": "4c561d6818ecc246439d665613d9b6faa7a2126a8aa8f2f197858089e0df42b9",
+        "single_compare_log": "8dd114ac714b0b507e71603c6c752005c2f195735313adf78f779391c032c37c",
+        "dual_jittor_log": "a93805188a13efddee5767ffd7430cc61698f8e1a8129db6a9f4ecb41abe1903",
+        "dual_compare_log": "491bbad15eddee1aca41463fdbda175c9583cf63917093a1137b32399acf6f70"
+      },
+      "selected_configs_sha256": {
+        "opsd-small.json": "1db5cfd49c1ded686a4e5717bcd4c548ce609d26f9c1820c2c035ced2d759cae",
+        "opsd-small-autotp.json": "1d0a6b80f9d636b3524d5aa461bf4e9c1006b3878fd296fe97e2992abc6098a7",
+        "opsd-ds-small.json": "a96b508469d59fb7c6b07b8e1cdbf34771523ed12545d56af7605dd4e2e99b57",
+        "opsd-ds-autotp.json": "632c87d9e045d4123253cd803ab6c364da4ea207c65982eec57858656c6a4034"
+      },
+      "slurm_jobs": [
+        11918,
+        11919
+      ],
+      "worker_evidence": [
+        {
+          "world_size": 1,
+          "rank": 0,
+          "device": "ascend:0",
+          "fallback_before": 0,
+          "fallback_after": 0,
+          "updated_tensors": 21
+        },
+        {
+          "world_size": 2,
+          "rank": 0,
+          "device": "ascend:0",
+          "fallback_before": 0,
+          "fallback_after": 0,
+          "updated_tensors": 21
+        },
+        {
+          "world_size": 2,
+          "rank": 1,
+          "device": "ascend:1",
+          "fallback_before": 0,
+          "fallback_after": 0,
+          "updated_tensors": 21
+        }
+      ],
+      "metrics": {
+        "single_loss_max_abs": 9.611540008336306e-08,
+        "single_parameter_max_abs": 0.0001376424916088581,
+        "dual_loss_max_abs": 1.9081926438957453e-07,
+        "dual_rank0_parameter_max_abs": 0.00010561291128396988,
+        "dual_rank1_parameter_max_abs": 0.00013873312855139375,
+        "response_tokens": [
+          2,
+          2
+        ]
+      },
+      "framework_source": {
+        "base": "2867bbf4fdfde912ada6b25edac4154bcf83ac9f",
+        "required_pull_requests": [
+          18195,
+          18196
+        ]
+      }
     }
   }
 }
