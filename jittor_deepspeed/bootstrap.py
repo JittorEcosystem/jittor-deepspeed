@@ -1,8 +1,8 @@
-"""Decline optional Torch-private facilities, keeping DeepSpeed's real Engine.
+"""Adapt selected Torch-private facilities while keeping DeepSpeed's real Engine.
 
 Pinned ZeRO utility methods are replaced only for verified Jittor CUDA paths.
-DeepCompile needs private Inductor/SymPy modules; elastic launch needs Torch's
-elastic agent; the optional CPU shared-memory extension requires binary Torch.
+Basic DeepCompile uses Jittor's Torch compile frontend. Additional FX passes,
+elastic launch and the optional CPU shared-memory extension remain unavailable.
 The upstream public collective path remains responsible for communication.
 """
 import ast
@@ -10,7 +10,6 @@ from functools import wraps
 import hashlib
 import importlib.abc
 import importlib.machinery
-import inspect
 from pathlib import Path
 import sys
 
@@ -166,20 +165,8 @@ def _transform(name, source, filename):
 
 
 def _guard_engine(module):
-    original = module.DeepSpeedEngine.__init__
-    signature = inspect.signature(original)
-
-    @wraps(original)
-    def initialize(self, *args, **kwargs):
-        bound = signature.bind(self, *args, **kwargs)
-        config = bound.arguments.get("config_class")
-        if config is not None and config.compile_config.deepcompile:
-            raise NotImplementedError("DeepSpeed DeepCompile is unsupported on Jittor")
-        if config is not None and config.elasticity_enabled:
-            raise NotImplementedError("DeepSpeed elastic launch is unsupported on Jittor")
-        return original(self, *args, **kwargs)
-
-    replace(module.DeepSpeedEngine, "__init__", initialize, original)
+    from ._deepcompile import install_engine
+    install_engine(module, replace)
 
 
 def _record_imports(module, before):

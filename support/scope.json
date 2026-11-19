@@ -8204,13 +8204,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/deepcompile",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_deepcompile_jittor_192745_192746",
+          "selection": {
+            "reason": "运行未修改的官方 DeepCompile 训练脚本，并以固定权重、固定输入的独立 PyTorch CUDA 运行核对两步损失、logits 与更新后参数。",
+            "target_level": "L2",
+            "command": "run_bench_lm.py --batch_size 1 --seq_length 32 --num_layers 1 --compile --backend inductor --bench_step 2 --warmup_step 0 --zero_stage 3 --deterministic",
+            "reference_command": "原生 PyTorch CUDA 运行同一官方脚本；另以相同固定权重、输入、BF16、ZeRO-3 和两个更新步执行数值对照。"
+          },
+          "scope": "官方脚本在 Jittor CUDA 上完成两步 ZeRO-3 BF16 DeepCompile 训练，回退为零；固定输入对照覆盖损失、logits、12 个完整参数梯度和更新后参数。整数 token 输入不可微，不适用输入梯度。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -8219,11 +8232,20 @@
           "status": "unverified"
         }
       },
-      "configuration_limit": {
-        "zh": "启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。",
-        "en": "With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError`; baseline configurations without DeepCompile remain unverified.",
-        "source": "../jittor_deepspeed/bootstrap.py"
-      }
+      "models": [
+        "本地确定性 tiny Llama：1 层、BF16"
+      ],
+      "parameters": {
+        "dtype": "BF16",
+        "input": "单机单张 RTX 4090；固定整数 token 输入；同一固定参数；1 层 tiny Llama；两次更新；整数输入不可微。",
+        "batch_size": 1,
+        "sequence_length": 32,
+        "steps": 2,
+        "zero_stage": 3,
+        "backend": "inductor"
+      },
+      "oracle": "固定权重与输入下，Jittor/PyTorch 损失最大绝对差 2.217293e-4，logits 最大绝对差 2.568066e-3，12 个完整参数梯度最大绝对差 9.765625e-4，两步更新后参数最大绝对差 1.220703e-4；全部有限，Jittor fallback 为 0。",
+      "limitations": "验收覆盖单卡 RTX 4090、BF16、ZeRO-3、1 层 tiny Llama 和基础 DeepCompile；激活卸载、编译调度、更多卡数与性能不在本项范围内。"
     },
     {
       "id": "official-examples:benchmarks/inference",

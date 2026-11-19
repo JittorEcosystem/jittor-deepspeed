@@ -1298,13 +1298,23 @@
 
 [官方示例](https://github.com/deepspeedai/DeepSpeedExamples/tree/0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746/benchmarks/deepcompile)
 
-启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。 [代码依据](../jittor_deepspeed/bootstrap.py)
-
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda deepcompile jittor 192745 192746](#execution-cuda-deepcompile-jittor-192745-192746) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:benchmarks/deepcompile` | {"models": ["本地确定性 tiny Llama：1 层、BF16"], "parameters": {"backend": "inductor", "batch_size": 1, "dtype": "BF16", "input": "单机单张 RTX 4090；固定整数 token 输入；同一固定参数；1 层 tiny Llama；两次更新；整数输入不可微。", "sequence_length": 32, "steps": 2, "zero_stage": 3}} | 固定权重与输入下，Jittor/PyTorch 损失最大绝对差 2.217293e-4，logits 最大绝对差 2.568066e-3，12 个完整参数梯度最大绝对差 9.765625e-4，两步更新后参数最大绝对差 1.220703e-4；全部有限，Jittor fallback 为 0。; 未记录 | 未记录 / 未记录 / 未记录 | 验收覆盖单卡 RTX 4090、BF16、ZeRO-3、1 层 tiny Llama 和基础 DeepCompile；激活卸载、编译调度、更多卡数与性能不在本项范围内。 |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:benchmarks/deepcompile` / cuda | reason: 运行未修改的官方 DeepCompile 训练脚本，并以固定权重、固定输入的独立 PyTorch CUDA 运行核对两步损失、logits 与更新后参数。; target_level: L2; command: run_bench_lm.py --batch_size 1 --seq_length 32 --num_layers 1 --compile --backend inductor --bench_step 2 --warmup_step 0 --zero_stage 3 --deterministic; reference_command: 原生 PyTorch CUDA 运行同一官方脚本；另以相同固定权重、输入、BF16、ZeRO-3 和两个更新步执行数值对照。 | 已验证; 验收覆盖单卡 RTX 4090、BF16、ZeRO-3、1 层 tiny Llama 和基础 DeepCompile；激活卸载、编译调度、更多卡数与性能不在本项范围内。; 官方脚本在 Jittor CUDA 上完成两步 ZeRO-3 BF16 DeepCompile 训练，回退为零；固定输入对照覆盖损失、logits、12 个完整参数梯度和更新后参数。整数 token 输入不可微，不适用输入梯度。 |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-benchmarks-opsd"></a>
 
@@ -6039,6 +6049,20 @@
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-deepcompile-jittor-192745-192746"></a>
+
+### Jittor — cuda deepcompile jittor 192745 192746
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 <a id="execution-cuda-vit-random-ltd-jittor-158097"></a>
 

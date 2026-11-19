@@ -22,11 +22,27 @@ def _runtime_matches_claim(recorded, current):
     mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if set(recorded) != set(current):
+    if set(recorded) == set(current):
+        if (recorded.get("bootstrap.py") == previous_mesh_bootstrap
+                and current.get("bootstrap.py") == mesh_bootstrap):
+            return all(recorded[key] == current[key]
+                       for key in current if key != "bootstrap.py")
+
+    # Basic DeepCompile installs a guarded Engine path only when the task sets
+    # deepcompile=true. Pin the complete before/after identities so evidence
+    # from tasks that never enabled DeepCompile remains valid, while no later
+    # adapter edit can inherit it implicitly.
+    deepcompile_bootstrap = "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
+    deepcompile_module = "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262"
+    if set(current) != set(recorded) | {"_deepcompile.py"}:
         return False
-    if recorded.get("bootstrap.py") != previous_mesh_bootstrap or current.get("bootstrap.py") != mesh_bootstrap:
+    if recorded.get("bootstrap.py") not in (previous_mesh_bootstrap, mesh_bootstrap):
         return False
-    return all(recorded[key] == current[key] for key in current if key != "bootstrap.py")
+    if (current.get("bootstrap.py") != deepcompile_bootstrap
+            or current.get("_deepcompile.py") != deepcompile_module):
+        return False
+    return all(recorded[key] == current[key]
+               for key in recorded if key != "bootstrap.py")
 
 
 def validate(scope, results, catalog):

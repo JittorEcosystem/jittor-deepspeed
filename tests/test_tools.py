@@ -76,6 +76,20 @@ def test_previous_runtime_evidence_requires_exact_mesh_only_upgrade(monkeypatch)
         matrix.validate(scope, results, catalog)
 
 
+def test_previous_runtime_evidence_requires_exact_deepcompile_upgrade(monkeypatch):
+    scope, results, catalog = evidence()
+    recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
+    recorded.pop('_deepcompile.py')
+    recorded['bootstrap.py'] = '42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4'
+    matrix.validate(scope, results, catalog)
+    original_inventory = matrix.runtime_inventory
+    current = original_inventory(ROOT / 'jittor_deepspeed')
+    monkeypatch.setattr(matrix, 'runtime_inventory', lambda root: {
+        **current, '_deepcompile.py': 'another source edit'})
+    with pytest.raises(ValueError, match='Adapter runtime inventory'):
+        matrix.validate(scope, results, catalog)
+
+
 @pytest.mark.parametrize('mutation', ['host', 'device', 'hardware', 'source', 'skip', 'xfail', 'teardown', 'missing', 'unknown', 'backend'])
 def test_evidence_rejects_unproven_claim(mutation):
     scope, results, catalog = evidence()
@@ -468,21 +482,22 @@ def test_planned_configuration_does_not_link_to_absent_execution_summary(english
 
 
 @pytest.mark.parametrize('english', [False, True])
-def test_known_configuration_limit_keeps_directory_unverified(english):
+def test_verified_deepcompile_configuration_is_reported_and_preserved(english):
     report,tasks,results=ledger_inputs()
     task=next(t for t in tasks if t['id']=='official-examples:benchmarks/deepcompile')
-    assert all(report.status(task['cases'],device)=='unverified' for device in report.DEVICES)
+    assert report.status(task['cases'],'cuda') == 'supported'
+    assert all(report.status(task['cases'],device)=='unverified'
+               for device in report.DEVICES if device != 'cuda')
     text=report.render([task],results,english)
-    assert 'deepcompile=True' in text and 'NotImplementedError' in text
-    assert '../jittor_deepspeed/bootstrap.py' in text
-    assert 'Partially verified' not in text and '部分验证' not in text
-    assert 'without DeepCompile remain unverified' in text if english else '未启用 DeepCompile 的基线配置尚未验证' in text
+    assert '2.217293e-4' in text and '2.568066e-3' in text
+    assert 'NVIDIA GeForce RTX 4090' in text
     scope=json.loads((ROOT/'support/scope.json').read_text())
     catalog=json.loads((ROOT/'upstream/catalog.json').read_text())
     refreshed=features.reconcile(scope,features.discover(catalog))
     old=next(c for c in scope['cases'] if c['id']==task['id'])
     new=next(c for c in refreshed['cases'] if c['id']==task['id'])
-    assert old['configuration_limit']==new['configuration_limit']
+    assert old['backends'] == new['backends']
+    assert old['test_nodes'] == new['test_nodes']
 
 
 def test_accelerator_evidence_does_not_require_cpu_acceptance():

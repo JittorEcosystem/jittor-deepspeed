@@ -32385,6 +32385,111 @@
       "slurm_job": 158086,
       "selected_deepspeed_config_sha256": "e0cdeffb2205e10b8228eb8fba1b5211c96fd27175097a83c5a540bda0006fdb"
     },
+    "cuda_deepcompile_jittor_192745_192746": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "benchmarks/deepcompile/run_bench_lm.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_blob_sha1": "567fd27156e086cadb237c493e12581e49c88d63",
+      "script_args": [
+        "--batch_size=1",
+        "--seq_length=32",
+        "--num_layers=1",
+        "--compile",
+        "--backend=inductor",
+        "--bench_step=2",
+        "--warmup_step=0",
+        "--zero_stage=3",
+        "--deterministic"
+      ],
+      "backend": "jittor",
+      "requested_device": "cuda",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": "Official two-step run completed; fixed-input parity: loss 2.217293e-4, logits 2.568066e-3, 12 parameter gradients 9.765625e-4, parameters 1.220703e-4 max absolute difference"
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_deepcompile.py": "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1"
+      },
+      "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+      "torch_file": "/home/zjx/jittor-eval-20261020/_state/cuda-deepcompile-clean-20261119/shim-basic/torch/__init__.py",
+      "deepspeed_file": "/home/zjx/jittor-eval-20261020/_tools/comm-perf-20261031/native/lib/python3.11/site-packages/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "官方脚本和固定输入对照的 Jittor 进程均记录真实 CUDA 设备；原生 PyTorch 在同一 RTX 4090 独立运行。",
+      "probe_device": "cuda:0",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "fallback_after": 0,
+      "raw_log_sha256": {
+        "jittor_official": "f8298cefade6b827d984fde71082943abeceb02b683bc035e2bb6dad17b78217",
+        "torch_official": "bf6b887ac3db91f4627194453dd4b3bfabbd37b6772bd4f93ef5def11e9ec87d",
+        "jittor_parity": "f24ea16d7e9e1c024ac1b113a58502ec0cafd58d7dfd63fba7ebd6740abd1d63",
+        "parity_job": "e19e447b763dbf291f50900b12bd8207083228ddb15a719f38b85e3246553641",
+        "gradient_job": "3deafcf2ddc02731bdea85e75ae4d30371ffe26d79b87bed068588addb68df24",
+        "jittor_gradient_rank": "6313ba152b07f893e29be111e400735f12311d96b27a2c40419798ae0dfb1891"
+      },
+      "observed": {
+        "jittor_losses": [
+          4.565258502960205,
+          4.551827907562256
+        ],
+        "torch_losses": [
+          4.565036773681641,
+          4.5519328117370605
+        ],
+        "loss_max_abs": 0.00022172927856445312,
+        "logits_max_abs": 0.002568066120147705,
+        "parameter_max_abs": 0.0001220703125,
+        "gradient_max_abs": 0.0009765625,
+        "gradient_tensor_count": 12,
+        "gradient_none": [],
+        "input_gradient": "not_applicable_integer_token_ids",
+        "parameter_count": 12,
+        "compared_tensor_count": 14,
+        "finite": true
+      },
+      "slurm_jobs": [
+        192745,
+        192746,
+        192782
+      ]
+    },
     "cuda_vit_random_ltd_jittor_158097": {
       "kind": "official_tests",
       "suite": "selected-example",
