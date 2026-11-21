@@ -40,7 +40,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned hello 157984](#execution-cuda-pinned-hello-157984) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda hello cpu adam jittor 184994](#execution-cuda-hello-cpu-adam-jittor-184994) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -48,11 +48,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/HelloDeepSpeed` | {"models": ["Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"], "parameters": {"dtype": "bf16", "input": "Pinned WikiText-2-v1 train split (36,718 rows); batch 2; max sequence 16; 2 updates plus checkpoint resume. Fixed token batches for paired L2/L3 numerical trajectory."}} | On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.; BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01. | 未记录 / 未记录 / 未记录 | Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_hello_real_jittor_155509. Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run. |
+| `official-examples:training/HelloDeepSpeed` | {"models": ["Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"], "parameters": {"dtype": "bf16", "input": "Local WikiText-2 fixture; batch 2; maximum sequence length 16; three iterations."}} | On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.; BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01. | 未记录 / 未记录 / 未记录 | This run covers the selected one-layer model and single-GPU configuration; larger models and multi-GPU variants remain outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/HelloDeepSpeed` / cuda | reason: Official pinned BERT training scripts on one RTX 4090 with all 36,718 WikiText-2-v1 train rows and a small local tokenizer/model; DeepSpeed BF16 ZeRO-1 CPU offload is checked through L3 against native PyTorch.; target_level: L3; command: Original selected script with recorded arguments on the published framework, Slurm 157984.; reference_command: cd &lt;server-state>/hello-real && python tools/run_official_example.py --backend torch --device cuda --script &lt;pinned-examples>/training/HelloDeepSpeed/train_bert_ds.py --examples-root &lt;pinned-examples> --evidence &lt;server-state> --local_rank 0 --checkpoint_dir &lt;server-state> --tokenizer &lt;local-tiny-tokenizer> --num_iterations 3 --batch_size 2 --num_layers 1 --num_heads 2 --h_dim 32 --ff_dim 64 --max_seq_length 16 --dtype bf16 | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_hello_real_jittor_155509. Verified one RTX 4090, BF16 ZeRO-1 CPU-offload, tiny tokenizer and one-layer model; other sizes, dtypes and multi-GPU are outside this run.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) |
+| `official-examples:training/HelloDeepSpeed` / cuda | reason: The pinned official BERT training script completed three BF16 ZeRO-1 CPU-offload iterations on one RTX 4090 with the local tiny tokenizer/model.; target_level: L1; command: Unmodified selected official script through tools/run_official_example.py, Slurm 184994.; reference_command: The same official script in the independent native PyTorch environment, Slurm 184994. | 已验证; This run covers the selected one-layer model and single-GPU configuration; larger models and multi-GPU variants remain outside this claim.; One RTX 4090; BF16; ZeRO-1 optimizer CPU offload; three training iterations and checkpoint output; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -112,7 +112,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned chat 158025](#execution-cuda-pinned-chat-158025) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat step1 supervised finetuning jittor 176407](#execution-cuda-chat-step1-supervised-finetuning-jittor-176407) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -124,7 +124,7 @@
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat step-1 supervised fine-tuning script on one RTX 4090 with local tiny OPT and prompt/chosen/rejected data, then compare BF16 ZeRO-0 training and saved weights against native PyTorch.; target_level: L2; command: Original selected script with recorded arguments on the published framework, Slurm 158025.; reference_command: Native PyTorch original script with recorded inputs; Slurm 158035, exit 0. | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_sft_jittor_155737. One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint. |
+| `official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat SFT entry point with local tiny OPT assets and synthetic prompt/preference data on one RTX 4090.; target_level: L1; command: Slurm job 176407: tools/run_official_example.py --backend jittor --device cuda with the recorded official-script arguments.; reference_command: Slurm job 176407: the same unchanged official script and recorded inputs under independent native PyTorch CUDA. | 已验证; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_sft_jittor_155737. One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run.; Both backends completed 12 training microbatches plus pre/post evaluation and model save. The Jittor run used CUDA with fallback count 0 before and after execution. This accepts the recorded representative configuration; larger models, other precisions and other ZeRO stages are separate scenarios. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -136,7 +136,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned dpo 158026](#execution-cuda-pinned-dpo-158026) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat step2 dpo finetuning jittor 177906](#execution-cuda-chat-step2-dpo-finetuning-jittor-177906) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -148,7 +148,7 @@
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning` / cuda | reason: Run unchanged pinned DeepSpeed-Chat DPO script on one RTX 4090 with repeated local preference pairs to align sample order; compare BF16 ZeRO-0 updates and saved weights against independent native PyTorch.; target_level: L2; command: Original selected script with recorded arguments on the published framework, Slurm 158026.; reference_command: Native PyTorch original script with recorded inputs; Slurm 158036, exit 0. | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_dpo_fixed_jittor_156345. Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint. |
+| `official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat DPO entry point with local tiny OPT assets and synthetic prompt/preference data on one RTX 4090.; target_level: L1; command: Slurm job 177906: tools/run_official_example.py --backend jittor --device cuda with the recorded official-script arguments.; reference_command: Slurm job 177906: the same unchanged official script and recorded inputs under independent native PyTorch CUDA. | 已验证; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_dpo_fixed_jittor_156345. Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested.; Both backends completed 26 preference-training steps plus reward evaluation and model save. The Jittor run used CUDA with fallback count 0 before and after execution. This accepts the recorded representative configuration; larger models, other precisions and other ZeRO stages are separate scenarios. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -160,7 +160,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned reward 158026](#execution-cuda-pinned-reward-158026) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat step2 reward model finetuning jittor 177907](#execution-cuda-chat-step2-reward-model-finetuning-jittor-177907) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -172,7 +172,7 @@
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning` / cuda | reason: Run the unchanged pinned reward-model script on one RTX 4090, then compare BF16 ZeRO-0 training with identical test-only value-head initialization against native PyTorch.; target_level: L2; command: Original selected script with recorded arguments on the published framework, Slurm 158026.; reference_command: Native PyTorch original script with recorded inputs; Slurm 158036, exit 0. | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_reward_fixed_jittor_156353. One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint. |
+| `official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat reward-model training entry point with local tiny OPT assets and synthetic prompt/preference data on one RTX 4090.; target_level: L1; command: Slurm job 177907: tools/run_official_example.py --backend jittor --device cuda with the recorded official-script arguments.; reference_command: Slurm job 177907: the same unchanged official script and recorded inputs under independent native PyTorch CUDA. | 已验证; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_reward_fixed_jittor_156353. One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested.; Both backends completed 26 training steps plus pre/post evaluation and model save. The Jittor run used CUDA with fallback count 0 before and after execution. This accepts the recorded representative configuration; larger models, other precisions and other ZeRO stages are separate scenarios. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -184,7 +184,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned rlhf 158027](#execution-cuda-pinned-rlhf-158027) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat step3 rlhf finetuning jittor 177909](#execution-cuda-chat-step3-rlhf-finetuning-jittor-177909) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -196,7 +196,7 @@
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning` / cuda | reason: Run the unchanged pinned Chat RLHF stage-3 script on one RTX 4090 and compare BF16 ZeRO-0 PPO updates against native PyTorch; align critic checkpoint and disable sampling only in a test runner for numerical comparison.; target_level: L2; command: Original selected script with recorded arguments on the published framework, Slurm 158027.; reference_command: Native PyTorch original script with recorded inputs; Slurm 158043, exit 0. | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_rlhf_controlled_jittor_156375. One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Independent native PyTorch completed the same selected task with the matching native checkpoint. |
+| `official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning` / cuda | reason: Run the unchanged pinned DeepSpeed-Chat RLHF/PPO entry point with local tiny OPT assets and synthetic prompt/preference data on one RTX 4090.; target_level: L1; command: Slurm job 177909: tools/run_official_example.py --backend jittor --device cuda with the recorded official-script arguments.; reference_command: Slurm job 177909: the same unchanged official script and recorded inputs under independent native PyTorch CUDA. | 已验证; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_rlhf_controlled_jittor_156375. One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested.; Both backends completed generation, PPO actor/critic updates, reward reporting and actor/critic save. The Jittor run used CUDA with fallback count 0 before and after execution. This accepts the recorded representative configuration; larger models, other precisions and other ZeRO stages are separate scenarios. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -208,7 +208,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned offload 157984](#execution-cuda-pinned-offload-157984) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda offload states optim states jittor 185040](#execution-cuda-offload-states-optim-states-jittor-185040) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -216,11 +216,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/offload_states` | {"models": ["Official SimpleModel, one linear layer, hidden_dim=128 for the base run and 1024 for ten option variants"], "parameters": {"dtype": "bfloat16 base; float16 and float32 variants", "input": "Original random TensorDataset for training; fixed zero input and target for before/after offload loss probe; 3 base iterations and 2 per variant, 1 warmup."}} | On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed 0.19.7 executes the same unchanged pinned DeepSpeedExamples script on RTX 4090. Numerical acceptance checks preservation within each backend because independently initialized random models do not share parameter values.; Each fixed-input loss before and after offload/reload must differ by &lt;=1e-5; all original memory decrease/recovery assertions and training iterations must pass; Jittor CUDA fallback count must remain zero. | 未记录 / 未记录 / 未记录 | Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_offload_roundtrip_jittor_156592. Selected single-GPU ZeRO-3 SimpleModel configurations and all ten available state/dtype/transfer switches. Cross-framework matched-initialization gradient and optimizer trajectories, larger models and multi-GPU offload are not claimed. |
+| `official-examples:training/offload_states` | {"models": ["Official SimpleModel (one linear layer, hidden dimension 1024)"], "parameters": {"dtype": "bf16 base; fp16 and fp32 variants", "input": "Original random TensorDataset for training and fixed zero input/target for the before/after offload loss probe; two iterations and one warmup."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same ten official configurations in Slurm 185040. Numerical acceptance checks loss preservation within each backend because the script initializes the two backends independently.; For every variant, each fixed-input loss before and after offload/reload must differ by no more than 1e-5; all original assertions and training iterations must pass; Jittor CUDA fallback must remain zero. | 未记录 / 未记录 / 未记录 | This covers the official one-layer SimpleModel and single-GPU ZeRO-3 offload path. Larger models, longer trajectories and multi-GPU state offload remain outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/offload_states` / cuda | reason: Run the unchanged pinned ZeRO-3 state-offload script on one RTX 4090 and verify offload/reload numerical preservation against independent native PyTorch.; target_level: L1; command: Original selected script with recorded arguments on the published framework, Slurm 157984.; reference_command: python &lt;server-test-hook-runner> --backend torch --device cuda --script training/offload_states/offload_states.py --local_rank 0 --hidden_dim 128 --nlayers 1 --iteration 3 --warmup 1 | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_offload_roundtrip_jittor_156592. Selected single-GPU ZeRO-3 SimpleModel configurations and all ten available state/dtype/transfer switches. Cross-framework matched-initialization gradient and optimizer trajectories, larger models and multi-GPU offload are not claimed.; The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) |
+| `official-examples:training/offload_states` / cuda | reason: The pinned official state-offload script completed all ten state, dtype and transfer-switch variants on one RTX 4090. Each variant preserved a fixed-input loss across offload and reload.; target_level: L1; command: Unmodified official offload_states.py across ten CUDA variants, Slurm 185040.; reference_command: The same official script and ten variants in independent native PyTorch, Slurm 185040. | 已验证; This covers the official one-layer SimpleModel and single-GPU ZeRO-3 offload path. Larger models, longer trajectories and multi-GPU state offload remain outside this claim.; One RTX 4090; optimizer states, high-precision parameters, low-precision parameters and gradients, contiguous gradient buffer, FP16, FP32, pinned memory, non-blocking transfer, and pinned plus non-blocking transfer; two training iterations plus one warmup per variant; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -232,7 +232,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned tp basic 158016 r0](#execution-cuda-pinned-tp-basic-158016-r0) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda autotp basic jittor 185082 r0](#execution-cuda-autotp-basic-jittor-185082-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -240,11 +240,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/tensor_parallel/basic_example` | {"models": ["Locally initialized OPT (20,416 parameters)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO-2; synthetic token batch=1, sequence=8, 2 updates; config and traditional memory modes"}} | On the current package pin: Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. Earlier configuration only: Independent native PyTorch ranks 0 and 1 completed both pinned scripts with identical small OPT weights and ZeRO-2 settings. The earlier ZeRO-0 fixed-input probe compared two losses and all 36 updated parameters; the present ZeRO-2 acceptance is L1 execution.; 未记录 | 未记录 / 未记录 / 未记录 | Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. A third run captured both rank stacks in the object collective of DeepSpeedEngine.broadcast_and_check. Historical progress on a different framework revision is recorded separately. |
+| `official-examples:training/tensor_parallel/basic_example` | {"models": ["Local tiny OPT (20,416 parameters)"], "parameters": {"dtype": "fp32", "input": "Two ranks, TP=2, DP=1; synthetic token batch 1, sequence length 8, two requested updates; config and traditional memory modes."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same two official scripts and all three distributed modes in Slurm 185082. Acceptance here is functional L1 execution on both ranks.; 未记录 | 未记录 / 未记录 / 未记录 | This is L1 functional coverage of the selected tiny-model, two-rank configuration. Same-input distributed gradient/parameter parity, larger models, reduced precision, DP>1 and checkpoint restart are not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/tensor_parallel/basic_example` / cuda | reason: Both pinned AutoTP scripts with a locally initialized small OPT checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; memory script config and traditional modes; target_level: L1; command: Original two-rank scripts on the published pin, warmed retry in Slurm 158016.; reference_command: Identical native PyTorch commands for all three runs | 运行失败; Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. A third run captured both rank stacks in the object collective of DeepSpeedEngine.broadcast_and_check. Historical progress on a different framework revision is recorded separately.; Two GPU ranks did not complete within the 360 s initial limit or the 620 s warmed retry; no completed training assertion or final fallback counter was produced. A third run captured both rank stacks in the object collective of DeepSpeedEngine.broadcast_and_check. |
+| `official-examples:training/tensor_parallel/basic_example` / cuda | reason: Both pinned basic AutoTP scripts completed on two CUDA ranks, including the memory-comparison script in configuration and traditional modes.; target_level: L1; command: Unmodified basic AutoTP and memory-comparison scripts on two CUDA ranks, Slurm 185082.; reference_command: The same three runs and arguments in independent native PyTorch, Slurm 185082. | 已验证; This is L1 functional coverage of the selected tiny-model, two-rank configuration. Same-input distributed gradient/parameter parity, larger models, reduced precision, DP>1 and checkpoint restart are not claimed.; Two RTX 4090 GPUs; local tiny OPT; FP32; TP=2, DP=1; the basic path uses ZeRO-0 and the memory comparison uses ZeRO-2 in config and traditional modes; two requested optimizer updates; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -256,7 +256,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda cifar pipeline jittor 157498 r0](#execution-cuda-cifar-pipeline-jittor-157498-r0) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda pipeline parallelism jittor 185107 r0](#execution-cuda-pipeline-parallelism-jittor-185107-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -264,11 +264,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/pipeline_parallelism` | {"models": ["Official AlexNet pipeline, real CIFAR-10 training data"], "parameters": {"pipeline_stages": 2, "ranks": 2, "stage_layer_counts": [19, 3], "steps": 2}} | Native PyTorch and a Jittor development checkout both partitioned AlexNet into 19 and 3 layers and finished two training steps on both GPUs. Final rank-reported loss agrees within each backend (5.242496 in PyTorch and 6.228235 in Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+| `official-examples:training/pipeline_parallelism` | {"models": ["Official AlexNet pipeline model"], "parameters": {"dtype": "fp32", "input": "Local CIFAR-10 fixture; two pipeline stages; two training steps."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same official two-stage, two-step script in Slurm 185107. Both ranks in each backend reported the same final loss and CUDA placement.; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage of the selected two-stage CIFAR run. The backends initialize and sample independently, so their final losses are not asserted as same-input parity; larger models, more stages and restart are not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/pipeline_parallelism` / cuda | reason: Compare both ranks of the two-stage AlexNet pipeline on one dual-GPU node.; target_level: L1; command: train.py -s 2 -p 2 --deepspeed --deepspeed_config ds_config.json (two CUDA ranks); reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks.; The pinned frontend cannot import AlexNet. Development runs additionally require torchvision compatibility, optimizer support, typed constructor handling, blocking peer-to-peer communication and a grad-mode query. Initial parameters were not matched between frameworks. |
+| `official-examples:training/pipeline_parallelism` / cuda | reason: The pinned official CIFAR pipeline-parallel training script completed two steps on both stages of a two-GPU allocation.; target_level: L1; command: Unmodified official pipeline_parallelism/train.py with two stages and two steps, Slurm 185107.; reference_command: The same script, CIFAR fixture and distributed arguments in independent native PyTorch, Slurm 185107. | 已验证; This is functional L1 coverage of the selected two-stage CIFAR run. The backends initialize and sample independently, so their final losses are not asserted as same-input parity; larger models, more stages and restart are not claimed.; Two RTX 4090 GPUs; two pipeline stages and two data-parallel ranks; official AlexNet/CIFAR-10 path; two training steps; both Jittor ranks reported last_step=1, identical within-backend loss and zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -280,7 +280,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda cifar jittor 157496](#execution-cuda-cifar-jittor-157496) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda cifar moe jittor 159490](#execution-cuda-cifar-moe-jittor-159490) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -288,11 +288,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/cifar` | {"models": ["Official CIFAR classifier and two-expert top-1 MoE"], "parameters": {"data": "CIFAR-10 Python archive SHA-256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "dtype": "FP32", "epochs": 1, "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1"}} | Each complete run trained 3125 batches (50000 images) and evaluated 10000 images across all ten labels. Correct test predictions, Jittor candidate / PyTorch: ordinary 5023 / 4925; MoE 2707 / 2739. Separately matching all initial tensors and minibatches for four ordinary updates gave identical losses; largest absolute differences were 2.98e-8 for gradients and 7.45e-9 for updated weights.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights. |
+| `official-examples:training/cifar` | {"models": ["Official CIFAR classifier and two-expert top-1 MoE"], "parameters": {"data": "CIFAR-10 Python archive SHA-256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "dtype": "FP32", "epochs": 1, "input": "CIFAR-10: 50000 training and 10000 test RGB images at 32x32 across ten labels", "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1"}} | Each complete run trained 3125 batches (50000 images) and evaluated 10000 images across all ten labels. Correct test predictions, Jittor candidate / PyTorch: ordinary 5023 / 4925; MoE 2707 / 2739. Separately matching all initial tensors and minibatches for four ordinary updates gave identical losses; largest absolute differences were 2.98e-8 for gradients and 7.45e-9 for updated weights.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 in FP32 with ZeRO-0. The full-epoch runs used independent initialization and data order; the separate four-step ordinary trace provides matched-input numerical comparison. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/cifar` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: training/cifar/cifar10_deepspeed.py --epochs 1 --dtype fp32 --stage 0 --deepspeed; repeat with --moe --num-experts 2 --top-k 1 --ep-world-size 1.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights.; The pinned framework stops at the dataset. Ordinary training requires unpublished dataset and optimizer changes; MoE also requires sampling on the same device as the routing tensors. Full-epoch initialization and data order were independent. Only the separate four-step ordinary trace uses matched inputs and weights. |
+| `official-examples:training/cifar` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: training/cifar/cifar10_deepspeed.py --epochs 1 --dtype fp32 --stage 0 --deepspeed; repeat with --moe --num-experts 2 --top-k 1 --ep-world-size 1.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 in FP32 with ZeRO-0. The full-epoch runs used independent initialization and data order; the separate four-step ordinary trace provides matched-input numerical comparison.; The unchanged official script completed a full epoch and evaluation in both the ordinary classifier and two-expert top-1 MoE configurations. Jittor stayed on CUDA with zero fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -328,9 +328,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda chat sft jittor 185236](#execution-cuda-chat-sft-jittor-185236) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat` | {"models": ["Local tiny OPT language model", "Local tiny OPT reward model with vector head"], "parameters": {"dtype": "bf16", "input": "64 training and 16 evaluation conversations; batch 1; one epoch; maximum sequence length 32 (RLHF prompt 16 plus answer 8); ZeRO-0."}} | Independent native PyTorch completed the same four official workflows and saved the corresponding SFT, DPO, reward, actor and critic models. Both backends showed finite training/evaluation metrics and completed the expected number of steps.; 未记录 | 未记录 / 未记录 / 未记录 | Functional L1 coverage uses tiny offline OPT models, batch size one and short sequences. Large production checkpoints, real public datasets, ZeRO-1/2/3, multi-GPU and multi-node Chat training are outside this claim; small BF16 metric differences are not asserted as parameter parity. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-Chat` / cuda | reason: All four pinned DeepSpeed-Chat training entry points completed their official CUDA workflows: supervised fine-tuning, DPO, reward-model training and RLHF/PPO.; target_level: L1; command: Unmodified official SFT, DPO, reward-model and RLHF scripts with local offline OPT fixtures, one RTX 4090 each, Slurm 185236-185239.; reference_command: The identical four official scripts, data fixtures and training arguments in independent native PyTorch, Slurm 185236-185239. | 已验证; Functional L1 coverage uses tiny offline OPT models, batch size one and short sequences. Large production checkpoints, real public datasets, ZeRO-1/2/3, multi-GPU and multi-node Chat training are outside this claim; small BF16 metric differences are not asserted as parameter parity.; One RTX 4090 per run; BF16; ZeRO-0; local 64-train/16-eval JSON data; one epoch each. SFT, DPO, reward-model training and RLHF/PPO all saved their final model artifacts with zero Jittor CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-applications-deepspeed-chat-inference"></a>
 
@@ -388,9 +400,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda expert parallel jittor 179587 r0](#execution-cuda-expert-parallel-jittor-179587-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/expert_parallel` | {"models": ["Deterministic one-layer Mixtral causal LM: width 32, four attention heads, four local experts, two experts per token, vocabulary 64."], "parameters": {"dtype": "float32", "input": "Two RTX 4090 GPUs; sequence length 8, micro-batch 1 per rank, two optimizer steps; deterministic rank-specific synthetic token batches."}} | PyTorch and Jittor each completed two ranks and two optimizer steps. Both used 19,680 parameters. The maximum two-step loss difference was 8.106231689453125e-05; rank-0 and rank-1 parameter-sum differences were below 8e-09. Both Jittor ranks reported CUDA fallback 0 to 0.; 未记录 | 未记录 / 未记录 / 未记录 | One small deterministic Mixtral configuration using AutoEP. Larger expert counts, longer training, ZeRO-3 leaf modules, throughput claims and multi-node expert parallelism are outside this selected task. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/expert_parallel` / cuda | reason: Run the unchanged official expert-parallel trainer through its Mixtral AutoEP path with deterministic local model weights and rank-specific synthetic batches.; target_level: L2; command: Slurm job 179587: two CUDA ranks, official training/expert_parallel/train.py, Mixtral AutoEP, two optimizer steps.; reference_command: The same job 179587, inputs, official script and two ranks using native CUDA PyTorch 2.11.0. | 已验证; One small deterministic Mixtral configuration using AutoEP. Larger expert counts, longer training, ZeRO-3 leaf modules, throughput claims and multi-node expert parallelism are outside this selected task.; The unchanged official trainer was imported by pinned blob hash and executed on two RTX 4090 ranks for two optimizer steps. Both backends completed on both ranks; Jittor stayed on CUDA with zero fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-bingbertglue"></a>
 
@@ -400,7 +424,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda sst2 jittor 157480](#execution-cuda-sst2-jittor-157480) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda sst2 jittor 159476](#execution-cuda-sst2-jittor-159476) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -408,11 +432,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/BingBertGlue` | {"models": ["Official randomly initialized BERT-base classifier; BERT cased vocabulary"], "parameters": {"batch_size": 4, "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c", "dev_sha256": "e9844b39bf1c9b9d1f0ce99a2d7bfd99041c51859e4a4cafe8a0f367c62b2b5d", "max_sequence_length": 32, "split": "SST-2: 16 train and 8 development examples", "train_sha256": "5d7764b73e88842fa6df90c5ef5635795c768a10863a03bf03334959d605e48e", "zero_stage": 2}} | Native PyTorch and the FusedAdam integration candidate each completed all four training updates and evaluated eight real SST-2 examples. Both report accuracy 0.5; evaluation loss was 0.816431 (PyTorch) and 0.742311 (Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark. |
+| `official-examples:training/BingBertGlue` | {"models": ["Official randomly initialized BERT-base classifier; BERT cased vocabulary"], "parameters": {"batch_size": 4, "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c", "dev_sha256": "e9844b39bf1c9b9d1f0ce99a2d7bfd99041c51859e4a4cafe8a0f367c62b2b5d", "dtype": "FP32", "input": "16 SST-2 training sentences and 8 development sentences tokenized to sequence length 32", "max_sequence_length": 32, "split": "SST-2: 16 train and 8 development examples", "train_sha256": "5d7764b73e88842fa6df90c5ef5635795c768a10863a03bf03334959d605e48e", "zero_stage": 2}} | Native PyTorch and the FusedAdam integration candidate each completed all four training updates and evaluated eight real SST-2 examples. Both report accuracy 0.5; evaluation loss was 0.816431 (PyTorch) and 0.742311 (Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with a randomly initialized BERT-base classifier and the selected small SST-2 subset. Independent initialization means the accuracy values are functional evidence, not a quality comparison. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/BingBertGlue` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: run_glue_classifier_bert_base.py --task_name sst-2 --do_train --do_eval --max_seq_length 32 --num_train_epochs 1 --train_batch_size 4 --eval_batch_size 4 --deepspeed; full per-run arguments and config in the records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark.; Pinned runtime fails importing the optimizer sentinel. The FusedAdam run additionally uses unpublished optimizer state/defaults and integration changes; randomized initial parameters were not matched and accuracy on eight examples is not a quality benchmark. |
+| `official-examples:training/BingBertGlue` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: run_glue_classifier_bert_base.py --task_name sst-2 --do_train --do_eval --max_seq_length 32 --num_train_epochs 1 --train_batch_size 4 --eval_batch_size 4 --deepspeed; full per-run arguments and config in the records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with a randomly initialized BERT-base classifier and the selected small SST-2 subset. Independent initialization means the accuracy values are functional evidence, not a quality comparison.; The unchanged official script completed all four ZeRO-2 training updates and evaluated all eight SST-2 development examples on CUDA with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -424,7 +448,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda squad jittor 157932](#execution-cuda-squad-jittor-157932) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda squad jittor 159487](#execution-cuda-squad-jittor-159487) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -432,11 +456,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/BingBertSquad` | {"models": ["Randomly initialized two-layer BERT (hidden 64, four attention heads); official cased vocabulary"], "parameters": {"dataset": "SQuAD v1.1", "distribution": "https://rajpurkar.github.io/SQuAD-explorer/", "eval_questions": 8, "eval_sha256": "af323b5196f2e4464ce5f9c3503f18f61873f01232b4b8032bd1223857974e42", "max_query_length": 32, "micro_batch": 4, "sequence_length": 128, "source_dev_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9", "source_train_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955", "stride": 32, "train_questions": 16, "train_sha256": "ca96c7f2cb7c4f0a977b210f7e970d73496efb17cec6111a57e7495fe987a721", "zero_stage": 2}} | Both native PyTorch and the development checkout completed five mini-batches then produced predictions and finite ranked answer probabilities for all eight question IDs. Official exact match is zero for both; F1 is 4.837 and 0.0, respectively.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established. |
+| `official-examples:training/BingBertSquad` | {"models": ["Randomly initialized two-layer BERT (hidden 64, four attention heads); official cased vocabulary"], "parameters": {"dataset": "SQuAD v1.1", "distribution": "https://rajpurkar.github.io/SQuAD-explorer/", "dtype": "FP32", "eval_questions": 8, "eval_sha256": "af323b5196f2e4464ce5f9c3503f18f61873f01232b4b8032bd1223857974e42", "input": "16 SQuAD v1.1 training questions and 8 evaluation questions at sequence length 128", "max_query_length": 32, "micro_batch": 4, "sequence_length": 128, "source_dev_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9", "source_train_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955", "stride": 32, "train_questions": 16, "train_sha256": "ca96c7f2cb7c4f0a977b210f7e970d73496efb17cec6111a57e7495fe987a721", "zero_stage": 2}} | Both native PyTorch and the development checkout completed five mini-batches then produced predictions and finite ranked answer probabilities for all eight question IDs. Official exact match is zero for both; F1 is 4.837 and 0.0, respectively.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with a compact randomly initialized two-layer BERT. Independent initialization means task-quality and cross-framework numerical equivalence are not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/BingBertSquad` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: nvidia_run_squad_deepspeed.py --do_train --do_predict --num_train_epochs 1 --max_seq_length 128 --doc_stride 32 --train_batch_size 4 --predict_batch_size 4 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established.; The pinned frontend fails on the optimizer sentinel. Independently initialized compact models were used for the functional comparison; numerical or task-quality equivalence was not established. |
+| `official-examples:training/BingBertSquad` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: nvidia_run_squad_deepspeed.py --do_train --do_predict --num_train_epochs 1 --max_seq_length 128 --doc_stride 32 --train_batch_size 4 --predict_batch_size 4 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with a compact randomly initialized two-layer BERT. Independent initialization means task-quality and cross-framework numerical equivalence are not claimed.; The unchanged official script completed five ZeRO-2 mini-batches and emitted finite ranked predictions for all eight evaluation question IDs on CUDA with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -460,7 +484,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda imagenet jittor 157944](#execution-cuda-imagenet-jittor-157944) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda imagenet jittor 185164](#execution-cuda-imagenet-jittor-185164) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -468,11 +492,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/imagenet` | {"models": ["ResNet-18, random initialization"], "parameters": {"batch": 4, "dataset": "Imagenette2-160 (10 ImageNet classes), four training and two validation images per class", "epochs": 1, "seed": 817, "selected_image_manifest_sha256": "7e2dbd6f832dbfc722b588e5723399373efaa0be78e8c57beb2dae15280b00af", "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz", "source_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5", "train": 40, "validation": 20}} | Native PyTorch completed ten training batches and evaluated five batches, saved the checkpoint and emitted the metrics workbook. Top-1 accuracy is 10% on the 20 selected validation images.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+| `official-examples:training/imagenet` | {"models": ["Official AlexNet image-classification model"], "parameters": {"dtype": "fp32", "input": "Deterministic local ImageFolder fixture: two classes, four 256x256 images per class per split; batch 4; one epoch; seed 1234."}} | Independent native PyTorch completed the identical official script and arguments, saved both checkpoints, and reached the same final validation accuracy: Acc@1 50% and Acc@5 100%.; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage with a deterministic local two-class image fixture. Full ImageNet, distributed data parallelism, reduced precision, larger architectures and strict parameter parity remain outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/imagenet` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: main.py &lt;imagenette-subset> --local_rank 0 --arch resnet18 --epochs 1 --workers 0 --batch-size 4 --seed 817 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type.; The pinned frontend exposes no architecture names to the official parser. A development registry and folder-dataset implementation reached engine initialization, which cannot weak-reference the native parameter type. |
+| `official-examples:training/imagenet` / cuda | reason: The pinned official ImageNet training script completed one CUDA training epoch, validation and checkpoint save with the AlexNet path.; target_level: L1; command: Unmodified official training/imagenet/main.py on one RTX 4090, Slurm 185164.; reference_command: The same official script, fixture and arguments in independent native PyTorch, Slurm 185164. | 已验证; This is functional L1 coverage with a deterministic local two-class image fixture. Full ImageNet, distributed data parallelism, reduced precision, larger architectures and strict parameter parity remain outside this claim.; One RTX 4090; FP32 AlexNet; ZeRO-0; eight training and eight validation images across two classes; one epoch, checkpoint and best-model save; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -532,7 +556,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda pinned 456 test bert jittor 157834](#execution-cuda-pinned-456-test-bert-jittor-157834) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda fill mask bert jittor 178398](#execution-cuda-fill-mask-bert-jittor-178398) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -540,11 +564,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:inference/huggingface/fill-mask` | {"models": ["google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65", "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59", "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"], "parameters": {"dtype": "FP32", "input": "Original BERT, RoBERTa and ELECTRA fill-mask prompts with Transformers 4.56.1 on a single RTX 4090."}} | test-bert: 394 weight tensors, 318956 FP32 logits, max abs 2.6702881e-05; test-roberta: 394 weight tensors, 854505 FP32 logits, max abs 6.8664551e-05; test-electra: 204 weight tensors, 549396 FP32 logits, max abs 4.196167e-05. All named parameters, top-five token IDs, strings and filled sequences agree. Logit tolerances: atol=1e-3, rtol=1e-3. The position_ids buffer discrepancy is recorded per model.; 未记录 | 未记录 / 未记录 / 未记录 | All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin. |
+| `official-examples:inference/huggingface/fill-mask` | {"models": ["google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65", "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59", "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"], "parameters": {"dtype": "FP32", "input": "Original BERT, RoBERTa and ELECTRA fill-mask prompts with Transformers 4.56.1 on a single RTX 4090."}} | BERT: 394 parameters, 2 buffers and 318956 FP32 logits, max abs 2.6702881e-05; RoBERTa: 394 parameters, 2 buffers and 854505 logits, max abs 6.8664551e-05; ELECTRA: 204 parameters, 2 buffers and 549396 logits, max abs 4.196167e-05. All parameter and buffer shapes, dtypes and values match exactly; top-five token IDs, strings and filled sequences match. Logit tolerances: atol=1e-3, rtol=1e-3.; 未记录 | 未记录 / 未记录 / 未记录 | Validation covers the three pinned FP32 checkpoints and their original prompts on one RTX 4090. Other checkpoints, dtypes, prompts and multi-rank inference remain unverified. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:inference/huggingface/fill-mask` / cuda | target_level: L2; reason: Compare the package-pinned runtime and native PyTorch using full local checkpoints on Transformers 4.56.1.; command: CUDA jobs 157834, 157835; run test-bert.py, test-roberta.py, test-electra.py with original arguments.; reference_command: Native PyTorch, same GPU allocation, Transformers version, local model, input and entry points. | 部分验证; All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin.; All three original scripts pass on the package pin. One position_ids buffer per model has int32 in Jittor versus int64 in PyTorch. The separately recorded arange candidate fixes this dtype gap; full tensor-state equivalence is still open on the pin. |
+| `official-examples:inference/huggingface/fill-mask` / cuda | target_level: L2; reason: Revalidate all three original fill-mask scripts on the current Jittor baseline after closing the position_ids dtype and torch_xla.amp import gaps.; command: CUDA jobs 178398 and 178414; run test-bert.py, test-roberta.py and test-electra.py unchanged with local pinned checkpoints, using the trusted safetensors conversion for the legacy ELECTRA checkpoint.; reference_command: Independent native PyTorch in the same jobs with identical Transformers version, checkpoints, input prompts and entry points. | 已验证; Validation covers the three pinned FP32 checkpoints and their original prompts on one RTX 4090. Other checkpoints, dtypes, prompts and multi-rank inference remain unverified.; The unmodified BERT, RoBERTa and ELECTRA scripts completed on CUDA with zero Jittor fallback. All named parameters and buffers, including int64 position_ids, match native PyTorch exactly; logits and the complete top-five outputs satisfy the declared tolerances. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -604,9 +628,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda stable diffusion training jittor 185145](#execution-cuda-stable-diffusion-training-jittor-185145) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/stable_diffusion` | {"models": ["Local offline tiny Stable Diffusion pipeline fixture"], "parameters": {"dtype": "fp32", "input": "Default prompt 'a colored square'; resolution 32; batch 1; gradient accumulation 1; learning rate 5e-6; two training steps; seed 42."}} | Independent native PyTorch completed the identical pinned script and saved the same pipeline components. VAE, text-encoder and safety-checker tensors matched exactly; the trained UNet maximum absolute tensor difference was 2.01e-5 and is recorded only as a diagnostic, not an L2 claim.; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage of a two-step offline tiny-resolution run. Full-resolution training, longer trajectories, multi-GPU execution and strict stepwise gradient/optimizer-state parity remain outside this claim. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/stable_diffusion` / cuda | reason: The pinned official Stable Diffusion distillation/LoRA training script completed two CUDA optimizer steps and saved a reloadable pipeline from the local offline model fixture.; target_level: L1; command: Unmodified official train_sd_distil_lora.py on one RTX 4090, Slurm array 185145 task 1.; reference_command: The same official script, model and arguments in independent native PyTorch, Slurm array 185145 task 0 (job 185146). | 已验证; This is functional L1 coverage of a two-step offline tiny-resolution run. Full-resolution training, longer trajectories, multi-GPU execution and strict stepwise gradient/optimizer-state parity remain outside this claim.; One RTX 4090; FP32; local Stable Diffusion fixture; resolution 32, batch 1, two optimizer steps and complete pipeline save; zero CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-applications-deepspeed-visualchat-training"></a>
 
@@ -616,9 +652,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda visualchat training jittor 178246](#execution-cuda-visualchat-training-jittor-178246) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/training` | {"models": ["本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"], "parameters": {"device": "单张 NVIDIA GeForce RTX 4090", "dtype": "FP16", "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"}} | Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。; 未记录 | 未记录 / 未记录 / 未记录 | L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。 |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/training` / cuda | reason: 用本地生成的微型 LLaMA、CLIP 和 11 条图文样本运行官方完整训练入口，并以独立原生 PyTorch 为功能参考。; target_level: L1; command: training/main.py，单卡、ZeRO-0、FP16、batch=1、1 epoch；精确参数见运行记录。; reference_command: 原生 PyTorch 运行相同官方脚本、模型、数据及配置（Slurm 177980）。 | 已验证; L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。; 未修改的官方 VisualChat 训练脚本在一张 RTX 4090 上完成 11 条本地 MiniGPT4 样本的一轮 FP16 训练、训练前后评估及 checkpoint 保存；评估损失由 3.574395 降至 3.493304，Jittor CUDA 回退为 0。独立原生 PyTorch 同配置也完整通过。 |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-applications-deepspeed-visualchat-chat"></a>
 
@@ -628,9 +676,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda visualchat chat jittor 178269](#execution-cuda-visualchat-chat-jittor-178269) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/chat` | {"models": ["本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"], "parameters": {"device": "单张 NVIDIA GeForce RTX 4090", "dtype": "FP16", "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"}} | Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。; 未记录 | 未记录 / 未记录 / 未记录 | L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。 |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/chat` / cuda | reason: 验证官方交互入口、checkpoint 加载、图像与文本输入、多模态生成及退出控制。; target_level: L1; command: chat/chat.py，输入一张 eval_single 猫图和 describe the image，generation_length_per_round=8。; reference_command: 原生 PyTorch 使用其独立训练 checkpoint 运行相同交互脚本和输入（Slurm 178274）。 | 已验证; L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。; 未修改的官方 chat.py 加载训练 checkpoint，接收一张真实图像和一轮文本问题，生成 8 token 回复并正常处理 quit；Jittor CUDA 回退为 0。独立原生 PyTorch 同交互流程也完整通过。 |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-applications-deepspeed-visualchat-eval"></a>
 
@@ -640,9 +700,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda visualchat eval jittor 178259](#execution-cuda-visualchat-eval-jittor-178259) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/eval` | {"models": ["本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"], "parameters": {"device": "单张 NVIDIA GeForce RTX 4090", "dtype": "FP16", "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"}} | Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。; 未记录 | 未记录 / 未记录 / 未记录 | L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。 |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:applications/DeepSpeed-VisualChat/eval` / cuda | reason: 验证官方批量评估入口、checkpoint 加载、图像预处理、多模态生成和 CSV 输出。; target_level: L1; command: eval/batch_generation.py --eval_data eval_single，使用本地微型模型及训练 checkpoint。; reference_command: 原生 PyTorch 使用其独立训练 checkpoint 运行同一官方 eval_single 流程（Slurm 178273）。 | 已验证; L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。; 未修改的官方 batch_generation.py 加载训练 checkpoint，完整处理 eval_single 的 9 组真实图像问题并写出 10 行 results.csv；Jittor CUDA 回退为 0。独立原生 PyTorch 同流程也完整通过。 |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-opsd"></a>
 
@@ -652,9 +724,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda training opsd jittor 185014](#execution-cuda-training-opsd-jittor-185014) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/opsd` | {"models": ["Local tiny OPSD causal language model"], "parameters": {"dtype": "bf16", "input": "Local tiny OPSD configuration; two steps; eight response tokens per step."}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | The representative run uses a local tiny model and two training steps; full-size checkpoints and longer trajectories remain outside this claim. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/opsd` / cuda | reason: The pinned official OPSD training entry point and its 37 bundled tests completed on an RTX 4090 using the local tiny configuration.; target_level: L1; command: Unmodified official training/opsd/main.py with opsd-tiny.json, Slurm 185014.; reference_command: The same official script, tests and configuration in independent native PyTorch, Slurm 185013. | 已验证; The representative run uses a local tiny model and two training steps; full-size checkpoints and longer trajectories remain outside this claim.; One RTX 4090; BF16; two OPSD training steps covering rollout, teacher and student phases; 37 bundled tests passed; zero CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-data-efficiency-gpt-finetuning"></a>
 
@@ -664,7 +748,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda wiki gpt jittor 157940](#execution-cuda-wiki-gpt-jittor-157940) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda wiki gpt jittor 159488](#execution-cuda-wiki-gpt-jittor-159488) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -672,11 +756,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/data_efficiency/gpt_finetuning` | {"models": ["GPT-2, two layers and hidden size 32; shared initial checkpoint (1,635,744 parameters) and full GPT-2 tokenizer"], "parameters": {"batch_size": 2, "corpus": "WikiText-2; nonoverlapping selections from train", "evaluation_passages": 4, "evaluation_sha256": "806f3f925c08576c681ad3d20a08756bfa6edd76abed00c59c7b622b0452b2e6", "model_sha256": "eba7618e5285e4c798ef03e089dd7116c78d178351271f585f48bad3845f43b5", "seed": 928, "sequence_length": 32, "steps": 4, "train_passages": 16, "train_sha256": "7191ad3c82bd127683731c5226a469d60cc95b87bf51c60ab379ff6f05aefae8"}} | Both backends completed four training updates (256 tokens), evaluation and saving. All 33 saved tensors have matching shapes and finite values. Maximum absolute difference after training is 0.00076051. Final best perplexity was 50143.8104 (PyTorch) and 50164.9654 (development Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | The pinned frontend stops on the tied output weight during checkpoint loading. Subsequent development runs uncovered optimizer defaults and missing in-place AdamW operations. Independent training trajectories and checkpoint formats differ; no cross-runtime resume claim. |
+| `official-examples:training/data_efficiency/gpt_finetuning` | {"models": ["GPT-2, two layers and hidden size 32; shared initial checkpoint (1,635,744 parameters) and full GPT-2 tokenizer"], "parameters": {"batch_size": 2, "corpus": "WikiText-2; nonoverlapping selections from train", "dtype": "FP32", "evaluation_passages": 4, "evaluation_sha256": "806f3f925c08576c681ad3d20a08756bfa6edd76abed00c59c7b622b0452b2e6", "input": "16 WikiText-2 training passages and 4 evaluation passages, tokenized into length-32 blocks", "model_sha256": "eba7618e5285e4c798ef03e089dd7116c78d178351271f585f48bad3845f43b5", "seed": 928, "sequence_length": 32, "steps": 4, "train_passages": 16, "train_sha256": "7191ad3c82bd127683731c5226a469d60cc95b87bf51c60ab379ff6f05aefae8"}} | Both backends completed four training updates (256 tokens), evaluation and saving. All 33 saved tensors have matching shapes and finite values. Maximum absolute difference after training is 0.00076051. Final best perplexity was 50143.8104 (PyTorch) and 50164.9654 (development Jittor).; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the selected tiny GPT-2 checkpoint and WikiText subset. Checkpoint formats differ and cross-runtime resume is not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/data_efficiency/gpt_finetuning` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: run_clm_no_trainer.py --max_train_steps 4 --block_size 32 --per_device_train_batch_size 2 --learning_rate 0.0001 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned frontend stops on the tied output weight during checkpoint loading. Subsequent development runs uncovered optimizer defaults and missing in-place AdamW operations. Independent training trajectories and checkpoint formats differ; no cross-runtime resume claim.; The pinned frontend stops on the tied output weight during checkpoint loading. Subsequent development runs uncovered optimizer defaults and missing in-place AdamW operations. Independent training trajectories and checkpoint formats differ; no cross-runtime resume claim. |
+| `official-examples:training/data_efficiency/gpt_finetuning` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: run_clm_no_trainer.py --max_train_steps 4 --block_size 32 --per_device_train_batch_size 2 --learning_rate 0.0001 --deepspeed; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the selected tiny GPT-2 checkpoint and WikiText subset. Checkpoint formats differ and cross-runtime resume is not claimed.; The unchanged official script completed four updates, evaluation and model saving on CUDA. All 33 saved tensors were finite and shape-compatible; Jittor fallback remained zero. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -712,7 +796,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda dynamic batch jittor 157781](#execution-cuda-dynamic-batch-jittor-157781) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda dynamic batch jittor 159513](#execution-cuda-dynamic-batch-jittor-159513) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -720,11 +804,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/data_efficiency/variable_batch_size_and_lr` | {"models": ["Official variable-batch-size example model"], "parameters": {"batches_per_epoch": 13, "epochs": 2, "filtered": 499, "pipeline_stages": 0, "samples": 1000}} | Native PyTorch and the development checkout each completed 26 updates on CUDA. Both selected 499 sequences from 1000 inputs and returned a four-element CUDA float32 tensor. Final losses were 5.02844 and 5.04668.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched. |
+| `official-examples:training/data_efficiency/variable_batch_size_and_lr` | {"models": ["Official variable-batch-size example model"], "parameters": {"batches_per_epoch": 13, "dtype": "FP32", "epochs": 2, "filtered": 499, "input": "1000 generated variable-length sequence samples; 499 retained by the official filter", "pipeline_stages": 0, "samples": 1000}} | Native PyTorch and the development checkout each completed 26 updates on CUDA. Both selected 499 sequences from 1000 inputs and returned a four-element CUDA float32 tensor. Final losses were 5.02844 and 5.04668.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with pipeline stages disabled. Model initialization and final weights were not matched across frameworks. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/data_efficiency/variable_batch_size_and_lr` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: variable_batch_size_and_lr_example.py --pipeline-num-stages 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched.; The pinned adapter fails building the optimizer. Subsequent development runs identified missing reduce, gather and list all-to-all collectives. Training outputs were checked structurally; model initialization and final weights were not matched. |
+| `official-examples:training/data_efficiency/variable_batch_size_and_lr` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: variable_batch_size_and_lr_example.py --pipeline-num-stages 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with pipeline stages disabled. Model initialization and final weights were not matched across frameworks.; The unchanged official script completed two epochs and 26 CUDA updates, returning the expected four-element CUDA float32 tensor with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -736,7 +820,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda bf16 master exact baseline jittor 158058](#execution-cuda-bf16-master-exact-baseline-jittor-158058) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda bf16 master jittor tp2 185129 r0](#execution-cuda-bf16-master-jittor-tp2-185129-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -744,11 +828,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/bf16_master_weight` | {"models": ["Official small Transformer, one block, width 32, four attention heads, vocabulary 128."], "parameters": {"controlled_microbatch": 1, "official_config_microbatch": 4, "precisions": ["FP32 master and moments", "BF16 master and moments"], "seed": 42, "sequence_length": 8, "steps": 3}} | Native PyTorch completed both original configurations with their original optimizer. In separate three-step Torch AdamW comparisons, an experimental Jittor source also completed both modes on CUDA with zero fallback. The controlled tests used 16 identical initial tensors and 6 identical input/label arrays. Maximum loss gaps were 0.010076 (FP32 masters) and 0.015625 (BF16 masters); all 16 gathered final weights had maximum absolute difference at most 0.000244141. Both backends saved FP32 masters and moments in baseline mode and BF16 masters and moments with both BF16 switches enabled; their optimizer step was exactly 3. Per-tensor moment differences are retained in the evidence.; 未记录 | 未记录 / 未记录 / 未记录 | The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency. |
+| `official-examples:training/bf16_master_weight` | {"models": ["Official small Transformer (1 block, hidden 64, 4 heads, vocabulary 128)"], "parameters": {"dtype": "bf16", "input": "Synthetic token batches; batch 4 per rank; sequence length 16; two training steps."}} | Native PyTorch completed both original configurations with their original optimizer. In separate three-step Torch AdamW comparisons, an experimental Jittor source also completed both modes on CUDA with zero fallback. The controlled tests used 16 identical initial tensors and 6 identical input/label arrays. Maximum loss gaps were 0.010076 (FP32 masters) and 0.015625 (BF16 masters); all 16 gathered final weights had maximum absolute difference at most 0.000244141. Both backends saved FP32 masters and moments in baseline mode and BF16 masters and moments with both BF16 switches enabled; their optimizer step was exactly 3. Per-tensor moment differences are retained in the evidence.; 未记录 | 未记录 / 未记录 / 未记录 | The representative run uses the official small Transformer dimensions; larger models and longer trajectories remain outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/bf16_master_weight` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: Original train.py, configs/baseline.json and configs/bf16_full.json on RTX 4090, Slurm 158058; controlled comparisons 158084–158085 and 158091/158093.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency.; The original published ZeRO-3 configurations select a fused Adam extension which the locked Jittor frontend cannot load. Selecting Torch AdamW on the same pin exposes an empty external attention weight. The candidate fixes described here run with Torch AdamW and are separate from the published Jittor dependency. |
+| `official-examples:training/bf16_master_weight` / cuda | reason: The pinned official BF16 master-weight script completed on both ranks of one two-GPU RTX 4090 allocation with the BF16 full configuration.; target_level: L1; command: Unmodified official train.py with configs/bf16_full.json on two CUDA ranks, Slurm 185129.; reference_command: The same official script and configuration in independent native PyTorch on two CUDA ranks, Slurm 185129. | 已验证; The representative run uses the official small Transformer dimensions; larger models and longer trajectories remain outside this claim.; Two RTX 4090 GPUs; BF16 parameters, optimizer states and gradients; two training steps on both ranks; all processes exited 0 with zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -784,7 +868,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda pinned tp custom 157978 r0](#execution-cuda-pinned-tp-custom-157978-r0) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda autotp custom patterns jittor 185075 r0](#execution-cuda-autotp-custom-patterns-jittor-185075-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -792,11 +876,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/tensor_parallel/custom_patterns` | {"models": ["Locally initialized tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"], "parameters": {"dtype": "float32", "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text dataset, batch=1, sequence length=16, seed=42, two optimizer updates"}} | On the current package pin: The official script stopped: TypeError: type '_Sampler' is not subscriptable Earlier configuration only: Independent native PyTorch ranks ran the same pinned original script and checkpoint with the same distributed configuration. A separate fixed-input single-GPU GPT-NeoX backward compared the same checkpoint and 16 parameter-gradient tensors: both losses were 4.2481169701 and the maximum elementwise gradient difference was 2.38e-7. The distributed L1 runs use separate random-sampler implementations, so their printed first-step losses are not a same-input numerical comparison.; 未记录 | 未记录 / 未记录 / 未记录 | Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: TypeError: type '_Sampler' is not subscriptable Previous configuration and comparison: cuda_autotp_custom_patterns_jittor_157095_r0. L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified. |
+| `official-examples:training/tensor_parallel/custom_patterns` | {"models": ["Local tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"], "parameters": {"dtype": "fp32", "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text fixture; batch 1; sequence length 16; seed 42; two requested optimizer updates."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same pinned script and two-rank configuration in Slurm 185075. Existing fixed-input single-GPU coverage matches the GPT-NeoX loss and 16 parameter gradients within 2.38e-7; this distributed task is accepted as functional L1.; 未记录 | 未记录 / 未记录 / 未记录 | This L1 run covers the selected tiny-model FP32 configuration. The distributed backends use independent sampler implementations, so printed losses are not asserted as a same-input cross-framework parity result; larger checkpoints, reduced precision, DP>1 and restart are not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/tensor_parallel/custom_patterns` / cuda | reason: Pinned custom-pattern AutoTP script with a locally initialized tiny GPT-NeoX checkpoint; two CUDA ranks, TP=2, DP=1, ZeRO-2, FP32, two optimizer updates; target_level: L1; command: Original selected script with recorded arguments on the published framework, Slurm 157978.; reference_command: sbatch autotp-custom-patterns-20261105/run.sbatch with BACKEND=torch (native PyTorch, job 156992) | 运行失败; Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: TypeError: type '_Sampler' is not subscriptable Previous configuration and comparison: cuda_autotp_custom_patterns_jittor_157095_r0. L1 acceptance covers this tiny GPT-NeoX FP32 TP=2, DP=1, ZeRO-2 configuration. The fixed-input single-GPU model matched PyTorch loss and 16 parameter gradients; direct same-input distributed gradient/parameter parity, larger checkpoints, BF16/FP16, DP>1 and restart remain unverified.; The official script stopped: TypeError: type '_Sampler' is not subscriptable |
+| `official-examples:training/tensor_parallel/custom_patterns` / cuda | reason: The pinned custom-pattern AutoTP training script completed on both ranks of a two-GPU allocation using TP=2, DP=1 and ZeRO-2.; target_level: L1; command: Unmodified official autotp_custom_patterns.py on two CUDA ranks, Slurm 185075.; reference_command: The same official script and arguments in independent native PyTorch on two CUDA ranks, Slurm 185075. | 已验证; This L1 run covers the selected tiny-model FP32 configuration. The distributed backends use independent sampler implementations, so printed losses are not asserted as a same-input cross-framework parity result; larger checkpoints, reduced precision, DP>1 and restart are not claimed.; Two RTX 4090 GPUs; local tiny GPT-NeoX; FP32; TP=2, DP=1, ZeRO-2; batch 1, sequence length 16 and two requested optimizer updates; both ranks exited successfully with zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -808,9 +892,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda superoffload jittor 185001](#execution-cuda-superoffload-jittor-185001) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/DeepSpeed-SuperOffload` | {"models": ["Local tiny OPT causal language model"], "parameters": {"dtype": "fp32", "input": "Local Alpaca fixture; batch 2; maximum sequence length 64; four training steps."}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | This run covers the selected tiny-model single-GPU configuration; full-size models, longer training and multi-GPU variants remain outside this claim. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/DeepSpeed-SuperOffload` / cuda | reason: The pinned official SuperOffload fine-tuning script completed four ZeRO-3 offload training steps on one RTX 4090 with a local tiny OPT model.; target_level: L1; command: Unmodified selected official script through tools/run_official_example.py, Slurm 185001.; reference_command: The same official script in the independent native PyTorch environment, Slurm 184288. | 已验证; This run covers the selected tiny-model single-GPU configuration; full-size models, longer training and multi-GPU variants remain outside this claim.; One RTX 4090; ZeRO-3 SuperOffload; four training steps; local tiny OPT checkpoint and local Alpaca fixture; zero CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-deepspeed-zenflow-finetuning"></a>
 
@@ -820,7 +916,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda zenflow finetuning finetune jittor 158078](#execution-cuda-zenflow-finetuning-finetune-jittor-158078) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda zenflow finetuning jittor 185088](#execution-cuda-zenflow-finetuning-jittor-185088) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -828,11 +924,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/finetuning` | {"models": ["Locally initialized tiny OPT (512 position slots), official ZenFlow ZeRO-2 configuration, first 64 authentic Alpaca records."], "parameters": {"batch_size": 8, "data": "tatsu-lab/alpaca at dce01c9b08f8; rows 0–63 inclusive", "epochs": 1, "max_sequence_length": 512}} | Native PyTorch completed one epoch, printed eight finite batch losses and saved ZeRO model and optimizer files under global_step2. The original configuration requests BF16 and CPU optimizer offload with ZenFlow enabled.; 未记录 | 未记录 / 未记录 / 未记录 | The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` | {"models": ["Local tiny OPT causal language model (vocabulary 65,536)"], "parameters": {"dtype": "fp32", "input": "Local 64-example instruction fixture; batch 8; one epoch; eight optimizer steps."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same official script, local data and eight-step configuration in Slurm array 185088.; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage of the selected tiny-model single-GPU configuration. The backends initialize their training order independently, so printed losses are not asserted as same-input numerical parity; larger models, longer training and multi-GPU ZenFlow are not claimed. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: finetune_llama.py --model_name &lt;tiny-opt-512> --batch_size 8 --lr 0.00002 --num_train_epochs 1 --deepspeed --deepspeed_config zf_config.json; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / cuda | reason: The pinned official ZenFlow fine-tuning script completed one epoch and eight optimizer steps on one RTX 4090 with a local tiny OPT model.; target_level: L1; command: Unmodified official finetune_llama.py with zf_config.json on CUDA, Slurm array 185088 task 1.; reference_command: The same script, data and arguments in independent native PyTorch, Slurm array 185088 task 0. | 已验证; This is functional L1 coverage of the selected tiny-model single-GPU configuration. The backends initialize their training order independently, so printed losses are not asserted as same-input numerical parity; larger models, longer training and multi-GPU ZenFlow are not claimed.; One RTX 4090; local tiny OPT with vocabulary 65,536; official ZenFlow configuration; batch 8; one epoch and eight optimizer steps; training completed with zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -916,7 +1012,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda file load jittor 157465](#execution-cuda-file-load-jittor-157465) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda file access load jittor 178465](#execution-cuda-file-access-load-jittor-178465) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -924,11 +1020,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:deepnvme/file_access` | {"models": ["No model. Stock Python CUDA file readers and writers."], "parameters": {"dtype": "uint8", "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script."}} | On each of three reads, compare every byte of the resulting CUDA tensor with the deterministic file. PyTorch also wrote three files matching its live GPU tensor byte for byte. Jittor completed all reads with zero fallback.; 未记录 | 未记录 / 未记录 / 未记录 | The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection. |
+| `official-examples:deepnvme/file_access` | {"models": ["No model. Stock Python CUDA file readers and writers."], "parameters": {"dtype": "uint8", "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script."}} | All three Jittor reads and native PyTorch reads produced the same 1 MiB SHA-256 fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83. All three Jittor and PyTorch writes matched their live CUDA tensor bytes and produced SHA-256 1c25332407fd41c9c68c27aa0fe86a91a63cba93a724b5767499b7f54c6c0c15. Both Jittor runs reported fallback 0 before and after execution.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 and a node-local temporary filesystem. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk-bandwidth acceptance thresholds are outside this selected L1 configuration. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:deepnvme/file_access` / cuda | reason: Test both ordinary Python file paths using the pinned runtime and a real GPU.; target_level: L1; command: Slurm 157465, py_load_gpu_tensor.py --input_file &lt;1 MiB fixture> --loop 3; writer reproduced without instrumentation in 157478, py_store_gpu_tensor.py --nvme_folder &lt;job-local> --mb_size 1 --loop 3.; reference_command: Native PyTorch, same scripts and options on a single RTX 4090 in 157465. | 部分验证; The package-pinned writer fails on Tensor.numpy(force=True). Node-local temporary filesystem only. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk bandwidth are outside this selection.; Ordinary CUDA file read passed three byte comparisons. The original writer failed on its NumPy export. |
+| `official-examples:deepnvme/file_access` / cuda | reason: Exercise both ordinary Python DeepNVMe file paths on a real CUDA GPU and verify the transferred bytes, including Tensor.numpy(force=True) used by the writer.; target_level: L1; command: Slurm 178465, py_load_gpu_tensor.py --input_file &lt;deterministic 1 MiB fixture> --loop 3; py_store_gpu_tensor.py --nvme_folder &lt;job-local> --mb_size 1 --loop 3.; reference_command: Native PyTorch, the same unchanged scripts, fixture, sizes and iteration counts on the same RTX 4090 in job 178465. | 已验证; Validated on one NVIDIA GeForce RTX 4090 and a node-local temporary filesystem. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk-bandwidth acceptance thresholds are outside this selected L1 configuration.; The unchanged official Python CUDA reader and writer each completed three 1 MiB iterations. Jittor matched native PyTorch byte-for-byte for every read and write with zero CPU fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -940,9 +1036,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda training autotuning jittor 180408](#execution-cuda-training-autotuning-jittor-180408) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:training/autotuning` | {"models": ["Offline deterministic 212-parameter FP32 MLP fixture replacing unavailable bert-base-cased and MNLI downloads."], "parameters": {"dtype": "float32", "input": "Deterministic synthetic features; max_train_batch_size 4096; six ZeRO-0 tuning experiments; candidate micro-batch sizes 1, 512, 682, 1022 and 1024; final optimal run at micro-batch size 1024."}} | Both runtimes completed six experiments and selected z0_gas1_tmbspg1024. Four candidate trajectories emitted by both runtimes had exactly matching losses; their parameter sums differed by at most 1.20e-7. The Jittor profile, six candidates and final optimal run completed without recorded child errors, and seven worker placements reported CUDA with fallback delta 0.; 未记录 | 未记录 / 未记录 / 未记录 | L1 covers the complete autotuner control flow with the unchanged official shell/config files and an offline tiny-model fixture. Downloaded bert-base-cased/MNLI training, larger models, ZeRO-1/2/3 tuning spaces, multi-GPU or multi-node tuning, mixed precision and performance acceptance remain unverified. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:training/autotuning` / cuda | reason: Exercise the full DeepSpeed autotuner control flow offline on a real CUDA GPU, including profiling, candidate scheduling, metric collection, best-configuration emission and the post-tuning run, with an independent native PyTorch reference.; target_level: L1; command: Slurm 180408 on one RTX 4090: unchanged training/autotuning/hf/bert-base/test_tune.sh tune and ds_config_tune.json, with the unavailable Hugging Face model/data endpoint replaced by a deterministic 212-parameter FP32 MLP fixture that preserves the official autotuning arguments and metric protocol.; reference_command: Slurm 180364, native PyTorch running the same unchanged official scripts, deterministic fixture, seed, candidate space and CUDA hardware class. | 已验证; L1 covers the complete autotuner control flow with the unchanged official shell/config files and an offline tiny-model fixture. Downloaded bert-base-cased/MNLI training, larger models, ZeRO-1/2/3 tuning spaces, multi-GPU or multi-node tuning, mixed precision and performance acceptance remain unverified.; The unchanged official test_tune.sh and ds_config_tune.json completed model profiling, six tuning experiments, optimal-configuration selection and the final optimal run on CUDA. Jittor and independent native PyTorch selected the same micro-batch size 1024; all comparable deterministic loss values matched exactly, parameter sums differed by at most 1.20e-7, and every Jittor worker reported zero fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-deepspeed-zenflow-benchmark"></a>
 
@@ -952,7 +1060,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda zenflow benchmark arm0 jittor 158070](#execution-cuda-zenflow-benchmark-arm0-jittor-158070) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda zenflow benchmark arm1 jittor 161610](#execution-cuda-zenflow-benchmark-arm1-jittor-161610) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -960,11 +1068,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/benchmark` | {"models": ["Original synthetic two-layer MLP, width 128"], "parameters": {"dtype": "bfloat16", "iteration": 12, "pin_memory_and_overlap": [[0, 0], [1, 1]], "topk_ratio": 0.1, "update_interval": 4}} | The native CUDA benchmark recorded 48 finite positive step times for each of the two selected pinned-memory and overlap configurations.; 未记录 | 未记录 / 未记录 / 未记录 | The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+| `official-examples:training/DeepSpeed-ZenFlow/benchmark` | {"models": ["Original synthetic two-layer MLP, width 128"], "parameters": {"dtype": "bfloat16", "input": "48 synthetic BF16 feature vectors of width 128 with integer labels in [0, 128), micro-batch size 1", "iteration": 12, "pin_memory_and_overlap": [[0, 0], [1, 1]], "topk_ratio": 0.1, "update_interval": 4}} | The same locked official benchmark completed under native PyTorch and Jittor for both selected configurations. Every run executed 48 steps and reported finite positive accumulation/update timings; all four processes exited successfully.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the synthetic two-layer BF16 MLP, top-k ratio 0.1 and update interval 4. Other models, precisions, ratios, intervals and multi-GPU ZenFlow configurations remain unverified. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/benchmark` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: zf_benchmark.py --hidden_dim 128 --nlayers 2 --iteration 12 --pin_memory_opts {0,1} --overlap_steps {0,1} --topk_ratios 0.1 --update_intervals 4; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout.; The locked Jittor Torch compatibility API reports 2.0.2. DeepSpeed 0.19.7 rejects ZenFlow during initialization because it requires PyTorch 2.1 or newer. The feature remained enabled throughout. |
+| `official-examples:training/DeepSpeed-ZenFlow/benchmark` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: zf_benchmark.py --hidden_dim 128 --nlayers 2 --iteration 12 --pin_memory_opts {0,1} --overlap_steps {0,1} --topk_ratios 0.1 --update_intervals 4; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the synthetic two-layer BF16 MLP, top-k ratio 0.1 and update interval 4. Other models, precisions, ratios, intervals and multi-GPU ZenFlow configurations remain unverified.; The unchanged official benchmark completed all 48 training steps in both selected configurations: ordinary optimizer execution and pinned-memory overlapped optimizer execution. Jittor remained on CUDA with zero fallback in both runs. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -976,9 +1084,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda deepnvme ds io jittor 179682](#execution-cuda-deepnvme-ds-io-jittor-179682) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:deepnvme/ds_io` | {"models": ["No model. Stock DeepNVMe asynchronous I/O benchmark frontend."], "parameters": {"dtype": "uint8 byte buffers", "input": "16 MiB per configuration with --validate; read and write; CPU and CUDA buffers; overlap and sequential requests; batched and single submission; io_parallel 1 and 8; block size 1 and 2 MiB; queue depth 8 and 128."}} | All 128 unique native PyTorch configurations and all 128 unique Jittor configurations exited successfully and passed the benchmark's byte-for-byte validation. Two split-boundary Jittor configurations were repeated and also passed. The formal Jittor CUDA record reported fallback 0 before and after execution.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on NVIDIA GeForce RTX 4090 class nodes and a shared filesystem that supports O_DIRECT. GPUDirect Storage (--use_gds), direct physical NVMe bandwidth thresholds, multi-node execution and storage-device performance acceptance are outside this selected L1 configuration. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:deepnvme/ds_io` / cuda | reason: Exercise every non-GDS ds_io switch combination used by the official sweep scripts on a real CUDA GPU, with independent native PyTorch reference runs and byte validation.; target_level: L1; command: Slurm arrays 179650 and 179660: ds_io --io_size 16M --validate across 128 unique read/write, buffer, request, submit, parallelism, block-size and queue-depth configurations; formal record job 179682 used GPU read, sequential single-submit, io_parallel=4, block=2M and queue_depth=128.; reference_command: Native PyTorch in Slurm array 179650, the same 128 unique configurations, files, sizes and RTX 4090 class nodes. | 已验证; Validated on NVIDIA GeForce RTX 4090 class nodes and a shared filesystem that supports O_DIRECT. GPUDirect Storage (--use_gds), direct physical NVMe bandwidth thresholds, multi-node execution and storage-device performance acceptance are outside this selected L1 configuration.; The unchanged DeepNVMe ds_io frontend completed a bounded 128-configuration CUDA matrix covering read/write, CPU/GPU buffers, overlap/sequential requests, batched/single submission, io_parallel 1/8, 1/2 MiB blocks and queue depths 8/128. Native PyTorch and Jittor each passed 128/128 configurations with byte validation; the formal Jittor run reported zero CPU fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-evaluation-inference-human-eval"></a>
 
@@ -1000,9 +1120,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda rac jittor 185144](#execution-cuda-rac-jittor-185144) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:compression/reasoning_aware_compression` | {"models": ["Offline tiny Qwen2 (2 blocks, hidden size 32, vocabulary 256)"], "parameters": {"dtype": "fp32", "input": "Four deterministic calibration samples of length 32; 50% SparseGPT, Wanda and magnitude pruning plus SparseGPT 2:4 structured pruning."}} | Independent native PyTorch completed the same CUDA harness. SparseGPT and Wanda produced identical pruning-mask hashes across backends; post-pruning logits were compared elementwise.; Every selected layer must realise 50% unstructured sparsity within the official layer-size rounding, every 2:4 group must contain exactly two zeros, mask hashes must match PyTorch, and maximum absolute logit error must not exceed 1e-6. | 未记录 / 未记录 / 未记录 | This is functional L1 coverage of the official pruning implementations with an offline tiny model. Full-size reasoning checkpoints, million-token calibration and long trace generation remain outside this claim. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:compression/reasoning_aware_compression` / cuda | reason: The pinned RAC implementation completed SparseGPT, Wanda and magnitude pruning on a tiny Qwen2 model on one RTX 4090, including 2:4 structured sparsity and post-pruning CUDA inference.; target_level: L1; command: Pinned RAC pruning modules through the CUDA correctness harness, Slurm 185144.; reference_command: The same model, inputs and pruning methods in independent native PyTorch, Slurm 185144. | 已验证; This is functional L1 coverage of the official pruning implementations with an offline tiny model. Full-size reasoning checkpoints, million-token calibration and long trace generation remain outside this claim.; One RTX 4090; FP32; tiny two-block Qwen2; SparseGPT and Wanda calibrated pruning, magnitude pruning, unstructured 50% sparsity, structured 2:4 sparsity and post-pruning inference; zero CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-training-gan"></a>
 
@@ -1012,7 +1144,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda gan jittor 157713](#execution-cuda-gan-jittor-157713) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda gan jittor 159511](#execution-cuda-gan-jittor-159511) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1020,11 +1152,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:training/gan` | {"models": ["DCGAN with CIFAR-10"], "parameters": {"batch_size": 64, "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "discriminator_channels": 8, "epochs": 1, "generator_channels": 8, "latent_size": 16}} | Native CUDA PyTorch and the frontend dataset candidate each completed the entire 50,000-image training epoch. Both generator and discriminator performed 782 updates and wrote TensorBoard events plus real and generated image grids.; 未记录 | 未记录 / 未记录 / 未记录 | Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim. |
+| `official-examples:training/gan` | {"models": ["DCGAN with CIFAR-10"], "parameters": {"batch_size": 64, "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "discriminator_channels": 8, "dtype": "FP32", "epochs": 1, "generator_channels": 8, "input": "The complete CIFAR-10 training split: 50000 RGB images at 32x32, batch size 64", "latent_size": 16}} | Native CUDA PyTorch and the frontend dataset candidate each completed the entire 50,000-image training epoch. Both generator and discriminator performed 782 updates and wrote TensorBoard events plus real and generated image grids.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the selected compact DCGAN. Independent initialization and sample order preclude a numerical trajectory comparison. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:training/gan` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: training/gan/gan_deepspeed_train.py --dataset cifar10 --cuda --ngf 8 --ndf 8 --nz 16 --batchSize 64 --epochs 1 --deepspeed; exact arguments in the runtime records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim.; Pinned Jittor fails to iterate the CIFAR-10 dataset. Candidate GPU completion establishes functional coverage only; independent initialization and sample ordering preclude a numerical equivalence claim. |
+| `official-examples:training/gan` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: training/gan/gan_deepspeed_train.py --dataset cifar10 --cuda --ngf 8 --ndf 8 --nz 16 --batchSize 64 --epochs 1 --deepspeed; exact arguments in the runtime records.; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the selected compact DCGAN. Independent initialization and sample order preclude a numerical trajectory comparison.; The unchanged official GAN script completed the entire CIFAR-10 epoch: generator and discriminator each performed 782 CUDA updates and wrote event/image artifacts with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1060,7 +1192,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — cuda comm jittor all reduce 157393 r0](#execution-cuda-comm-jittor-all-reduce-157393-r0) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda comm jittor complete 178341 r0](#execution-cuda-comm-jittor-complete-178341-r0) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1068,11 +1200,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/communication` | {"models": ["Two real CUDA ranks with rank-dependent FP32 tensors"], "parameters": {"dtype": "float32", "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size, synchronous APIs."}} | Independent native PyTorch completed AllReduce, AllGather, Broadcast, All-to-All and point-to-point. A separate two-rank comparison gave exact agreement at all three sizes for sums, rank-ordered gathers and rank-1 broadcasts. No gradient is part of this benchmark.; 未记录 | 未记录 / 未记录 / 未记录 | On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage. |
+| `official-examples:benchmarks/communication` | {"models": ["Two real CUDA ranks with rank-dependent FP32 tensors"], "parameters": {"dtype": "float32", "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size; synchronous official APIs plus targeted asynchronous and asymmetric regressions."}} | Independent native PyTorch completed the same five official communication modes. Rank-dependent AllReduce, AllGather and Broadcast values matched exactly at 4/8/16 elements; asymmetric All-to-All and both-direction P2P payloads matched their exact expected values. No gradient is part of this benchmark.; 未记录 | 未记录 / 未记录 / 未记录 | Validation covers the selected small FP32 payloads on one dual-RTX-4090 node. Larger payloads, other dtypes/topologies and throughput parity remain outside this L1 functional claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/communication` / cuda | reason: Run all five official communication modes and isolate unsupported operations.; target_level: L1; command: Jittor ranks 0 and 1 of job 157393; run_all.py with --all-reduce --all-gather --broadcast together, then --all-to-all and --pt2pt separately.; reference_command: Independent native PyTorch ranks 0 and 1 of the same job and separate rank-dependent value checks. | 部分验证; On the package-pinned Jittor revision 0a23c241, both ranks fail All-to-All (missing all_to_all_single) and point-to-point (send/recv unavailable). Those operations, asynchronous calls and throughput parity are outside accepted coverage.; Three of five synchronous communication operations completed on both Jittor ranks with zero CUDA fallback. All-to-All and point-to-point failed independently. Both ranks and all outcomes are recorded. |
+| `official-examples:benchmarks/communication` / cuda | reason: Validate all five official communication modes after adding the missing single-buffer All-to-All path.; target_level: L1; command: Jobs 178341 and 178352 on two RTX 4090 ranks: unchanged run_all.py with --all-reduce --all-gather --broadcast --all-to-all --pt2pt, followed by asymmetric All-to-All and blocking/asynchronous/batched P2P regressions.; reference_command: Independent native PyTorch ranks 0 and 1 in the same jobs, plus rank-dependent exact-value checks for 4/8/16 FP32 elements. | 已验证; Validation covers the selected small FP32 payloads on one dual-RTX-4090 node. Larger payloads, other dtypes/topologies and throughput parity remain outside this L1 functional claim.; Both Jittor ranks completed all five official communication modes with zero CUDA fallback. Exact-value collective checks passed on both ranks; asymmetric All-to-All and blocking, asynchronous and batched P2P regressions passed 5/5 per rank. Singleton CPU/CUDA coverage passed 2/2. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1084,7 +1216,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda gpt bench jittor 157479](#execution-cuda-gpt-bench-jittor-157479) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda gpt bench jittor 185169](#execution-cuda-gpt-bench-jittor-185169) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1092,11 +1224,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/inference` | {"models": ["Locally generated tiny OPT safetensors checkpoint and tokenizer, FP32; all six asset digests are in the evidence."], "parameters": {"dtype": "FP32", "input": "Official gpt-bench.py, five trials, six new tokens per trial, single RTX 4090, DeepSpeed enabled."}} | All 36 parameter hashes agree. For the separate Jittor candidate, all five generated sequences and decoded texts matched CUDA PyTorch; maximum absolute difference 5.9604645e-08 over 1260 FP32 logits in 30 steps. Zero CUDA fallback.; 未记录 | 未记录 / 未记录 / 未记录 | The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness. |
+| `official-examples:benchmarks/inference` | {"models": ["Local offline tiny OPT safetensors checkpoint and tokenizer"], "parameters": {"dtype": "fp32", "input": "Official prompt 'DeepSpeed is'; five trials; six new tokens per trial; greedy generation on one RTX 4090."}} | Independent native PyTorch loaded the same checkpoint. All 36 parameter hashes, all five generated token sequences and decoded texts matched; the maximum absolute difference over 1,260 FP32 logits was 5.97e-8.; All parameter hashes, generated token IDs and decoded texts must match PyTorch exactly; every logit must be finite and match within atol 1e-5, rtol 1e-4; Jittor CUDA fallback must remain zero. | 未记录 / 未记录 / 未记录 | This covers one local tiny OPT checkpoint and single-GPU greedy generation. Tensor parallelism, kernel injection, CUDA graphs, reduced precision and large production checkpoints remain outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/inference` / cuda | reason: Run real DeepSpeed generation and distinguish checkpoint compatibility from output parity.; target_level: L2; command: gpt-bench.py --model &lt;local OPT> --deepspeed --trials 5 --max-tokens 6 --dtype fp32; Slurm 157479 (pin), 157484 (candidate).; reference_command: Native CUDA PyTorch in Slurm 157479, identical stock benchmark and model files. | 运行失败; The package pin reports a missing tied lm_head.weight. The measured candidate uses a local checkpoint-loading fix. Only this small single-GPU generation configuration is covered; timing was instrumented for correctness.; Pinned checkpoint loading fails before decoding. With the candidate framework fix the stock GPT benchmark completes five trials and tokens match PyTorch. |
+| `official-examples:benchmarks/inference` / cuda | reason: The pinned official GPT inference benchmark completed five DeepSpeed CUDA generation trials with a local offline OPT checkpoint.; target_level: L2; command: Unmodified official gpt-bench.py for five FP32 CUDA trials, Slurm 185169.; reference_command: The identical official script, checkpoint and arguments in independent native PyTorch, Slurm 185169. | 已验证; This covers one local tiny OPT checkpoint and single-GPU greedy generation. Tensor parallelism, kernel injection, CUDA graphs, reduced precision and large production checkpoints remain outside this claim.; One RTX 4090; FP32; DeepSpeed inference without kernel injection or CUDA graphs; five trials and six generated tokens per trial; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1108,9 +1240,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda deepspeedometer jittor 185217](#execution-cuda-deepspeedometer-jittor-185217) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:benchmarks/inference/deepspeedometer` | {"models": ["Local tiny OPT tokenizer fixture exposed as facebook/opt-125m"], "parameters": {"dtype": "not applicable (dummy client)", "input": "Prompt length 16; maximum prompt length 32; four generated tokens; one and two clients; four measured responses per result."}} | Independent native PyTorch passed the same six official tests and CLI. Both backends created two result files for client counts one and two, with four valid responses in each file.; 未记录 | 未记录 / 未记录 / 未记录 | DeepSpeedometer's official suite and documented quick test use its dummy client and tokenizer only, so they do not execute model kernels. External FastGen, vLLM, AzureML and OpenAI services, serving throughput and large production tokenizers are outside this claim. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:benchmarks/inference/deepspeedometer` / cuda | reason: The complete pinned DeepSpeedometer official test suite and its documented dummy-client command-line workflow completed under the Jittor compatibility runtime.; target_level: L1; command: All six unmodified official tests plus the documented dummy API CLI with one and two clients, one RTX 4090, Slurm 185217.; reference_command: The identical official tests, tokenizer fixture and CLI arguments in independent native PyTorch, Slurm 185218. | 已验证; DeepSpeedometer's official suite and documented quick test use its dummy client and tokenizer only, so they do not execute model kernels. External FastGen, vLLM, AzureML and OpenAI services, serving throughput and large production tokenizers are outside this claim.; One RTX 4090 CUDA environment; all six official DeepSpeedometer tests; dummy API CLI with one and two clients, four measured responses per result and zero Jittor CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-benchmarks-pin-memory"></a>
 
@@ -1120,7 +1264,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda root pin0 jittor 158054](#execution-cuda-root-pin0-jittor-158054) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda root pin0 jittor 185194](#execution-cuda-root-pin0-jittor-185194) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1128,11 +1272,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory` | {"models": ["Official synthetic training model, hidden size 32, 2 layers"], "parameters": {"batch": 1, "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted. |
+| `official-examples:benchmarks/pin_memory` | {"models": ["Official synthetic model_tensor_offload model (hidden 32, two layers)"], "parameters": {"dtype": "bf16", "input": "Batch 1; sequence length 8; ZeRO stage 3; pin_memory 0 and 1; register 0; three measured steps after one warmup."}} | Independent native PyTorch completed the identical pin-off and pin-on runs. All four standard evidence reports passed setup, call and teardown on CUDA and recorded three measured steps.; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage with the official tiny synthetic model on one GPU. Reported timings are diagnostic only, not a performance claim; large models, multi-GPU offload and host-memory registration are outside this claim. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: Original benchmarks/pin_memory/zero3_offload_bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.; The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted. |
+| `official-examples:benchmarks/pin_memory` / cuda | reason: The pinned official root pin-memory wrapper and its delegated model tensor-offload benchmark completed CUDA training with pin_memory disabled and enabled.; target_level: L1; command: Unmodified official zero3_offload_bench.py plus standard evidence for its delegated model_tensor_offload/bench.py, one RTX 4090, pin 0/1, Slurm 185180, 185194 and 185192.; reference_command: The same official wrapper, delegated script and arguments in independent native PyTorch, Slurm 185180, 185204 and 185203. | 已验证; This is functional L1 coverage with the official tiny synthetic model on one GPU. Reported timings are diagnostic only, not a performance claim; large models, multi-GPU offload and host-memory registration are outside this claim.; One RTX 4090; BF16 ZeRO-3 with CPU optimizer and parameter offload; pin_memory disabled and enabled; three measured steps after one warmup; zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1144,7 +1288,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda offload activation jittor pin0 157473](#execution-cuda-offload-activation-jittor-pin0-157473) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda activation pin1 jittor 161192](#execution-cuda-activation-pin1-jittor-161192) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1152,11 +1296,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/activation_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "hidden": 32, "layers": 2, "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings. |
+| `official-examples:benchmarks/pin_memory/activation_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "dtype": "FP32", "hidden": 32, "input": "Synthetic activation tensor shaped [1, 8, 32] through two checkpointed feed-forward blocks", "layers": 2, "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic model. Throughput is not used as an acceptance threshold. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/activation_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1}; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings.; Non-reentrant activation checkpointing is unavailable in the pinned frontend for both pin settings. |
+| `official-examples:benchmarks/pin_memory/activation_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1}; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic model. Throughput is not used as an acceptance threshold.; The unchanged official activation-offload benchmark completed one warmup plus three measured CUDA steps for pin=0 and pin=1 using non-reentrant checkpointing, with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1168,7 +1312,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda grad pin0 jittor 158053](#execution-cuda-grad-pin0-jittor-158053) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda grad pin1 jittor 161123](#execution-cuda-grad-pin1-jittor-161123) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1176,11 +1320,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/grad_offload` | {"models": ["Official synthetic training model, hidden size 32, 2 layers"], "parameters": {"batch": 1, "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.; 未记录 | 未记录 / 未记录 / 未记录 | The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted. |
+| `official-examples:benchmarks/pin_memory/grad_offload` | {"models": ["Official synthetic training model, hidden size 32, 2 layers"], "parameters": {"batch": 1, "dtype": "BF16", "input": "Synthetic token IDs shaped [1, 8] for a two-layer hidden-size-32 model", "pin": [0, 1], "sequence_length": 8, "steps": 3, "warmup": 1}} | The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic ZeRO-3 workload. Throughput is not used as an acceptance threshold. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/grad_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: Original benchmarks/pin_memory/grad_offload/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted.; The pinned Jittor runtime reaches the DeepSpeed CPU optimizer builder but lacks torch.utils.cpp_extension.verify_ninja_availability for both pin settings. No Jittor throughput value was accepted. |
+| `official-examples:benchmarks/pin_memory/grad_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: Original benchmarks/pin_memory/grad_offload/bench.py --pin {0,1} --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic ZeRO-3 workload. Throughput is not used as an acceptance threshold.; The unchanged official gradient-offload wrapper completed one warmup plus three measured CUDA steps for both pageable and pinned-memory settings. Jittor fallback remained zero. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1192,7 +1336,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 阻塞 | [Jittor — cuda offload model jittor pin0 157473](#execution-cuda-offload-model-jittor-pin0-157473) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda model pin1 jittor 161195](#execution-cuda-model-pin1-jittor-161195) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1200,11 +1344,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/model_tensor_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "hidden": 32, "layers": 2, "pin": [0, 1], "register": 0, "sequence_length": 8, "steps": 3, "warmup": 1, "zero_stage": 3}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability. |
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` | {"models": ["Synthetic training model provided by the original benchmark"], "parameters": {"batch": 1, "dtype": "BF16", "hidden": 32, "input": "Synthetic token IDs shaped [1, 8] for a two-layer hidden-size-32 model", "layers": 2, "pin": [0, 1], "register": 0, "sequence_length": 8, "steps": 3, "warmup": 1, "zero_stage": 3}} | Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic BF16 model. Throughput is not used as an acceptance threshold. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/model_tensor_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1} --zero-stage 3 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 运行失败; Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability.; Both modes require the DeepSpeed CPU optimizer extension. The pinned frontend fails importing verify_ninja_availability. |
+| `official-examples:benchmarks/pin_memory/model_tensor_offload` / cuda | reason: Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.; target_level: L1; command: bench.py --hidden 32 --layers 2 --batch 1 --seq 8 --steps 3 --warmup 1 --pin {0,1} --zero-stage 3 --register 0; reference_command: Native PyTorch CUDA running the same pinned example, data and selected configuration. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic BF16 model. Throughput is not used as an acceptance threshold.; The unchanged official ZeRO-3 model-tensor offload benchmark completed one warmup plus three measured CUDA steps for pin=0 and pin=1 with zero Jittor fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1216,7 +1360,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 部分验证 | [Jittor — h2d torch jittor 157473](#execution-h2d-torch-jittor-157473) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda h2d torch jittor 178481](#execution-cuda-h2d-torch-jittor-178481) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1224,11 +1368,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."], "parameters": {"arms": ["pageable", "torch", "native-unregistered", "native-registered"], "dtype": "float32", "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.", "iterations": 3, "sizes_mib": [1, 4], "warmup": 1}} | Single RTX 4090. Native PyTorch completed all four arms with both transfer directions at 1 and 4 MiB. The PyTorch-managed pinned arm reported pinned host storage and the pageable arm reported unpinned storage on both backends.; 未记录 | 未记录 / 未记录 / 未记录 | The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold. |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` | {"models": ["No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."], "parameters": {"arms": ["pageable", "torch", "native-unregistered", "native-registered"], "correctness_probe": "1 MiB deterministic float32 sequence, H2D then zero host storage then D2H; SHA-256 must match before and after.", "dtype": "float32", "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.", "iterations": 3, "sizes_mib": [1, 4], "warmup": 1}} | The unchanged official benchmark completed all four arms for native PyTorch and Jittor. Pageable storage was unpinned, torch-managed storage was pinned, and both native allocations were recognized by DeepSpeed as pinned; native device registration completed without fallback warnings after exposing the CUDA runtime facade. The independent round-trip probe restored the identical SHA-256 a9179a1d3a7953e8b9ebe28512a060b5c9060d3e33ce4f6b7ab84690076e9df5 for 1 MiB in every Jittor arm.; 未记录 | 未记录 / 未记录 / 未记录 | Validated on one NVIDIA GeForce RTX 4090 with 1 and 4 MiB float32 transfers. Reported bandwidth is observational only and is not an acceptance threshold; this L1 task accepts execution, pinning state, zero fallback, storage aliasing and byte-correct round trips. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | target_level: L1; reason: Run all four official transfer modes on the same RTX 4090.; command: Job 157473, bench.py --arm ARM --sizes-mib 1 4 --warmup 1 --iters 3, separately for each arm.; reference_command: Same job, native PyTorch, same four arm configurations. | 部分验证; The Jittor native registration arms could not build/load the pin-memory operator because verify_ninja_availability is missing. The benchmark reports copy rates and pinning flags. It does not assert a per-byte round trip or establish a performance threshold.; Pageable and torch-managed pinned H2D/D2H arms completed at 1 and 4 MiB with zero Jittor fallback. Native registered and unregistered arms failed on the pinned framework. |
+| `official-examples:benchmarks/pin_memory/h2d_d2h` / cuda | target_level: L1; reason: Run every official transfer arm on the same RTX 4090, then verify H2D followed by D2H with deterministic bytes for each allocation mode.; command: Jobs 178481 and 178511, bench.py --arm &lt;all four arms> --sizes-mib 1 4 --warmup 1 --iters 3; job 178517, deterministic 1 MiB H2D/D2H round trip for all arms.; reference_command: Native PyTorch in the same jobs, scripts, arms, sizes, warmup and iteration counts. | 已验证; Validated on one NVIDIA GeForce RTX 4090 with 1 and 4 MiB float32 transfers. Reported bandwidth is observational only and is not an acceptance threshold; this L1 task accepts execution, pinning state, zero fallback, storage aliasing and byte-correct round trips.; All four unchanged official H2D/D2H arms completed at 1 and 4 MiB on CUDA: pageable, torch-managed pinned, native mlock, and native device-registered memory. Jittor reported zero fallback and a separate 1 MiB deterministic round trip matched byte-for-byte in every arm. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1240,7 +1384,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 1 个配置;  | 阻塞 | [Jittor — cuda cpu pin jittor failed 20261103](#execution-cuda-cpu-pin-jittor-failed-20261103) | 其他节点、模型及芯片 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda cpu pin jittor 185156](#execution-cuda-cpu-pin-jittor-185156) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1248,11 +1392,11 @@
 
 | 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
 |---|---|---|---|---|
-| `official-examples:benchmarks/pin_memory/cpu_pin` | 未记录 | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | 未记录 |
+| `official-examples:benchmarks/pin_memory/cpu_pin` | {"models": ["No model; official CPU pin-memory microbenchmark"], "parameters": {"dtype": "fp32", "input": "2,048 host tensor elements; CUDA accelerator selected for DeepSpeed."}} | Independent native PyTorch completed the identical script; both its native and torch pin paths reported pinned memory.; 未记录 | 未记录 / 未记录 / 未记录 | The Jittor native pin backend is accepted. Its optional torch pin backend reports false because the compatibility CUDA facade does not expose cudart; the official benchmark records this optional result and only requires native pin. |
 
 | 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
 |---|---|---|
-| `official-examples:benchmarks/pin_memory/cpu_pin` / cuda | reason: Run pinned CPU pin-memory benchmark with 1024 float32 elements on RTX 4090 host; target_level: L1; command: python tools/run_official_example.py --backend jittor --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/cpu_pin/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --numel 1024; reference_command: python tools/run_official_example.py --backend torch --device cuda --script /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed/benchmarks/pin_memory/cpu_pin/bench.py --examples-root /home/zjx/jittor-eval-20261020/ecosystem/DeepSpeedExamples-0c6dd5ed --evidence &lt;outside-checkout> --numel 1024 | 运行失败; PyTorch native pinning completed; Jittor stopped when DeepSpeed PinMemoryBuilder requested torch.utils.cpp_extension.verify_ninja_availability. CPU pinning is a host operation within the CUDA accelerator path. |
+| `official-examples:benchmarks/pin_memory/cpu_pin` / cuda | reason: The pinned official CPU pin-memory benchmark completed native pin, is_pinned verification and unpin on the CUDA accelerator host.; target_level: L1; command: Unmodified official cpu_pin/bench.py with 2,048 FP32 elements on one RTX 4090, Slurm array 185156 task 1.; reference_command: The same official script and input in independent native PyTorch, Slurm array 185156 task 0 (job 185157). | 已验证; The Jittor native pin backend is accepted. Its optional torch pin backend reports false because the compatibility CUDA facade does not expose cudart; the official benchmark records this optional result and only requires native pin.; One RTX 4090 host; 2,048 FP32 elements; native CPU memory pin, is_pinned query and unpin; official assertions passed with zero CUDA fallback. |
 
 测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
@@ -1314,9 +1458,21 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 1 个配置; NVIDIA GeForce RTX 4090 | 已验证 | [Jittor — cuda benchmarks opsd jittor 185032](#execution-cuda-benchmarks-opsd-jittor-185032) | 其他节点、模型及芯片 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 | 对照 / 容差 | 源码基线 | 限制 |
+|---|---|---|---|---|
+| `official-examples:benchmarks/opsd` | {"models": ["Local tiny OPT causal language model"], "parameters": {"dtype": "bf16", "input": "16 batch/sample/prompt/response shape combinations; temperature 0.7; top-p 0.9."}} | 未记录; 未记录 | 未记录 / 未记录 / 未记录 | This is functional L1 coverage of a local tiny OPT model. The recorded timing is diagnostic and is not asserted as an L4 performance acceptance result. |
+
+| 配置 / 设备 | 选择依据与命令 | 状态 / 限制 |
+|---|---|---|
+| `official-examples:benchmarks/opsd` / cuda | reason: The pinned official hybrid-engine rollout benchmark completed all 16 selected shape combinations in BF16 with inference-cache release enabled.; target_level: L1; command: Unmodified official benchmark_hybrid_engine_rollout.py on CUDA, Slurm 185032.; reference_command: The same official benchmark, model and arguments in independent native PyTorch, Slurm 185033. | 已验证; This is functional L1 coverage of a local tiny OPT model. The recorded timing is diagnostic and is not asserted as an L4 performance acceptance result.; One RTX 4090; BF16; batch sizes 1/2, samples per prompt 1/2, prompt lengths 4/8 and response lengths 2/3; one warmup and two measured iterations; cache release enabled; 16/16 cases completed with zero CUDA fallback. |
+
+测试选择、原始源码基线与结果见[执行摘要](#execution-results)，复现方式见[测试说明](testing.md)。
 
 <a id="official-examples-benchmarks-inference-mii"></a>
 
@@ -6055,5 +6211,1587 @@
 上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 失败/跳过节点：["test_selected_example.py::test_original_script"]
+
+<a id="execution-cuda-zenflow-benchmark-arm0-torch-161610"></a>
+
+### PyTorch — cuda zenflow benchmark arm0 torch 161610
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-benchmark-arm0-jittor-161610"></a>
+
+### Jittor — cuda zenflow benchmark arm0 jittor 161610
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-benchmark-arm1-torch-161610"></a>
+
+### PyTorch — cuda zenflow benchmark arm1 torch 161610
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-benchmark-arm1-jittor-161610"></a>
+
+### Jittor — cuda zenflow benchmark arm1 jittor 161610
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-plain-torch-159473"></a>
+
+### PyTorch — cuda cifar plain torch 159473
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-plain-jittor-159474"></a>
+
+### Jittor — cuda cifar plain jittor 159474
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-moe-torch-159489"></a>
+
+### PyTorch — cuda cifar moe torch 159489
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cifar-moe-jittor-159490"></a>
+
+### Jittor — cuda cifar moe jittor 159490
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sst2-torch-159475"></a>
+
+### PyTorch — cuda sst2 torch 159475
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-sst2-jittor-159476"></a>
+
+### Jittor — cuda sst2 jittor 159476
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-squad-torch-159486"></a>
+
+### PyTorch — cuda squad torch 159486
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-squad-jittor-159487"></a>
+
+### Jittor — cuda squad jittor 159487
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-wiki-gpt-torch-159479"></a>
+
+### PyTorch — cuda wiki gpt torch 159479
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-wiki-gpt-jittor-159488"></a>
+
+### Jittor — cuda wiki gpt jittor 159488
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gan-torch-159510"></a>
+
+### PyTorch — cuda gan torch 159510
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gan-jittor-159511"></a>
+
+### Jittor — cuda gan jittor 159511
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-dynamic-batch-torch-159512"></a>
+
+### PyTorch — cuda dynamic batch torch 159512
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-dynamic-batch-jittor-159513"></a>
+
+### Jittor — cuda dynamic batch jittor 159513
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-grad-pin0-torch-161123"></a>
+
+### PyTorch — cuda grad pin0 torch 161123
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-grad-pin0-jittor-161123"></a>
+
+### Jittor — cuda grad pin0 jittor 161123
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-grad-pin1-torch-161123"></a>
+
+### PyTorch — cuda grad pin1 torch 161123
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-grad-pin1-jittor-161123"></a>
+
+### Jittor — cuda grad pin1 jittor 161123
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-model-pin0-torch-161195"></a>
+
+### PyTorch — cuda model pin0 torch 161195
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-model-pin0-jittor-161195"></a>
+
+### Jittor — cuda model pin0 jittor 161195
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-model-pin1-torch-161195"></a>
+
+### PyTorch — cuda model pin1 torch 161195
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-model-pin1-jittor-161195"></a>
+
+### Jittor — cuda model pin1 jittor 161195
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-activation-pin0-torch-161192"></a>
+
+### PyTorch — cuda activation pin0 torch 161192
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-activation-pin0-jittor-161192"></a>
+
+### Jittor — cuda activation pin0 jittor 161192
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-activation-pin1-torch-161192"></a>
+
+### PyTorch — cuda activation pin1 torch 161192
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-activation-pin1-jittor-161192"></a>
+
+### Jittor — cuda activation pin1 jittor 161192
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step1-supervised-finetuning-torch-176407"></a>
+
+### PyTorch — cuda chat step1 supervised finetuning torch 176407
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step1-supervised-finetuning-jittor-176407"></a>
+
+### Jittor — cuda chat step1 supervised finetuning jittor 176407
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step2-dpo-finetuning-torch-177906"></a>
+
+### PyTorch — cuda chat step2 dpo finetuning torch 177906
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step2-dpo-finetuning-jittor-177906"></a>
+
+### Jittor — cuda chat step2 dpo finetuning jittor 177906
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step2-reward-model-finetuning-torch-177907"></a>
+
+### PyTorch — cuda chat step2 reward model finetuning torch 177907
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step2-reward-model-finetuning-jittor-177907"></a>
+
+### Jittor — cuda chat step2 reward model finetuning jittor 177907
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step3-rlhf-finetuning-torch-177909"></a>
+
+### PyTorch — cuda chat step3 rlhf finetuning torch 177909
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-step3-rlhf-finetuning-jittor-177909"></a>
+
+### Jittor — cuda chat step3 rlhf finetuning jittor 177909
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-training-torch-177980"></a>
+
+### PyTorch — cuda visualchat training torch 177980
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-training-jittor-178246"></a>
+
+### Jittor — cuda visualchat training jittor 178246
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-eval-torch-178273"></a>
+
+### PyTorch — cuda visualchat eval torch 178273
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-eval-jittor-178259"></a>
+
+### Jittor — cuda visualchat eval jittor 178259
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-chat-torch-178274"></a>
+
+### PyTorch — cuda visualchat chat torch 178274
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-visualchat-chat-jittor-178269"></a>
+
+### Jittor — cuda visualchat chat jittor 178269
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-complete-178341-r0"></a>
+
+### Jittor — cuda comm jittor complete 178341 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-jittor-complete-178341-r1"></a>
+
+### Jittor — cuda comm jittor complete 178341 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-complete-178341-r0"></a>
+
+### PyTorch — cuda comm torch complete 178341 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-comm-torch-complete-178341-r1"></a>
+
+### PyTorch — cuda comm torch complete 178341 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-bert-jittor-178398"></a>
+
+### Jittor — cuda fill mask bert jittor 178398
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-bert-torch-178398"></a>
+
+### PyTorch — cuda fill mask bert torch 178398
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-roberta-jittor-178398"></a>
+
+### Jittor — cuda fill mask roberta jittor 178398
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-roberta-torch-178398"></a>
+
+### PyTorch — cuda fill mask roberta torch 178398
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-electra-jittor-178414"></a>
+
+### Jittor — cuda fill mask electra jittor 178414
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-fill-mask-electra-torch-178414"></a>
+
+### PyTorch — cuda fill mask electra torch 178414
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-access-load-torch-178465"></a>
+
+### PyTorch — cuda file access load torch 178465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-access-load-jittor-178465"></a>
+
+### Jittor — cuda file access load jittor 178465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-access-store-torch-178465"></a>
+
+### PyTorch — cuda file access store torch 178465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-file-access-store-jittor-178465"></a>
+
+### Jittor — cuda file access store jittor 178465
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-pageable-torch-178481"></a>
+
+### PyTorch — cuda h2d pageable torch 178481
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-pageable-jittor-178481"></a>
+
+### Jittor — cuda h2d pageable jittor 178481
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-torch-torch-178481"></a>
+
+### PyTorch — cuda h2d torch torch 178481
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-torch-jittor-178481"></a>
+
+### Jittor — cuda h2d torch jittor 178481
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-native-unregistered-torch-178511"></a>
+
+### PyTorch — cuda h2d native unregistered torch 178511
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-native-unregistered-jittor-178511"></a>
+
+### Jittor — cuda h2d native unregistered jittor 178511
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-native-registered-torch-178511"></a>
+
+### PyTorch — cuda h2d native registered torch 178511
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-h2d-native-registered-jittor-178511"></a>
+
+### Jittor — cuda h2d native registered jittor 178511
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-expert-parallel-torch-179587-r0"></a>
+
+### PyTorch — cuda expert parallel torch 179587 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-expert-parallel-torch-179587-r1"></a>
+
+### PyTorch — cuda expert parallel torch 179587 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"deepspeed": "0.19.7", "torch_api": "2.11.0+cu128"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-expert-parallel-jittor-179587-r0"></a>
+
+### Jittor — cuda expert parallel jittor 179587 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-expert-parallel-jittor-179587-r1"></a>
+
+### Jittor — cuda expert parallel jittor 179587 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-deepnvme-ds-io-jittor-179682"></a>
+
+### Jittor — cuda deepnvme ds io jittor 179682
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-training-autotuning-jittor-180408"></a>
+
+### Jittor — cuda training autotuning jittor 180408
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-hello-cpu-adam-jittor-184994"></a>
+
+### Jittor — cuda hello cpu adam jittor 184994
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-superoffload-jittor-185001"></a>
+
+### Jittor — cuda superoffload jittor 185001
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-bf16-master-jittor-tp2-185003-r0"></a>
+
+### Jittor — cuda bf16 master jittor tp2 185003 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-bf16-master-jittor-tp2-185003-r1"></a>
+
+### Jittor — cuda bf16 master jittor tp2 185003 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-training-opsd-jittor-185014"></a>
+
+### Jittor — cuda training opsd jittor 185014
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-benchmarks-opsd-jittor-185032"></a>
+
+### Jittor — cuda benchmarks opsd jittor 185032
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-optim-states-jittor-185040"></a>
+
+### Jittor — cuda offload states optim states jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-hp-params-jittor-185040"></a>
+
+### Jittor — cuda offload states hp params jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-lp-params-jittor-185040"></a>
+
+### Jittor — cuda offload states lp params jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-lp-grads-jittor-185040"></a>
+
+### Jittor — cuda offload states lp grads jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-contiguous-grad-buffer-jittor-185040"></a>
+
+### Jittor — cuda offload states contiguous grad buffer jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-fp16-jittor-185040"></a>
+
+### Jittor — cuda offload states fp16 jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-fp32-jittor-185040"></a>
+
+### Jittor — cuda offload states fp32 jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-pin-jittor-185040"></a>
+
+### Jittor — cuda offload states pin jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-nonblocking-jittor-185040"></a>
+
+### Jittor — cuda offload states nonblocking jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-offload-states-pin-nonblocking-jittor-185040"></a>
+
+### Jittor — cuda offload states pin nonblocking jittor 185040
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-jittor-185075-r0"></a>
+
+### Jittor — cuda autotp custom patterns jittor 185075 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-custom-patterns-jittor-185075-r1"></a>
+
+### Jittor — cuda autotp custom patterns jittor 185075 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-basic-jittor-185082-r0"></a>
+
+### Jittor — cuda autotp basic jittor 185082 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-basic-jittor-185082-r1"></a>
+
+### Jittor — cuda autotp basic jittor 185082 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-memory-config-jittor-185082-r0"></a>
+
+### Jittor — cuda autotp memory config jittor 185082 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-memory-config-jittor-185082-r1"></a>
+
+### Jittor — cuda autotp memory config jittor 185082 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-memory-traditional-jittor-185082-r0"></a>
+
+### Jittor — cuda autotp memory traditional jittor 185082 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-autotp-memory-traditional-jittor-185082-r1"></a>
+
+### Jittor — cuda autotp memory traditional jittor 185082 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-zenflow-finetuning-jittor-185088"></a>
+
+### Jittor — cuda zenflow finetuning jittor 185088
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-pipeline-parallelism-jittor-185107-r0"></a>
+
+### Jittor — cuda pipeline parallelism jittor 185107 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-pipeline-parallelism-jittor-185107-r1"></a>
+
+### Jittor — cuda pipeline parallelism jittor 185107 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-bf16-master-jittor-tp2-185129-r0"></a>
+
+### Jittor — cuda bf16 master jittor tp2 185129 r0
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-bf16-master-jittor-tp2-185129-r1"></a>
+
+### Jittor — cuda bf16 master jittor tp2 185129 r1
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-rac-jittor-185144"></a>
+
+### Jittor — cuda rac jittor 185144
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-stable-diffusion-training-jittor-185145"></a>
+
+### Jittor — cuda stable diffusion training jittor 185145
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-cpu-pin-jittor-185156"></a>
+
+### Jittor — cuda cpu pin jittor 185156
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-imagenet-jittor-185164"></a>
+
+### Jittor — cuda imagenet jittor 185164
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-gpt-bench-jittor-185169"></a>
+
+### Jittor — cuda gpt bench jittor 185169
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-root-pin0-jittor-185194"></a>
+
+### Jittor — cuda root pin0 jittor 185194
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-root-pin1-jittor-185192"></a>
+
+### Jittor — cuda root pin1 jittor 185192
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-deepspeedometer-jittor-185217"></a>
+
+### Jittor — cuda deepspeedometer jittor 185217
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-sft-jittor-185236"></a>
+
+### Jittor — cuda chat sft jittor 185236
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-dpo-jittor-185237"></a>
+
+### Jittor — cuda chat dpo jittor 185237
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-reward-jittor-185238"></a>
+
+### Jittor — cuda chat reward jittor 185238
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-cuda-chat-rlhf-jittor-185239"></a>
+
+### Jittor — cuda chat rlhf jittor 185239
+
+| 通过调用 | 失败节点 | 跳过/xfail | 收集错误 | 退出码 |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+设备：NVIDIA GeForce RTX 4090; cuda
+
+版本：{"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+上游源码：f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
 复现与验收要求见[测试说明](testing.md)。源码摘要及原始日志引用供维护者核查，见[记录格式](../support/README.md)。

@@ -6,13 +6,16 @@ elastic agent; the optional CPU shared-memory extension requires binary Torch.
 The upstream public collective path remains responsible for communication.
 """
 import ast
+import ctypes
 from functools import wraps
 import hashlib
 import importlib.abc
 import importlib.machinery
 import inspect
+import os
 from pathlib import Path
 import sys
+import threading
 
 import jittor as jt
 from jittor.compat.transaction import (
@@ -27,12 +30,29 @@ from ._norm import make_global_norm
 SUPPORTED_VERSIONS = frozenset(("0.19.7",))
 UPSTREAM_COMMIT = "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
 SOURCE_SHA256 = {
+    "deepspeed.ops.adam.fused_adam": "e7f24193f52f04572738bd3f84faf94951404e69a6287148955491d5a9beb017",
+    "deepspeed.ops.adam.cpu_adam": "8a65f2a4b90df3e25cc0d21f81c53e10c3f5fffffa5178c2a7bd91c065641cac",
     "deepspeed.compile": "f838aeb1b3edfc152d1c80e3c55b4c88b12e14351be80366ebbd6a7cbb945d56",
     "deepspeed.runtime.engine": "2ec177075887663b31be6e14cf1d519e26fcb98fff2524b8160197bcc45ab216",
     "deepspeed.comm.torch": "5a926f19355689ae145b976f831e2e8c066d64bd8949a2ad3b80a6876a021451",
     "deepspeed.elasticity.utils": "fa66cffd55fe492b2d64aac4a748641707b3aa5f6990012fc71dc1c4c3b6fa27",
     "deepspeed.utils.torch": "3482342c7dbbb1d2aade2a937ea0e93d51dbf12371c014ba534beee34f66dc46",
+    "deepspeed.utils.pin_memory": "35bb72618875a1adddfb6ae0fe931ed4700da09d7e3e8a9c533675aedd29922d",
     "deepspeed.runtime.utils": "7abe78ded0be93f1ac41bc6cfde6035ac594cf8857784d96027e910236db9c67",
+    "deepspeed.utils.debug": "03b6a1e46c5014c0cb935f5e700e43d38ffa053424ebfdc66361c520d13bd0ec",
+    "deepspeed.model_implementations.features.cuda_graph": "f8a8082dc86de6ac3f6b2cc8d02a923c6185a2a64a1c6f04e424df0fc002830f",
+    "deepspeed.ops.transformer.inference.diffusers_attention": "c6e1b679d4bf14297021015b04eed93486e00ab84a08e81c9e29d695f3dce0ed",
+    "deepspeed.ops.transformer.inference.op_binding.pad_transform": "765c669851a6634c6751408e3400eeda51f898c9c71f8296be6d6876f1274c07",
+    "deepspeed.ops.op_builder.npu.no_impl": "a999dbc9207330b2d4acc95957ae7a3dd87c4c67c464a34008a7660fab93f61a",
+    "deepspeed.ops.op_builder.npu.async_io": "1a8ba6c90b0f902c7b49c3150e361953dfdb1528730ff83727cdef9c7fc5721c",
+    "deepspeed.runtime.zenflow.engine": "bd70373b80bbf5bed911ad3f590d9bf73d986c9e43384d423f19ed594f2f62a7",
+    "deepspeed.runtime.zenflow.zenflow_stage_1_and_2": "f6333d6d2129cb4b0dd386b81068e5b2dc99b18a24ec9536d36c856336f54580",
+    "deepspeed.runtime.zenflow.zenflow_utils": "68128f7c49d388681f5eac505462b3a4f6f141f7708998b3d9133240b5873e5b",
+    "deepspeed.ops.adam.zenflow_torch_adam": "b8e896fb5bbcd37c9c7e9f810e310bfacdd940540b5a96c41ff41864de3d34ee",
+    "deepspeed.profiling.flops_profiler.profiler": "dc0e648289e4fd06134ecffbb88fcae1f728474497754021c75305a053e63014",
+    "deepspeed.moe.ep_kernels": "1ac17b323e641af2855579f839bfce1687d6572670cdb96e6831ad4581068365",
+    "deepspeed.runtime.zero.stage3": "3d489e136832de4506a469a3b1172d3c5d4d830cc8d73077fcf6deac8b501dab",
+    "deepspeed.runtime.zero.parameter_offload": "7fec7e04a5d00a56ff88029242ea12c3dcd1a48d1c08aa868137d24f01efe340",
 }
 _OWNER = "deepspeed.activation"
 
@@ -93,7 +113,25 @@ def _init_device_mesh_by_capability(module):
 
 def _count_used_parameters(parameters):
     from jittor.compat.torch.gradient_task import participating_tensors
-    return len(participating_tensors(parameters))
+    parameters = tuple(parameters)
+    try:
+        return len(participating_tensors(parameters))
+    except RuntimeError as error:
+        if "post-accumulate backward hook" not in str(error):
+            raise
+        # A ZeRO-3 leaf module asks from its full-module backward hook, which
+        # runs before Jittor reaches the later post-accumulate notification
+        # phase.  Leaf parameters are handled separately by DeepSpeed; for the
+        # remaining parameters, every trainable identity is the conservative
+        # expected-hook count and prevents an early epilogue.
+        seen = set()
+        count = 0
+        for parameter in parameters:
+            key = id(parameter)
+            if getattr(parameter, "requires_grad", False) and key not in seen:
+                seen.add(key)
+                count += 1
+        return count
 
 
 def _has_participation_query():
@@ -101,9 +139,448 @@ def _has_participation_query():
     return callable(participating_tensors)
 
 
+def _zero_partition_gradient_layout(parameter, gradient):
+    """Keep a full gradient when ZeRO temporarily exposes an empty parameter."""
+    shape = getattr(parameter, "ds_shape", None)
+    if shape is None or getattr(parameter, "ds_status", None) is None:
+        return None
+    if int(parameter.numel()) != 0:
+        return None
+    expected = tuple(int(value) for value in shape)
+    actual = tuple(int(value) for value in gradient.shape)
+    return gradient if actual == expected else None
+
+
+def _install_zero_gradient_layout(torch):
+    try:
+        from jittor.compat.torch.gradient_task import leaf_gradient_layout_scope
+    except ModuleNotFoundError as error:
+        if error.name == "jittor.compat.torch.gradient_task":
+            return False
+        raise
+
+    original = torch.Tensor.backward
+
+    @wraps(original)
+    def backward(self, *args, **kwargs):
+        with leaf_gradient_layout_scope(_zero_partition_gradient_layout):
+            return original(self, *args, **kwargs)
+
+    replace(torch.Tensor, "backward", backward, original)
+    return True
+
+
+def _zenflow_api_version(min_version=None, max_version=None):
+    """Report the verified ZenFlow hook capability without rewriting Torch's version."""
+    from packaging import version as pkg_version
+    import torch
+
+    assert min_version or max_version, "Must provide a min_version or max_version argument"
+    capability_version = pkg_version.parse("2.1")
+    if not callable(getattr(torch.Tensor, "register_post_accumulate_grad_hook", None)):
+        return False
+    if min_version and pkg_version.parse(str(min_version)) > capability_version:
+        return False
+    if max_version and pkg_version.parse(str(max_version)) < capability_version:
+        return False
+    return True
+
+
+class _IdentityNameMap:
+    """Identity-keyed parameter names for unhashable frontend tensors."""
+
+    def __init__(self, pairs=()):
+        self._names = {id(parameter): name for parameter, name in pairs}
+
+    def __contains__(self, parameter):
+        return id(parameter) in self._names
+
+    def __getitem__(self, parameter):
+        return self._names[id(parameter)]
+
+    def get(self, parameter, default=None):
+        return self._names.get(id(parameter), default)
+
+
+def _parameter_grad(parameter):
+    """Read the gradient published by Jittor's Torch frontend.
+
+    Models returned by an owned Jittor factory can retain native ``jt.Var``
+    parameters.  The Torch frontend publishes their gradients in
+    ``_torch_grad``; the native ``grad`` descriptor intentionally raises and
+    directs native callers to ``opt_grad``.  DeepSpeed is a Torch caller, so it
+    must use the frontend-owned gradient slot for those parameters.
+    """
+    return getattr(parameter, "_torch_grad", None)
+
+
+def _first_order_gradient(gradient):
+    # Torch stores ordinary first-order gradients as detached tensors. Native
+    # Jittor gradients still carry their construction graph, so keeping that
+    # object here makes ZeRO's legal ``param.grad.mul_`` look like an in-place
+    # write to a trainable leaf. DeepSpeed does not request create_graph in
+    # this bridge; preserve the values while dropping the tape.
+    if gradient is not None and hasattr(gradient, "detach"):
+        gradient = gradient.detach()
+        # Native ``Var.detach`` stops the producing op but may leave the
+        # returned holder's requires-grad bit set.  DeepSpeed later scales the
+        # gradient in place; make the Torch first-order-gradient contract
+        # explicit even when this bridge runs before the Torch frontend has
+        # replaced ``detach`` with its compatibility wrapper.
+        stop_grad = getattr(gradient, "stop_grad", None)
+        if callable(stop_grad):
+            gradient = stop_grad()
+    return gradient
+
+
+def _install_stage3_first_order_gradient(module):
+    """Keep ZeRO-3's reusable flat gradient outside the autograd graph.
+
+    Jittor can reuse the same flat CPU-offload gradient holder across steps.
+    The second backward may reconnect that holder to the new graph even
+    though Torch's AccumulateGrad contract publishes an ordinary first-order
+    gradient.  PyTorch therefore permits the following in-place unscale;
+    explicitly restore the same stopped-gradient invariant before delegating
+    to upstream DeepSpeed.
+    """
+    original = module.DeepSpeedZeroOptimizer_Stage3.unscale_and_clip_grads
+
+    @wraps(original)
+    def unscale_and_clip_grads(self, sub_group_id, total_norm):
+        gradient = self.fp32_partitioned_groups_flat[sub_group_id].grad
+        if gradient is not None and getattr(gradient, "requires_grad", False):
+            stop_grad = getattr(gradient, "stop_grad", None)
+            if callable(stop_grad):
+                stop_grad()
+        return original(self, sub_group_id, total_norm)
+
+    replace(module.DeepSpeedZeroOptimizer_Stage3, "unscale_and_clip_grads",
+            unscale_and_clip_grads, original)
+
+
+def _install_stage3_attention_leaf_semantics(module):
+    """Gather nested MultiheadAttention parameters as one ZeRO-3 unit.
+
+    PyTorch's MultiheadAttention forward reads ``out_proj.weight`` directly
+    instead of calling the child Linear module.  The Jittor frontend keeps
+    parameters as direct Python attributes, so DeepSpeed's ordered-parameter
+    getter cannot discover that child access dynamically.  Mark only this
+    composite module as a ZeRO-3 leaf before hook registration; its recursive
+    parameters are then gathered and released together, matching the upstream
+    forward contract without keeping them resident between calls.
+    """
+    original = module.DeepSpeedZeRoOffload.__init__
+
+    @wraps(original)
+    def init(self, *args, **kwargs):
+        root_module = args[0] if args else kwargs.get("module")
+        if root_module is None:
+            return original(self, *args, **kwargs)
+        torch_nn = getattr(getattr(module, "torch", None), "nn", None)
+        attention_type = getattr(torch_nn, "MultiheadAttention", None)
+        if attention_type is not None:
+            for child in root_module.modules():
+                if isinstance(child, attention_type):
+                    module.set_z3_leaf_module(child, True)
+        return original(self, *args, **kwargs)
+
+    replace(module.DeepSpeedZeRoOffload, "__init__", init, original)
+
+
+def _set_parameter_grad(parameter, gradient):
+    gradient = _first_order_gradient(gradient)
+    object.__setattr__(parameter, "_torch_grad", gradient)
+
+
+def _parameter_data(parameter):
+    # Native Jittor parameters can be device-resident without an explicit
+    # placement marker. A storage alias then loses the only effective device
+    # context and ``zeros_like(param.data)`` allocates optimizer state on CPU.
+    # DeepSpeed performs its data arithmetic under no_grad, so the parameter
+    # itself is the faithful device-preserving view here.
+    return parameter
+
+
+def _set_parameter_data(parameter, value):
+    source = value if isinstance(value, jt.Var) else jt.array(value)
+    # ZeRO keeps low-precision model parameters as stable holders while it
+    # writes slices produced from master-weight arithmetic back through
+    # ``param.data``.  Jittor's internal update otherwise adopts the source
+    # dtype, so a BF16 partition can silently become FP32 after the first
+    # optimizer step.  The next backward then asks for an FP32 communication
+    # bucket that DeepSpeed correctly did not create for the original BF16
+    # model.  Preserve the declared low-precision dtype of partitioned model
+    # parameters; ordinary Tensor.data replacement keeps its existing rules.
+    target_dtype = getattr(parameter, "dtype", None)
+    target_name = getattr(target_dtype, "name", str(target_dtype))
+    if (getattr(parameter, "ds_id", None) is not None
+            and target_name in ("float16", "bfloat16")
+            and getattr(source, "dtype", None) != target_dtype):
+        source = source.cast(target_dtype)
+    parameter._update(source, logical_write=False)
+
+
+def _install_native_tensor_bridge():
+    """Expose Torch ``data``/``grad`` semantics on native Jittor parameters.
+
+    Owned Jittor factories may return modules whose parameters remain
+    ``jt.Var`` objects. DeepSpeed reads and replaces both ``parameter.data``
+    and ``parameter.grad`` in optimizer, norm, and zeroing paths. The native
+    descriptors instead expose NumPy data and reject ``grad`` access, so use
+    the already tested Torch frontend data implementation and its gradient
+    slot. Keep both bridges scoped to the adapter transaction.
+    """
+    missing = object()
+    original_data = getattr(jt.Var, "data", missing)
+    data_bridge = property(
+        _parameter_data, _set_parameter_data,
+        doc=getattr(original_data, "__doc__", None))
+    if original_data is missing:
+        active_transaction().mutate_attr(jt.Var, "data", data_bridge)
+    else:
+        replace(jt.Var, "data", data_bridge, original_data)
+
+    original_grad = getattr(jt.Var, "grad", missing)
+    grad_bridge = property(
+        _parameter_grad, _set_parameter_grad,
+        doc=getattr(original_grad, "__doc__", None))
+    if original_grad is missing:
+        active_transaction().mutate_attr(jt.Var, "grad", grad_bridge)
+    else:
+        replace(jt.Var, "grad", grad_bridge, original_grad)
+
+    # Torch-facade parameters are a separate class from native ``jt.Var``.
+    # ZeRO's flattened FP32 master parameter uses that facade, then assigns a
+    # freshly flattened first-order gradient and scales it in place.  Route
+    # that assignment through the same detached-gradient contract while this
+    # DeepSpeed adapter is active.
+    import torch
+    frontend_grad = getattr(torch.Tensor, "grad", missing)
+    if (isinstance(frontend_grad, property)
+            and frontend_grad.fget is not None
+            and frontend_grad.fset is not None):
+        def set_frontend_grad(parameter, gradient):
+            gradient = _first_order_gradient(gradient)
+            return frontend_grad.fset(parameter, gradient)
+
+        frontend_bridge = property(
+            frontend_grad.fget, set_frontend_grad, frontend_grad.fdel,
+            frontend_grad.__doc__)
+        replace(torch.Tensor, "grad", frontend_bridge, frontend_grad)
+
+
+class _JittorPinnedMemory:
+    """DeepSpeed native-pin protocol backed by Torch frontend host copies.
+
+    The upstream helper builds a CUDA-only C++ ABI extension even though NPU
+    pinning only needs host tensors.  Jittor's frontend already owns the host
+    copy and pinned-state contract, so route the protocol through it on every
+    backend instead of attempting to compile CUDA on an Ascend node.
+    """
+    _registration_lock = threading.Lock()
+    _registered_host_pages = {}
+
+    @staticmethod
+    def _registration_enabled():
+        value = os.environ.get(
+            "DS_PIN_MEMORY_REGISTER_DEVICE", "1").strip().lower()
+        if value in ("1", "true", "yes", "on"):
+            return True
+        if value in ("0", "false", "no", "off"):
+            return False
+        raise ValueError(
+            "DS_PIN_MEMORY_REGISTER_DEVICE must be one of: "
+            "1, 0, true, false, yes, no, on, off")
+
+    @staticmethod
+    def _nbytes(tensor):
+        return int(tensor.numel()) * int(tensor.element_size())
+
+    @staticmethod
+    def _lock_host(pointer, nbytes):
+        if not nbytes:
+            return
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.mlock.argtypes = (ctypes.c_void_p, ctypes.c_size_t)
+        libc.mlock.restype = ctypes.c_int
+        if libc.mlock(ctypes.c_void_p(pointer), ctypes.c_size_t(nbytes)) != 0:
+            error = ctypes.get_errno()
+            raise OSError(error, os.strerror(error))
+
+    @staticmethod
+    def _unlock_host(pointer, nbytes):
+        if not nbytes:
+            return True
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.munlock.argtypes = (ctypes.c_void_p, ctypes.c_size_t)
+        libc.munlock.restype = ctypes.c_int
+        return libc.munlock(
+            ctypes.c_void_p(pointer), ctypes.c_size_t(nbytes)) == 0
+
+    @classmethod
+    def _register_host(cls, pointer, nbytes):
+        compiler = getattr(jt, "compiler", None)
+        if not nbytes or not bool(getattr(compiler, "has_acl", False)):
+            return ()
+        page_size = int(os.sysconf("SC_PAGESIZE"))
+        page_pointer = int(pointer) - int(pointer) % page_size
+        page_end = ((int(pointer) + int(nbytes) + page_size - 1)
+                    // page_size) * page_size
+        acl = ctypes.CDLL("libascendcl.so")
+        register = acl.aclrtHostRegisterV2
+        register.argtypes = (ctypes.c_void_p, ctypes.c_uint64, ctypes.c_uint32)
+        register.restype = ctypes.c_int
+        # CANN requires the host address to be 4-KiB page aligned.  Request
+        # both pinning and device mapping for an ordinary Jittor CPU buffer;
+        # flag zero is rejected by current 910B runtimes with 107000.
+        flags = 0x10000000 | 0x2
+        acquired = []
+        with cls._registration_lock:
+            try:
+                for page in range(page_pointer, page_end, page_size):
+                    count = cls._registered_host_pages.get(page, 0)
+                    if not count:
+                        result = int(register(
+                            ctypes.c_void_p(page),
+                            ctypes.c_uint64(page_size),
+                            ctypes.c_uint32(flags)))
+                        if result != 0:
+                            raise RuntimeError(
+                                "aclrtHostRegisterV2 failed with status %d" % result)
+                    cls._registered_host_pages[page] = count + 1
+                    acquired.append(page)
+            except Exception:
+                cls._release_registered_pages(acquired, acl=acl)
+                raise
+        return tuple(acquired)
+
+    @classmethod
+    def _release_registered_pages(cls, pages, acl=None):
+        if not pages:
+            return True
+        acl = acl or ctypes.CDLL("libascendcl.so")
+        unregister = acl.aclrtHostUnregister
+        unregister.argtypes = (ctypes.c_void_p,)
+        unregister.restype = ctypes.c_int
+        success = True
+        for page in reversed(tuple(pages)):
+            count = cls._registered_host_pages.get(page, 0)
+            if count > 1:
+                cls._registered_host_pages[page] = count - 1
+            elif count == 1:
+                if int(unregister(ctypes.c_void_p(page))) == 0:
+                    cls._registered_host_pages.pop(page, None)
+                else:
+                    success = False
+        return success
+
+    @classmethod
+    def _unregister_host(cls, pointer, nbytes=None):
+        compiler = getattr(jt, "compiler", None)
+        if not bool(getattr(compiler, "has_acl", False)):
+            return True
+        page_size = int(os.sysconf("SC_PAGESIZE"))
+        page_pointer = int(pointer) - int(pointer) % page_size
+        if nbytes is None:
+            pages = (page_pointer,)
+        else:
+            page_end = ((int(pointer) + int(nbytes) + page_size - 1)
+                        // page_size) * page_size
+            pages = tuple(range(page_pointer, page_end, page_size))
+        with cls._registration_lock:
+            return cls._release_registered_pages(pages)
+
+    def _mark_native(self, tensor, pointer, nbytes, registered_pages):
+        tensor._jittor_deepspeed_native_pinned = True
+        tensor._jittor_deepspeed_pin_pointer = int(pointer)
+        tensor._jittor_deepspeed_pin_nbytes = int(nbytes)
+        tensor._jittor_deepspeed_device_registered = bool(registered_pages)
+        return tensor
+
+    def pin(self, tensor, make_copy=True, match_shape=True):
+        shape = tensor.shape if match_shape else (tensor.numel(), )
+        if make_copy:
+            result = tensor.reshape(shape).cpu().clone()
+        else:
+            result = tensor.new_empty(shape, device="cpu")
+        pointer = int(result.data_ptr())
+        nbytes = self._nbytes(result)
+        self._lock_host(pointer, nbytes)
+        registered_pages = ()
+        try:
+            if self._registration_enabled():
+                registered_pages = self._register_host(pointer, nbytes)
+        except Exception:
+            self._unlock_host(pointer, nbytes)
+            raise
+        return self._mark_native(result, pointer, nbytes, registered_pages)
+
+    def pin_empty(self, example, shape):
+        return self.pin(example.new_empty(shape, device="cpu"))
+
+    @staticmethod
+    def is_pinned(tensor):
+        return bool(getattr(
+            tensor, "_jittor_deepspeed_native_pinned", False))
+
+    def unpin(self, tensor):
+        pointer = getattr(tensor, "_jittor_deepspeed_pin_pointer", None)
+        nbytes = int(getattr(
+            tensor, "_jittor_deepspeed_pin_nbytes", 0) or 0)
+        registered = bool(getattr(
+            tensor, "_jittor_deepspeed_device_registered", False))
+        if pointer is not None and registered:
+            if not self._unregister_host(int(pointer), nbytes):
+                return False
+        unlocked = True
+        if pointer is not None:
+            unlocked = self._unlock_host(int(pointer), nbytes)
+        try:
+            tensor._jittor_deepspeed_native_pinned = False
+            tensor._jittor_deepspeed_device_registered = False
+        except (AttributeError, TypeError):
+            pass
+        return unlocked
+
+
+_JITTOR_NATIVE_PINS = _JittorPinnedMemory()
+
+
+def _get_jittor_native_pinned_memory():
+    return _JITTOR_NATIVE_PINS
+
+
+def _get_active_jittor_native_pinned_memory():
+    backend = os.environ.get("DS_PIN_MEMORY_BACKEND", "torch").strip().lower()
+    return _JITTOR_NATIVE_PINS if backend == "native" else None
+
+
 def _cuda_norm_allowed(capability):
     cuda = capability.accelerator("cuda")
     return bool(cuda.enabled and cuda.evidence.get("build_backend") == "cuda")
+
+
+def _install_accelerator_fp64_capability(deepspeed_module):
+    """Report the ACL backend's real dtype capability to DeepSpeed ZeRO."""
+    compiler = getattr(jt, "compiler", None)
+    if not bool(getattr(compiler, "has_acl", False)):
+        return
+    get_accelerator = getattr(deepspeed_module, "get_accelerator", None)
+    if not callable(get_accelerator):
+        accelerator_module = sys.modules.get("deepspeed.accelerator")
+        get_accelerator = getattr(accelerator_module, "get_accelerator", None)
+    if not callable(get_accelerator):
+        return
+    accelerator = get_accelerator()
+    accelerator_type = type(accelerator)
+    original = getattr(accelerator_type, "is_fp64_supported", None)
+    if not callable(original):
+        return
+
+    def is_fp64_supported(self):
+        return False
+
+    replace(accelerator_type, "is_fp64_supported", is_fp64_supported, original)
 
 
 def _install_finite_check(module):
@@ -147,8 +624,18 @@ def _check_source(name, source):
 
 def _transform(name, source, filename):
     _check_source(name, source)
+    if name == "deepspeed.runtime.engine":
+        original = "self.param_names = {param: name for name, param in model.named_parameters()}"
+        replacement = (
+            "self.param_names = _JittorIdentityNameMap("
+            "(param, name) for name, param in model.named_parameters())"
+        )
+        if source.count(original) != 1:
+            raise UnsupportedAdapterVersion("DeepSpeed parameter-name map contract changed")
+        source = source.replace(original, replacement)
     tree = ast.parse(source, filename=filename)
-    unavailable = {}
+    unavailable = ({"_JittorIdentityNameMap": _IdentityNameMap}
+                   if name == "deepspeed.runtime.engine" else {})
     for index, node in enumerate(tree.body):
         if not isinstance(node, ast.ImportFrom):
             continue
@@ -156,11 +643,22 @@ def _transform(name, source, filename):
                   (name == "deepspeed.runtime.engine" and
                    (node.module or "").startswith("deepspeed.compile") and
                    node.module != "deepspeed.compile.z3_eager_fallback"))
-        if target:
+        zenflow_version = (
+            name == "deepspeed.ops.adam.zenflow_torch_adam"
+            and node.module == "deepspeed.utils.torch"
+            and len(node.names) == 1
+            and node.names[0].name == "required_torch_version"
+        )
+        if target or zenflow_version:
             for alias in node.names:
                 binding = alias.asname or alias.name
-                unavailable[binding] = (_unavailable_capability if binding == "is_deepcompile_supported"
-                                        else _Unavailable(node.module + "." + alias.name))
+                if zenflow_version:
+                    unavailable[binding] = _zenflow_api_version
+                else:
+                    unavailable[binding] = (
+                        _unavailable_capability if binding == "is_deepcompile_supported"
+                        else _Unavailable(node.module + "." + alias.name)
+                    )
             tree.body[index] = ast.copy_location(ast.Pass(), node)
     return compile(tree, filename, "exec"), unavailable
 
@@ -207,6 +705,216 @@ def _record_imports(module, before):
     active_transaction().record_undo(undo)
 
 
+def _install_flops_profiler(module):
+    """Profile only functionals implemented by the active frontend."""
+    bindings = (
+        ("linear", "_linear_flops_compute"),
+        ("conv1d", "_conv_flops_compute"),
+        ("conv2d", "_conv_flops_compute"),
+        ("conv3d", "_conv_flops_compute"),
+        ("conv_transpose1d", "_conv_trans_flops_compute"),
+        ("conv_transpose2d", "_conv_trans_flops_compute"),
+        ("conv_transpose3d", "_conv_trans_flops_compute"),
+        ("relu", "_relu_flops_compute"),
+        ("prelu", "_prelu_flops_compute"),
+        ("elu", "_elu_flops_compute"),
+        ("leaky_relu", "_leaky_relu_flops_compute"),
+        ("relu6", "_relu6_flops_compute"),
+        ("silu", "_silu_flops_compute"),
+        ("gelu", "_gelu_flops_compute"),
+        ("batch_norm", "_batch_norm_flops_compute"),
+        ("layer_norm", "_layer_norm_flops_compute"),
+        ("instance_norm", "_instance_norm_flops_compute"),
+        ("group_norm", "_group_norm_flops_compute"),
+        ("avg_pool1d", "_pool_flops_compute"),
+        ("avg_pool2d", "_pool_flops_compute"),
+        ("avg_pool3d", "_pool_flops_compute"),
+        ("max_pool1d", "_pool_flops_compute"),
+        ("max_pool2d", "_pool_flops_compute"),
+        ("max_pool3d", "_pool_flops_compute"),
+        ("adaptive_avg_pool1d", "_pool_flops_compute"),
+        ("adaptive_avg_pool2d", "_pool_flops_compute"),
+        ("adaptive_avg_pool3d", "_pool_flops_compute"),
+        ("adaptive_max_pool1d", "_pool_flops_compute"),
+        ("adaptive_max_pool2d", "_pool_flops_compute"),
+        ("adaptive_max_pool3d", "_pool_flops_compute"),
+        ("upsample", "_upsample_flops_compute"),
+        ("interpolate", "_upsample_flops_compute"),
+        ("softmax", "_softmax_flops_compute"),
+        ("embedding", "_embedding_flops_compute"),
+        ("scaled_dot_product_attention", "_attn_flops_compute"),
+    )
+
+    def patch_functionals():
+        for name, compute_name in bindings:
+            function = getattr(module.F, name, None)
+            compute = getattr(module, compute_name, None)
+            if function is not None and compute is not None:
+                setattr(module.F, name, module.wrapFunc(function, compute))
+
+    def reload_functionals():
+        for name, _ in bindings:
+            function = getattr(module.F, name, None)
+            key = getattr(function, "__str__", None)
+            if key in module.old_functions:
+                setattr(module.F, name, module.old_functions[key])
+
+    replace(module, "_patch_functionals", patch_functionals,
+            module._patch_functionals)
+    replace(module, "_reload_functionals", reload_functionals,
+            module._reload_functionals)
+
+
+def _install_debug_name_map(module):
+    """Keep DeepSpeed debug names for Jittor variables without weakrefs.
+
+    ``jt.Var`` is a native extension type which cannot be the target of
+    ``weakref.finalize``. DeepSpeed's map stores only ``id -> name`` and is
+    cleared whenever a model snapshot is rebuilt, so retaining that entry
+    without a finalizer neither owns nor pins the variable.
+    """
+    original = module.WeakIdNameMap.__setitem__
+
+    @wraps(original)
+    def setitem(self, obj, name):
+        try:
+            return original(self, obj, name)
+        except TypeError as error:
+            if "weak reference" not in str(error):
+                raise
+            key = id(obj)
+            self._names[key] = name
+            finalizer = self._finalizers.pop(key, None)
+            if finalizer is not None:
+                finalizer.detach()
+
+    replace(module.WeakIdNameMap, "__setitem__", setitem, original)
+
+
+def _disable_unsupported_cuda_graphs(module):
+    """Keep DeepSpeed inference eager when Jittor has no CUDA graph replay."""
+    original = module.CUDAGraph.__init__
+
+    @wraps(original)
+    def initialize(self, enable_cuda_graph=False):
+        return original(self, enable_cuda_graph=False)
+
+    replace(module.CUDAGraph, "__init__", initialize, original)
+
+
+class _EagerDiffusersAttention:
+    """Numerically equivalent fallback for DeepSpeed's Triton-only kernel."""
+
+    def __call__(self, query, key, value, scale, _triangular):
+        import torch
+        # Compatibility tensors may carry the requested CUDA device while an
+        # unplaced intermediate still owns CPU storage. ``to`` can therefore
+        # regard the request as a no-op; ``cuda`` performs the residency move.
+        key = key.transpose(-1, -2).clone()
+        value = value.clone()
+        key.migrate_to_gpu()
+        value.migrate_to_gpu()
+        scores = torch.matmul(query, key) * scale
+        return torch.matmul(torch.softmax(scores, dim=-1), value)
+
+
+def _install_diffusers_attention_fallback(module):
+    # The pinned implementation unconditionally instantiates its Triton flash
+    # attention helper. Jittor intentionally advertises only its small traced
+    # Triton subset, so use the module's own eager attention equation instead.
+    replace(module, "triton_flash_attn", _EagerDiffusersAttention,
+            module.triton_flash_attn)
+
+
+def _install_pad_transform_residency(module):
+    """Keep the fallback Q/K/V tuple on the active CUDA device."""
+    original = module.PadTransformOp.forward
+
+    @wraps(original)
+    def forward(self, query, key, value, heads, do_flash_attn):
+        outputs = original(self, query, key, value, heads, do_flash_attn)
+        if not jt.flags.use_cuda:
+            return outputs
+        resident = []
+        for tensor in outputs:
+            moved = tensor.clone()
+            moved.migrate_to_gpu()
+            resident.append(moved)
+        return tuple(resident)
+
+    replace(module.PadTransformOp, "forward", forward, original)
+
+
+def _install_expert_parallel_fallback(module):
+    """Select DeepSpeed's tensor implementation for unsupported Triton kernels.
+
+    Jittor exposes a deliberately small Triton compatibility subset for 1-D
+    elementwise kernels.  Importing that module therefore succeeds, but the
+    expert permutation kernel uses nested, data-dependent loops and cannot be
+    executed by that subset.  DeepSpeed already ships an equivalent tensor
+    fallback; advertise the kernel-level capability accurately so it is used.
+    """
+    replace(module, "_TRITON_AVAILABLE", False, module._TRITON_AVAILABLE)
+
+
+def _install_npu_unimplemented_capability(module):
+    """Do not advertise builders whose NPU load path is explicitly absent."""
+    builder = module.NotImplementedBuilder
+    original = builder.is_compatible
+
+    def is_compatible(self, verbose=False):
+        return False
+
+    replace(builder, "is_compatible", is_compatible, original)
+
+
+def _install_npu_async_io_capability(module):
+    """Reject the CUDA-only Torch ABI build path for Jittor on Ascend.
+
+    DeepSpeed's NPU builder contains CPU AIO sources, but its load path first
+    builds a pin-memory Torch extension.  Jittor's extension bridge is CUDA
+    specific, so advertising this builder on an ACL runtime reaches a bogus
+    CUDA-architecture probe before any I/O occurs.  The ordinary checkpoint
+    path does not require AIO and correctly skips optional builders whose
+    capability probe is false.
+    """
+    builder = module.AsyncIOBuilder
+    original = builder.is_compatible
+
+    def is_compatible(self, verbose=False):
+        return False
+
+    replace(builder, "is_compatible", is_compatible, original)
+
+
+def _install_zenflow_acl_graph_boundary(module):
+    """Finish selective-gradient reads before ZenFlow rewrites their storage.
+
+    Jittor keeps the selected-gradient gather and reduction graph lazy. The
+    following ZenFlow writeback reuses those buffers, which is safe on eager
+    Torch but can invalidate an ACL execution plan that still reads them.
+    Materialize that graph at the ownership boundary; CUDA keeps its ordinary
+    asynchronous path.
+    """
+    optimizer = module.ZenFlowZeroOptimizer
+    original = optimizer._process_selected_fp32_groups_grad
+
+    @wraps(original)
+    def process_selected_fp32_groups_grad(self, *args, **kwargs):
+        result = original(self, *args, **kwargs)
+        runtime = getattr(jt, "runtime", None)
+        if bool(getattr(runtime, "use_acl", 0)):
+            jt.sync_all()
+        return result
+
+    replace(
+        optimizer,
+        "_process_selected_fp32_groups_grad",
+        process_selected_fp32_groups_grad,
+        original,
+    )
+
+
 class _Loader(importlib.abc.Loader):
     def __init__(self, original, name, version):
         self.original, self.name, self.version = original, name, version
@@ -222,10 +930,12 @@ class _Loader(importlib.abc.Loader):
                 require_version("deepspeed", SUPPORTED_VERSIONS, source_version=self.version)
                 self.original.exec_module(module)
                 require_version("deepspeed", SUPPORTED_VERSIONS)
+                _install_accelerator_fp64_capability(module)
             else:
                 source = self.original.get_source(self.name)
                 _check_source(self.name, source)
-                if self.name in ("deepspeed.compile", "deepspeed.runtime.engine"):
+                if self.name in ("deepspeed.compile", "deepspeed.runtime.engine",
+                                  "deepspeed.ops.adam.zenflow_torch_adam"):
                     code, bindings = _transform(self.name, source, module.__file__)
                     vars(module).update(bindings)
                     exec(code, vars(module))
@@ -233,6 +943,27 @@ class _Loader(importlib.abc.Loader):
                         _guard_engine(module)
                 else:
                     self.original.exec_module(module)
+                    if self.name == "deepspeed.ops.adam.fused_adam":
+                        from ._fused_adam import cuda_fused_adam_builder
+                        builder = module.FusedAdamBuilder
+                        replace(module, "FusedAdamBuilder",
+                                cuda_fused_adam_builder(builder), builder)
+                        return
+                    if self.name == "deepspeed.ops.adam.cpu_adam":
+                        from ._fused_adam import cpu_adam_builder
+                        builder = module.CPUAdamBuilder
+                        replace(module, "CPUAdamBuilder",
+                                cpu_adam_builder(builder), builder)
+                        return
+                    if self.name == "deepspeed.runtime.zenflow.zenflow_utils":
+                        from ._fused_adam import start_zenflow_optimizer_synchronously
+                        replace(module, "start_optimizer_process",
+                                start_zenflow_optimizer_synchronously,
+                                module.start_optimizer_process)
+                        return
+                    if self.name == "deepspeed.runtime.zenflow.zenflow_stage_1_and_2":
+                        _install_zenflow_acl_graph_boundary(module)
+                        return
                     if self.name == "deepspeed.runtime.utils":
                         replace(module, "count_used_parameters_in_backward", _count_used_parameters,
                                 module.count_used_parameters_in_backward)
@@ -241,7 +972,49 @@ class _Loader(importlib.abc.Loader):
                         _install_finite_check(module)
                         _install_global_norm(module)
                         return
+                    if self.name == "deepspeed.utils.pin_memory":
+                        replace(module, "get_native_pinned_memory",
+                                _get_jittor_native_pinned_memory,
+                                module.get_native_pinned_memory)
+                        replace(module, "get_active_native_pinned_memory",
+                                _get_active_jittor_native_pinned_memory,
+                                module.get_active_native_pinned_memory)
+                        return
+                    if self.name == "deepspeed.profiling.flops_profiler.profiler":
+                        _install_flops_profiler(module)
+                        return
+                    if self.name == "deepspeed.utils.debug":
+                        _install_debug_name_map(module)
+                        return
+                    if self.name == "deepspeed.model_implementations.features.cuda_graph":
+                        _disable_unsupported_cuda_graphs(module)
+                        return
+                    if self.name == "deepspeed.ops.transformer.inference.diffusers_attention":
+                        _install_diffusers_attention_fallback(module)
+                        return
+                    if self.name == "deepspeed.ops.transformer.inference.op_binding.pad_transform":
+                        _install_pad_transform_residency(module)
+                        return
+                    if self.name == "deepspeed.moe.ep_kernels":
+                        _install_expert_parallel_fallback(module)
+                        return
+                    if self.name == "deepspeed.ops.op_builder.npu.no_impl":
+                        _install_npu_unimplemented_capability(module)
+                        return
+                    if self.name == "deepspeed.ops.op_builder.npu.async_io":
+                        _install_npu_async_io_capability(module)
+                        return
+                    if self.name == "deepspeed.runtime.zero.stage3":
+                        _install_stage3_first_order_gradient(module)
+                        return
+                    if self.name == "deepspeed.runtime.zero.parameter_offload":
+                        _install_stage3_attention_leaf_semantics(module)
+                        return
                     name, replacement = {
+                        "deepspeed.runtime.zenflow.engine": (
+                            "required_torch_version",
+                            _zenflow_api_version,
+                        ),
                         "deepspeed.comm.torch": ("build_shm_op", _unavailable_shm),
                         "deepspeed.elasticity.utils": ("is_torch_elastic_compatible", _unavailable_capability),
                         "deepspeed.utils.torch": ("register_grad_hook", _register_grad_hook),
@@ -298,6 +1071,8 @@ def _arm():
         if name == "deepspeed.compile":
             path = root / "compile" / "__init__.py"
         _check_source(name, path.read_text(encoding="utf8"))
+    _install_zero_gradient_layout(torch)
+    _install_native_tensor_bridge()
     finder = _Finder(root, version)
     sys.meta_path.insert(0, finder)
     def undo():
