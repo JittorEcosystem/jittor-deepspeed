@@ -40594,6 +40594,101 @@
         "parameter_devices": []
       }
     },
+    "ascend_zenflow_finetuning_jittor_12373": {
+      "kind": "official_tests",
+      "suite": "selected-example",
+      "selected_files": [
+        "training/DeepSpeed-ZenFlow/finetuning/finetune_llama.py"
+      ],
+      "examples_commit": "0c6dd5ed1ec0f0967ae0564534ecfa6f157c6746",
+      "example_sha256": "506b3530a55b4024c087814674f73b8142487b096883fc760297fdbfd9a12fa7",
+      "config_sha256": "0088816e2b4297ca084799eafe15428f0e13d319edfff17bba5d4afb5f7e0400",
+      "script_args": [
+        "--model_name",
+        "/beegfs/home/zjx/.local/share/jittor-distributed-npu-20260922/state/npu-current-20261117/fixtures/tiny-llama-finetune",
+        "--num_train_epochs",
+        "1",
+        "--lr",
+        "2e-5",
+        "--batch_size",
+        "8",
+        "--weight_decay",
+        "0.01",
+        "--seed",
+        "42",
+        "--deepspeed_config",
+        "training/DeepSpeed-ZenFlow/finetuning/zf_config.json",
+        "--local_rank",
+        "0"
+      ],
+      "backend": "jittor",
+      "requested_device": "ascend",
+      "collected": [
+        "test_selected_example.py::test_original_script"
+      ],
+      "reports": [
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "setup",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "call",
+          "outcome": "passed",
+          "detail": null
+        },
+        {
+          "nodeid": "test_selected_example.py::test_original_script",
+          "when": "teardown",
+          "outcome": "passed",
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "fallback_before": 0,
+      "adapter_runtime_sha256": {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792"
+      },
+      "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87",
+      "versions": {
+        "torch_api": "2.0.2",
+        "deepspeed": "0.19.7",
+        "jittor": "2.0.2",
+        "compat": "2.0.2",
+        "integration": "2.0.0.dev1",
+        "oracle_torch": "2.7.1+cpu",
+        "oracle_torch_npu": "2.7.1.post4"
+      },
+      "python": "3.11.16",
+      "torch_file": "/beegfs/home/zjx/.local/share/jittor-distributed-npu-20260922/state/npu-current-20261117/site/torch/__init__.py",
+      "deepspeed_file": "/beegfs/home/zjx/.local/share/jittor-distributed-npu-20260922/state/npu-current-20261117/deepspeed-site/deepspeed/__init__.py",
+      "cuda_visible_devices": "0",
+      "placement_scope": "Single-process Ascend execution; backend fallback guard and counter covered the complete official training run.",
+      "probe_device": "ascend:0",
+      "hardware": "Ascend 910B3",
+      "fallback_after": 0,
+      "evidence_sha256": {
+        "jittor_result": "7e77a34c02fde0a76debf3f1ccb71c7d3721ad726abbd919634db1dd24853dbe",
+        "oracle_result": "bdabdf8a94e41300ce5ade00169e8f1d65adc6877a74aac9482be3c060e8e265",
+        "comparison": "e108f45fead3a86ac5245e06773cb10441b928f2d6a3dd16b4f9f9f4e3dc754e"
+      },
+      "observed": {
+        "steps": 8,
+        "loss_max_abs": 0.001253366470336914,
+        "initial_parameter_max_abs": 0.0,
+        "final_parameter_max_abs": 0.000244140625,
+        "jittor_parameter_max_update": 0.1162109375,
+        "oracle_parameter_max_update": 0.1162109375
+      }
+    },
     "cuda_pipeline_parallelism_jittor_185107_r0": {
       "kind": "official_tests",
       "suite": "selected-example",

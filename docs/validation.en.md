@@ -918,17 +918,18 @@ Test selection, original source baselines and results: [execution summary](#exec
 |---|---|---|---|---|
 | NVIDIA / CUDA | 1 configurations; NVIDIA GeForce RTX 4090 | Verified | [Jittor — cuda zenflow finetuning jittor 185088](#execution-cuda-zenflow-finetuning-jittor-185088) | Other nodes, models and devices |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | 1 configurations; Ascend 910B3 | Verified | [Jittor — ascend zenflow finetuning jittor 12373](#execution-ascend-zenflow-finetuning-jittor-12373) | Other nodes, models and devices |
 
 Selected configurations:
 
 | Configuration | Model / input / dtype | Comparison / tolerance | Source baseline | Limits |
 |---|---|---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/finetuning` | {"models": ["Local tiny OPT causal language model (vocabulary 65,536)"], "parameters": {"dtype": "fp32", "input": "Local 64-example instruction fixture; batch 8; one epoch; eight optimizer steps."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same official script, local data and eight-step configuration in Slurm array 185088.; Not recorded | Not rec / Not rec / Not rec | This is functional L1 coverage of the selected tiny-model single-GPU configuration. The backends initialize their training order independently, so printed losses are not asserted as same-input numerical parity; larger models, longer training and multi-GPU ZenFlow are not claimed. |
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` | {"models": ["Local tiny OPT causal language model (vocabulary 65,536)", "Local tiny Llama causal language model"], "parameters": {"dtype": "fp32 on CUDA; bf16 on Ascend", "input": "Local 64-example instruction fixture; batch 8; one epoch; eight optimizer steps. The Ascend pair used identical records, model weights, seed and optimizer configuration."}} | Independent native PyTorch DeepSpeed 0.19.7 completed the same official script and eight-step configuration on CUDA. On Ascend, native PyTorch plus torch_npu completed the identical tiny-Llama run: loss maximum absolute difference was 0.001253366470336914, final-parameter maximum absolute difference was 0.000244140625, initial parameters matched exactly and both runtimes updated parameters by 0.1162109375 at maximum.; Not recorded | Not rec / Not rec / Not rec | This is functional L1 coverage of selected tiny-model single-accelerator configurations. Larger models, longer training and multi-accelerator ZenFlow configurations remain unverified. |
 
 | Configuration / device | Selection and commands | State / limitation |
 |---|---|---|
-| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / cuda | reason: The pinned official ZenFlow fine-tuning script completed one epoch and eight optimizer steps on one RTX 4090 with a local tiny OPT model.; target_level: L1; command: Unmodified official finetune_llama.py with zf_config.json on CUDA, Slurm array 185088 task 1.; reference_command: The same script, data and arguments in independent native PyTorch, Slurm array 185088 task 0. | Verified; This is functional L1 coverage of the selected tiny-model single-GPU configuration. The backends initialize their training order independently, so printed losses are not asserted as same-input numerical parity; larger models, longer training and multi-GPU ZenFlow are not claimed.; One RTX 4090; local tiny OPT with vocabulary 65,536; official ZenFlow configuration; batch 8; one epoch and eight optimizer steps; training completed with zero CUDA fallback. |
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / cuda | reason: The pinned official ZenFlow fine-tuning script completed one epoch and eight optimizer steps on one RTX 4090 with a local tiny OPT model.; target_level: L1; command: Unmodified official finetune_llama.py with zf_config.json on CUDA, Slurm array 185088 task 1.; reference_command: The same script, data and arguments in independent native PyTorch, Slurm array 185088 task 0. | Verified; This is functional L1 coverage of selected tiny-model single-accelerator configurations. Larger models, longer training and multi-accelerator ZenFlow configurations remain unverified.; One RTX 4090; local tiny OPT with vocabulary 65,536; official ZenFlow configuration; batch 8; one epoch and eight optimizer steps; training completed with zero CUDA fallback. |
+| `official-examples:training/DeepSpeed-ZenFlow/finetuning` / ascend | reason: The pinned official ZenFlow fine-tuning script completed one epoch and eight optimizer steps on one Ascend 910B3 with a local tiny Llama model; two additional independent asynchronous runs reproduced the same result.; target_level: L1; command: Unmodified official finetune_llama.py with zf_config.json on Ascend, Slurm job 12373.; reference_command: The same script, model, synthetic data, seed and arguments in independent native PyTorch plus torch_npu, Slurm job 12359. | Verified; This is functional L1 coverage of selected tiny-model single-accelerator configurations. Larger models, longer training and multi-accelerator ZenFlow configurations remain unverified.; One Ascend 910B3; local tiny Llama; BF16 ZeRO stage 2 with CPU optimizer offload; ZenFlow top-k ratio 0.1, update interval 4 and overlap enabled; batch 8; one epoch and eight optimizer steps; training completed with zero backend fallback. |
 
 Test selection, original source baselines and results: [execution summary](#execution-results). Reproduction: [testing](testing.en.md).
 
@@ -7567,6 +7568,20 @@ Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 Device: NVIDIA GeForce RTX 4090; cuda
 
 Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "torch_api": "2.0.2"}
+
+Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
+
+<a id="execution-ascend-zenflow-finetuning-jittor-12373"></a>
+
+### Jittor — ascend zenflow finetuning jittor 12373
+
+| Passed calls | Failed nodes | Skipped/xfail | Collection errors | Exit code |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 0 |
+
+Device: Ascend 910B3; ascend
+
+Versions: {"compat": "2.0.2", "deepspeed": "0.19.7", "integration": "2.0.0.dev1", "jittor": "2.0.2", "oracle_torch": "2.7.1+cpu", "oracle_torch_npu": "2.7.1.post4", "torch_api": "2.0.2"}
 
 Upstream source: f5af15c2b4da10411e340850c00ba0cb5b14fd87
 
