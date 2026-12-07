@@ -29,16 +29,14 @@ def make_global_norm(module, original, *, cuda_allowed):
         if not eligible:
             return original(input_tensors, norm_type=norm_type, mpu=mpu,
                             use_graph=use_graph, moe_ep_group=moe_ep_group)
-        # Match upstream FP32 norm -> power and left-to-right accumulation.
-        # Express temporary scalars without repeatedly mutating cached buffers;
-        # input tensors and their aliases are never modified by this utility.
-        order = float(norm_type)
-        terms = [tensor.detach().float().norm(order) ** order
+        # Match upstream FP32 L2 norm accumulation without taking per-tensor
+        # sqrt followed immediately by squaring back to sum-of-squares.
+        terms = [tensor.detach().float().square().sum()
                  for tensor in input_tensors]
         total = terms[0]
         for term in terms[1:]:
             total = total + term
-        total = total.pow(1. / order)
+        total = total.sqrt()
         # Retain upstream's nonfinite result policy. Do not infer device
         # completion or reader flushing from this public in-place operation.
         module.mask_nan_or_inf_with_val_inplace(total, device=total.device)
