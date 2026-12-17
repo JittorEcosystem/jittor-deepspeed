@@ -54,3 +54,26 @@ def test_norm_nonfinite_zero_and_empty_inputs(dtype_name, values, expected):
     assert result.dtype == torch.float32
     assert not result.requires_grad
     assert result.item() == pytest.approx(expected)
+
+
+def test_zero3_leaf_gradient_layout_accepts_partitioned_parameter():
+    import torch
+    from jittor.compat.torch.gradient_task import leaf_gradient_layout_scope
+    from jittor_deepspeed.bootstrap import _zero3_leaf_gradient_layout
+
+    weight = torch.nn.Parameter(torch.randn(4, 3, dtype=torch.float32))
+    weight.ds_shape = tuple(weight.shape)
+    x = torch.randn(2, 3, dtype=torch.float32)
+    loss = (x @ weight.t()).sum()
+    # Mimic ZeRO-3 freeing param.data after forward before backward finishes.
+    with torch.no_grad():
+        weight.data = torch.empty(0, dtype=weight.dtype, device=weight.device)
+    with leaf_gradient_layout_scope(_zero3_leaf_gradient_layout):
+        loss.backward()
+    assert weight.grad is not None
+    assert tuple(weight.grad.shape) == (4, 3)
+    assert weight.grad.is_contiguous()
+    # Non-matching ds_shape must return None (never silently bypass shape checks).
+    plain = torch.nn.Parameter(torch.empty(0, dtype=torch.float32))
+    assert _zero3_leaf_gradient_layout(plain, torch.ones(4, 3)) is None
+

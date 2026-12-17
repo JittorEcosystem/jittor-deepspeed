@@ -663,6 +663,13 @@ def _transform(name, source, filename):
     return compile(tree, filename, "exec"), unavailable
 
 
+def _zero3_leaf_gradient_layout(parameter, gradient):
+    ds_shape = getattr(parameter, "ds_shape", None)
+    if ds_shape is None or tuple(ds_shape) != tuple(gradient.shape):
+        return None
+    return gradient if gradient.is_contiguous() else gradient.contiguous()
+
+
 def _guard_engine(module):
     original = module.DeepSpeedEngine.__init__
     signature = inspect.signature(original)
@@ -678,6 +685,18 @@ def _guard_engine(module):
         return original(self, *args, **kwargs)
 
     replace(module.DeepSpeedEngine, "__init__", initialize, original)
+
+    original_backward = getattr(module.DeepSpeedEngine, "backward", None)
+    if callable(original_backward):
+        @wraps(original_backward)
+        def backward(self, *args, **kwargs):
+            if self.zero_optimization_stage() == 3:
+                from jittor.compat.torch.gradient_task import leaf_gradient_layout_scope
+                with leaf_gradient_layout_scope(_zero3_leaf_gradient_layout):
+                    return original_backward(self, *args, **kwargs)
+            return original_backward(self, *args, **kwargs)
+
+        replace(module.DeepSpeedEngine, "backward", backward, original_backward)
 
 
 def _record_imports(module, before):
