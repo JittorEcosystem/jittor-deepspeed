@@ -7,6 +7,7 @@ import sys
 from types import ModuleType, SimpleNamespace
 
 import pytest
+import jittor as jt
 
 from relocatable_contract import audit_adapter, check_source
 from jittor_deepspeed._common import UnsupportedAdapterVersion, require_version
@@ -14,6 +15,16 @@ from jittor_deepspeed import bootstrap
 from jittor.compat.transaction import (
     InstallTransaction, TransactionConflict, release_runtime_hooks, runtime_hook,
 )
+
+
+def test_expert_parallel_uses_tensor_fallback_for_partial_triton():
+    module = SimpleNamespace(_TRITON_AVAILABLE=True)
+    transaction = InstallTransaction("test-expert-parallel")
+    with runtime_hook("test.expert_parallel", parent_transaction=transaction):
+        bootstrap._install_expert_parallel_fallback(module)
+    assert module._TRITON_AVAILABLE is False
+    transaction.rollback()
+    assert module._TRITON_AVAILABLE is True
 
 
 @pytest.fixture
@@ -30,15 +41,46 @@ def fake_package(tmp_path, monkeypatch):
         "runtime/utils.py": "import torch\ndef count_used_parameters_in_backward(parameters):\n raise AssertionError('private graph task unavailable')\ndef check_internal_apis_for_count_used_parameters():\n return False\ndef get_global_norm_of_tensors(input_tensors, **kwargs):\n return (input_tensors, kwargs)\ndef mask_nan_or_inf_with_val_inplace(input, **kwargs):\n return None\ndef has_inf_or_nan(input):\n return False\n",
         "runtime/bf16_optimizer.py": "from .utils import get_global_norm_of_tensors\n",
         "runtime/zero/__init__.py": "",
+        "runtime/zero/stage3.py": "class DeepSpeedZeroOptimizer_Stage3:\n def unscale_and_clip_grads(self, sub_group_id, total_norm): return None\n",
+        "runtime/zero/parameter_offload.py": "class DeepSpeedZeRoOffload:\n def __init__(self, module, *args, **kwargs): self.module=module\ndef set_z3_leaf_module(module, value): module._z3_leaf=value\n",
+        "runtime/zenflow/__init__.py": "",
+        "runtime/zenflow/engine.py": "from deepspeed.utils.torch import required_torch_version\n",
+        "runtime/zenflow/zenflow_stage_1_and_2.py": "from deepspeed.runtime.zero.stage_1_and_2 import DeepSpeedZeroOptimizer\nclass ZenFlowZeroOptimizer(DeepSpeedZeroOptimizer):\n def _process_selected_fp32_groups_grad(self, *args, **kwargs): return 'processed'\n",
+        "runtime/zenflow/zenflow_utils.py": "def start_optimizer_process(*args, **kwargs): raise AssertionError('native ZenFlow worker unavailable')\n",
+        "ops/__init__.py": "",
+        "ops/op_builder/__init__.py": "",
+        "ops/op_builder/npu/__init__.py": "",
+        "ops/op_builder/npu/no_impl.py": "class NotImplementedBuilder:\n def is_compatible(self, verbose=False): return True\n def load(self, verbose=True): raise ValueError('not implemented')\n",
+        "ops/op_builder/npu/async_io.py": "class AsyncIOBuilder:\n def is_compatible(self, verbose=False): return True\n def load(self, verbose=False): raise AssertionError('CUDA-only ABI build unavailable')\n",
+        "ops/transformer/__init__.py": "",
+        "ops/transformer/inference/__init__.py": "",
+        "ops/transformer/inference/diffusers_attention.py": "triton_flash_attn=None\n",
+        "ops/transformer/inference/op_binding/__init__.py": "",
+        "ops/transformer/inference/op_binding/pad_transform.py": "class PadTransformOp:\n def forward(self, query, key, value, heads, do_flash_attn): return query, key, value\n",
+        "profiling/__init__.py": "",
+        "profiling/flops_profiler/__init__.py": "",
+        "profiling/flops_profiler/profiler.py": "import torch.nn.functional as F\n",
+        "model_implementations/__init__.py": "",
+        "model_implementations/features/__init__.py": "",
+        "model_implementations/features/cuda_graph.py": "class CUDAGraph:\n def __init__(self, enable_cuda_graph=False): self.enable_cuda_graph=enable_cuda_graph\n",
+        "ops/adam/__init__.py": "",
+        "ops/adam/fused_adam.py": "class FusedAdamBuilder:\n def load(self, *args, **kwargs): raise AssertionError('native fused Adam unavailable')\n",
+        "ops/adam/cpu_adam.py": "class CPUAdamBuilder:\n def load(self, *args, **kwargs): raise AssertionError('native CPU Adam unavailable')\n",
+        "ops/adam/zenflow_torch_adam.py": "from deepspeed.utils.torch import required_torch_version\n_ZENFLOW_AVAILABLE = required_torch_version(min_version=2.1)\n",
+        "moe/__init__.py": "",
+        "moe/ep_kernels.py": "_TRITON_AVAILABLE=True\n",
+        "accelerator/__init__.py": "from types import SimpleNamespace\ndef get_accelerator(): return SimpleNamespace(device_name=lambda: 'cuda')\n",
         "runtime/zero/stage_1_and_2.py": "import torch\nclass DeepSpeedZeroOptimizer:\n def independent_gradient_partition_epilogue(self): return None\n def allreduce_bucket(self, *args, **kwargs): return None\n def allreduce_and_copy(self, *args, **kwargs): return None\n def get_grad_norm_direct(self, *args, **kwargs): return None\n def has_overflow_partitioned_grads_serial(self): return None\n def has_overflow(self, partition_gradients=True): return False\n def _update_model_bit16_weights(self, group_index): return None\n",
-        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None):\n  self.config=config_class\n def eager(self):\n  return self.config.sentinel\n",
+        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None, model=None):\n  self.config=config_class\n  self.param_names = {param: name for name, param in model.named_parameters()} if model is not None else {}\n def eager(self):\n  return self.config.sentinel\n",
         "compile/__init__.py": "from .util import pad_tensors\n",
         "comm/__init__.py": "",
         "comm/torch.py": "import torch\nfrom types import SimpleNamespace\nclass TorchBackend:\n def init_device_mesh(self, mesh_shape, mesh_dim_names):\n  raise RuntimeError('version-gated')\ndef get_accelerator():\n return SimpleNamespace(device_name=lambda: 'cuda')\ndef build_shm_op():\n raise AssertionError('binary Torch extension unavailable')\n",
         "elasticity/__init__.py": "",
         "elasticity/utils.py": "def is_torch_elastic_compatible():\n return True\n",
         "utils/__init__.py": "",
-        "utils/torch.py": "def register_grad_hook(parameter, hook):\n raise AssertionError('private AccumulateGrad unavailable')\n",
+        "utils/debug.py": "class WeakIdNameMap:\n def __init__(self): self._names={}; self._finalizers={}\n def __setitem__(self, obj, name): self._names[id(obj)]=name\n",
+        "utils/torch.py": "def required_torch_version(min_version=None, max_version=None):\n return False\ndef register_grad_hook(parameter, hook):\n raise AssertionError('private AccumulateGrad unavailable')\n",
+        "utils/pin_memory.py": "def get_native_pinned_memory():\n raise AssertionError('CUDA extension unavailable')\ndef get_active_native_pinned_memory():\n raise AssertionError('CUDA extension unavailable')\n",
     }
     for relative, source in sources.items():
         file = root / relative
@@ -73,9 +115,383 @@ def test_eager_engine_body_is_preserved_and_optional_calls_refuse(fake_package):
     config.elasticity_enabled = True
     with pytest.raises(NotImplementedError, match="elastic"):
         library.DeepSpeedEngine(config)
+
+
+def test_npu_unimplemented_builder_reports_incompatible(fake_package):
+    bootstrap.arm()
+    module = importlib.import_module("deepspeed.ops.op_builder.npu.no_impl")
+    builder = module.NotImplementedBuilder()
+    assert builder.is_compatible() is False
+    with pytest.raises(ValueError, match="not implemented"):
+        builder.load()
+
+
+def test_npu_async_io_builder_reports_incompatible(fake_package):
+    bootstrap.arm()
+    module = importlib.import_module("deepspeed.ops.op_builder.npu.async_io")
+    builder = module.AsyncIOBuilder()
+    assert builder.is_compatible() is False
+    with pytest.raises(AssertionError, match="CUDA-only ABI"):
+        builder.load()
+
+
+@pytest.mark.parametrize("use_acl, expected_syncs", [(1, 1), (0, 0)])
+def test_zenflow_selective_gradient_graph_boundary(
+        fake_package, monkeypatch, use_acl, expected_syncs):
+    syncs = []
+    monkeypatch.setattr(
+        bootstrap.jt, "runtime", SimpleNamespace(use_acl=use_acl), raising=False)
+    monkeypatch.setattr(
+        bootstrap.jt, "sync_all", lambda: syncs.append(True), raising=False)
+    bootstrap.arm()
+    module = importlib.import_module(
+        "deepspeed.runtime.zenflow.zenflow_stage_1_and_2")
+    optimizer = module.ZenFlowZeroOptimizer()
+    assert optimizer._process_selected_fp32_groups_grad(None) == "processed"
+    assert len(syncs) == expected_syncs
+
+
+def test_used_parameter_count_is_conservative_inside_a_full_backward_hook(
+        fake_package, monkeypatch):
+    bootstrap.arm()
+    utils = importlib.import_module("deepspeed.runtime.utils")
+
+    def before_post_accumulate(_parameters):
+        raise RuntimeError("participating_tensors requires a post-accumulate backward hook")
+
+    gradient_task = ModuleType("jittor.compat.torch.gradient_task")
+    gradient_task.participating_tensors = before_post_accumulate
+    monkeypatch.setitem(sys.modules, gradient_task.__name__, gradient_task)
+    first = SimpleNamespace(requires_grad=True)
+    second = SimpleNamespace(requires_grad=True)
+    frozen = SimpleNamespace(requires_grad=False)
+    assert utils.count_used_parameters_in_backward(
+        (first, second, first, frozen)) == 2
     compile_module = importlib.import_module("deepspeed.compile")
     with pytest.raises(NotImplementedError, match="DeepCompile"):
         compile_module.pad_tensors([])
+
+
+def test_native_parameter_tensor_bridges_are_scoped_and_cuda_graph_is_disabled(
+        fake_package, monkeypatch):
+    native_data = property(lambda self: "native-data")
+    native_grad = property(lambda self: (_ for _ in ()).throw(RuntimeError("native-grad")))
+    monkeypatch.setattr(jt.Var, "data", native_data, raising=False)
+    monkeypatch.setattr(jt.Var, "grad", native_grad, raising=False)
+    updates = []
+    monkeypatch.setattr(
+        jt.Var, "_update",
+        lambda self, value, **kwargs: updates.append((value, kwargs)),
+        raising=False)
+    original_data = vars(jt.Var)["data"]
+    original_grad = vars(jt.Var)["grad"]
+
+    bootstrap.arm()
+    parameter = jt.Var()
+    gradient = object()
+    assert parameter.data is parameter
+    assert parameter.grad is None
+    parameter.grad = gradient
+    assert parameter.grad is gradient
+    graph_module = importlib.import_module(
+        "deepspeed.model_implementations.features.cuda_graph")
+    assert graph_module.CUDAGraph(enable_cuda_graph=True).enable_cuda_graph is False
+    attention_module = importlib.import_module(
+        "deepspeed.ops.transformer.inference.diffusers_attention")
+    assert attention_module.triton_flash_attn is bootstrap._EagerDiffusersAttention
+
+    release_runtime_hooks(bootstrap._OWNER)
+    assert vars(jt.Var)["data"] is original_data
+    assert vars(jt.Var)["grad"] is original_grad
+
+
+def test_partitioned_parameter_data_preserves_low_precision_dtype(monkeypatch):
+    class DType:
+        def __init__(self, name):
+            self.name = name
+
+        def __str__(self):
+            return self.name
+
+    class FakeVar:
+        def __init__(self, dtype):
+            self.dtype = dtype
+            self.updated = None
+
+        def cast(self, dtype):
+            return FakeVar(dtype)
+
+        def _update(self, value, **kwargs):
+            self.updated = (value, kwargs)
+
+    monkeypatch.setattr(bootstrap.jt, "Var", FakeVar)
+    bf16, fp32 = DType("bfloat16"), DType("float32")
+    parameter = FakeVar(bf16)
+    parameter.ds_id = 0
+    bootstrap._set_parameter_data(parameter, FakeVar(fp32))
+    value, kwargs = parameter.updated
+    assert value.dtype is bf16
+    assert kwargs == {"logical_write": False}
+
+
+def test_native_pin_protocol_uses_frontend_host_tensor(monkeypatch):
+    class Tensor:
+        def __init__(self, shape, pinned=False):
+            self.shape = tuple(shape)
+            self._pinned = pinned
+
+        def numel(self):
+            result = 1
+            for dim in self.shape:
+                result *= dim
+            return result
+
+        def reshape(self, shape):
+            return Tensor(shape, self._pinned)
+
+        def cpu(self):
+            return self
+
+        def clone(self):
+            return Tensor(self.shape, self._pinned)
+
+        def new_empty(self, shape, device=None):
+            assert device == "cpu"
+            return Tensor(shape)
+
+        def pin_memory(self):
+            return Tensor(self.shape, True)
+
+        def is_pinned(self):
+            return self._pinned
+
+        def data_ptr(self):
+            return id(self)
+
+        def element_size(self):
+            return 4
+
+    manager = bootstrap._JittorPinnedMemory()
+    locked = []
+    registered_pointers = []
+    monkeypatch.setattr(
+        manager, "_lock_host", lambda pointer, nbytes: locked.append((pointer, nbytes)))
+    monkeypatch.setattr(manager, "_unlock_host", lambda pointer, nbytes: True)
+    monkeypatch.setattr(
+        manager, "_register_host",
+        lambda pointer, nbytes: registered_pointers.append((pointer, nbytes)) or True)
+    monkeypatch.setattr(manager, "_unregister_host", lambda pointer, nbytes=None: True)
+    value = Tensor((2, 3))
+    monkeypatch.setenv("DS_PIN_MEMORY_REGISTER_DEVICE", "0")
+    copied = manager.pin(value)
+    empty = manager.pin(value, make_copy=False, match_shape=False)
+    assert copied.shape == (2, 3) and manager.is_pinned(copied)
+    assert empty.shape == (6,) and manager.is_pinned(empty)
+    assert not copied.is_pinned() and not empty.is_pinned()
+
+    monkeypatch.setenv("DS_PIN_MEMORY_REGISTER_DEVICE", "1")
+    registered = manager.pin(value)
+    assert not registered.is_pinned() and manager.is_pinned(registered)
+    assert registered_pointers[-1][1] == 24
+    assert manager.unpin(registered)
+    assert not manager.is_pinned(registered)
+    assert len(locked) == 3
+
+    monkeypatch.setenv("DS_PIN_MEMORY_BACKEND", "native")
+    assert bootstrap._get_active_jittor_native_pinned_memory() is bootstrap._JITTOR_NATIVE_PINS
+    monkeypatch.setenv("DS_PIN_MEMORY_BACKEND", "torch")
+    assert bootstrap._get_active_jittor_native_pinned_memory() is None
+
+
+def test_acl_accelerator_reports_no_fp64(monkeypatch):
+    class Accelerator:
+        def is_fp64_supported(self):
+            return True
+
+    accelerator = Accelerator()
+    module = SimpleNamespace(get_accelerator=lambda: accelerator)
+    monkeypatch.setattr(
+        bootstrap.jt, "compiler", SimpleNamespace(has_acl=True), raising=False)
+    transaction = InstallTransaction("deepspeed-acl-capability-test")
+    with runtime_hook(bootstrap._OWNER, parent_transaction=transaction):
+        bootstrap._install_accelerator_fp64_capability(module)
+        assert accelerator.is_fp64_supported() is False
+    transaction.rollback()
+
+
+def test_acl_host_registration_aligns_pages_and_requests_pinned_mapping(
+        monkeypatch):
+    calls = []
+
+    class Function:
+        def __init__(self, name):
+            self.name = name
+            self.argtypes = None
+            self.restype = None
+
+        def __call__(self, *arguments):
+            calls.append((self.name, tuple(int(item.value) for item in arguments)))
+            return 0
+
+    library = SimpleNamespace(
+        aclrtHostRegisterV2=Function("register"),
+        aclrtHostUnregister=Function("unregister"))
+    monkeypatch.setattr(
+        bootstrap.jt, "compiler", SimpleNamespace(has_acl=True), raising=False)
+    monkeypatch.setattr(bootstrap.os, "sysconf", lambda name: 4096)
+    monkeypatch.setattr(bootstrap.ctypes, "CDLL", lambda name: library)
+
+    manager = bootstrap._JittorPinnedMemory()
+    manager._registered_host_pages.clear()
+    assert manager._register_host(0x1003, 4096) == (0x1000, 0x2000)
+    assert manager._unregister_host(0x1003, 4096)
+    assert calls == [
+        ("register", (0x1000, 4096, 0x10000002)),
+        ("register", (0x2000, 4096, 0x10000002)),
+        ("unregister", (0x2000,)),
+        ("unregister", (0x1000,)),
+    ]
+    assert manager._registered_host_pages == {}
+
+    calls.clear()
+    assert manager._register_host(0x1003, 32) == (0x1000,)
+    assert manager._register_host(0x1080, 32) == (0x1000,)
+    assert manager._unregister_host(0x1003, 32)
+    assert calls == [("register", (0x1000, 4096, 0x10000002))]
+    assert manager._unregister_host(0x1080, 32)
+    assert calls[-1] == ("unregister", (0x1000,))
+    assert manager._registered_host_pages == {}
+
+
+def test_native_parameter_gradient_bridge_detaches_first_order_gradient():
+    class Detached:
+        def __init__(self):
+            self.stopped = False
+
+        def stop_grad(self):
+            self.stopped = True
+            return self
+
+    detached = Detached()
+
+    class Gradient:
+        def detach(self):
+            return detached
+
+    parameter = SimpleNamespace()
+    bootstrap._set_parameter_grad(parameter, Gradient())
+    assert parameter._torch_grad is detached
+    assert detached.stopped
+    bootstrap._set_parameter_grad(parameter, None)
+    assert parameter._torch_grad is None
+
+
+def test_first_order_gradient_stops_native_detached_holder():
+    class Gradient:
+        def detach(self):
+            return self
+
+        def stop_grad(self):
+            self.stopped = True
+            return self
+
+    gradient = Gradient()
+    gradient.stopped = False
+    assert bootstrap._first_order_gradient(gradient) is gradient
+    assert gradient.stopped
+
+
+def test_stage3_unscale_restores_first_order_gradient_contract():
+    class Gradient:
+        requires_grad = True
+
+        def stop_grad(self):
+            self.requires_grad = False
+            return self
+
+    gradient = Gradient()
+
+    class Stage3:
+        def __init__(self):
+            self.fp32_partitioned_groups_flat = [
+                SimpleNamespace(grad=gradient),
+            ]
+
+        def unscale_and_clip_grads(self, sub_group_id, total_norm):
+            assert sub_group_id == 0
+            assert total_norm == 2.0
+            assert not self.fp32_partitioned_groups_flat[0].grad.requires_grad
+            return "scaled"
+
+    module = SimpleNamespace(DeepSpeedZeroOptimizer_Stage3=Stage3)
+    with runtime_hook(bootstrap._OWNER):
+        bootstrap._install_stage3_first_order_gradient(module)
+        assert Stage3().unscale_and_clip_grads(0, 2.0) == "scaled"
+    assert gradient.requires_grad is False
+
+
+def test_stage3_marks_multihead_attention_as_leaf_before_hook_registration(monkeypatch):
+    class MultiheadAttention:
+        pass
+
+    attention = MultiheadAttention()
+    ordinary = object()
+    root = SimpleNamespace(modules=lambda: (root, attention, ordinary))
+    marked = []
+
+    class Offload:
+        def __init__(self, module, marker=None):
+            self.root_module = module
+            self.marker = marker
+
+    module = SimpleNamespace(
+        torch=SimpleNamespace(nn=SimpleNamespace(MultiheadAttention=MultiheadAttention)),
+        DeepSpeedZeRoOffload=Offload,
+        set_z3_leaf_module=lambda child, flag: marked.append((child, flag)),
+    )
+    with runtime_hook(bootstrap._OWNER):
+        bootstrap._install_stage3_attention_leaf_semantics(module)
+        instance = Offload(module=root, marker="registered")
+
+    assert instance.root_module is root
+    assert instance.marker == "registered"
+    assert marked == [(attention, True)]
+
+
+def test_zero_partition_backward_keeps_full_gradient_layout(monkeypatch):
+    gradient = SimpleNamespace(shape=(4, 8))
+    parameter = SimpleNamespace(
+        ds_shape=(4, 8), ds_status=object(), numel=lambda: 0)
+    ordinary = SimpleNamespace(shape=(4, 8), numel=lambda: 0)
+    active = {}
+
+    from contextlib import contextmanager
+
+    @contextmanager
+    def leaf_gradient_layout_scope(resolver):
+        active["resolver"] = resolver
+        try:
+            yield
+        finally:
+            active.clear()
+
+    task = ModuleType("jittor.compat.torch.gradient_task")
+    task.leaf_gradient_layout_scope = leaf_gradient_layout_scope
+    monkeypatch.setitem(sys.modules, task.__name__, task)
+
+    class Tensor:
+        def backward(self):
+            return (
+                active["resolver"](parameter, gradient),
+                active["resolver"](ordinary, gradient),
+            )
+
+    torch = SimpleNamespace(Tensor=Tensor)
+    with runtime_hook(bootstrap._OWNER):
+        bootstrap._install_zero_gradient_layout(torch)
+        resolved, untouched = Tensor().backward()
+        assert resolved is gradient
+        assert untouched is None
 
 
 def test_autotp_mesh_uses_real_groups_without_rewriting_torch_version(fake_package, monkeypatch):
@@ -113,6 +529,98 @@ def test_autotp_mesh_uses_real_groups_without_rewriting_torch_version(fake_packa
         comm.TorchBackend().init_device_mesh((1, 2), ("data_parallel", "tensor_parallel"))
 
 
+@pytest.mark.parametrize("device_name", ("cuda", "npu"))
+def test_accelerator_fused_adam_uses_tensor_fallback_with_source_guard(
+        fake_package, monkeypatch, device_name):
+    bootstrap.arm()
+    accelerator = importlib.import_module("deepspeed.accelerator")
+    monkeypatch.setattr(
+        accelerator, "get_accelerator",
+        lambda: SimpleNamespace(device_name=lambda: device_name))
+    module = importlib.import_module("deepspeed.ops.adam.fused_adam")
+    binding = module.FusedAdamBuilder().load()
+    assert callable(binding.multi_tensor_adam)
+
+
+def test_cpu_adam_uses_tensor_fallback_with_source_guard(fake_package):
+    bootstrap.arm()
+    module = importlib.import_module("deepspeed.ops.adam.cpu_adam")
+    binding = module.CPUAdamBuilder().load()
+    binding.create_adam(3, 1e-3, 0.9, 0.999, 1e-8, 0.01, True, False)
+    assert callable(binding.adam_update)
+    assert callable(binding.adam_rollback)
+    binding.destroy_adam(3)
+
+
+def test_cuda_fused_adam_write_uses_dtype_preserving_copy(monkeypatch):
+    from jittor_deepspeed._fused_adam import _write_tensor
+
+    calls = []
+    monkeypatch.setattr(jt, "sync_all", lambda: calls.append(("sync",)), raising=False)
+
+    class Target:
+        def copy_(self, value):
+            calls.append(("copy", value))
+            return self
+
+        def _update(self, value, **kwargs):
+            calls.append(("update", value, kwargs))
+
+    value = object()
+    target = Target()
+    assert _write_tensor(target, value) is None
+    assert calls == [("copy", value), ("sync",)]
+
+
+def test_cuda_fused_adam_write_supports_native_jittor_var(monkeypatch):
+    from contextlib import nullcontext
+    from jittor_deepspeed._fused_adam import _write_tensor
+
+    calls = []
+
+    class Value:
+        def __init__(self, dtype):
+            self.dtype = dtype
+
+        def cast(self, dtype):
+            calls.append(("cast", dtype))
+            return Value(dtype)
+
+    class NativeTarget:
+        dtype = "bfloat16"
+
+        def _copy_into(self, value):
+            calls.append(("copy", value.dtype))
+
+    monkeypatch.setattr(jt, "sync_all", lambda: calls.append(("sync",)), raising=False)
+    monkeypatch.setattr(jt, "no_grad", nullcontext, raising=False)
+    target = NativeTarget()
+    value = Value("float32")
+    assert _write_tensor(target, value) is None
+    assert calls == [
+        ("cast", "bfloat16"),
+        ("sync",),
+        ("copy", "bfloat16"),
+        ("sync",),
+    ]
+
+
+def test_zenflow_uses_scoped_hook_capability_without_rewriting_version(fake_package, monkeypatch):
+    import torch
+    monkeypatch.setattr(torch.Tensor, "register_post_accumulate_grad_hook",
+                        lambda self, hook: None, raising=False)
+    bootstrap.arm()
+    zenflow = importlib.import_module("deepspeed.runtime.zenflow.engine")
+    adam = importlib.import_module("deepspeed.ops.adam.zenflow_torch_adam")
+    utils = importlib.import_module("deepspeed.utils.torch")
+    assert zenflow.required_torch_version(min_version=2.1)
+    assert not zenflow.required_torch_version(min_version=2.2)
+    assert adam._ZENFLOW_AVAILABLE
+    assert adam.required_torch_version(min_version=2.1)
+    assert utils.required_torch_version is not zenflow.required_torch_version
+    assert utils.required_torch_version is not adam.required_torch_version
+
+
 def test_unknown_version_and_changed_source_fail_before_activation(fake_package):
     path = fake_package / "git_version_info_installed.py"
     path.write_text("version='0.19.8'\n")
@@ -141,6 +649,21 @@ def test_parent_rollback_removes_source_transformed_package(fake_package):
     transaction.rollback()
     assert sys.meta_path == before
     assert not any(name == "deepspeed" or name.startswith("deepspeed.") for name in sys.modules)
+
+
+def test_parent_rollback_accepts_package_owned_export_alias(fake_package):
+    (fake_package / "runtime" / "alias.py").write_text(
+        "def alias():\n return 'owned export'\n")
+    (fake_package / "runtime" / "__init__.py").write_text(
+        "from .alias import alias\n")
+    bootstrap.arm()
+    importlib.import_module("deepspeed")
+    alias_module = sys.modules["deepspeed.runtime.alias"]
+    runtime = sys.modules["deepspeed.runtime"]
+    assert runtime.alias is alias_module.alias
+    release_runtime_hooks(bootstrap._OWNER)
+    assert not any(name == "deepspeed" or name.startswith("deepspeed.")
+                   for name in sys.modules)
 
 
 def test_foreign_finder_replacement_is_preserved_and_reported(fake_package):
@@ -325,3 +848,45 @@ def test_norm_unverified_device_preserves_upstream(device_type, cuda_allowed):
     assert wrapper(tensors) is sentinel
     assert calls == [(tensors, {
         "norm_type": 2, "mpu": None, "use_graph": False, "moe_ep_group": None})]
+
+
+def test_flops_profiler_skips_unimplemented_functionals(monkeypatch):
+    calls = []
+    old_functions = {}
+
+    def linear(value):
+        return value + 1
+
+    def compute(value):
+        calls.append(value)
+        return 1, 1
+
+    def wrap_func(function, flop_compute):
+        old_functions[function.__str__] = function
+
+        def wrapped(*args, **kwargs):
+            flop_compute(*args, **kwargs)
+            return function(*args, **kwargs)
+
+        wrapped.__str__ = function.__str__
+        return wrapped
+
+    module = SimpleNamespace(
+        F=SimpleNamespace(linear=linear),
+        old_functions=old_functions,
+        wrapFunc=wrap_func,
+        _linear_flops_compute=compute,
+        _patch_functionals=lambda: None,
+        _reload_functionals=lambda: None,
+    )
+    monkeypatch.setattr(
+        bootstrap, "replace",
+        lambda owner, name, replacement, original: setattr(owner, name, replacement),
+    )
+
+    bootstrap._install_flops_profiler(module)
+    module._patch_functionals()
+    assert module.F.linear(4) == 5
+    assert calls == [4]
+    assert not hasattr(module.F, "avg_pool1d")
+    module._reload_functionals()
