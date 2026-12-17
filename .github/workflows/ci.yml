@@ -12,7 +12,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements-host.txt
       - name: Install compat mechanisms without native runtime
-        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
+        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/155c7389463d8715fc245300f5702e76b6eefbc4#subdirectory=compat'
       - run: python tools/upstream_inventory.py
       - run: python tools/feature_inventory.py
       - run: python tools/support_matrix.py

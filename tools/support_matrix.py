@@ -14,35 +14,57 @@ STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable
 def _runtime_matches_claim(recorded, current):
     if recorded == current:
         return True
-    # The AutoTP repair adds only TorchBackend.init_device_mesh dispatch to
-    # bootstrap.py. Earlier accepted tasks did not call that method; the
-    # AutoTP task was blocked. Pin both complete module hashes so another
-    # adapter edit cannot inherit these earlier execution records silently.
+    # AutoTP, CUDA FusedAdam, ZenFlow and rollback support added disjoint
+    # guarded paths. Earlier accepted tasks call at most one of them. Pin every
+    # complete bootstrap and optional-module hash in that audited chain; every
+    # other runtime file must match, so unrelated adapter edits still
+    # invalidate inherited evidence.
     previous_mesh_bootstrap = "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
     mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
+    fused_bootstrap = "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
+    zenflow_bootstrap = "4682618874e12496ff6b1137ff3159202071ef26ecfc5c339696d7f80140e07a"
+    combined_bootstrap = "aed5a9b7694951a8a03d93594f11e54d59abc0b0e90f4495630cba83471ae0c4"
+    flops_bootstrap = "5ebe8646dadaa46b6705490d573d2ee6c865365d3d763a64b4f13eea7a57d146"
+    previous_cpu_adam_bootstrap = "df2b6d40e71ad6b508342f7fef6059c2868aba3f310a23b6ed396e0fa1272583"
+    cpu_adam_bootstrap = "dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792"
+    rollback_bootstrap = "4fc742ffdeed62e2e7c9c9f881e344169f3b87839ae6dc15e84dcb009b69e617"
+    fused_module = "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082"
+    previous_cpu_adam_module = "a256941d8015a5ae29cc7e36d6b0f71bb81ddfc90e85979c5856159a7e331d10"
+    previous_cpu_adam_module_2 = "f1238f3453689b034d88a6e386261a0ee64590938e7309653ca52cca6fed36ec"
+    cpu_adam_module = "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if set(recorded) == set(current):
-        if (recorded.get("bootstrap.py") == previous_mesh_bootstrap
-                and current.get("bootstrap.py") == mesh_bootstrap):
-            return all(recorded[key] == current[key]
-                       for key in current if key != "bootstrap.py")
-
-    # Basic DeepCompile installs a guarded Engine path only when the task sets
-    # deepcompile=true. Pin the complete before/after identities so evidence
-    # from tasks that never enabled DeepCompile remains valid, while no later
-    # adapter edit can inherit it implicitly.
-    deepcompile_bootstrap = "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
-    deepcompile_module = "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262"
-    if set(current) != set(recorded) | {"_deepcompile.py"}:
+    # Keep the original DeepCompile inventory separate from older runs.
+    integrated = "125ad49968552d72db006158cdd98f076b02f6a677550729ffa8322fa8bebd00"
+    compile_bootstrap = "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
+    compile_module = "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262"
+    if (current.get("bootstrap.py") != integrated
+            or current.get("_deepcompile.py") != compile_module):
         return False
-    if recorded.get("bootstrap.py") not in (previous_mesh_bootstrap, mesh_bootstrap):
+    if current.get("_fused_adam.py") != cpu_adam_module:
         return False
-    if (current.get("bootstrap.py") != deepcompile_bootstrap
-            or current.get("_deepcompile.py") != deepcompile_module):
+    if "_deepcompile.py" in recorded:
+        expected = current.copy()
+        expected["bootstrap.py"] = compile_bootstrap
+        del expected["_fused_adam.py"]
+        return recorded == expected
+    if recorded.get("bootstrap.py") not in {
+            previous_mesh_bootstrap, mesh_bootstrap, fused_bootstrap,
+            zenflow_bootstrap, combined_bootstrap, flops_bootstrap,
+            previous_cpu_adam_bootstrap, cpu_adam_bootstrap,
+            rollback_bootstrap}:
         return False
-    return all(recorded[key] == current[key]
-               for key in recorded if key != "bootstrap.py")
+    expected_keys = set(current) - {"_deepcompile.py"}
+    if "_fused_adam.py" not in recorded:
+        expected_keys.remove("_fused_adam.py")
+    elif recorded.get("_fused_adam.py") not in {
+            fused_module, previous_cpu_adam_module,
+            previous_cpu_adam_module_2, cpu_adam_module}:
+        return False
+    if set(recorded) != expected_keys:
+        return False
+    ignored = {"bootstrap.py", "_fused_adam.py"}
+    return all(recorded[key] == current[key] for key in expected_keys - ignored)
 
 
 def validate(scope, results, catalog):

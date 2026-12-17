@@ -60,10 +60,16 @@ def test_evidence_accepts_exact_pass():
     matrix.validate(*evidence())
 
 
-def test_previous_runtime_evidence_requires_exact_mesh_only_upgrade(monkeypatch):
+@pytest.mark.parametrize('recorded_bootstrap', [
+    '1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3',
+    '42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4',
+    'dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792',
+])
+def test_previous_runtime_evidence_requires_pinned_upgrade(monkeypatch, recorded_bootstrap):
     scope, results, catalog = evidence()
     recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
-    recorded['bootstrap.py'] = '1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3'
+    recorded.pop('_deepcompile.py')
+    recorded['bootstrap.py'] = recorded_bootstrap
     matrix.validate(scope, results, catalog)
     original_inventory = matrix.runtime_inventory
     monkeypatch.setattr(matrix, 'runtime_inventory', lambda root: {
@@ -482,12 +488,12 @@ def test_planned_configuration_does_not_link_to_absent_execution_summary(english
 
 
 @pytest.mark.parametrize('english', [False, True])
-def test_verified_deepcompile_configuration_is_reported_and_preserved(english):
+def test_known_configuration_limit_preserves_backend_specific_status(english):
     report,tasks,results=ledger_inputs()
     task=next(t for t in tasks if t['id']=='official-examples:benchmarks/deepcompile')
-    assert report.status(task['cases'],'cuda') == 'supported'
-    assert all(report.status(task['cases'],device)=='unverified'
-               for device in report.DEVICES if device != 'cuda')
+    assert report.status(task['cases'],'cuda')=='supported'
+    assert all(report.status(task['cases'],device)=='unverified' for device in ('cpu','rocm'))
+    assert report.status(task['cases'],'ascend')=='unsupported'
     text=report.render([task],results,english)
     assert '2.217293e-4' in text and '2.568066e-3' in text
     assert 'NVIDIA GeForce RTX 4090' in text
