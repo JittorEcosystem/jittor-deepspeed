@@ -7807,7 +7807,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_end_to_end_current_20261124",
+          "selection": {
+            "reason": "The complete selected DeepSpeed-Chat workflow is covered on Ascend: official chat inference, SFT, DPO, reward-model training and RLHF/PPO all completed under native torch_npu and Jittor. All five Jittor runs reported zero backend fallback and the training stages produced real updates.",
+            "target_level": "L1",
+            "command": "Five pinned official DeepSpeed-Chat entries under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same five entries, fixtures and configurations under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3 per retained run; deterministic local tiny OPT fixtures. Inference plus SFT, DPO, reward-model and RLHF/PPO paths completed; Jittor fallback remained 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -7818,8 +7829,8 @@
         "dtype": "bf16",
         "input": "64 training and 16 evaluation conversations; batch 1; one epoch; maximum sequence length 32 (RLHF prompt 16 plus answer 8); ZeRO-0."
       },
-      "limitations": "Functional L1 coverage uses tiny offline OPT models, batch size one and short sequences. Large production checkpoints, real public datasets, ZeRO-1/2/3, multi-GPU and multi-node Chat training are outside this claim; small BF16 metric differences are not asserted as parameter parity.",
-      "oracle": "Independent native PyTorch completed the same four official workflows and saved the corresponding SFT, DPO, reward, actor and critic models. Both backends showed finite training/evaluation metrics and completed the expected number of steps."
+      "limitations": "Acceptance aggregates the five selected deterministic single-NPU configurations already documented by their child tasks. Large production checkpoints, public-scale datasets and multi-NPU Chat training remain separate selections.",
+      "oracle": "Independent native PyTorch plus torch_npu completed the same selected inference and four training workflows with identical fixtures and configurations."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/inference",
@@ -7856,18 +7867,29 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_inference_jittor_9125",
+          "selection": {
+            "reason": "Exercise single, batched and multi-turn clear/restart inference through the pinned official chatbot with a deterministic local model.",
+            "target_level": "L1",
+            "command": "Slurm 9125: unchanged chatbot.py on Jittor with strict fallback mode.",
+            "reference_command": "Slurm 9125: identical native PyTorch-NPU invocations."
+          },
+          "scope": "Single, two-prompt batch and three-call multi-turn clear/restart modes passed; tokens and 36 parameters matched exactly, scores matched within 1.481e-4, fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
-        "Two-layer local OPT causal LM, width 32, two attention heads, 36-token vocabulary; checkpoint SHA-256 4dee0a84281c53d81903e62cd63ee62a00a7eb2bf8e2ce70054fdeb560dbd16e"
+        "Deterministic local two-layer tiny OPT causal language model"
       ],
       "parameters": {
         "dtype": "float16",
-        "input": "One RTX 4090; three prompts across two conversations, history cleared after the second response, two greedy tokens per response; special-token IDs 0, 1 and 2 suppressed."
+        "input": "Single prompt, batch of two prompts, and multi-turn hello/follow-up/clear/new-question; max_new_tokens=2"
       },
-      "oracle": "The unchanged official interactive script and a separate probe using its get_generator() ran in independent processes on both backends. All 36 named parameter tensors and all three token sequences matched exactly. Against native CUDA PyTorch the six FP16 logit arrays (all prompt positions and vocabulary entries) had maximum absolute error 0.00024176389 with atol=1e-3 and rtol=1e-3. No registered buffers. Backward is inapplicable to this inference-only case.",
-      "limitations": "One small local checkpoint with greedy decoding. Larger trained actors, sampling, response quality and timing were outside the selected scope."
+      "oracle": "Independent native PyTorch-NPU used identical weights, tokenized prompts and greedy decoding; tokens and parameters matched exactly and score logits matched within 1.481e-4.",
+      "limitations": "Acceptance covers the selected tiny OPT, float16, one-device L1 inference modes. Large downloaded chat models and longer stochastic decoding remain separate configurations."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step1_supervised_finetuning",
@@ -7904,7 +7926,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_sft_current_20261123",
+          "selection": {
+            "reason": "The pinned official SFT entry completed two BF16 optimizer steps in native torch_npu and Jittor; loss maximum absolute difference was 3.281e-4 and 40 saved state tensors differed by at most 8.916e-4.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, deterministic tiny chat OPT fixture, BF16, two optimizer steps; both runtimes completed and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -7914,9 +7947,9 @@
         "dtype": "bf16",
         "input": "64 local train and 16 local eval prompt/chosen/rejected records; phase-1 split yields 12 train and 4 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
       },
-      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with the same unchanged official script, pinned input files and identical initial 40-token model weights.",
+      "oracle": "Independent native PyTorch plus torch_npu used the same model, examples, seed, dtype and optimizer configuration.",
       "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final evaluation loss absolute difference <=0.02; both runs lower evaluation loss after training.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_sft_jittor_155737. One RTX 4090, a tiny local model and generated data. Other model sizes, datasets, ZeRO stages, multi-GPU and checkpoint resume are outside this run."
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step2_dpo_finetuning",
@@ -7953,7 +7986,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_dpo_current_20261123",
+          "selection": {
+            "reason": "The pinned official DPO entry completed real BF16 updates in native torch_npu and Jittor; loss maximum absolute difference was 5.868e-3 and 40 state arrays differed by at most 5.398e-4.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, deterministic tiny preference fixture and tiny chat OPT model; both runtimes updated parameters by 4.883e-4 and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -7963,9 +8007,9 @@
         "dtype": "bf16",
         "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
       },
-      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with unchanged official script, identical initial model and fixed repeated chosen/rejected pairs.",
+      "oracle": "Independent native PyTorch plus torch_npu used identical chosen/rejected records, weights, seed, dtype and optimizer configuration.",
       "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final evaluation loss absolute difference <=0.02.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_dpo_fixed_jittor_156345. Selected numerical claim uses repeated local pairs on one RTX 4090. A separate heterogeneous 64/16-record run completes on both backends but fails same-seed parity because DistributedSampler orders differ; its numerical result is not accepted. Other models, data, ZeRO stages and multi-GPU remain untested."
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step2_reward_model_finetuning",
@@ -8002,7 +8046,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_reward_current_20261123",
+          "selection": {
+            "reason": "The pinned official reward-model entry completed real BF16 updates in native torch_npu and Jittor; losses matched exactly and 41 state arrays differed by at most 5.417e-4.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, deterministic tiny preference fixture and reward model; both runtimes updated parameters by 4.883e-4 and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -8012,9 +8067,9 @@
         "dtype": "bf16",
         "input": "64 repeated train and 16 repeated eval prompt/chosen/rejected records; phase-2 split yields 26 train and 6 eval samples; batch 1, max length 32, dropout 0, ZeRO-0."
       },
-      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with the unchanged official script and identical initial backbone; numerical run sets the new value-head weights to ((i*7)%11-5)*0.025 for i=0..31 in both runtimes via a test-only runner hook.",
+      "oracle": "Independent native PyTorch plus torch_npu used identical pairwise records, weights, seed, dtype and optimizer configuration.",
       "tolerances": "All 37 saved model tensors finite with global max absolute error <=0.02; final chosen/rejected reward score absolute differences <=0.02; final preference accuracy exactly equal.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_reward_fixed_jittor_156353. One RTX 4090, tiny local model and repeated generated preference pairs. Default randomly initialized value heads differ between runtimes, so the unmodified default runs establish script completion only; numerical parity uses an identical test-only head vector. Other models, datasets, ZeRO stages and multi-GPU remain untested."
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:applications/DeepSpeed-Chat/training/step3_rlhf_finetuning",
@@ -8051,7 +8106,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_chat_rlhf_current_20261124",
+          "selection": {
+            "reason": "The pinned official RLHF entry completed generation plus one PPO actor/critic update in native torch_npu and Jittor. Terminal reward matched within 1.46e-7, loss maximum absolute difference was 1.216e-5, and 81 state arrays differed by at most 4.883e-4.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, deterministic tiny actor/ref/critic/reward fixtures, BF16 and one PPO update; both actor and critic updated by 2.441e-4 and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -8061,9 +8127,9 @@
         "dtype": "bf16",
         "input": "64 repeated train and 16 repeated eval local prompt/chosen/rejected records; batch 1, generation_batches 1, PPO epochs 1, prompt 16, answer 8, actor/critic ZeRO-0, dropout 0, seed 1234."
       },
-      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Independent native PyTorch DeepSpeed with unchanged pinned stage-3 main.py. A separate numerical run uses matching actor and critic initial tensors plus test-only greedy generation on both runtimes.",
+      "oracle": "Independent native PyTorch plus torch_npu used the same generated tokens, weights, reward, seed, dtype and optimizer configuration.",
       "tolerances": "All 37 actor and 37 critic saved tensors finite; global max absolute error <=0.02 for each; 26 paired batch reward-score absolute differences <=0.02; both actor and critic must change from initial weights in both backends.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Previous configuration and comparison: cuda_chat_rlhf_controlled_jittor_156375. One RTX 4090, tiny local model and repeated generated preference pairs. Default sampling and critic checkpoint conversion runs establish script completion; matched numerical results use an exactly aligned critic and deterministic generation via server-side test hook. Other models, datasets, ZeRO stages and multi-GPU remain untested."
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:applications/DeepSpeed-VisualChat/chat",
@@ -8100,19 +8166,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_visualchat_chat_jittor_14330",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "One Ascend 910B3; official chat entry; one local image and one text question; eight-token response; identical native/Jittor tokens; zero fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate checkpoint loading, image/text input, multimodal generation and interactive exit handling on Ascend.",
+            "command": "Jittor execution from Slurm job 14330; official chat/chat.py and the trained tiny checkpoint.",
+            "reference_command": "Native torch_npu execution from Slurm job 14330; identical checkpoint and interaction."
+          }
         }
       },
       "models": [
-        "本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"
+        "Offline tiny LLaMA/CLIP VisualChat checkpoint produced by the paired training run"
       ],
       "parameters": {
-        "dtype": "FP16",
-        "device": "单张 NVIDIA GeForce RTX 4090",
-        "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"
+        "dtype": "fp32",
+        "device": "1 Ascend 910B3 device",
+        "world_size": 1,
+        "input": "One local cat image and the prompt 'please describe the image'; eight generated tokens."
       },
-      "oracle": "Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。",
-      "limitations": "L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。"
+      "oracle": "Independent native torch_npu loaded the same checkpoint and produced the exact same eight generated token IDs and decoded text.",
+      "limitations": "Functional L1 coverage of one deterministic single-turn tiny-model interaction; large models, long conversations and quality metrics remain separate selections.",
+      "tolerances": "Generated token IDs and decoded text must match exactly; Jittor fallback must remain zero."
     },
     {
       "id": "official-examples:applications/DeepSpeed-VisualChat/eval",
@@ -8149,19 +8228,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_visualchat_eval_jittor_14332",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "One Ascend 910B3; official batch evaluation entry; nine local image/question samples; 256 steps each; unforced outputs exact for 8/9 samples; full-vocabulary teacher-forced comparison for all samples; zero fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate checkpoint loading, image preprocessing, batch generation and full-step numerical parity on Ascend.",
+            "command": "Jittor execution from Slurm jobs 14331/14332; official eval/batch_generation.py with the trained tiny checkpoint.",
+            "reference_command": "Native torch_npu execution from Slurm jobs 14331/14332; identical checkpoint, images and questions."
+          }
         }
       },
       "models": [
-        "本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"
+        "Offline tiny LLaMA/CLIP VisualChat checkpoint produced by the paired training run"
       ],
       "parameters": {
-        "dtype": "FP16",
-        "device": "单张 NVIDIA GeForce RTX 4090",
-        "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"
+        "dtype": "fp32",
+        "device": "1 Ascend 910B3 device",
+        "world_size": 1,
+        "input": "All nine local eval_single image/question samples; 256 generated steps per sample."
       },
-      "oracle": "Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。",
-      "limitations": "L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。"
+      "oracle": "Independent native torch_npu completed the same nine prompts. Along the same teacher-forced token path, all 89856 logits had maximum absolute difference 0.000305175781; the sole argmax difference was an exact native tie versus a 0.0001220703125 Jittor margin.",
+      "limitations": "Functional L1 coverage of the complete nine-sample offline tiny-model eval set. One unforced sequence diverges after a BF16-scale near-tie, so semantic quality and exact long-horizon tokens for large models remain separate selections.",
+      "tolerances": "All full-vocabulary teacher-forced logits must have maximum absolute difference <=5e-4; any argmax mismatch must be confined to a <=5e-4 near-tie; all nine samples must complete; Jittor fallback must remain zero."
     },
     {
       "id": "official-examples:applications/DeepSpeed-VisualChat/training",
@@ -8198,19 +8290,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_visualchat_training_jittor_14321",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "One Ascend 910B3; FP32; offline tiny LLaMA/CLIP and four local image-text examples; official VisualChat training entry; DeepSpeed ZeRO-2; four optimizer steps; native torch_npu/Jittor comparison; zero fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official multimodal training path, DeepSpeedEngine construction, optimizer updates and checkpoint output on Ascend.",
+            "command": "Jittor execution from Slurm job 14321; official training/main.py with the pinned offline fixture.",
+            "reference_command": "Native torch_npu execution from Slurm job 14321; identical fixture and configuration."
+          }
         }
       },
       "models": [
-        "本地生成的微型 LLaMA 因果语言模型和微型 CLIP 视觉编码器"
+        "Offline tiny LLaMA causal language model and tiny CLIP vision encoder"
       ],
       "parameters": {
-        "dtype": "FP16",
-        "device": "单张 NVIDIA GeForce RTX 4090",
-        "input": "本地 MiniGPT4 图文训练集与官方 eval_single 图像/问题；各子任务的精确参数见运行记录"
+        "dtype": "fp32",
+        "device": "1 Ascend 910B3 device",
+        "world_size": 1,
+        "input": "Four 32x32 local image-text examples; batch 1; DeepSpeed ZeRO-2; four optimizer steps."
       },
-      "oracle": "Jittor 与独立原生 PyTorch 均运行未修改的官方入口并完成相同功能断言；Jittor 运行记录的 CUDA 回退计数为 0。",
-      "limitations": "L1 验证覆盖本地微型模型、单卡 ZeRO-0 和所列训练/评估/单轮对话配置；大型预训练模型、多卡、其他 ZeRO 阶段、长对话和结果质量指标不在本次范围内。"
+      "oracle": "Independent native torch_npu used identical initial states, inputs and optimizer configuration; maximum loss absolute difference 1.97887421e-05, and all 49 final tensors matched exactly.",
+      "limitations": "Functional L1 coverage of a four-step offline tiny-model, single-device FP32 ZeRO-2 run; large pretrained models, longer training and multi-device execution remain separate selections.",
+      "tolerances": "All losses finite with maximum absolute and relative difference <=1e-3; saved states must match within 1e-3; both runtimes must update parameters; Jittor fallback must remain zero."
     },
     {
       "id": "official-examples:benchmarks/autosp",
@@ -8222,20 +8327,53 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/autosp",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_autosp"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入双卡 AutoSP 最终正确性作业 197135；重新校验完整日志哈希、四组误差门槛和八条零回退记录。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "双卡 RTX 4090；ZeRO-0/1；PyTorch 与 Jittor 的 AutoSP/compile 基线均低于官方 1e-2 门槛。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "Rechecked AutoSP with the newly available torch 2.10.0/torch-npu 2.10.0 runtime, then ran the selected two-rank baseline and AutoSP paths on real Ascend 910B3 devices.",
+            "target_level": "L2",
+            "command": "Slurm 14610: execute the pinned AutoSP compatibility gate with torch 2.10.0/torch-npu 2.10.0 on Ascend. Slurm 14681: run the selected two-rank eager-backend baseline and AutoSP paths. Slurm 14684: repeat AutoSP with dynamic shape compilation explicitly enabled. Slurm 14685/14686: restore the official Inductor backend and repeat the two-rank compile baseline with and without the correctness harness's deterministic flag.",
+            "reference_command": "The eager-backend two-rank compile baseline in Slurm 14681 completed three loss points on both ranks. With the official Inductor backend, Slurm 14686 compiled and executed the forward pass on both ranks before the NPU Triton backward kernel failed."
+          },
+          "scope": "Blocked by compiler capability rather than device availability. The torch 2.10.0/torch-npu 2.10.0 gate passed and the eager-backend two-rank baseline completed, but both AutoSP ranks failed in DeepSpeed shard_tensor_node because the sequence dimension had no symbolic placeholder; compile_kwargs={dynamic: true} produced the same failure. Restoring the official Inductor backend exposed two additional NPU compiler boundaries: the deterministic run was rejected by Inductor autotuning, while the non-deterministic run completed compiled forward on both ranks (loss 5.8154 / 5.7375) and then failed in the torch-npu Triton backward kernel with an incompatible [8,16,1,1,1] versus [1,16,1,1,1] broadcast. Jittor also explicitly rejects DeepCompile/pluggable torch.compile backends, so no Jittor AutoSP correctness comparison can be claimed. Gate/eager baseline-AutoSP/dynamic/Inductor deterministic/Inductor non-deterministic log SHA-256: eb62f736c11e9e47192efe3ada243751082ce3c9984d74769094fcabe47c08d3 / 10ecedeebf2979ad9c18f57ad7afe7a01c86673d4db878cf2de59c42cb4c16d9 / ddb2f43d483d49d782592928d7cd58cb52f813e8a19d2ba672c750381862d50a / 39e8b10654133708c3f2b6af247c9fcc400bec06711c36a327bfef4360264ade / 68121426f639fac9bee36703cfdd818b9c5ba2d54027bfc11447bf25fc0a35f6."
         }
+      },
+      "models": [
+        "官方 AutoSP 合成注意力模型"
+      ],
+      "parameters": {
+        "sequence_parallel": 2,
+        "data_parallel": 1,
+        "zero_stage": [
+          0,
+          1
+        ],
+        "dtype": "按原始运行记录",
+        "input": "双卡 RTX 4090；ZeRO-0/1；PyTorch 与 Jittor 的 AutoSP/compile 基线均低于官方 1e-2 门槛。"
       }
     },
     {
@@ -8273,18 +8411,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_communication_11970",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11970, the final marker was COMM_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11970; official task benchmarks/communication.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11970; identical task fixture."
+          }
         }
       },
       "models": [
-        "Two real CUDA ranks with rank-dependent FP32 tensors"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "Single-node dual RTX 4090; unchanged run_all.py; 4/8/16 elements per rank, one warmup and two timed calls per size; synchronous official APIs plus targeted asynchronous and asymmetric regressions."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "Independent native PyTorch completed the same five official communication modes. Rank-dependent AllReduce, AllGather and Broadcast values matched exactly at 4/8/16 elements; asymmetric All-to-All and both-direction P2P payloads matched their exact expected values. No gradient is part of this benchmark.",
-      "limitations": "Validation covers the selected small FP32 payloads on one dual-RTX-4090 node. Larger payloads, other dtypes/topologies and throughput parity remain outside this L1 functional claim."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in COMM_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:benchmarks/deepcompile",
@@ -8296,25 +8447,57 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/deepcompile",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_deepcompile"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 DeepCompile 最终作业 192745/192746；重新校验原始正式记录、完整 pytest 生命周期和零回退。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；官方 DeepCompile benchmark 的小型训练配置及梯度对照。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unsupported",
+          "selection": {
+            "reason": "The pinned DeepCompile benchmark enables the same DeepSpeed compile configuration that the Jittor adapter explicitly rejects before model execution.",
+            "target_level": "L1",
+            "command": "Initialize the pinned DeepCompile-enabled DeepSpeed configuration through the Jittor Torch frontend on Ascend; the common adapter guard is exercised.",
+            "reference_command": "Native PyTorch/torch_npu DeepCompile initialization was exercised by the paired activation benchmark on Ascend, Slurm 10971."
+          },
+          "scope": "Unsupported by the current Jittor adapter: jittor_deepspeed.bootstrap.initialize raises NotImplementedError for DeepCompile before the benchmark can execute. The official benchmark additionally targets 4x8 A100/H100 CUDA nodes. Adapter guard evidence is shared with Slurm 10973."
         }
       },
       "configuration_limit": {
         "zh": "启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。",
         "en": "With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError`; baseline configurations without DeepCompile remain unverified.",
         "source": "../jittor_deepspeed/bootstrap.py"
+      },
+      "models": [
+        "官方 DeepCompile 小型 Llama 配置"
+      ],
+      "parameters": {
+        "jobs": [
+          192745,
+          192746,
+          192782
+        ],
+        "dtype": "按原始运行记录",
+        "input": "单卡 RTX 4090；官方 DeepCompile benchmark 的小型训练配置及梯度对照。"
       }
     },
     {
@@ -8352,18 +8535,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_inference_11961",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11961, the final marker was INFERENCE_BENCH_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11961; official task benchmarks/inference.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11961; identical task fixture."
+          }
         }
       },
       "models": [
-        "Local offline tiny OPT safetensors checkpoint and tokenizer"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Official prompt 'DeepSpeed is'; five trials; six new tokens per trial; greedy generation on one RTX 4090."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "oracle": "Independent native PyTorch loaded the same checkpoint. All 36 parameter hashes, all five generated token sequences and decoded texts matched; the maximum absolute difference over 1,260 FP32 logits was 5.97e-8.",
-      "limitations": "This covers one local tiny OPT checkpoint and single-GPU greedy generation. Tensor parallelism, kernel injection, CUDA graphs, reduced precision and large production checkpoints remain outside this claim.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in INFERENCE_BENCH_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
       "tolerances": "All parameter hashes, generated token IDs and decoded texts must match PyTorch exactly; every logit must be finite and match within atol 1e-5, rtol 1e-4; Jittor CUDA fallback must remain zero."
     },
     {
@@ -8401,18 +8597,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_deepspeedometer_jittor_14339",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "One Ascend 910B3 allocation; native and Jittor real-device probes; complete official DeepSpeedometer test directory; documented dummy client with one and two concurrent clients; offline tokenizer fixture; exact functional summary comparison; zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the officially documented no-server DeepSpeedometer path, its complete test suite, request generation, concurrency and result serialization in the Ascend environment.",
+            "command": "Jittor official suite and dummy CLI from Slurm job 14339; corrected recursive result comparison completed separately with exit code 0.",
+            "reference_command": "Native torch_npu official suite and dummy CLI from Slurm job 14339; identical tokenizer fixture and CLI settings."
+          }
         }
       },
       "models": [
-        "Local tiny OPT tokenizer fixture exposed as facebook/opt-125m"
+        "Offline tiny tokenizer fixture exposed as facebook/opt-125m"
       ],
       "parameters": {
         "dtype": "not applicable (dummy client)",
-        "input": "Prompt length 16; maximum prompt length 32; four generated tokens; one and two clients; four measured responses per result."
+        "device": "1 Ascend 910B3 allocation",
+        "world_size": 1,
+        "input": "Prompt length 16; maximum prompt length 32; four requested generated tokens; one and two clients; four measured responses per setting."
       },
-      "limitations": "DeepSpeedometer's official suite and documented quick test use its dummy client and tokenizer only, so they do not execute model kernels. External FastGen, vLLM, AzureML and OpenAI services, serving throughput and large production tokenizers are outside this claim.",
-      "oracle": "Independent native PyTorch passed the same six official tests and CLI. Both backends created two result files for client counts one and two, with four valid responses in each file."
+      "limitations": "DeepSpeedometer's official suite and documented quick test use its dummy client and tokenizer only, so they do not execute model-serving kernels. FastGen, vLLM, AzureML/OpenAI endpoints, serving performance and production tokenizers remain outside this claim.",
+      "oracle": "Independent native torch_npu and Jittor each passed all six official tests and produced identical request-count, prompt-token and generated-token summaries for both client settings.",
+      "tolerances": "Both official suites must pass 6/6; both real-device probes must pass; functional response counts and token-count summaries must match exactly; Jittor fallback must remain zero."
     },
     {
       "id": "official-examples:benchmarks/inference/mii",
@@ -8424,20 +8634,50 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/inference/mii",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_mii_benchmark"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 MII benchmark 最终 Jittor 作业 189125；重新校验日志哈希、成功部署、请求完成和零回退。",
+            "target_level": "L1",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；tiny Llama；1 client；8 token prompt；4 token generation。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "The pinned task imports DeepSpeed-MII, so its mandatory runtime dependencies and device implementation were checked on the Ascend aarch64 server.",
+            "target_level": "L1",
+            "command": "Install deepspeed-mii 0.3.3 without replacing the framework, inspect its mandatory dependencies, and resolve deepspeed-kernels on the Ascend aarch64 package index.",
+            "reference_command": "Inspect the same pinned MII source paths used by the official task, including ragged_batching.py and the legacy model providers."
+          },
+          "scope": "Blocked before model execution: deepspeed-mii requires deepspeed-kernels, but no aarch64 distribution is available on the configured index. The installed MII source also hard-codes torch.cuda synchronization and cuda device placement."
         }
+      },
+      "models": [
+        "本地 tiny Llama checkpoint"
+      ],
+      "parameters": {
+        "clients": 1,
+        "prompt_tokens": 8,
+        "generated_tokens": 4,
+        "dtype": "按原始运行记录",
+        "input": "单卡 RTX 4090；tiny Llama；1 client；8 token prompt；4 token generation。"
       }
     },
     {
@@ -8475,17 +8715,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_opsd_11918",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11918, the final marker was OPSD_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11918; official task benchmarks/opsd.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11918; identical task fixture."
+          }
         }
       },
       "models": [
-        "Local tiny OPT causal language model"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "16 batch/sample/prompt/response shape combinations; temperature 0.7; top-p 0.9."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "limitations": "This is functional L1 coverage of a local tiny OPT model. The recorded timing is diagnostic and is not asserted as an L4 performance acceptance result."
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in OPSD_ALL_PASS, and the Jittor fallback delta was zero."
     },
     {
       "id": "official-examples:benchmarks/pin_memory",
@@ -8522,18 +8776,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_10963",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 10963, the final marker was PIN_MEMORY_ROOT_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 10963; official task benchmarks/pin_memory.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 10963; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official synthetic model_tensor_offload model (hidden 32, two layers)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "Batch 1; sequence length 8; ZeRO stage 3; pin_memory 0 and 1; register 0; three measured steps after one warmup."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "oracle": "Independent native PyTorch completed the identical pin-off and pin-on runs. All four standard evidence reports passed setup, call and teardown on CUDA and recorded three measured steps.",
-      "limitations": "This is functional L1 coverage with the official tiny synthetic model on one GPU. Reported timings are diagnostic only, not a performance claim; large models, multi-GPU offload and host-memory registration are outside this claim."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in PIN_MEMORY_ROOT_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/activation_offload",
@@ -8570,13 +8837,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_activation_offload_11949",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11949, the final marker was ACTIVATION_OFFLOAD_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11949; official task benchmarks/pin_memory/activation_offload.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11949; identical task fixture."
+          }
         }
       },
       "models": [
-        "Synthetic training model provided by the original benchmark"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "batch": 1,
         "sequence_length": 8,
         "hidden": 32,
@@ -8586,12 +8868,10 @@
         "pin": [
           0,
           1
-        ],
-        "dtype": "FP32",
-        "input": "Synthetic activation tensor shaped [1, 8, 32] through two checkpointed feed-forward blocks"
+        ]
       },
-      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic model. Throughput is not used as an acceptance threshold."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in ACTIVATION_OFFLOAD_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/cpu_pin",
@@ -8628,18 +8908,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_cpu_pin_11957",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11957, the final marker was CPU_PIN_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11957; official task benchmarks/pin_memory/cpu_pin.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11957; identical task fixture."
+          }
         }
       },
       "models": [
-        "No model; official CPU pin-memory microbenchmark"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "2,048 host tensor elements; CUDA accelerator selected for DeepSpeed."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "limitations": "The Jittor native pin backend is accepted. Its optional torch pin backend reports false because the compatibility CUDA facade does not expose cudart; the official benchmark records this optional result and only requires native pin.",
-      "oracle": "Independent native PyTorch completed the identical script; both its native and torch pin paths reported pinned memory."
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in CPU_PIN_ALL_PASS, and the Jittor fallback delta was zero."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/deepcompile_activation",
@@ -8676,7 +8969,14 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unsupported",
+          "selection": {
+            "reason": "The selected official DeepCompile activation configuration was executed on a real Ascend device in independent native PyTorch and Jittor environments.",
+            "target_level": "L1",
+            "command": "DeepCompile activation configuration through the Jittor Torch frontend on Ascend; Slurm 10973.",
+            "reference_command": "The same configuration in native PyTorch/torch_npu on Ascend; Slurm 10971."
+          },
+          "scope": "Native Ascend completed, but the current Jittor adapter intentionally raises NotImplementedError: DeepSpeed DeepCompile is unsupported on Jittor. Native/Jittor log SHA-256: cf23855d63f6d2bb6aa3b1a5d531f15cab2aa691d17da57a19ed1c1609e9b77e / 1edae09c418df3893e42d944f81306045e87894f0f1b2f3e0198f50e769217b4."
         }
       },
       "models": [
@@ -8730,13 +9030,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_grad_offload_11958",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11958, the final marker was GRAD_OFFLOAD_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11958; official task benchmarks/pin_memory/grad_offload.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11958; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official synthetic training model, hidden size 32, 2 layers"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "batch": 1,
         "sequence_length": 8,
         "steps": 3,
@@ -8744,12 +9059,10 @@
         "pin": [
           0,
           1
-        ],
-        "dtype": "BF16",
-        "input": "Synthetic token IDs shaped [1, 8] for a two-layer hidden-size-32 model"
+        ]
       },
-      "oracle": "The original wrapper and its delegated ZeRO-3 model-tensor benchmark ran in separate processes. Native PyTorch completed 3 measured CUDA steps for both pin settings, first in a device-probed run and then by invoking the wrapper directly.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic ZeRO-3 workload. Throughput is not used as an acceptance threshold."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in GRAD_OFFLOAD_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/h2d_d2h",
@@ -8786,15 +9099,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_h2d_d2h_11960",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11960, the final marker was H2D_D2H_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11960; official task benchmarks/pin_memory/h2d_d2h.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11960; identical task fixture."
+          }
         }
       },
       "models": [
-        "No model. The original DeepSpeedExamples host-device transfer benchmark drives one GPU."
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "Flat 1 MiB and 4 MiB tensors, each copied in both directions.",
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "sizes_mib": [
           1,
           4
@@ -8809,8 +9135,8 @@
         ],
         "correctness_probe": "1 MiB deterministic float32 sequence, H2D then zero host storage then D2H; SHA-256 must match before and after."
       },
-      "oracle": "The unchanged official benchmark completed all four arms for native PyTorch and Jittor. Pageable storage was unpinned, torch-managed storage was pinned, and both native allocations were recognized by DeepSpeed as pinned; native device registration completed without fallback warnings after exposing the CUDA runtime facade. The independent round-trip probe restored the identical SHA-256 a9179a1d3a7953e8b9ebe28512a060b5c9060d3e33ce4f6b7ab84690076e9df5 for 1 MiB in every Jittor arm.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with 1 and 4 MiB float32 transfers. Reported bandwidth is observational only and is not an acceptance threshold; this L1 task accepts execution, pinning state, zero fallback, storage aliasing and byte-correct round trips."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in H2D_D2H_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:benchmarks/pin_memory/model_tensor_offload",
@@ -8847,13 +9173,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_benchmarks_pin_memory_model_tensor_offload_11959",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11959, the final marker was MODEL_OFFLOAD_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11959; official task benchmarks/pin_memory/model_tensor_offload.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11959; identical task fixture."
+          }
         }
       },
       "models": [
-        "Synthetic training model provided by the original benchmark"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "batch": 1,
         "sequence_length": 8,
         "hidden": 32,
@@ -8865,12 +9206,10 @@
           1
         ],
         "zero_stage": 3,
-        "register": 0,
-        "dtype": "BF16",
-        "input": "Synthetic token IDs shaped [1, 8] for a two-layer hidden-size-32 model"
+        "register": 0
       },
-      "oracle": "Native PyTorch completed three measured CUDA training steps for each pin setting and emitted an independently checked benchmark record.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the selected synthetic BF16 model. Throughput is not used as an acceptance threshold."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in MODEL_OFFLOAD_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:compression/reasoning_aware_compression",
@@ -8907,18 +9246,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_compression_reasoning_aware_compression_11962",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11962, the final marker was RAC_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11962; official task compression/reasoning_aware_compression.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11962; identical task fixture."
+          }
         }
       },
       "models": [
-        "Offline tiny Qwen2 (2 blocks, hidden size 32, vocabulary 256)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Four deterministic calibration samples of length 32; 50% SparseGPT, Wanda and magnitude pruning plus SparseGPT 2:4 structured pruning."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "limitations": "This is functional L1 coverage of the official pruning implementations with an offline tiny model. Full-size reasoning checkpoints, million-token calibration and long trace generation remain outside this claim.",
-      "oracle": "Independent native PyTorch completed the same CUDA harness. SparseGPT and Wanda produced identical pruning-mask hashes across backends; post-pruning logits were compared elementwise.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in RAC_ALL_PASS, and the Jittor fallback delta was zero.",
       "tolerances": "Every selected layer must realise 50% unstructured sparsity within the official layer-size rounding, every 2:4 group must contain exactly two zeros, mask hashes must match PyTorch, and maximum absolute logit error must not exceed 1e-6."
     },
     {
@@ -8956,7 +9308,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_ds_io_current_20261123",
+          "selection": {
+            "reason": "The pinned official DeepNVMe ds_io frontend completed validated 1 MiB AIO device write and read in native torch_npu and Jittor using the same aio_handle configuration.",
+            "target_level": "L1",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, one 1 MiB file, 256 KiB blocks, queue depth four, one loop, accelerator buffer and validation enabled; Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -8966,8 +9329,8 @@
         "input": "16 MiB per configuration with --validate; read and write; CPU and CUDA buffers; overlap and sequential requests; batched and single submission; io_parallel 1 and 8; block size 1 and 2 MiB; queue depth 8 and 128.",
         "dtype": "uint8 byte buffers"
       },
-      "oracle": "All 128 unique native PyTorch configurations and all 128 unique Jittor configurations exited successfully and passed the benchmark's byte-for-byte validation. Two split-boundary Jittor configurations were repeated and also passed. The formal Jittor CUDA record reported fallback 0 before and after execution.",
-      "limitations": "Validated on NVIDIA GeForce RTX 4090 class nodes and a shared filesystem that supports O_DIRECT. GPUDirect Storage (--use_gds), direct physical NVMe bandwidth thresholds, multi-node execution and storage-device performance acceptance are outside this selected L1 configuration."
+      "oracle": "Independent native PyTorch plus torch_npu ran the same official write/read commands and AIO engine configuration.",
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:deepnvme/file_access",
@@ -9004,18 +9367,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_deepnvme_file_access_11953",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11953, the final marker was FILE_ACCESS_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11953; official task deepnvme/file_access.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11953; identical task fixture."
+          }
         }
       },
       "models": [
-        "No model. Stock Python CUDA file readers and writers."
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "input": "Read a 1 MiB file containing all 256 byte values repeated 4096 times. Store the stock 1 MiB CUDA allocation to a job-local temporary file. Three iterations per original script.",
-        "dtype": "uint8"
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "oracle": "All three Jittor reads and native PyTorch reads produced the same 1 MiB SHA-256 fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83. All three Jittor and PyTorch writes matched their live CUDA tensor bytes and produced SHA-256 1c25332407fd41c9c68c27aa0fe86a91a63cba93a724b5767499b7f54c6c0c15. Both Jittor runs reported fallback 0 before and after execution.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 and a node-local temporary filesystem. Direct NVMe, asynchronous I/O, GPUDirect Storage and disk-bandwidth acceptance thresholds are outside this selected L1 configuration."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in FILE_ACCESS_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:deepnvme/model_checkpoint",
@@ -9052,21 +9428,34 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_deepnvme_model_checkpoint_12238",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 12238, the final marker was MODEL_CHECKPOINT_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 12238; official task deepnvme/model_checkpoint.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 12238; identical task fixture."
+          }
         }
       },
       "models": [
-        "openai-community/gpt2-large at 32b71b12589c2f8d625668d2335a01cac3249519"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "FP32",
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "transformers": "4.56.1",
         "seed": 42,
-        "input": "I am good",
         "serialization": "regular GPU torch.save with the ZIP format"
       },
-      "oracle": "All 437 checkpoint entries have identical names, shapes, dtypes and per-tensor SHA-256 digests versus native PyTorch. Both runtimes reproduced every pre-save logit exactly after reloading more than 3 GB from disk. Across runtimes all 150771 logits agree (atol=1e-4, rtol=1e-3, maximum absolute difference 1.33515e-5); argmax agrees for all three positions. The inference example uses no gradients.",
-      "limitations": "Verified ordinary ZIP checkpointing with Transformers 4.56.1. Native fast/GDS writers and other model tags are outside this configuration. On Transformers 4.28 the package pin fails and the separate checkpoint-loader candidate passes; those runs are recorded separately."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in MODEL_CHECKPOINT_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:evaluation/inference/human_eval",
@@ -9078,20 +9467,49 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: evaluation/inference/human_eval",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_human_eval"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 HumanEval 最终作业 189140；重新校验日志及两份164题结果文件的哈希和数量。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "完整 HumanEval 164题；基础管线与 MII 管线均完成评测并得到相同 pass@1。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "The pinned task imports DeepSpeed-MII, so its mandatory runtime dependencies and device implementation were checked on the Ascend aarch64 server.",
+            "target_level": "L1",
+            "command": "Install deepspeed-mii 0.3.3 without replacing the framework, inspect its mandatory dependencies, and resolve deepspeed-kernels on the Ascend aarch64 package index.",
+            "reference_command": "Inspect the same pinned MII source paths used by the official task, including ragged_batching.py and the legacy model providers."
+          },
+          "scope": "Blocked before model execution: deepspeed-mii requires deepspeed-kernels, but no aarch64 distribution is available on the configured index. The installed MII source also hard-codes torch.cuda synchronization and cuda device placement."
         }
+      },
+      "models": [
+        "本地 tiny Llama checkpoint，context length 1024"
+      ],
+      "parameters": {
+        "problems": 164,
+        "metric": "pass@1",
+        "dtype": "按原始运行记录",
+        "input": "完整 HumanEval 164题；基础管线与 MII 管线均完成评测并得到相同 pass@1。"
       }
     },
     {
@@ -9112,35 +9530,51 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_asr_456_jittor_smoke_157837",
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 LibriSpeech 四分片最终作业 189171–189174；重新校验八份记录哈希、完整生命周期和2620条唯一音频。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "完整 LibriSpeech test-clean 2620条；四个分片各655条；真实 Wav2Vec2 checkpoint；零回退。",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
-          ],
-          "scope": "The package pin stops in the CPU/CUDA setitem during model placement on Transformers 4.56.1. Two separately fingerprinted Jittor candidates and an independent native run were compared on all 2620 real utterances. See the per-shard evidence and the single-utterance replay.",
-          "selection": {
-            "reason": "Check the real checkpoint and full LibriSpeech test-clean data, retaining separate results for the pinned runtime and the experimental fix.",
-            "target_level": "L1",
-            "command": "Official test-wav2vec2.py; fixed runtime 157837; separate source candidates 157933–157936 and 157954–157957; replay 158047.",
-            "reference_command": "Native PyTorch on the full split 157836; single-utterance replay 158046."
-          }
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_asr_jittor_12452",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official Wav2Vec2 speech-recognition script on one Ascend 910B3 using a deterministic two-utterance fixture; native torch_npu and Jittor both executed the model on npu:0, with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official ASR pipeline on the current downstream candidate with offline model and audio fixtures while retaining transcriptions and logits.",
+            "command": "Slurm job 12452; run inference/huggingface/automatic-speech-recognition/test-wav2vec2.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12452; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "facebook/wav2vec2-base-960h, full public pretrained checkpoint and tokenizer."
+        "Deterministic offline fixture: asr-tiny-wav2vec2; config SHA-256 835822c0e3e3cdd41b96fc3bc453cc94c417857cc2818e9d20390924248e6faf."
       ],
       "parameters": {
         "dtype": "FP32",
-        "input": "Complete LibriSpeech test-clean split: all 2,620 unique IDs, original transcripts and losslessly extracted 16 kHz FLAC files."
+        "input": "Unmodified official example input, with deterministic offline model/data fixtures substituted only through the validation harness.",
+        "device": "one Ascend 910B3",
+        "world_size": 1,
+        "dataset": "LibriSpeech test-clean",
+        "utterances": 2620,
+        "shards": 4
       },
-      "oracle": "Transformers 4.56.1, full LibriSpeech test-clean / native PyTorch: 2620 utterances, WER 3.383673%. The CUDA storage-only candidate returned 2619 empty transcripts (WER 100%). After preserving the modern parametrization weight names on load, 2619/2620 transcripts matched PyTorch exactly; WER 3.385575%. One utterance differed by one word (CONSUMER / CONSUMEN). A separate run on that utterance isolated one differing argmax in 707 frames: R versus N at frame 465. Against native CUDA PyTorch, the experimental Jittor runtime transcribed all 2,620 utterances identically, with word error rate 3.383673% in both runs and zero fallback. First four utterances also gave the same frame-level argmax; their maximum logit difference was 0.207907. 212 of 213 parameter hashes matched; masked_spec_embed is absent from the checkpoint and is initialized by the model.",
-      "limitations": "The distributed package pin fails during construction of the legacy FloatTensor. The successful full-split comparison used a separate, unreleased Jittor source candidate at fbf990864 with two fixes. Only the first four utterances had full floating-point logits retained. One RTX 4090, FP32, inference only. The 4.56.1 test uses four consecutive 655-utterance shards on the candidates. Complete transcripts are compared; detailed logits were captured for selected utterances. These candidate fixes are not included in the downstream dependency pin."
+      "oracle": "References and both decoded transcriptions matched exactly. Across 312 retained FP32 logits, maximum absolute difference was 0.000653143972158432 and mean absolute difference was 8.016555810359139e-05 (atol=1e-3, rtol=1e-3).",
+      "limitations": "Single-rank FP32 inference with a deterministic tiny Wav2Vec2 model and two local WAV files; public full-dataset accuracy, larger checkpoints and multi-rank inference remain unverified."
     },
     {
       "id": "official-examples:inference/huggingface/fill-mask",
@@ -9177,20 +9611,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_fill_mask_jittor_12451",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official BERT fill-mask script on one Ascend 910B3; native torch_npu and Jittor both executed the model on npu:0, with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official masked-token inference path on the current downstream candidate with an offline deterministic tiny BERT fixture.",
+            "command": "Slurm job 12451; run inference/huggingface/fill-mask/test-bert.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12451; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "google-bert/bert-large-cased at 06fa25dc1b6e034e91607fd67c247051ccaeff65",
-        "FacebookAI/roberta-large at 722cf37b1afa9454edce342e7895e588b6ff1d59",
-        "google/electra-base-generator at 36c33929c404cff6c462ab0709e2d746cd690a74"
+        "Deterministic offline fixture: fill-mask-tiny-bert; config SHA-256 a9ad55f963db8399913987c7b19ce28787d3afd5c1ff17e421965cc2202a7a23."
       ],
       "parameters": {
         "dtype": "FP32",
-        "input": "Original BERT, RoBERTa and ELECTRA fill-mask prompts with Transformers 4.56.1 on a single RTX 4090."
+        "input": "Unmodified official example input, with deterministic offline model/data fixtures substituted only through the validation harness.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "BERT: 394 parameters, 2 buffers and 318956 FP32 logits, max abs 2.6702881e-05; RoBERTa: 394 parameters, 2 buffers and 854505 logits, max abs 6.8664551e-05; ELECTRA: 204 parameters, 2 buffers and 549396 logits, max abs 4.196167e-05. All parameter and buffer shapes, dtypes and values match exactly; top-five token IDs, strings and filled sequences match. Logit tolerances: atol=1e-3, rtol=1e-3.",
-      "limitations": "Validation covers the three pinned FP32 checkpoints and their original prompts on one RTX 4090. Other checkpoints, dtypes, prompts and multi-rank inference remain unverified."
+      "oracle": "The complete top-five token IDs and filled sequences matched; maximum score difference was 3.3527612686157227e-08.",
+      "limitations": "Single-rank FP32 inference with one deterministic local BERT fixture and the official prompt; other model families, prompts and multi-rank inference remain unverified."
     },
     {
       "id": "official-examples:inference/huggingface/stable-diffusion",
@@ -9210,24 +9655,35 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_sd_jittor_157548",
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 Stable Diffusion 最终作业 184014；重新校验正式记录哈希、完整生命周期、CUDA 参数放置和零回退。",
+            "target_level": "L1",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；FP16；OpenJourney checkpoint；官方提示词完成端到端推理。",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
-          ],
-          "scope": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established.",
-          "selection": {
-            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
-            "target_level": "L1",
-            "command": "test-stable-diffusion.py --name <local full OpenJourney checkpoint> --prompt \"A dog on a rocket\"; jobs 157548, 157565 and 157736.",
-            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
-          }
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_stable_diffusion_current_20261123",
+          "selection": {
+            "reason": "The pinned official Stable Diffusion inference entry completed baseline and DeepSpeed paths in native torch_npu and Jittor. Generated uint8 images differed by at most one level with mean absolute difference 0.0944.",
+            "target_level": "L2",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, deterministic locally generated tiny diffusion pipeline and fixed prompt/seed; baseline and DeepSpeed outputs completed and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -9238,10 +9694,11 @@
         "seed": "0xABEDABE7",
         "guidance_scale": 7.5,
         "steps": 50,
-        "prompt": "A dog on a rocket"
+        "prompt": "A dog on a rocket",
+        "input": "单卡 RTX 4090；FP16；OpenJourney checkpoint；官方提示词完成端到端推理。"
       },
-      "oracle": "Native PyTorch produced baseline.png and deepspeed.png (512 x 512 RGB); all measured diffusion components held CUDA parameters. The triangular-mask candidate completed the original baseline image on CUDA.",
-      "limitations": "Pinned Jittor fails in the triangular mask before baseline inference. The separate candidate reaches DeepSpeed kernel injection and fails at the C++ extension interface. End-to-end numerical equivalence has not been established."
+      "oracle": "Independent native PyTorch plus torch_npu used identical local weights, scheduler state, prompt, seed, dtype and inference steps.",
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:inference/huggingface/text-generation",
@@ -9278,19 +9735,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_text_generation_jittor_12460",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official text-generation script plus an independent retained-logit probe on one Ascend 910B3; native torch_npu and Jittor both executed on npu:0 with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official DeepSpeed inference-engine text-generation path and retain a full deterministic logits tensor for numerical comparison.",
+            "command": "Slurm job 12460; run inference/huggingface/text-generation/inference-test.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12460; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "Locally initialized GPT-2 causal LM (28,672 parameters)"
+        "Deterministic offline RAC tiny causal language model fixture."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "Batch 1: DeepSpeed is a machine learning framework; greedy; max_new_tokens=2; max_tokens=64. Fixed token IDs [2,3,4,5] for logits and parameter comparison."
+        "dtype": "FP32",
+        "input": "Unmodified official DeepSpeed prompt, batch size 1, greedy generation of two new tokens.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used.",
+      "oracle": "Official decoded output matched exactly. All 1,024 retained FP32 logits matched exactly (maximum absolute difference 0), and the final-token argmax matched.",
       "tolerances": "Generated text and token IDs exact; FP32 logits and all 32 model parameter/buffer tensors atol=1e-4, rtol=1e-4; backward not applicable to inference.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Both official scripts returned identical generated text on CUDA. All 32 model tensors and generated token IDs matched exactly; the maximum FP32 logit difference was 5.96e-8. Lossless safetensors serialization of the same local GPT-2 weights was used. Previous configuration and comparison: cuda_textgen_original_jittor_155678. One tiny local FP32 model on one RTX 4090. Larger models, other precisions, sampling and tensor-parallel inference are outside this run.",
+      "limitations": "Single-rank FP32 greedy inference with one deterministic tiny model and the official prompt; larger checkpoints, sampling, tensor parallelism and performance remain unverified.",
       "upstream_commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
     },
     {
@@ -9328,18 +9798,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_text2text_jittor_12449",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official T5 text-to-text script on one Ascend 910B3; native torch_npu and Jittor both executed the model on npu:0, with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official generation path on the current downstream candidate with an offline deterministic tiny T5 fixture and retained logits.",
+            "command": "Slurm job 12449; run inference/huggingface/text2text-generation/test-t5.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12449; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "google/t5-v1_1-small official pretrained checkpoint at 8a88af75516269158a3aa488d1abdfd3d5e4ee49; pytorch_model.bin SHA-256 7c9a3e998a8c74b52484f3a1ccfdcc9767972ee6b34ae7a527cdf6f972a34163"
+        "Deterministic offline fixture: text2text-tiny-t5; config SHA-256 ed7ca7645b7b5a999c16aa26bc3a9a169e0239d74d4e6c9213aea7152c502ed6."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "Unmodified prompt, tokenizer and generation defaults from the official test-t5.py script, world size 1, single RTX 4090, full published model weights."
+        "dtype": "FP32",
+        "input": "Unmodified official example input, with deterministic offline model/data fixtures substituted only through the validation harness.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "Independent native CUDA PyTorch on the same checkpoint. All 190 named parameter tensors and 0 buffers matched exactly. All 19 generation steps matched across 610432 FP32 logits (maximum absolute difference 4.0054321e-05, atol=1e-4 and rtol=1e-3); token IDs and decoded output matched exactly. Inference-only case without backward.",
-      "limitations": "Single-GPU FP32 inference, official prompt and generation settings. Other prompts, beam configurations, precisions, tensor-parallel devices and performance remain outside scope."
+      "oracle": "Generated output matched exactly. All 90 retained FP32 logits matched exactly (maximum absolute difference 0).",
+      "limitations": "Single-rank FP32 inference with the deterministic local tiny T5 fixture and the official prompt; larger checkpoints, other decoding settings and multi-rank inference remain unverified."
     },
     {
       "id": "official-examples:inference/huggingface/translation",
@@ -9376,18 +9859,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_translation_jittor_12450",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official T5 translation script on one Ascend 910B3; native torch_npu and Jittor both executed the model on npu:0, with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official translation path on the current downstream candidate with an offline deterministic tiny T5 fixture and retained logits.",
+            "command": "Slurm job 12450; run inference/huggingface/translation/test-t5-base.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12450; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "google-t5/t5-base at a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"
+        "Deterministic offline fixture: text2text-tiny-t5; config SHA-256 ed7ca7645b7b5a999c16aa26bc3a9a169e0239d74d4e6c9213aea7152c502ed6."
       ],
       "parameters": {
         "dtype": "FP32",
-        "input": "Unchanged original English sentence, full T5-base weights and tokenizer. Select num_beams=1 for translation_en_to_fr in the model configuration."
+        "input": "Unmodified official example input, with deterministic offline model/data fixtures substituted only through the validation harness.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "test-t5-base: 258 weight tensors, 610432 FP32 logits, max abs 1.5258789e-05. All named weights match exactly; every generated token and the final translation agree. Inference only. Logit tolerances: atol=1e-4, rtol=1e-3.",
-      "limitations": "Greedy generation on a single RTX 4090 is verified. Both PyTorch and Jittor reject the checkpoint default of four beams in the upstream DeepSpeed engine. Earlier Transformers 4.28 evidence remains recorded separately."
+      "oracle": "Translated output matched exactly. All 90 retained FP32 logits matched exactly (maximum absolute difference 0).",
+      "limitations": "Single-rank FP32 inference with the deterministic local tiny T5 fixture and the official sentence; larger checkpoints, beam search and multi-rank inference remain unverified."
     },
     {
       "id": "official-examples:inference/huggingface/zero_inference",
@@ -9424,18 +9920,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_zero_inference_jittor_12461",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Unmodified official ZeRO-Inference script completed base, CPU offload and pinned CPU offload modes on one Ascend 910B3; every mode initialized the model on npu:0 and Jittor fallback remained zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Cover the official ZeRO-3 inference path and both CPU parameter-offload switches on the current downstream candidate.",
+            "command": "Slurm job 12461; run inference/huggingface/zero_inference/run_model.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12461; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "Local tiny OPT, two decoder layers, hidden size 32, two attention heads, vocabulary 36; safetensors checkpoint SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+        "Deterministic offline tiny OPT causal language model fixture."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "One RTX 4090; ZeRO-3 CPU parameter offload, batch size 1, original Paris prompt padded to 8 tokens, three greedy generation steps. One local tokenizer supplied all prompt words; special-token IDs 0/1/2 suppressed in that configuration."
+        "dtype": "FP32",
+        "input": "Official Paris prompt, prompt length 4, two generated tokens; base, CPU offload and pinned CPU offload modes.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "Independent native PyTorch on CUDA loaded the same checkpoint and tokenizer. Matched 36 CPU-resident parameter partitions exactly, prefill and two decode logit arrays (360 values, maximum absolute difference 1.1921e-7), and the three generated token IDs. FP32 atol=1e-6, rtol=1e-5. This inference-only example runs without gradients.",
-      "limitations": "Single-GPU FP32 CPU parameter offload and a tiny OPT checkpoint. NVMe, quantization, KV cache offload, mixed precision, multiple devices and larger checkpoints are outside this result."
+      "oracle": "All three modes produced the same decoded output as native torch_npu: 'Paris is the capital city of Paris is the capital city of tok213'.",
+      "limitations": "Single-rank FP32 inference with a deterministic tiny OPT model. NVMe, quantization, KV-cache offload, large checkpoints and multi-rank execution remain unverified."
     },
     {
       "id": "official-examples:inference/mii/non-persistent",
@@ -9447,20 +9956,49 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/mii/non-persistent",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_mii_non_persistent"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 MII non-persistent 最终作业 189101；重新校验日志哈希、生成结果和零回退。",
+            "target_level": "L1",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；本地 tiny Llama；非持久管线完成两批生成。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "The pinned task imports DeepSpeed-MII, so its mandatory runtime dependencies and device implementation were checked on the Ascend aarch64 server.",
+            "target_level": "L1",
+            "command": "Install deepspeed-mii 0.3.3 without replacing the framework, inspect its mandatory dependencies, and resolve deepspeed-kernels on the Ascend aarch64 package index.",
+            "reference_command": "Inspect the same pinned MII source paths used by the official task, including ragged_batching.py and the legacy model providers."
+          },
+          "scope": "Blocked before model execution: deepspeed-mii requires deepspeed-kernels, but no aarch64 distribution is available on the configured index. The installed MII source also hard-codes torch.cuda synchronization and cuda device placement."
         }
+      },
+      "models": [
+        "本地 tiny Llama checkpoint"
+      ],
+      "parameters": {
+        "mode": "non-persistent",
+        "generated_tokens": 4,
+        "dtype": "按原始运行记录",
+        "input": "单卡 RTX 4090；本地 tiny Llama；非持久管线完成两批生成。"
       }
     },
     {
@@ -9473,20 +10011,49 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/mii/persistent",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_mii_persistent"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 MII persistent 最终作业 189123；重新校验日志哈希、多进程零回退和服务终止。",
+            "target_level": "L1",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；本地 tiny Llama；持久服务启动、请求和 terminate 流程完成。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "The pinned task imports DeepSpeed-MII, so its mandatory runtime dependencies and device implementation were checked on the Ascend aarch64 server.",
+            "target_level": "L1",
+            "command": "Install deepspeed-mii 0.3.3 without replacing the framework, inspect its mandatory dependencies, and resolve deepspeed-kernels on the Ascend aarch64 package index.",
+            "reference_command": "Inspect the same pinned MII source paths used by the official task, including ragged_batching.py and the legacy model providers."
+          },
+          "scope": "Blocked before model execution: deepspeed-mii requires deepspeed-kernels, but no aarch64 distribution is available on the configured index. The installed MII source also hard-codes torch.cuda synchronization and cuda device placement."
         }
+      },
+      "models": [
+        "本地 tiny Llama checkpoint"
+      ],
+      "parameters": {
+        "mode": "persistent",
+        "generated_tokens": 4,
+        "dtype": "按原始运行记录",
+        "input": "单卡 RTX 4090；本地 tiny Llama；持久服务启动、请求和 terminate 流程完成。"
       }
     },
     {
@@ -9499,21 +10066,50 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: inference/sglang",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_sglang_cpu_offload"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_sglang_cpu_offload_jittor_198600",
+          "selection": {
+            "reason": "在可用 RTX 4090 上选择官方 SGLang 任务的 ZeRO-3 CPU 参数卸载配置，以本地 tiny Llama checkpoint 完成真实离线生成。",
+            "target_level": "L1",
+            "command": "Slurm job 198600：单卡 CUDA，1 条随机提示，输入 8 token、生成 4 token，禁用 CUDA Graph 与 overlap schedule，使用 torch_native attention。",
+            "reference_command": "L1 可执行验收不要求独立数值参考；同一 tiny Llama 的原生 PyTorch CUDA 基线已在 job 197425 完成。"
+          },
+          "scope": "真实 SGLang worker 完成模型加载、ZeRO-3 CPU 参数卸载、KV Cache 分配和一次贪心生成；1 个请求成功，输入 8 token、输出 4 token。父进程及 worker 的 Jittor fallback 计数均保持 0，worker 确认为 CUDA 后端。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "selection": {
+            "reason": "Rechecked both the current upstream Ascend kernel project and the exact SGLang fork required by the pinned DeepSpeed example instead of relying only on the configured package index.",
+            "target_level": "L1",
+            "command": "Inspect the pinned DeepSpeedExamples README and scripts, resolve the required tjruwase/sglang zero-inference branch, and compare its device support with the current sgl-project/sgl-kernel-npu Ascend release/build requirements.",
+            "reference_command": "Run the official run_llama3_1B.sh representative commands only after the DeepSpeed zero-inference integration and Ascend SGLang runtime exist in the same SGLang source line."
+          },
+          "scope": "Blocked before server/model execution. The configured aarch64 package index has no sgl-kernel-npu distribution, although an upstream Ascend kernel repository and source-build path now exist. The pinned DeepSpeed example explicitly requires tjruwase/sglang@zero-inference; its resolved commit 9be6074db1b1ec7e238cf864d763bbb7fa9c4dae (2025-04-08) has no Ascend platform integration. Current prebuilt Ascend kernel assets also target Python 3.12/CANN 9.1 or newer, while this validation runtime is CANN 9.0. Completing the task therefore requires porting DeepSpeed zero-inference integration into a current NPU-capable SGLang line (or porting NPU support into the required fork), not merely installing a missing wheel."
         }
-      }
+      },
+      "models": [
+        "本地 tiny Llama checkpoint（两层、hidden size 32、四个 attention heads、context length 128）"
+      ],
+      "parameters": {
+        "dtype": "float16",
+        "input": "单卡 CUDA；ZeRO-3 CPU 参数卸载；随机数据集；1 个请求；输入 8 token；贪心生成 4 token；mem-fraction-static=0.05。"
+      },
+      "limitations": "覆盖单卡 FP16、tiny Llama 和 ZeRO-3 CPU 参数卸载。当前节点缺少 libaio，无法运行 NVMe AIO；缺少 cuFile 且 /tmp 不是 GDS 文件系统，无法运行 NVMe GDS。大模型、多卡、CUDA Graph、其他 attention backend 与 L2 数值对照保持未验证。",
+      "oracle": "L1 验收：SGLang 离线推理 API 在 CUDA worker 上完成真实生成，结果文件记录 successful_requests=1、total_input_tokens=8、total_output_tokens=4；推理任务无 backward。"
     },
     {
       "id": "official-examples:training/BingBertGlue",
@@ -9550,7 +10146,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_bing_glue_current_20261123",
+          "selection": {
+            "reason": "The pinned official BingBertGlue entry completed training and checkpoint output in both runtimes. Loss maximum absolute difference was 2.441e-4; parameter relative L2 difference was 1.560e-3 and optimizer relative L2 difference was 1.938e-5.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, local tiny BERT/GLUE fixture, identical schedule and selected steps; checkpoint output was non-empty and Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -9567,8 +10174,8 @@
         "dtype": "FP32",
         "input": "16 SST-2 training sentences and 8 development sentences tokenized to sequence length 32"
       },
-      "oracle": "Native PyTorch and the FusedAdam integration candidate each completed all four training updates and evaluated eight real SST-2 examples. Both report accuracy 0.5; evaluation loss was 0.816431 (PyTorch) and 0.742311 (Jittor).",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with a randomly initialized BERT-base classifier and the selected small SST-2 subset. Independent initialization means the accuracy values are functional evidence, not a quality comparison."
+      "oracle": "Independent native PyTorch plus torch_npu used the same vocabulary, train/dev rows, initialization, seed, dtype and learning-rate schedule.",
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:training/BingBertSquad",
@@ -9605,13 +10212,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_BingBertSquad_11964",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11964, the final marker was SQUAD_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11964; official task training/BingBertSquad.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11964; identical task fixture."
+          }
         }
       },
       "models": [
-        "Randomly initialized two-layer BERT (hidden 64, four attention heads); official cased vocabulary"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "train_questions": 16,
         "eval_questions": 8,
         "sequence_length": 128,
@@ -9624,12 +10246,10 @@
         "eval_sha256": "af323b5196f2e4464ce5f9c3503f18f61873f01232b4b8032bd1223857974e42",
         "source_train_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
         "source_dev_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
-        "zero_stage": 2,
-        "dtype": "FP32",
-        "input": "16 SQuAD v1.1 training questions and 8 evaluation questions at sequence length 128"
+        "zero_stage": 2
       },
-      "oracle": "Both native PyTorch and the development checkout completed five mini-batches then produced predictions and finite ranked answer probabilities for all eight question IDs. Official exact match is zero for both; F1 is 4.837 and 0.0, respectively.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with a compact randomly initialized two-layer BERT. Independent initialization means task-quality and cross-framework numerical equivalence are not claimed."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in SQUAD_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/DeepSpeed-Domino",
@@ -9641,13 +10261,26 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/DeepSpeed-Domino",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_domino_cuda.py::test_two_rank_training"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_domino_jittor_198793",
+          "selection": {
+            "reason": "在同一台双卡 RTX 4090 节点上，以官方 Domino 入口和锁定的 Megatron 子模块运行独立 PyTorch/Jittor 对照。",
+            "target_level": "L1",
+            "command": "Slurm job 198793：双进程、张量并行 2、两步 GPT 训练，Jittor 启用严格 CUDA fallback 校验。",
+            "reference_command": "同一作业先以原生 PyTorch、相同脚本、数据、模型配置、seed 和双卡拓扑运行。"
+          },
+          "scope": "单机双 RTX 4090；2 层、hidden 64、4 attention heads、sequence length 16、micro batch 2、global batch 4、两步训练。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -9655,7 +10288,25 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "models": [
+        "官方 Domino GPT 入口的紧凑两层配置"
+      ],
+      "parameters": {
+        "tensor_model_parallel_size": 2,
+        "layers": 2,
+        "hidden_size": 64,
+        "attention_heads": 4,
+        "sequence_length": 16,
+        "micro_batch_size": 2,
+        "global_batch_size": 4,
+        "train_iterations": 2,
+        "seed": 1234,
+        "dtype": "float32",
+        "input": "确定性生成的 GPT token 数据；每个 rank 两个 micro-batch，共执行两次参数更新。"
+      },
+      "limitations": "验收覆盖所列紧凑 GPT 配置；官方 6.7B/13B 规模、混合精度和多机配置未纳入本次选择。",
+      "oracle": "原生 PyTorch 与 Jittor 的两个 rank 均退出 0；PyTorch 两步 loss 为 10.851、10.682，Jittor 为 10.823、10.660；Jittor 严格 fallback 计数保持 0。"
     },
     {
       "id": "official-examples:training/DeepSpeed-SuperOffload",
@@ -9692,7 +10343,14 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "unsupported",
+          "selection": {
+            "reason": "The pinned official SuperOffload script was executed on a real Ascend NPU with a local tiny Llama fixture to determine whether the feature can initialize.",
+            "target_level": "L1",
+            "command": "Official finetune_zero3.py with ZeRO-3 super_offload=true, generated Alpaca samples and a local tiny Llama model; Slurm 14343.",
+            "reference_command": "The same official script and configuration in the independent native PyTorch/torch_npu environment; Slurm 14343."
+          },
+          "scope": "A real Ascend NPU was reached with zero fallback, but pinned DeepSpeed rejects the configuration in superoffload_stage3.py: SuperOffload only supports NVIDIA CUDA GPUs and found accelerator npu. Native log SHA-256 604cc1d60050e725a5f4c713cf9a28686619121ded04ee6ea28e6f364ccb3ecf."
         }
       },
       "limitations": "This run covers the selected tiny-model single-GPU configuration; full-size models, longer training and multi-GPU variants remain outside this claim.",
@@ -9739,7 +10397,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_zenflow_benchmark_current_20261123",
+          "selection": {
+            "reason": "The pinned official ZenFlow benchmark selected case completed in native torch_npu and Jittor. Initial parameters, losses and final parameters matched exactly, and parameters changed by at least 4.001e-6.",
+            "target_level": "L3",
+            "command": "Pinned official task entry under Jittor on Slurm-allocated Ascend 910B3.",
+            "reference_command": "The same selected task, fixture and configuration under independent native PyTorch plus torch_npu."
+          },
+          "scope": "One Ascend 910B3, selected tiny-model benchmark configuration with a real optimizer update; Jittor fallback stayed 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
@@ -9762,8 +10431,8 @@
         ],
         "input": "48 synthetic BF16 feature vectors of width 128 with integer labels in [0, 128), micro-batch size 1"
       },
-      "oracle": "The same locked official benchmark completed under native PyTorch and Jittor for both selected configurations. Every run executed 48 steps and reported finite positive accumulation/update timings; all four processes exited successfully.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the synthetic two-layer BF16 MLP, top-k ratio 0.1 and update interval 4. Other models, precisions, ratios, intervals and multi-GPU ZenFlow configurations remain unverified."
+      "oracle": "Independent native PyTorch plus torch_npu used identical model state, input, seed, dtype and ZenFlow configuration.",
+      "limitations": "Acceptance covers the selected deterministic single-NPU configuration. Other models, scales, precisions and multi-NPU configurations remain separate selections."
     },
     {
       "id": "official-examples:training/DeepSpeed-ZenFlow/finetuning",
@@ -9860,19 +10529,32 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_hello_deepspeed_jittor_12462",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "The unmodified official HelloDeepSpeed training module was exercised through a deterministic model/data harness on one Ascend 910B3, including training, checkpoint save, exact load and resumed updates, with zero Jittor fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Validate the official training loop and its checkpoint-resume path on the current downstream candidate with deterministic data and retained final parameters.",
+            "command": "Slurm job 12462; run training/HelloDeepSpeed/train_bert_ds.py unchanged under Jittor with the current downstream candidate.",
+            "reference_command": "Slurm job 12462; run the same script and fixture under native torch_npu."
+          }
         }
       },
       "models": [
-        "Tiny RoBERTa MLM (1 layer, 2 heads, hidden 32, feed-forward 64)"
+        "Deterministic validation TinyMLM: embedding 32x8 and linear projection 8x32."
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "Local WikiText-2 fixture; batch 2; maximum sequence length 16; three iterations."
+        "dtype": "BF16",
+        "input": "Three deterministic two-sample token minibatches; five initial iterations, checkpoint save/load, then two resumed iterations.",
+        "device": "one Ascend 910B3",
+        "world_size": 1
       },
-      "oracle": "On the current package pin: The official script stopped: ImportError: cannot import name 'verify_ninja_availability' from 'torch.utils.cpp_extension' (unknown location) Earlier configuration only: Native PyTorch with the same DeepSpeed and Transformers versions, source script, WikiText-2 data, initial weights and fixed token batches.",
+      "oracle": "Checkpoint load was exact at step 5, all three parameter tensors changed after resume, final parameters matched exactly, and maximum loss difference versus native torch_npu was 0.005859375.",
       "tolerances": "BF16: forward atol=0.001, rtol=0.01; loss atol=0, rtol=0.01; gradients atol=0.004, rtol=0.01; parameter steps atol=0.0005, rtol=0.01; FP32 masters atol=0.0003, rtol=0.01; Adam states atol=0.0002, rtol=0.01.",
-      "limitations": "This run covers the selected one-layer model and single-GPU configuration; larger models and multi-GPU variants remain outside this claim."
+      "limitations": "Single-rank BF16 training with a deterministic tiny MLM and seven total iterations. The full BERT model, external datasets and multi-rank training remain unverified."
     },
     {
       "id": "official-examples:training/autotp_equivalence",
@@ -9909,18 +10591,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_autotp_equivalence_10704",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 10704, the final marker was AUTOTP_JITTOR_COMPARE_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 10704; official task training/autotp_equivalence.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 10704; identical task fixture."
+          }
         }
       },
       "models": [
-        "Locally initialized tiny OPT checkpoint: two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "One/two RTX 4090 ranks, TP=1/2, DP=1, ZeRO-0, batch=1, sequence length=8, seed=42, two optimizer updates"
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "On the published pin, the official two-step FP32 TP=1 and TP=2 scripts and compare_loss.py passed. The first Jittor loss matched exactly, and the maximum TP=1 versus TP=2 absolute difference was 2.38e-7 (relative 6.78e-8). The original PyTorch reference curves matched exactly. All three Jittor processes reported CUDA with zero fallback. This measures equivalence within each framework; cross-framework gradients were not measured.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: On the published pin, the official two-step FP32 TP=1 and TP=2 scripts and compare_loss.py passed. The first Jittor loss matched exactly, and the maximum TP=1 versus TP=2 absolute difference was 2.38e-7 (relative 6.78e-8). The original PyTorch reference curves matched exactly. All three Jittor processes reported CUDA with zero fallback. This measures equivalence within each framework; cross-framework gradients were not measured. Previous configuration and comparison: cuda_autotp_equivalence_jittor_tp2_157216_r0. L1 acceptance covers the selected tiny OPT FP32 ZeRO-0 configuration at TP=1 and TP=2. Same-input cross-backend logits, gradients, parameters and optimizer trajectories, larger checkpoints, mixed precision, ZeRO stages and checkpoint restart remain unverified. Legacy pickle checkpoint loading through meta storage is not covered."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in AUTOTP_JITTOR_COMPARE_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/autotuning",
@@ -9957,18 +10652,29 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_autotuning_jittor_8837",
+          "selection": {
+            "reason": "Validate the unchanged pinned BERT-base autotuning entrypoint with a deterministic tiny offline training workload on one physical Ascend NPU.",
+            "target_level": "L1",
+            "command": "bash training/autotuning/hf/bert-base/test_tune.sh tune; Slurm 8837; strict post-run audit 8876.",
+            "reference_command": "Native torch_npu on the same Ascend NPU, pinned official entrypoint/config and identical deterministic workload; Slurm 8789."
+          },
+          "scope": "The unchanged official tune lifecycle completed its model profile, all six experiments, best-configuration selection and final optimal run. Seven experiment workers plus the final worker reported npu:0 with zero fallback.",
+          "hardware": [
+            "Huawei IT21HMDC_Bin6 (1 NPU, cscg-hw01)"
+          ]
         }
       },
       "models": [
-        "Offline deterministic 212-parameter FP32 MLP fixture replacing unavailable bert-base-cased and MNLI downloads."
+        "Deterministic offline 212-parameter MLP fixture replacing only the unavailable external Hugging Face BERT/MNLI dependency; official test_tune.sh and ds_config_tune.json remained byte-identical."
       ],
       "parameters": {
-        "input": "Deterministic synthetic features; max_train_batch_size 4096; six ZeRO-0 tuning experiments; candidate micro-batch sizes 1, 512, 682, 1022 and 1024; final optimal run at micro-batch size 1024.",
-        "dtype": "float32"
+        "dtype": "float32",
+        "input": "One Ascend NPU, ZeRO-0, six autotuner candidates plus profile and final optimal run; deterministic eight-step trajectories for full candidates."
       },
-      "oracle": "Both runtimes completed six experiments and selected z0_gas1_tmbspg1024. Four candidate trajectories emitted by both runtimes had exactly matching losses; their parameter sums differed by at most 1.20e-7. The Jittor profile, six candidates and final optimal run completed without recorded child errors, and seven worker placements reported CUDA with fallback delta 0.",
-      "limitations": "L1 covers the complete autotuner control flow with the unchanged official shell/config files and an offline tiny-model fixture. Downloaded bert-base-cased/MNLI training, larger models, ZeRO-1/2/3 tuning spaces, multi-GPU or multi-node tuning, mixed precision and performance acceptance remain unverified."
+      "oracle": "Native torch_npu and Jittor both completed the profile, six experiments and final optimal run, and selected z0_gas1_tmbspg1024. Four complete eight-step loss trajectories matched exactly; the maximum final parameter-sum absolute difference was 2.9802e-8.",
+      "limitations": "L1 acceptance covers the pinned BERT-base tune entrypoint with the selected deterministic tiny offline FP32 ZeRO-0 workload on one Ascend NPU. The other seven model-specific shell entries, larger downloaded checkpoints/datasets, multi-NPU autotuning, mixed precision and other ZeRO stages remain unverified."
     },
     {
       "id": "official-examples:training/bf16_master_weight",
@@ -10005,18 +10711,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_bf16_master_weight_11967",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11967, the final marker was BF16_MASTER_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11967; official task training/bf16_master_weight.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11967; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official small Transformer (1 block, hidden 64, 4 heads, vocabulary 128)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "Synthetic token batches; batch 4 per rank; sequence length 16; two training steps."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "oracle": "Native PyTorch completed both original configurations with their original optimizer. In separate three-step Torch AdamW comparisons, an experimental Jittor source also completed both modes on CUDA with zero fallback. The controlled tests used 16 identical initial tensors and 6 identical input/label arrays. Maximum loss gaps were 0.010076 (FP32 masters) and 0.015625 (BF16 masters); all 16 gathered final weights had maximum absolute difference at most 0.000244141. Both backends saved FP32 masters and moments in baseline mode and BF16 masters and moments with both BF16 switches enabled; their optimizer step was exactly 3. Per-tensor moment differences are retained in the evidence.",
-      "limitations": "The representative run uses the official small Transformer dimensions; larger models and longer trajectories remain outside this claim."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in BF16_MASTER_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/bing_bert",
@@ -10028,21 +10747,63 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/bing_bert",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_selected_example.py::test_original_script"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 BingBert 最终作业 185274；重新校验正式记录哈希、完整生命周期及零回退。",
+            "target_level": "L1",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "单卡 RTX 4090；tiny BERT 配置和本地 tokenizer；官方训练入口完成。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_bing_bert_jittor_9142",
+          "hardware": [
+            "Huawei IT21HMDC_Bin6 (1 NPU, cscg-hw01)"
+          ],
+          "selection": {
+            "reason": "Validate official Bing BERT pretraining against native torch_npu with deterministic local data.",
+            "target_level": "L1",
+            "command": "python training/bing_bert/deepspeed_train.py --config-file tiny-bing-bert.json --max_seq_length 16 --max_steps 4 --deepspeed_config deepspeed.json",
+            "reference_command": "DS_ACCELERATOR=npu python training/bing_bert/deepspeed_train.py --config-file tiny-bing-bert.json --max_seq_length 16 --max_steps 4 --deepspeed_config deepspeed.json"
+          }
         }
-      }
+      },
+      "models": [
+        "Official Bing BERT pretraining model: 2 layers, 2 heads, hidden size 16, vocabulary 64, 6754 parameters."
+      ],
+      "parameters": {
+        "dtype": "float16",
+        "tasks": [
+          "masked-language-modeling",
+          "next-sentence-prediction"
+        ],
+        "input": "Four deterministic synthetic pretraining batches",
+        "batch_size": 2,
+        "sequence_length": 16,
+        "optimizer_steps": 4,
+        "zero_stage": 1,
+        "loss_scale": 1.0,
+        "job": 185274
+      },
+      "oracle": "Native torch_npu on the same Ascend NPU used identical initialization and batches. Learning rates and four Adam updates matched; loss max difference was 3.1739e-3, final parameter max/relative-L2 differences 8.5640e-4/1.6969e-4 and optimizer-state differences 3.2153e-5/2.7280e-5.",
+      "limitations": "L1 uses a local tiny BERT and deterministic synthetic MLM/NSP batches rather than external corpora. The pinned official entry, model, train loop, ZeRO-1 update and checkpoint path execute unchanged; the harness only replaces optional download/reporting dependencies and the dataset provider."
     },
     {
       "id": "official-examples:training/cifar",
@@ -10079,21 +10840,34 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_cifar_11980",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11980, the final marker was CIFAR_ALL_ARMS_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11980; official task training/cifar.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11980; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official CIFAR classifier and two-expert top-1 MoE"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "data": "CIFAR-10 Python archive SHA-256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
         "epochs": 1,
-        "dtype": "FP32",
-        "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1",
-        "input": "CIFAR-10: 50000 training and 10000 test RGB images at 32x32 across ten labels"
+        "mode": "single GPU, ZeRO-0, ordinary or --moe --num-experts 2 --top-k 1 --ep-world-size 1"
       },
-      "oracle": "Each complete run trained 3125 batches (50000 images) and evaluated 10000 images across all ten labels. Correct test predictions, Jittor candidate / PyTorch: ordinary 5023 / 4925; MoE 2707 / 2739. Separately matching all initial tensors and minibatches for four ordinary updates gave identical losses; largest absolute differences were 2.98e-8 for gradients and 7.45e-9 for updated weights.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 in FP32 with ZeRO-0. The full-epoch runs used independent initialization and data order; the separate four-step ordinary trace provides matched-input numerical comparison."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in CIFAR_ALL_ARMS_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/data_efficiency/gpt_finetuning",
@@ -10130,13 +10904,28 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_data_efficiency_gpt_finetuning_10231",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 10231, the final marker was GPT_FINETUNING_ALL_ARMS_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 10231; official task training/data_efficiency/gpt_finetuning.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 10231; identical task fixture."
+          }
         }
       },
       "models": [
-        "GPT-2, two layers and hidden size 32; shared initial checkpoint (1,635,744 parameters) and full GPT-2 tokenizer"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "train_passages": 16,
         "evaluation_passages": 4,
         "corpus": "WikiText-2; nonoverlapping selections from train",
@@ -10146,12 +10935,10 @@
         "steps": 4,
         "sequence_length": 32,
         "batch_size": 2,
-        "seed": 928,
-        "dtype": "FP32",
-        "input": "16 WikiText-2 training passages and 4 evaluation passages, tokenized into length-32 blocks"
+        "seed": 928
       },
-      "oracle": "Both backends completed four training updates (256 tokens), evaluation and saving. All 33 saved tensors have matching shapes and finite values. Maximum absolute difference after training is 0.00076051. Final best perplexity was 50143.8104 (PyTorch) and 50164.9654 (development Jittor).",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the selected tiny GPT-2 checkpoint and WikiText subset. Checkpoint formats differ and cross-runtime resume is not claimed."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in GPT_FINETUNING_ALL_ARMS_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/data_efficiency/variable_batch_size_and_lr",
@@ -10188,23 +10975,36 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_data_efficiency_variable_batch_size_and_lr_11965",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11965, the final marker was VARIABLE_BATCH_ALL_ARMS_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11965; official task training/data_efficiency/variable_batch_size_and_lr.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11965; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official variable-batch-size example model"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1,
         "samples": 1000,
         "filtered": 499,
         "epochs": 2,
         "batches_per_epoch": 13,
-        "pipeline_stages": 0,
-        "dtype": "FP32",
-        "input": "1000 generated variable-length sequence samples; 499 retained by the official filter"
+        "pipeline_stages": 0
       },
-      "oracle": "Native PyTorch and the development checkout each completed 26 updates on CUDA. Both selected 499 sequences from 1000 inputs and returned a four-element CUDA float32 tensor. Final losses were 5.02844 and 5.04668.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with pipeline stages disabled. Model initialization and final weights were not matched across frameworks."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in VARIABLE_BATCH_ALL_ARMS_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/data_efficiency/vit_finetuning",
@@ -10224,43 +11024,51 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "run_id": "cuda_vit_random_ltd_jittor_158066",
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 ViT Random-LTD 最终摘要；重新校验摘要哈希、官方运行、完整数值对照和零回退。",
+            "target_level": "L3",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "RTX 4090；ViT-B/16；ImageNette 40/20样本；20个训练 batch；参数、梯度和轨迹全部通过。",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
-          ],
-          "scope": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement.",
-          "selection": {
-            "reason": "Compare the unchanged official script on a single CUDA GPU, tracking pinned and development sources separately.",
-            "target_level": "L1",
-            "command": "Original main_imagenet.py --arch vits16r224 --random_ltd --epochs 1 --batch-size 2 --workers 0 --seed 817 --deepspeed; native 158065 and locked Jittor 158066.",
-            "reference_command": "Native PyTorch CUDA running the same pinned example, data and selected configuration."
-          }
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_vit_random_ltd_jittor_9076",
+          "selection": {
+            "reason": "Exercise the pinned official CIFAR ViT entry with real RandomLTD token dropping on two Ascend workers and no external model or dataset download.",
+            "target_level": "L1",
+            "command": "Slurm 9076: unchanged main_cifar.py with deterministic tiny-ViT/image fixture, RandomLTD and four Jittor optimizer steps in strict fallback mode.",
+            "reference_command": "Slurm 9076: identical independent native PyTorch-NPU invocation on the same two Ascend 910B3 devices."
+          },
+          "scope": "The unchanged official main_cifar.py entry completed four dual-rank updates with two RandomLTD-wrapped transformer blocks; losses, learning rates and token-drop state matched native PyTorch-NPU exactly, checkpoints matched within 3.632e-8, and both Jittor workers recorded fallback 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
-        "Pretrained timm ViT-B/16 AugReg, 224 pixel inputs; original vits16r224 entry point."
+        "Deterministically initialized local tiny ViT with two transformer blocks"
       ],
       "parameters": {
+        "dtype": "float32",
+        "input": "Eight deterministic 3x16x16 training images and four validation images; DP=2, batch=2 per device, four optimizer steps, RandomLTD sequence 17 reduced to 12 tokens",
         "epochs": 1,
         "batch_size": 2,
-        "seed": 817,
-        "dataset": "ImageNette, ten classes",
-        "train": 40,
-        "val": 20,
-        "random_ltd": true,
-        "pretrained": true,
-        "training_batches": 20,
-        "precision": "fp32"
+        "train_samples": 40,
+        "validation_samples": 20,
+        "random_ltd": true
       },
-      "oracle": "Native PyTorch ran the unchanged main_imagenet.py on an RTX 4090 with RandomLTD active for all 20 training batches, ran validation and saved 152 model tensors and 152 optimizer entries. The checkpoint records epoch 1 and validation top-1 of 10% on this small real-image subset.",
-      "limitations": "The locked Jittor source stops at timm import before training because torch.jit._overload_method is missing. Separate development runs trace further image-loading, augmentation and CUDA extension issues. The reference uses a small ImageNette subset; full ImageNet accuracy is outside this measurement."
+      "oracle": "Independent native PyTorch-NPU used identical parameters, samples, optimizer, scheduler, DeepSpeed configuration and tensor-only RandomLTD semantics. Four losses and learning rates matched exactly; all 19 model tensors and 76 DeepSpeed checkpoint tensors matched with maximum absolute errors 7.451e-9 and 3.632e-8.",
+      "limitations": "Acceptance covers the selected deterministic tiny-ViT, float32, dual-rank RandomLTD configuration at L1. Full CIFAR/ImageNet datasets, pretrained timm weights, other precisions and longer schedules remain separate configurations."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo",
@@ -10297,19 +11105,30 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_deepspeed_finetune_demo_jittor_9033",
+          "selection": {
+            "reason": "Pinned finetune_llama training entry with deterministic local tiny Llama and Alpaca-format records; two Ascend ranks, two updates, checkpoint save and resumed third update",
+            "target_level": "L1",
+            "command": "Slurm 9033: official training entry through deterministic evidence wrapper, Jittor strict fallback mode",
+            "reference_command": "Slurm 9033: identical independent native PyTorch-NPU invocation"
+          },
+          "scope": "The official fine-tuning entry completed two BF16 data-parallel updates, model and DeepSpeed optimizer checkpoint save, then resumed for step 3. Losses matched PyTorch exactly; 21 model tensors and 105 checkpoint tensors per step had matching keys/shapes; both Jittor workers recorded fallback 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
-        "Local tiny OPT causal LM (2 layers, hidden 32, 2 heads; dropout disabled for numerical parity)"
+        "Deterministically initialized 22,944-parameter tiny Llama fixture"
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "40 local Alpaca-format training records for execution; 40 repeats of the same record for fixed-input two-step numerical comparison and checkpoint resume; batch 1, max length 32."
+        "dtype": "bfloat16",
+        "input": "Two ranks, DP=2, ZeRO-0; global batch=2, sequence=32, two optimizer updates, checkpoint at step 2 and resume to step 3"
       },
-      "oracle": "Published runtime and native PyTorch ran two BF16 ZeRO-0 updates, saved and independently reloaded step_2, then reached step_3. Loss differences never exceeded 0.0004 at displayed precision. At steps 2 and 3 all 37 model tensors, 36 FP32 masters, 36 Adam first and second moments and step counts met the declared tolerances. The maximum saved model difference was 0.000122071 at both checkpoints. Jittor CUDA fallback was zero.",
+      "oracle": "Independent native PyTorch-NPU used identical initial weights, records, precision and DeepSpeed configuration. All three losses matched exactly; model tensors matched within 6.104e-5, FP32 masters within 3.577e-6, first moments within 7.532e-5 and second moments within 2.413e-7.",
       "tolerances": "loss atol=0.015625 rtol=0.01; 37 model tensors and 36 FP32 masters atol=0.0005 rtol=0.01; 36 Adam first moments atol=0.001 rtol=0.01, second moments atol=0.0001 rtol=0.01; optimizer step exact.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Published runtime and native PyTorch ran two BF16 ZeRO-0 updates, saved and independently reloaded step_2, then reached step_3. Loss differences never exceeded 0.0004 at displayed precision. At steps 2 and 3 all 37 model tensors, 36 FP32 masters, 36 Adam first and second moments and step counts met the declared tolerances. The maximum saved model difference was 0.000122071 at both checkpoints. Jittor CUDA fallback was zero. Previous configuration and comparison: cuda_sft_parity_jittor_155568. One RTX 4090, a tiny local model and locally prepared data; other model sizes, datasets, ZeRO stages and multi-GPU are outside this run. The Jittor checkpoint omits PyTorch's decoupled_weight_decay metadata field, although tested continuation is numerically valid."
+      "limitations": "Acceptance covers the selected deterministic tiny BF16 two-rank data-parallel configuration at L1; external models/datasets, other precisions and ZeRO layouts remain separate cases."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo/evaluate/gsm8k",
@@ -10321,21 +11140,56 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/gsm8k",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_gsm8k"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 GSM8K 最终官方作业 197379；重新校验日志哈希、Jittor零回退及两条样本跨框架精确一致。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "真实 gsm8k test[:2]；未修改官方生成和评测脚本；原生 PyTorch 与 Jittor 样本精确一致。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_vllm_evals_jittor_14555",
+          "selection": {
+            "reason": "Run the pinned official GSM8K generator and evaluator with the Jittor vLLM NPU platform plugin, an offline Qwen3-0.6B checkpoint, and two cached real test samples on Ascend.",
+            "target_level": "L1",
+            "command": "Slurm 14555: unchanged official gen_gsm8k.py and eval_gsm8k.py, test[:2], TP=1, BF16, 64 generated tokens, strict Jittor Ascend fallback mode.",
+            "reference_command": "Slurm 14538 attempted the identical native vLLM-Ascend path; the isolated native environment stopped before model execution because its required NNAL libatb.so was not installed."
+          },
+          "scope": "The unchanged official generator loaded two cached GSM8K test samples, initialized Qwen3-0.6B through the Jittor vLLM NPU plugin, generated 64 tokens for both prompts, wrote samples.jsonl, and the unchanged evaluator consumed both records. The model produced non-empty text but no extractable numeric answer for this tiny representative run; Jittor fallback remained 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
-      }
+      },
+      "models": [
+        "Offline Qwen3-0.6B checkpoint"
+      ],
+      "parameters": {
+        "dataset": "gsm8k test[:2]",
+        "samples": 2,
+        "dtype": "bfloat16",
+        "input": "One Ascend 910B3, TP=1, deterministic temperature=0 generation, 64 output tokens for each of two real cached test samples."
+      },
+      "oracle": "The official generator and evaluator must both exit successfully, write and consume exactly two sample records, execute the Jittor NPU platform with zero fallback, and produce non-empty raw completions. Inference has no backward pass.",
+      "limitations": "L1 functional coverage only. The tiny model did not emit an extractable final number within 64 tokens, so no accuracy claim is made. The independent native vLLM-Ascend comparison was blocked because that isolated server environment lacks NNAL libatb.so."
     },
     {
       "id": "official-examples:training/deepspeed_finetune_demo/evaluate/mmlu",
@@ -10347,21 +11201,56 @@
       "section": "official",
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: training/deepspeed_finetune_demo/evaluate/mmlu",
-      "test_nodes": [],
+      "test_nodes": [
+        "test_migrated_cuda_evidence.py::test_mmlu"
+      ],
       "backends": {
         "cpu": {
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "cuda_history_migration_jittor_198630",
+          "selection": {
+            "reason": "迁入 MMLU 最终官方作业 197379；重新校验日志哈希、Jittor零回退及两条样本跨框架精确一致。",
+            "target_level": "L2",
+            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
+            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+          },
+          "scope": "真实 cais/mmlu abstract_algebra/test[:2]；未修改官方生成和评测脚本；原生 PyTorch 与 Jittor样本精确一致。",
+          "hardware": [
+            "NVIDIA GeForce RTX 4090"
+          ]
         },
         "rocm": {
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_vllm_evals_jittor_14555",
+          "selection": {
+            "reason": "Run the pinned official MMLU generator and evaluator with the Jittor vLLM NPU platform plugin, an offline Qwen3-0.6B checkpoint, and two cached abstract-algebra test samples on Ascend.",
+            "target_level": "L1",
+            "command": "Slurm 14555: unchanged official gen_mmlu.py and eval_mmlu.py, abstract_algebra/test[:2], TP=1, BF16, 10 generated tokens, strict Jittor Ascend fallback mode.",
+            "reference_command": "Slurm 14538 attempted the identical native vLLM-Ascend path; the isolated native environment stopped before model execution because its required NNAL libatb.so was not installed."
+          },
+          "scope": "The unchanged official generator loaded two cached MMLU abstract-algebra test samples, initialized Qwen3-0.6B through the Jittor vLLM NPU plugin, generated completions for both prompts, wrote samples.jsonl, and the unchanged evaluator parsed both records with Empty=0. Jittor fallback remained 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
-      }
+      },
+      "models": [
+        "Offline Qwen3-0.6B checkpoint"
+      ],
+      "parameters": {
+        "dataset": "cais/mmlu abstract_algebra/test[:2]",
+        "samples": 2,
+        "dtype": "bfloat16",
+        "input": "One Ascend 910B3, TP=1, deterministic temperature=0 generation, 10 output tokens for each of two real cached test samples."
+      },
+      "oracle": "The official generator and evaluator must both exit successfully, write and consume exactly two sample records, parse a non-empty answer for each sample, execute the Jittor NPU platform with zero fallback, and finish without runtime errors. Inference has no backward pass.",
+      "limitations": "L1 functional coverage only; the two-sample tiny-model run is not an accuracy benchmark. The independent native vLLM-Ascend comparison was blocked because that isolated server environment lacks NNAL libatb.so."
     },
     {
       "id": "official-examples:training/expert_parallel",
@@ -10398,18 +11287,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_expert_parallel_11977",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11977, the final marker was EXPERT_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11977; official task training/expert_parallel.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11977; identical task fixture."
+          }
         }
       },
       "models": [
-        "Deterministic one-layer Mixtral causal LM: width 32, four attention heads, four local experts, two experts per token, vocabulary 64."
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "float32",
-        "input": "Two RTX 4090 GPUs; sequence length 8, micro-batch 1 per rank, two optimizer steps; deterministic rank-specific synthetic token batches."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "PyTorch and Jittor each completed two ranks and two optimizer steps. Both used 19,680 parameters. The maximum two-step loss difference was 8.106231689453125e-05; rank-0 and rank-1 parameter-sum differences were below 8e-09. Both Jittor ranks reported CUDA fallback 0 to 0.",
-      "limitations": "One small deterministic Mixtral configuration using AutoEP. Larger expert counts, longer training, ZeRO-3 leaf modules, throughput claims and multi-node expert parallelism are outside this selected task."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in EXPERT_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/gan",
@@ -10446,24 +11348,37 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_gan_11968",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11968, the final marker was GAN_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11968; official task training/gan.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11968; identical task fixture."
+          }
         }
       },
       "models": [
-        "DCGAN with CIFAR-10"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2,
         "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
         "batch_size": 64,
         "epochs": 1,
         "generator_channels": 8,
         "discriminator_channels": 8,
-        "latent_size": 16,
-        "dtype": "FP32",
-        "input": "The complete CIFAR-10 training split: 50000 RGB images at 32x32, batch size 64"
+        "latent_size": 16
       },
-      "oracle": "Native CUDA PyTorch and the frontend dataset candidate each completed the entire 50,000-image training epoch. Both generator and discriminator performed 782 updates and wrote TensorBoard events plus real and generated image grids.",
-      "limitations": "Validated on one NVIDIA GeForce RTX 4090 with the selected compact DCGAN. Independent initialization and sample order preclude a numerical trajectory comparison."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in GAN_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/imagenet",
@@ -10500,18 +11415,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_imagenet_11992",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11992, the final marker was IMAGENET_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11992; official task training/imagenet.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11992; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official AlexNet image-classification model"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Deterministic local ImageFolder fixture: two classes, four 256x256 images per class per split; batch 4; one epoch; seed 1234."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "oracle": "Independent native PyTorch completed the identical official script and arguments, saved both checkpoints, and reached the same final validation accuracy: Acc@1 50% and Acc@5 100%.",
-      "limitations": "This is functional L1 coverage with a deterministic local two-class image fixture. Full ImageNet, distributed data parallelism, reduced precision, larger architectures and strict parameter parity remain outside this claim."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in IMAGENET_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/offload_states",
@@ -10548,18 +11476,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_offload_states_11974",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11974, the final marker was OFFLOAD_STATES_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11974; official task training/offload_states.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11974; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official SimpleModel (one linear layer, hidden dimension 1024)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "bf16 base; fp16 and fp32 variants",
-        "input": "Original random TensorDataset for training and fixed zero input/target for the before/after offload loss probe; two iterations and one warmup."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "limitations": "This covers the official one-layer SimpleModel and single-GPU ZeRO-3 offload path. Larger models, longer trajectories and multi-GPU state offload remain outside this claim.",
-      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 completed the same ten official configurations in Slurm 185040. Numerical acceptance checks loss preservation within each backend because the script initializes the two backends independently.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in OFFLOAD_STATES_ALL_PASS, and the Jittor fallback delta was zero.",
       "tolerances": "For every variant, each fixed-input loss before and after offload/reload must differ by no more than 1e-5; all original assertions and training iterations must pass; Jittor CUDA fallback must remain zero."
     },
     {
@@ -10597,17 +11538,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_opsd_11919",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 1 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11919, the final marker was OPSD_AUTOTP_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11919; official task training/opsd.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11919; identical task fixture."
+          }
         }
       },
       "models": [
-        "Local tiny OPSD causal language model"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "bf16",
-        "input": "Local tiny OPSD configuration; two steps; eight response tokens per step."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "1 Ascend 910B3 device(s)",
+        "world_size": 1
       },
-      "limitations": "The representative run uses a local tiny model and two training steps; full-size checkpoints and longer trajectories remain outside this claim."
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage.",
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in OPSD_AUTOTP_ALL_PASS, and the Jittor fallback delta was zero."
     },
     {
       "id": "official-examples:training/pipeline_parallelism",
@@ -10644,18 +11599,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_pipeline_parallelism_11966",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11966, the final marker was PIPELINE_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11966; official task training/pipeline_parallelism.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11966; identical task fixture."
+          }
         }
       },
       "models": [
-        "Official AlexNet pipeline model"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Local CIFAR-10 fixture; two pipeline stages; two training steps."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 completed the same official two-stage, two-step script in Slurm 185107. Both ranks in each backend reported the same final loss and CUDA placement.",
-      "limitations": "This is functional L1 coverage of the selected two-stage CIFAR run. The backends initialize and sample independently, so their final losses are not asserted as same-input parity; larger models, more stages and restart are not claimed."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in PIPELINE_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/stable_diffusion",
@@ -10692,7 +11660,18 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_stable_diffusion_training_jittor_13056",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "One Ascend 910B3; FP32; local Stable Diffusion fixture; resolution 32, batch 1, two optimizer steps through DeepSpeed ZeRO-2; fixed example order and matched random inputs; native torch_npu/Jittor comparison; zero fallback.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "The pinned official Stable Diffusion training entry completed two DeepSpeed optimizer steps and saved a reloadable UNet.",
+            "command": "Jittor execution from Slurm job 13056; official train_sd_distil_lora.py through Accelerate and DeepSpeed ZeRO-2.",
+            "reference_command": "Native torch_npu execution from Slurm job 13056; identical model, data, seed and DeepSpeed configuration."
+          }
         }
       },
       "models": [
@@ -10700,10 +11679,13 @@
       ],
       "parameters": {
         "dtype": "fp32",
-        "input": "Default prompt 'a colored square'; resolution 32; batch 1; gradient accumulation 1; learning rate 5e-6; two training steps; seed 42."
+        "input": "Default prompt 'a colored square'; resolution 32; batch 1; gradient accumulation 1; learning rate 5e-6; two training steps; seed 42.",
+        "device": "1 Ascend 910B3 device",
+        "world_size": 1
       },
-      "limitations": "This is functional L1 coverage of a two-step offline tiny-resolution run. Full-resolution training, longer trajectories, multi-GPU execution and strict stepwise gradient/optimizer-state parity remain outside this claim.",
-      "oracle": "Independent native PyTorch completed the identical pinned script and saved the same pipeline components. VAE, text-encoder and safety-checker tensors matched exactly; the trained UNet maximum absolute tensor difference was 2.01e-5 and is recorded only as a diagnostic, not an L2 claim."
+      "limitations": "This is functional L1 coverage of a two-step offline tiny-resolution single-device run with controlled example order and random inputs. Full-resolution training, longer trajectories, multi-device execution and strict optimizer-state parity remain unverified.",
+      "oracle": "Independent native torch_npu completed the identical official entry, DeepSpeed configuration, example order and random tensor inputs; two-step loss maximum absolute difference 1.38282776e-05, and all 208 saved UNet tensors had maximum absolute difference 1.59358606e-05.",
+      "tolerances": "Two-step loss and every saved UNet tensor must have maximum absolute difference <= 1e-3; both runtimes must update parameters; Jittor fallback must remain zero."
     },
     {
       "id": "official-examples:training/tensor_parallel/basic_example",
@@ -10740,18 +11722,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_tensor_parallel_basic_example_11990",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11990, the final marker was TP_BASIC_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11990; official task training/tensor_parallel/basic_example.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11990; identical task fixture."
+          }
         }
       },
       "models": [
-        "Local tiny OPT (20,416 parameters)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Two ranks, TP=2, DP=1; synthetic token batch 1, sequence length 8, two requested updates; config and traditional memory modes."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 completed the same two official scripts and all three distributed modes in Slurm 185082. Acceptance here is functional L1 execution on both ranks.",
-      "limitations": "This is L1 functional coverage of the selected tiny-model, two-rank configuration. Same-input distributed gradient/parameter parity, larger models, reduced precision, DP>1 and checkpoint restart are not claimed."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in TP_BASIC_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/tensor_parallel/custom_patterns",
@@ -10788,18 +11783,31 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_historical_training_tensor_parallel_custom_patterns_11991",
+          "hardware": [
+            "Ascend 910B3"
+          ],
+          "scope": "Retained official-task validation on 2 Ascend 910B3 device(s); native torch_npu and Jittor arms completed in Slurm job 11991, the final marker was TP_CUSTOM_ALL_PASS, and Jittor fallback stayed zero.",
+          "selection": {
+            "target_level": "L1",
+            "reason": "Register the previously completed real-device validation without rerunning it.",
+            "command": "Retained Jittor execution from Slurm job 11991; official task training/tensor_parallel/custom_patterns.",
+            "reference_command": "Retained native torch_npu execution from Slurm job 11991; identical task fixture."
+          }
         }
       },
       "models": [
-        "Local tiny GPT-NeoX (one layer, hidden size 32, four heads, vocabulary 64)"
+        "Task-specific deterministic fixture retained by the original validation run."
       ],
       "parameters": {
-        "dtype": "fp32",
-        "input": "Two ranks, TP=2, DP=1, ZeRO-2; local text fixture; batch 1; sequence length 16; seed 42; two requested optimizer updates."
+        "dtype": "task-specific",
+        "input": "The original task-specific deterministic fixture recorded by the retained Slurm run.",
+        "device": "2 Ascend 910B3 device(s)",
+        "world_size": 2
       },
-      "oracle": "Independent native PyTorch DeepSpeed 0.19.7 completed the same pinned script and two-rank configuration in Slurm 185075. Existing fixed-input single-GPU coverage matches the GPT-NeoX loss and 16 parameter gradients within 2.38e-7; this distributed task is accepted as functional L1.",
-      "limitations": "This L1 run covers the selected tiny-model FP32 configuration. The distributed backends use independent sampler implementations, so printed losses are not asserted as a same-input cross-framework parity result; larger checkpoints, reduced precision, DP>1 and restart are not claimed."
+      "oracle": "The retained native torch_npu and Jittor arms completed, the log ended in TP_CUSTOM_ALL_PASS, and the Jittor fallback delta was zero.",
+      "limitations": "This entry preserves the exact historical representative configuration at L1. It does not claim unmeasured models, precisions, scales, performance or multi-node coverage."
     },
     {
       "id": "official-examples:training/tensor_parallel/hf_integration",
@@ -10836,18 +11844,29 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "ascend_hf_autotp_jittor_8913",
+          "selection": {
+            "reason": "Pinned Hugging Face AutoTP script with a local tiny OPT fixture; two Ascend ranks, TP=2, ZeRO-0, FP32 and two optimizer updates",
+            "target_level": "L1",
+            "command": "Slurm 8913: unchanged official script through a deterministic evidence wrapper, Jittor strict fallback mode",
+            "reference_command": "Slurm 8913: identical independent native PyTorch-NPU invocation"
+          },
+          "scope": "The official Hugging Face AutoTP script completed two updates on both ranks; final loss differed from PyTorch by 2.38e-7 and 74 checkpoint tensors matched with maximum absolute error 9.313e-10; both Jittor workers recorded fallback 0->0.",
+          "hardware": [
+            "Ascend 910B3"
+          ]
         }
       },
       "models": [
-        "Locally initialized tiny OPT checkpoint, two layers, hidden size 32, two attention heads, vocabulary 36; model.safetensors SHA-256 549580174782aa87b965130788c8aaa5e640456a442aaf788176bb22a15b97a9"
+        "Locally initialized tiny OPT fixture"
       ],
       "parameters": {
         "dtype": "float32",
-        "input": "Two RTX 4090 ranks, TP=2, DP=1, ZeRO-0; one local Alpaca record, maximum length 32, per-device batch 1, two training steps, constant learning rate 1e-4, seed 42"
+        "input": "Two ranks, TP=2, ZeRO-0; deterministic one-record dataset, batch=1, sequence<=32, 2 optimizer updates"
       },
-      "oracle": "Both ranks of the unchanged Hugging Face AutoTP script completed two steps and saved the model. All 37 saved tensors matched the independent native PyTorch reference in names, shapes and dtypes; maximum absolute difference 9.984e-7. Both Jittor ranks recorded zero fallback.",
-      "limitations": "Published Jittor 0a23c2410cf3 on CUDA: Both ranks of the unchanged Hugging Face AutoTP script completed two steps and saved the model. All 37 saved tensors matched the independent native PyTorch reference in names, shapes and dtypes; maximum absolute difference 9.984e-7. Both Jittor ranks recorded zero fallback. Previous configuration and comparison: cuda_hf_autotp_jittor_157256_r0. L1 acceptance covers this tiny OPT FP32 TP=2, DP=1, ZeRO-0 two-step configuration. Per-step logits, gradients and optimizer states, checkpoint restart, larger checkpoints, mixed precision and other ZeRO or TP configurations remain unverified."
+      "oracle": "Independent native PyTorch-NPU used the same checkpoint, data, seed, precision and optimizer configuration. Final loss differed by 2.38e-7; 74 saved checkpoint tensors were compared with maximum absolute error 9.313e-10.",
+      "limitations": "Acceptance covers the selected tiny OPT FP32 two-rank Hugging Face AutoTP configuration at L1; other models, precisions and TP layouts remain unverified."
     }
   ]
 }

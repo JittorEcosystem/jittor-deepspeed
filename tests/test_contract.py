@@ -651,6 +651,21 @@ def test_parent_rollback_removes_source_transformed_package(fake_package):
     assert not any(name == "deepspeed" or name.startswith("deepspeed.") for name in sys.modules)
 
 
+def test_parent_rollback_accepts_package_owned_export_alias(fake_package):
+    (fake_package / "runtime" / "alias.py").write_text(
+        "def alias():\n return 'owned export'\n")
+    (fake_package / "runtime" / "__init__.py").write_text(
+        "from .alias import alias\n")
+    bootstrap.arm()
+    importlib.import_module("deepspeed")
+    alias_module = sys.modules["deepspeed.runtime.alias"]
+    runtime = sys.modules["deepspeed.runtime"]
+    assert runtime.alias is alias_module.alias
+    release_runtime_hooks(bootstrap._OWNER)
+    assert not any(name == "deepspeed" or name.startswith("deepspeed.")
+                   for name in sys.modules)
+
+
 def test_foreign_finder_replacement_is_preserved_and_reported(fake_package):
     bootstrap.arm()
     finder = next(item for item in sys.meta_path if isinstance(item, bootstrap._Finder))

@@ -14,10 +14,11 @@ STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable
 def _runtime_matches_claim(recorded, current):
     if recorded == current:
         return True
-    # AutoTP, CUDA FusedAdam and ZenFlow added disjoint guarded paths. Earlier
-    # accepted tasks call at most one of them. Pin every complete bootstrap and
-    # optional-module hash in that audited chain; every other runtime file must
-    # match, so an unrelated adapter edit still invalidates inherited evidence.
+    # AutoTP, CUDA FusedAdam, ZenFlow and rollback support added disjoint
+    # guarded paths. Earlier accepted tasks call at most one of them. Pin every
+    # complete bootstrap and optional-module hash in that audited chain; every
+    # other runtime file must match, so unrelated adapter edits still
+    # invalidate inherited evidence.
     previous_mesh_bootstrap = "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
     mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
     fused_bootstrap = "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
@@ -26,20 +27,22 @@ def _runtime_matches_claim(recorded, current):
     flops_bootstrap = "5ebe8646dadaa46b6705490d573d2ee6c865365d3d763a64b4f13eea7a57d146"
     previous_cpu_adam_bootstrap = "df2b6d40e71ad6b508342f7fef6059c2868aba3f310a23b6ed396e0fa1272583"
     cpu_adam_bootstrap = "dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792"
+    rollback_bootstrap = "4fc742ffdeed62e2e7c9c9f881e344169f3b87839ae6dc15e84dcb009b69e617"
     fused_module = "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082"
     previous_cpu_adam_module = "a256941d8015a5ae29cc7e36d6b0f71bb81ddfc90e85979c5856159a7e331d10"
     previous_cpu_adam_module_2 = "f1238f3453689b034d88a6e386261a0ee64590938e7309653ca52cca6fed36ec"
     cpu_adam_module = "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if current.get("bootstrap.py") != cpu_adam_bootstrap:
+    if current.get("bootstrap.py") != rollback_bootstrap:
         return False
     if current.get("_fused_adam.py") != cpu_adam_module:
         return False
     if recorded.get("bootstrap.py") not in {
             previous_mesh_bootstrap, mesh_bootstrap, fused_bootstrap,
             zenflow_bootstrap, combined_bootstrap, flops_bootstrap,
-            previous_cpu_adam_bootstrap, cpu_adam_bootstrap}:
+            previous_cpu_adam_bootstrap, cpu_adam_bootstrap,
+            rollback_bootstrap}:
         return False
     expected_keys = set(current)
     if "_fused_adam.py" not in recorded:

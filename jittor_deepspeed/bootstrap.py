@@ -686,6 +686,13 @@ def _record_imports(module, before):
     loaded = {name: value for name, value in tuple(sys.modules.items())
               if (name == "deepspeed" or name.startswith("deepspeed."))
               and (name not in before or name == module.__name__)}
+    missing = object()
+    parent_aliases = {}
+    for name in loaded:
+        parent_name, _, child = name.rpartition(".")
+        parent = sys.modules.get(parent_name)
+        if parent is not None:
+            parent_aliases[name] = vars(parent).get(child, missing)
     def undo():
         conflicts = []
         for name, value in sorted(loaded.items(), key=lambda item: item[0].count("."), reverse=True):
@@ -695,10 +702,13 @@ def _record_imports(module, before):
                 continue
             parent_name, _, child = name.rpartition(".")
             parent = sys.modules.get(parent_name)
-            if parent is not None and vars(parent).get(child) is value:
-                delattr(parent, child)
-            elif parent is not None and child in vars(parent):
-                conflicts.append(name + " parent alias")
+            if parent is not None:
+                expected = parent_aliases.get(name, missing)
+                current_alias = vars(parent).get(child, missing)
+                if current_alias is not expected:
+                    conflicts.append(name + " parent alias")
+                elif current_alias is value:
+                    delattr(parent, child)
             sys.modules.pop(name)
         if conflicts:
             raise TransactionConflict("DeepSpeed modules replaced externally: " + ", ".join(conflicts))
