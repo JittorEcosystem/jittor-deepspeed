@@ -9,7 +9,7 @@ description = "Source-pinned DeepSpeed integration for Jittor"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE.txt"}
-dependencies = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat"]
+dependencies = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/155c7389463d8715fc245300f5702e76b6eefbc4", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/155c7389463d8715fc245300f5702e76b6eefbc4#subdirectory=compat"]
 
 [project.urls]
 Repository = "https://github.com/JittorEcosystem/jittor-deepspeed"

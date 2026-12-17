@@ -71,7 +71,7 @@ def fake_package(tmp_path, monkeypatch):
         "moe/ep_kernels.py": "_TRITON_AVAILABLE=True\n",
         "accelerator/__init__.py": "from types import SimpleNamespace\ndef get_accelerator(): return SimpleNamespace(device_name=lambda: 'cuda')\n",
         "runtime/zero/stage_1_and_2.py": "import torch\nclass DeepSpeedZeroOptimizer:\n def independent_gradient_partition_epilogue(self): return None\n def allreduce_bucket(self, *args, **kwargs): return None\n def allreduce_and_copy(self, *args, **kwargs): return None\n def get_grad_norm_direct(self, *args, **kwargs): return None\n def has_overflow_partitioned_grads_serial(self): return None\n def has_overflow(self, partition_gradients=True): return False\n def _update_model_bit16_weights(self, group_index): return None\n",
-        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None, model=None):\n  self.config=config_class\n  self.param_names = {param: name for name, param in model.named_parameters()} if model is not None else {}\n def eager(self):\n  return self.config.sentinel\n",
+        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None, model=None):\n  self.config=config_class\n  self.param_names = {param: name for name, param in model.named_parameters()} if model is not None else {}\n  self._config=config_class\n  self.module=object()\n  self._is_compiled=False\n @property\n def is_compiled(self): return self._is_compiled\n def _set_deepcompile_active(self, enabled): self.deepcompile_active=enabled\n def compile(self, backend=None, compile_kwargs=None, schedule=None, compiled_autograd_enabled=False):\n  return backend, compile_kwargs, schedule, compiled_autograd_enabled\n def backward(self, *args, **kwargs): return args, kwargs\n def eager(self):\n  return self.config.sentinel\n",
         "compile/__init__.py": "from .util import pad_tensors\n",
         "comm/__init__.py": "",
         "comm/torch.py": "import torch\nfrom types import SimpleNamespace\nclass TorchBackend:\n def init_device_mesh(self, mesh_shape, mesh_dim_names):\n  raise RuntimeError('version-gated')\ndef get_accelerator():\n return SimpleNamespace(device_name=lambda: 'cuda')\ndef build_shm_op():\n raise AssertionError('binary Torch extension unavailable')\n",
@@ -170,6 +170,116 @@ def test_used_parameter_count_is_conservative_inside_a_full_backward_hook(
     compile_module = importlib.import_module("deepspeed.compile")
     with pytest.raises(NotImplementedError, match="DeepCompile"):
         compile_module.pad_tensors([])
+
+
+def test_pinned_compat_supports_released_zero3_gradients(monkeypatch):
+    # The host harness normally hides the real Torch frontend. Load just
+    # gradient_task from the installed compat package to catch stale pins.
+    import jittor.compat as compat
+    from jittor_deepspeed._deepcompile import _released_zero3_leaf_gradient
+
+    name = "jittor.compat.torch.gradient_task"
+    path = Path(compat.__path__[0]) / "torch" / "gradient_task.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    task = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(task)
+    monkeypatch.setitem(sys.modules, name, task)
+    gradient = SimpleNamespace(shape=(4, 8))
+    parameter = SimpleNamespace(ds_id=1, ds_shape=(4, 8), shape=(0,),
+                                ds_status=object(), numel=lambda: 0)
+
+    class Tensor:
+        def backward(self):
+            return task._resolve_leaf_gradient_layout(parameter, gradient)
+
+    with runtime_hook(bootstrap._OWNER):
+        bootstrap._install_zero_gradient_layout(SimpleNamespace(Tensor=Tensor))
+        with task.leaf_gradient_layout_scope(_released_zero3_leaf_gradient):
+            assert Tensor().backward() is gradient
+            assert task._resolve_leaf_gradient_layout(parameter, gradient) is gradient
+    assert task._resolve_leaf_gradient_layout(parameter, gradient) is None
+
+
+def test_basic_deepcompile_uses_jittor_native_compiler(fake_package, monkeypatch):
+    bootstrap.arm()
+    library = importlib.import_module("deepspeed")
+    torch = importlib.import_module("torch")
+    calls = []
+    monkeypatch.setattr(
+        torch,
+        "compile",
+        lambda module, **kwargs: calls.append((module, kwargs)) or module,
+        raising=False,
+    )
+    config = SimpleNamespace(
+        compile_config=SimpleNamespace(
+            deepcompile=True,
+            passes=None,
+            free_activation=False,
+            offload_activation=False,
+            offload_opt_states=False,
+            offload_parameters=False,
+            symmetric_memory=False,
+        ),
+        elasticity_enabled=False,
+        sentinel=object(),
+    )
+    engine = library.DeepSpeedEngine(config)
+    module = engine.module
+
+    assert engine.compile(backend="inductor") is None
+    assert engine.is_compiled
+    assert engine._jittor_native_deepcompile
+    assert engine.deepcompile_active is False
+    assert calls == [(module, {"backend": "inductor"})]
+    assert engine.compile(backend="inductor") is None
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("field,value", [
+    ("passes", ["prefetch"]),
+    ("free_activation", True),
+    ("offload_activation", True),
+    ("offload_opt_states", True),
+    ("offload_parameters", True),
+    ("symmetric_memory", True),
+])
+def test_deepcompile_private_modes_remain_explicitly_unsupported(
+        fake_package, field, value):
+    bootstrap.arm()
+    library = importlib.import_module("deepspeed")
+    compile_config = SimpleNamespace(
+        deepcompile=True,
+        passes=None,
+        free_activation=False,
+        offload_activation=False,
+        offload_opt_states=False,
+        offload_parameters=False,
+        symmetric_memory=False,
+    )
+    setattr(compile_config, field, value)
+    config = SimpleNamespace(
+        compile_config=compile_config,
+        elasticity_enabled=False,
+        sentinel=object(),
+    )
+    with pytest.raises(NotImplementedError, match="FX passes"):
+        library.DeepSpeedEngine(config)
+
+
+def test_non_deepcompile_engine_preserves_upstream_compile_path(fake_package):
+    bootstrap.arm()
+    library = importlib.import_module("deepspeed")
+    config = SimpleNamespace(
+        compile_config=SimpleNamespace(deepcompile=False),
+        elasticity_enabled=False,
+        sentinel=object(),
+    )
+    engine = library.DeepSpeedEngine(config)
+
+    assert engine.compile(backend="custom", compile_kwargs={"key": "value"}) == (
+        "custom", {"key": "value"}, None, False)
+    assert not engine.is_compiled
 
 
 def test_native_parameter_tensor_bridges_are_scoped_and_cuda_graph_is_disabled(

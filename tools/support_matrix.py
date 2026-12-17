@@ -34,17 +34,27 @@ def _runtime_matches_claim(recorded, current):
     cpu_adam_module = "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if current.get("bootstrap.py") != rollback_bootstrap:
+    # Keep the original DeepCompile inventory separate from older runs.
+    integrated = "125ad49968552d72db006158cdd98f076b02f6a677550729ffa8322fa8bebd00"
+    compile_bootstrap = "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
+    compile_module = "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262"
+    if (current.get("bootstrap.py") != integrated
+            or current.get("_deepcompile.py") != compile_module):
         return False
     if current.get("_fused_adam.py") != cpu_adam_module:
         return False
+    if "_deepcompile.py" in recorded:
+        expected = current.copy()
+        expected["bootstrap.py"] = compile_bootstrap
+        del expected["_fused_adam.py"]
+        return recorded == expected
     if recorded.get("bootstrap.py") not in {
             previous_mesh_bootstrap, mesh_bootstrap, fused_bootstrap,
             zenflow_bootstrap, combined_bootstrap, flops_bootstrap,
             previous_cpu_adam_bootstrap, cpu_adam_bootstrap,
             rollback_bootstrap}:
         return False
-    expected_keys = set(current)
+    expected_keys = set(current) - {"_deepcompile.py"}
     if "_fused_adam.py" not in recorded:
         expected_keys.remove("_fused_adam.py")
     elif recorded.get("_fused_adam.py") not in {

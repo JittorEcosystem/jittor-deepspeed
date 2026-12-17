@@ -5,7 +5,7 @@
     "version": "0.19.7",
     "commit": "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
   },
-  "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "framework_commit": "155c7389463d8715fc245300f5702e76b6eefbc4",
   "integration_version": "2.0.0.dev1",
   "framework_versions": {
     "jittor": "2.0.2",

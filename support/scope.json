@@ -8448,7 +8448,7 @@
       "group": "examples",
       "detail": "DeepSpeedExamples task directory: benchmarks/deepcompile",
       "test_nodes": [
-        "test_migrated_cuda_evidence.py::test_deepcompile"
+        "test_selected_example.py::test_original_script"
       ],
       "backends": {
         "cpu": {
@@ -8456,14 +8456,14 @@
         },
         "cuda": {
           "status": "supported",
-          "run_id": "cuda_history_migration_jittor_198630",
+          "run_id": "cuda_deepcompile_jittor_192745_192746",
           "selection": {
-            "reason": "迁入 DeepCompile 最终作业 192745/192746；重新校验原始正式记录、完整 pytest 生命周期和零回退。",
+            "reason": "运行未修改的官方 DeepCompile 训练脚本，并以固定权重、固定输入的独立 PyTorch CUDA 运行核对两步损失、logits 与更新后参数。",
             "target_level": "L2",
-            "command": "Slurm job 198630：在当前 CUDA 候选上校验历史成功文件的 SHA-256、运行结论、fallback 和关键数值。",
-            "reference_command": "各任务的原生 PyTorch 与 Jittor 原始作业号、配置和结果保存在迁移记录及当前说明中。"
+            "command": "run_bench_lm.py --batch_size 1 --seq_length 32 --num_layers 1 --compile --backend inductor --bench_step 2 --warmup_step 0 --zero_stage 3 --deterministic",
+            "reference_command": "原生 PyTorch CUDA 运行同一官方脚本；另以相同固定权重、输入、BF16、ZeRO-3 和两个更新步执行数值对照。"
           },
-          "scope": "单卡 RTX 4090；官方 DeepCompile benchmark 的小型训练配置及梯度对照。",
+          "scope": "官方脚本在 Jittor CUDA 上完成两步 ZeRO-3 BF16 DeepCompile 训练，回退为零；固定输入对照覆盖损失、logits、12 个完整参数梯度和更新后参数。整数 token 输入不可微，不适用输入梯度。",
           "hardware": [
             "NVIDIA GeForce RTX 4090"
           ]
@@ -8474,31 +8474,28 @@
         "ascend": {
           "status": "unsupported",
           "selection": {
-            "reason": "The pinned DeepCompile benchmark enables the same DeepSpeed compile configuration that the Jittor adapter explicitly rejects before model execution.",
+            "reason": "The original Ascend assessment used a guard that rejected all DeepCompile configurations. Basic DeepCompile needs an Ascend rerun.",
             "target_level": "L1",
-            "command": "Initialize the pinned DeepCompile-enabled DeepSpeed configuration through the Jittor Torch frontend on Ascend; the common adapter guard is exercised.",
+            "command": "Initialize the pinned DeepCompile-enabled DeepSpeed configuration through the Jittor Torch frontend on Ascend with the previous adapter.",
             "reference_command": "Native PyTorch/torch_npu DeepCompile initialization was exercised by the paired activation benchmark on Ascend, Slurm 10971."
           },
-          "scope": "Unsupported by the current Jittor adapter: jittor_deepspeed.bootstrap.initialize raises NotImplementedError for DeepCompile before the benchmark can execute. The official benchmark additionally targets 4x8 A100/H100 CUDA nodes. Adapter guard evidence is shared with Slurm 10973."
+          "scope": "The previous adapter rejected DeepCompile during initialization. No successful Ascend run is recorded for the new basic mode. The official benchmark additionally targets 4x8 A100/H100 CUDA nodes. Adapter guard evidence is shared with Slurm 10973."
         }
       },
-      "configuration_limit": {
-        "zh": "启用 `deepcompile=True` 时，adapter 的 `_guard_engine` 会抛出 `NotImplementedError`；未启用 DeepCompile 的基线配置尚未验证。",
-        "en": "With `deepcompile=True`, the adapter `_guard_engine` raises `NotImplementedError`; baseline configurations without DeepCompile remain unverified.",
-        "source": "../jittor_deepspeed/bootstrap.py"
-      },
       "models": [
-        "官方 DeepCompile 小型 Llama 配置"
+        "本地确定性 tiny Llama：1 层、BF16"
       ],
       "parameters": {
-        "jobs": [
-          192745,
-          192746,
-          192782
-        ],
-        "dtype": "按原始运行记录",
-        "input": "单卡 RTX 4090；官方 DeepCompile benchmark 的小型训练配置及梯度对照。"
-      }
+        "dtype": "BF16",
+        "input": "单机单张 RTX 4090；固定整数 token 输入；同一固定参数；1 层 tiny Llama；两次更新；整数输入不可微。",
+        "batch_size": 1,
+        "sequence_length": 32,
+        "steps": 2,
+        "zero_stage": 3,
+        "backend": "inductor"
+      },
+      "oracle": "固定权重与输入下，Jittor/PyTorch 损失最大绝对差 2.217293e-4，logits 最大绝对差 2.568066e-3，12 个完整参数梯度最大绝对差 9.765625e-4，两步更新后参数最大绝对差 1.220703e-4；全部有限，Jittor fallback 为 0。",
+      "limitations": "验收覆盖单卡 RTX 4090、BF16、ZeRO-3、1 层 tiny Llama 和基础 DeepCompile；激活卸载、编译调度、更多卡数与性能不在本项范围内。"
     },
     {
       "id": "official-examples:benchmarks/inference",
@@ -8976,7 +8973,7 @@
             "command": "DeepCompile activation configuration through the Jittor Torch frontend on Ascend; Slurm 10973.",
             "reference_command": "The same configuration in native PyTorch/torch_npu on Ascend; Slurm 10971."
           },
-          "scope": "Native Ascend completed, but the current Jittor adapter intentionally raises NotImplementedError: DeepSpeed DeepCompile is unsupported on Jittor. Native/Jittor log SHA-256: cf23855d63f6d2bb6aa3b1a5d531f15cab2aa691d17da57a19ed1c1609e9b77e / 1edae09c418df3893e42d944f81306045e87894f0f1b2f3e0198f50e769217b4."
+          "scope": "Native Ascend completed. The tested adapter raised NotImplementedError. Activation offload is still unsupported. Native/Jittor log SHA-256: cf23855d63f6d2bb6aa3b1a5d531f15cab2aa691d17da57a19ed1c1609e9b77e / 1edae09c418df3893e42d944f81306045e87894f0f1b2f3e0198f50e769217b4."
         }
       },
       "models": [
