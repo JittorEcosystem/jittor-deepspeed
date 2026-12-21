@@ -11,9 +11,13 @@ python -m pip install -r requirements-host.txt
 python -m pytest -q
 python tools/upstream_inventory.py
 # Activated Jittor environment, separate from host contracts:
-python -m pytest -q --runtime tests/test_runtime_norm.py
+python -m pytest -q --runtime tests/test_runtime_norm.py tests/test_runtime_zero.py
+python -m pytest -q --runtime tests/test_runtime_engine.py
 python tools/run_upstream_tests.py --backend jittor --device cpu --suite config --evidence "$STATE/config.json"
 ```
+
+在启用 Jittor 前端的独立 CPU 进程中，`test_runtime_zero.py` 用受控分片描述符检查梯度与检查点恢复。
+安装 `.[upstream,test]` 后，`test_runtime_engine.py` 复用单个 Gloo 进程组，依次用真实 DeepSpeed 引擎检查 ZeRO 0 至 3。每个阶段在二输入线性层上执行两步 AdamW，核对损失、输入梯度、完整参数梯度、步数及聚合后的权重。它不覆盖多进程通信。
 
 runner 禁用外部 pytest 自动插件和环境参数，禁止写入快照缓存；收集为空或全部 skip/xfail 时非零退出。证据含每个节点的 setup/call/teardown；原始 JSON 必须在仓库外，拒绝覆盖。
 
@@ -44,3 +48,11 @@ runner 将原文官方测试复制到仓库外临时目录，不携带参考运�
 [验证记录](validation.md)
 
 支持表仅展示 NVIDIA / CUDA、AMD / ROCm、Ascend。CPU 用于内部回归和数值对拍，已有 CPU 证据保留在验证记录中；每个示例无需先通过 CPU 验收。CUDA 可直接与同一设备上的独立原生 PyTorch 对拍，ROCm、Ascend 同理；前向、相关参数与输入梯度、容差、实际设备放置及零 fallback 要求保持不变。
+
+## ZeRO 反向传播
+
+普通引擎和 DeepCompile 走同一个引擎入口。只有第 3 阶段释放到空占位的自有参数、有效分片和完整逻辑布局都匹配时，才保留完整梯度。拒绝交回常规路径。直接调用 Tensor.backward 时需要相同的分片与梯度元数据，当前引擎已设置的归属限制始终优先。支持组合接口的 Core 还会在检查点回放时保留原参数对象。旧公开 Core 仅提供梯度布局作用域。
+
+在已启用兼容前端的独立环境执行 `python -m pytest --runtime tests/test_runtime_norm.py tests/test_runtime_zero.py`。后者使用真实张量和受控的分片状态，核对梯度值、检查点钩子及异常恢复。完整分布式训练需要独立设备回执。
+
+支持页保留公开基线的历史记录。`tools/support_matrix.py` 同时核验历史来源和待验适配器的文件摘要。版本变化时要重新审核清单。新运行的校验始终使用当前实现。

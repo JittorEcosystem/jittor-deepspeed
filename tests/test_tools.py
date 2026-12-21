@@ -42,6 +42,10 @@ def test_snapshot_rejects_tamper(tmp_path, monkeypatch, mutation):
 
 
 def evidence():
+    metadata = json.loads((ROOT / 'compatibility.json').read_text())
+    versions = {**metadata['framework_versions'],
+                'integration': metadata['integration_version'],
+                'deepspeed': metadata['upstream']['version']}
     catalog = {'upstream_commit': 'abc', 'entries': [{'id': 'test'}]}
     claim = {'status': 'supported', 'run_id': 'run', 'hardware': ['CPU']}
     case = {'id': 'case', 'catalog_refs': ['test'], 'test_nodes': ['test.py::test_x'],
@@ -49,7 +53,7 @@ def evidence():
     case['backends']['cpu'] = claim
     scope = {'upstream_commit': 'abc', 'cases': [case]}
     run = {'kind': 'official_tests', 'backend': 'jittor', 'requested_device': 'cpu', 'hardware': 'CPU',
-           'probe_device': 'cpu', 'fallback_before': 0, 'fallback_after': 0, 'versions': {'integration': '2.0.0.dev1', 'compat': '2.0.2', 'jittor': '2.0.2', 'deepspeed': '0.19.7'},
+           'probe_device': 'cpu', 'fallback_before': 0, 'fallback_after': 0, 'versions': versions,
            'adapter_runtime_sha256': runtime.runtime_inventory(ROOT / 'jittor_deepspeed'),
            'exit_code': 0, 'upstream_commit': 'abc', 'collected': ['test.py::test_x'],
            'reports': [{'nodeid': 'test.py::test_x', 'when': p, 'outcome': 'passed'} for p in ['setup','call','teardown']]}
@@ -66,7 +70,11 @@ def test_evidence_accepts_exact_pass():
     'dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792',
 ])
 def test_previous_runtime_evidence_requires_pinned_upgrade(monkeypatch, recorded_bootstrap):
+    # Exercise the pinned historical upgrade with its actual inventory.
+    _, _, _, info = matrix._published_snapshot()
+    monkeypatch.setattr(matrix, "runtime_inventory", lambda root: dict(info["base_runtime_sha256"]))
     scope, results, catalog = evidence()
+    results["runtime_runs"]["run"]["adapter_runtime_sha256"] = matrix.runtime_inventory(ROOT)
     recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
     recorded.pop('_deepcompile.py')
     recorded['bootstrap.py'] = recorded_bootstrap
@@ -83,7 +91,11 @@ def test_previous_runtime_evidence_requires_pinned_upgrade(monkeypatch, recorded
 
 
 def test_previous_runtime_evidence_requires_exact_deepcompile_upgrade(monkeypatch):
+    # Exercise the pinned historical upgrade with its actual inventory.
+    _, _, _, info = matrix._published_snapshot()
+    monkeypatch.setattr(matrix, "runtime_inventory", lambda root: dict(info["base_runtime_sha256"]))
     scope, results, catalog = evidence()
+    results["runtime_runs"]["run"]["adapter_runtime_sha256"] = matrix.runtime_inventory(ROOT)
     recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
     recorded.pop('_deepcompile.py')
     recorded['bootstrap.py'] = '42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4'
@@ -567,3 +579,25 @@ def test_example_outputs_distinguishes_training_and_generation():
     tensor.device = "cpu"
     with pytest.raises(ValueError, match="CUDA"):
         example_outputs(torch, tensor)
+
+
+def test_current_source_cannot_inherit_published_device_results(monkeypatch):
+    scope, results, catalog, info = matrix._published_snapshot()
+    with pytest.raises(ValueError, match="Adapter runtime inventory"):
+        matrix.validate(scope, results, catalog)
+    monkeypatch.setattr(matrix, "runtime_inventory", lambda root: {**info["current_runtime_sha256"],
+                                                                 "unexpected.py": "f" * 64})
+    with pytest.raises(ValueError, match="Unreviewed change"):
+        matrix._published_snapshot()
+
+
+@pytest.mark.parametrize("field", ["new_device_claims", "status", "base_commit", "base_runtime_sha256"])
+def test_historical_claims_cannot_be_edited_or_promoted(tmp_path, monkeypatch, field):
+    marker = ROOT / "support/source-qualification.json"
+    info = json.loads(marker.read_bytes())
+    info[field] = 1 if field == "new_device_claims" else "different"
+    (tmp_path / "support").mkdir()
+    (tmp_path / "support" / marker.name).write_text(json.dumps(info))
+    monkeypatch.setattr(matrix, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match="Published adapter identity"):
+        matrix._published_snapshot()
