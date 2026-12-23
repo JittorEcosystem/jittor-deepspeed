@@ -25,6 +25,7 @@ from ._common import (
 )
 from ._finite import make_has_inf_or_nan
 from ._norm import make_global_norm
+from ._zero_gradient import install_engine_backward, install_tensor_backward
 
 SUPPORTED_VERSIONS = frozenset(("0.19.7",))
 UPSTREAM_COMMIT = "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
@@ -52,6 +53,7 @@ SOURCE_SHA256 = {
     "deepspeed.moe.ep_kernels": "1ac17b323e641af2855579f839bfce1687d6572670cdb96e6831ad4581068365",
     "deepspeed.runtime.zero.stage3": "3d489e136832de4506a469a3b1172d3c5d4d830cc8d73077fcf6deac8b501dab",
     "deepspeed.runtime.zero.parameter_offload": "7fec7e04a5d00a56ff88029242ea12c3dcd1a48d1c08aa868137d24f01efe340",
+    "deepspeed.runtime.zero.stage_1_and_2": "f878e5677ab1da63e905e221e0a4d6f7e8f06851adbc03f016b80bb4dd315a7f",
 }
 _OWNER = "deepspeed.activation"
 
@@ -136,37 +138,6 @@ def _count_used_parameters(parameters):
 def _has_participation_query():
     from jittor.compat.torch.gradient_task import participating_tensors
     return callable(participating_tensors)
-
-
-def _zero_partition_gradient_layout(parameter, gradient):
-    """Keep a full gradient when ZeRO temporarily exposes an empty parameter."""
-    shape = getattr(parameter, "ds_shape", None)
-    if shape is None or getattr(parameter, "ds_status", None) is None:
-        return None
-    if int(parameter.numel()) != 0:
-        return None
-    expected = tuple(int(value) for value in shape)
-    actual = tuple(int(value) for value in gradient.shape)
-    return gradient if actual == expected else None
-
-
-def _install_zero_gradient_layout(torch):
-    try:
-        from jittor.compat.torch.gradient_task import leaf_gradient_layout_scope
-    except ModuleNotFoundError as error:
-        if error.name == "jittor.compat.torch.gradient_task":
-            return False
-        raise
-
-    original = torch.Tensor.backward
-
-    @wraps(original)
-    def backward(self, *args, **kwargs):
-        with leaf_gradient_layout_scope(_zero_partition_gradient_layout):
-            return original(self, *args, **kwargs)
-
-    replace(torch.Tensor, "backward", backward, original)
-    return True
 
 
 def _zenflow_api_version(min_version=None, max_version=None):
@@ -603,6 +574,21 @@ def _install_global_norm(module):
                           original, replacement)
 
 
+def _install_zero_norm_dtype(module):
+    original = module.get_norm_dtype
+
+    @wraps(original)
+    def get_norm_dtype():
+        accelerator = module.get_accelerator()
+        if accelerator.device_name() == "npu" and accelerator.communication_backend_name() == "hccl":
+            # ACL Jittor does not implement the FP64 cast used by stock DS;
+            # retain stock accumulation dtype on every other runtime.
+            return module.torch.float32
+        return original()
+
+    replace(module, "get_norm_dtype", get_norm_dtype, original)
+
+
 def _source_version(root):
     metadata = root / "git_version_info_installed.py"
     if not metadata.is_file():
@@ -665,6 +651,7 @@ def _transform(name, source, filename):
 def _guard_engine(module):
     from ._deepcompile import install_engine
     install_engine(module, replace)
+    install_engine_backward(module.DeepSpeedEngine)
 
 
 def _record_imports(module, before):
@@ -679,7 +666,7 @@ def _record_imports(module, before):
         parent_name, _, child = name.rpartition(".")
         parent = sys.modules.get(parent_name)
         if parent is not None:
-            parent_aliases[name] = vars(parent).get(child, missing)
+            parent_aliases[name] = (parent, vars(parent).get(child, missing))
     def undo():
         conflicts = []
         for name, value in sorted(loaded.items(), key=lambda item: item[0].count("."), reverse=True):
@@ -690,9 +677,9 @@ def _record_imports(module, before):
             parent_name, _, child = name.rpartition(".")
             parent = sys.modules.get(parent_name)
             if parent is not None:
-                expected = parent_aliases.get(name, missing)
+                owner, expected = parent_aliases.get(name, (parent, missing))
                 current_alias = vars(parent).get(child, missing)
-                if current_alias is not expected:
+                if owner is not parent or current_alias is not expected:
                     conflicts.append(name + " parent alias")
                 elif current_alias is value:
                     delattr(parent, child)
@@ -940,6 +927,9 @@ class _Loader(importlib.abc.Loader):
                         _guard_engine(module)
                 else:
                     self.original.exec_module(module)
+                    if self.name == "deepspeed.runtime.zero.stage_1_and_2":
+                        _install_zero_norm_dtype(module)
+                        return
                     if self.name == "deepspeed.ops.adam.fused_adam":
                         from ._fused_adam import cuda_fused_adam_builder
                         builder = module.FusedAdamBuilder
@@ -1002,6 +992,7 @@ class _Loader(importlib.abc.Loader):
                         _install_npu_async_io_capability(module)
                         return
                     if self.name == "deepspeed.runtime.zero.stage3":
+                        _install_zero_norm_dtype(module)
                         _install_stage3_first_order_gradient(module)
                         return
                     if self.name == "deepspeed.runtime.zero.parameter_offload":
@@ -1068,7 +1059,7 @@ def _arm():
         if name == "deepspeed.compile":
             path = root / "compile" / "__init__.py"
         _check_source(name, path.read_text(encoding="utf8"))
-    _install_zero_gradient_layout(torch)
+    install_tensor_backward(torch)
     _install_native_tensor_bridge()
     finder = _Finder(root, version)
     sys.meta_path.insert(0, finder)

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "new_device_claims": 0,
+  "base_commit": "c26f65c3613dba4c5a1ab056b2ecd764a717f60b",
+  "base_runtime_sha256": {
+    "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+    "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+    "_deepcompile.py": "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262",
+    "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+    "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+    "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+    "bootstrap.py": "125ad49968552d72db006158cdd98f076b02f6a677550729ffa8322fa8bebd00"
+  },
+  "published_source_sha256": {
+    "compatibility.json": "c670de334520e151ec3d66926960161b334923e085371cea705e6ce7c8434c38",
+    "support/results.json": "4b6c9f953425ebf0515f83484897ab17849c1f47e12d98198ac4a92012db9bc5",
+    "support/scope.json": "1a0de248d0a59bbe4b5ff12398791fc29bdd924db20f1957225fba692895b661",
+    "support/tasks.json": "d3616a2d2c8688e81444db2fb21a9f6c0f8b8a9649a866a45f9a42dbde20c423",
+    "upstream/catalog.json": "37557af3b24f95830c6402015d325a71b0215c9ae9592661da6deeea2d239fa1"
+  },
+  "current_runtime_sha256": {
+    "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+    "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+    "_deepcompile.py": "ba81f2bfa61fb7a576893e5f41117d8e4b8a5187f6fd3e935e0f6c16c70f0fad",
+    "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+    "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+    "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+    "_zero_gradient.py": "a98590ef224d9a6791baab3de2f35b50b61b9febe28c278f4302402e59be3a09",
+    "bootstrap.py": "ca04107e53f0ed6c97b7dd8eee10bae416f67ae1ea2dac4269c9e1b7888ef951"
+  }
+}

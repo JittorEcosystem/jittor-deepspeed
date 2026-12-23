@@ -1,5 +1,7 @@
 # Validation records
 
+Published results at `c26f65c3613d`. The current integration awaits device verification.
+
 [中文](validation.md) · [English](validation.en.md)
 
 Representative configurations and validation results by task and device. Ordered by recommended implementation priority; complete the tasks above first.

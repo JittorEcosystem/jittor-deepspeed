@@ -1,5 +1,6 @@
 """Validate support evidence and render the sole human-readable support matrix."""
 import argparse
+import hashlib
 import json
 import validation_report
 from pathlib import Path
@@ -67,10 +68,41 @@ def _runtime_matches_claim(recorded, current):
     return all(recorded[key] == current[key] for key in expected_keys - ignored)
 
 
+# The baseline report and its adapter hashes are frozen together. This
+# digest excludes the candidate inventory, which has no historical claims.
+_HISTORY = "136de2183abf4c23988a691333140b76c7a972ae1c26d3d2414e2802a6395689"
+
+
+def _published_snapshot():
+    info = json.loads((ROOT / "support/source-qualification.json").read_bytes())
+    history = [info["base_commit"], info["base_runtime_sha256"], info["published_source_sha256"]]
+    if (info.get("schema_version") != 1 or info.get("status") != "pending"
+            or type(info.get("new_device_claims")) is not int or info["new_device_claims"] != 0
+            or hashlib.sha256(json.dumps(history, sort_keys=True).encode()).hexdigest() != _HISTORY):
+        raise ValueError("Published adapter identity or pending status changed")
+    if runtime_inventory(ROOT / "jittor_deepspeed") != info["current_runtime_sha256"]:
+        raise ValueError("Unreviewed change to the pending adapter")
+    files = {}
+    for name, digest in info["published_source_sha256"].items():
+        path = ROOT / name
+        payload = path.read_bytes()
+        if path.is_symlink() or hashlib.sha256(payload).hexdigest() != digest:
+            raise ValueError("Published support input changed: " + name)
+        files[name] = json.loads(payload)
+    scope, results = files["support/scope.json"], files["support/results.json"]
+    catalog = files["upstream/catalog.json"]
+    _validate(scope, results, catalog, info["base_runtime_sha256"])
+    return scope, results, catalog, info
+
+
 def validate(scope, results, catalog):
+    """A new claim must match the actual current adapter."""
+    return _validate(scope, results, catalog, runtime_inventory(ROOT / 'jittor_deepspeed'))
+
+
+def _validate(scope, results, catalog, expected_runtime):
     metadata = json.loads((ROOT / 'compatibility.json').read_text())
     expected_versions = {**metadata['framework_versions'], 'integration': metadata['integration_version'], 'deepspeed': metadata['upstream']['version']}
-    expected_runtime = runtime_inventory(ROOT / 'jittor_deepspeed')
     entries = {entry['id'] for entry in catalog['entries']}
     if scope['upstream_commit'] != catalog['upstream_commit']:
         raise ValueError('Support scope has a stale upstream commit')
@@ -214,19 +246,25 @@ def render(scope, catalog, english):
     return '\n'.join(lines)+'\n'
 
 
+def _historical_note(page, info, english):
+    revision = info["base_commit"][:12]
+    note = (f"Published results at `{revision}`. The current integration awaits device verification."
+            if english else f"下表保留 `{revision}` 的已发布结果。当前整合版本尚待设备验证。")
+    title, rest = page.split("\n", 1)
+    return title + "\n\n" + note + "\n" + rest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--update', action='store_true')
     args = parser.parse_args()
-    scope = json.loads((ROOT / 'support/scope.json').read_text())
-    results = json.loads((ROOT / 'support/results.json').read_text())
-    catalog = json.loads((ROOT / 'upstream/catalog.json').read_text())
+    scope, results, catalog, info = _published_snapshot()
     from feature_inventory import check_scope
     check_scope(scope, catalog)
-    validate(scope, results, catalog)
+    print('Published adapter', info['base_commit'], 'verified. Current integration is PENDING.')
     for english in (False, True):
         path = ROOT / 'docs' / ('support.en.md' if english else 'support.md')
-        text = render(scope, catalog, english)
+        text = _historical_note(render(scope, catalog, english), info, english)
         if args.update:
             path.write_text(text)
         elif path.read_text() != text:
@@ -234,7 +272,7 @@ def main():
     task_list=tasks(scope,catalog)
     for english in (False,True):
         path=ROOT/'docs'/('validation.en.md' if english else 'validation.md')
-        content=validation_report.render(task_list,results,english)
+        content = _historical_note(validation_report.render(task_list, results, english), info, english)
         if args.update:path.write_text(content)
         elif not path.exists() or path.read_text()!=content:raise ValueError('Validation document is stale')
     print('Support matrix:', len(scope['cases']), 'review scenarios')

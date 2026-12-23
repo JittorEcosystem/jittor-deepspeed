@@ -1,5 +1,5 @@
 """Host contracts use real compat mechanisms with fake framework/library modules."""
-from importlib import metadata
+from importlib import metadata, util
 import os
 from pathlib import Path
 import sys
@@ -12,7 +12,8 @@ def pytest_addoption(parser):
 def pytest_ignore_collect(collection_path, config):
     path = Path(collection_path)
     if path.name.startswith("test_"):
-        return (path.name == "test_runtime_norm.py") != config.getoption("--runtime")
+        runtime_files = {"test_runtime_norm.py", "test_runtime_zero.py", "test_runtime_engine.py"}
+        return (path.name in runtime_files) != config.getoption("--runtime")
 
 def pytest_configure(config):
     if config.getoption("--runtime"):
@@ -34,5 +35,27 @@ def pytest_configure(config):
     state._clear_resolution_caches = lambda: None
     sys.modules[state.__name__] = state
     jt.Var = type("Var", (), {})
-    torch.Tensor = type("Tensor", (jt.Var,), {})
+    # Arming the real gradient resolver wraps Tensor.backward. Numerical
+    # calls are outside this host fixture.
+    def backward(self, *args, **kwargs):
+        raise AssertionError("host fixture cannot run tensor backward")
+
+    torch.Tensor = type("Tensor", (jt.Var,), {"backward": backward})
     sys.modules.update({"jittor": jt, "jittor.compat": compat, "jittor.compat.torch": frontend, "torch": torch})
+    # Load just the genuine pure-stdlib Core resolver module from the selected
+    # compat source tree; do not expose the rest of Core's Torch frontend.
+    resolver_path = path / "torch" / "gradient_task.py"
+    if not resolver_path.is_file():
+        raise pytest.UsageError("Missing Core gradient_task source: " + str(resolver_path))
+    spec = util.spec_from_file_location("jittor.compat.torch.gradient_task", resolver_path)
+    if spec is None or spec.loader is None:
+        raise pytest.UsageError("Cannot load Core gradient_task source: " + str(resolver_path))
+    gradient_task = util.module_from_spec(spec)
+    sys.modules[spec.name] = gradient_task
+    setattr(frontend, "gradient_task", gradient_task)
+    spec.loader.exec_module(gradient_task)
+    # Host tests expose no tensor runtime. Supply the checkpoint context only.
+    from contextlib import nullcontext
+    capture = ModuleType("jittor.autograd._checkpoint_capture")
+    capture.parameter_materialization_scope = lambda resolver: nullcontext()
+    sys.modules[capture.__name__] = capture

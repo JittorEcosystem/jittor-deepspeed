@@ -1,5 +1,7 @@
 # Support overview
 
+Published results at `c26f65c3613d`. The current integration awaits device verification.
+
 [中文](support.md) · [English](support.en.md)
 
 Click a device status for tested configurations and results. Ordered by recommended implementation priority; complete the tasks above first.

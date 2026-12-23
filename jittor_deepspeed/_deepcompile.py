@@ -21,18 +21,6 @@ def _is_native_deepcompile_config(config):
                    for name in unsupported)
 
 
-def _released_zero3_leaf_gradient(parameter, gradient):
-    """Retain a full gradient while ZeRO-3 releases visible parameter data."""
-    original_shape = getattr(parameter, "ds_shape", None)
-    if getattr(parameter, "ds_id", None) is None or original_shape is None:
-        return None
-    if tuple(parameter.shape) == tuple(gradient.shape):
-        return None
-    if tuple(original_shape) != tuple(gradient.shape):
-        return None
-    return gradient
-
-
 def install_engine(module, replace):
     engine = module.DeepSpeedEngine
     original_init = engine.__init__
@@ -97,15 +85,3 @@ def install_engine(module, replace):
         return None
 
     replace(engine, "compile", compile_native, original_compile)
-
-    original_backward = engine.backward
-
-    @wraps(original_backward)
-    def backward_with_released_zero3_layout(self, *args, **kwargs):
-        if not getattr(self, "_jittor_native_deepcompile", False):
-            return original_backward(self, *args, **kwargs)
-        from jittor.compat.torch.gradient_task import leaf_gradient_layout_scope
-        with leaf_gradient_layout_scope(_released_zero3_leaf_gradient):
-            return original_backward(self, *args, **kwargs)
-
-    replace(engine, "backward", backward_with_released_zero3_layout, original_backward)

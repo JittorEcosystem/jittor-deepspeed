@@ -11,7 +11,7 @@ import jittor as jt
 
 from relocatable_contract import audit_adapter, check_source
 from jittor_deepspeed._common import UnsupportedAdapterVersion, require_version
-from jittor_deepspeed import bootstrap
+from jittor_deepspeed import bootstrap, _zero_gradient
 from jittor.compat.transaction import (
     InstallTransaction, TransactionConflict, release_runtime_hooks, runtime_hook,
 )
@@ -41,7 +41,6 @@ def fake_package(tmp_path, monkeypatch):
         "runtime/utils.py": "import torch\ndef count_used_parameters_in_backward(parameters):\n raise AssertionError('private graph task unavailable')\ndef check_internal_apis_for_count_used_parameters():\n return False\ndef get_global_norm_of_tensors(input_tensors, **kwargs):\n return (input_tensors, kwargs)\ndef mask_nan_or_inf_with_val_inplace(input, **kwargs):\n return None\ndef has_inf_or_nan(input):\n return False\n",
         "runtime/bf16_optimizer.py": "from .utils import get_global_norm_of_tensors\n",
         "runtime/zero/__init__.py": "",
-        "runtime/zero/stage3.py": "class DeepSpeedZeroOptimizer_Stage3:\n def unscale_and_clip_grads(self, sub_group_id, total_norm): return None\n",
         "runtime/zero/parameter_offload.py": "class DeepSpeedZeRoOffload:\n def __init__(self, module, *args, **kwargs): self.module=module\ndef set_z3_leaf_module(module, value): module._z3_leaf=value\n",
         "runtime/zenflow/__init__.py": "",
         "runtime/zenflow/engine.py": "from deepspeed.utils.torch import required_torch_version\n",
@@ -70,8 +69,11 @@ def fake_package(tmp_path, monkeypatch):
         "moe/__init__.py": "",
         "moe/ep_kernels.py": "_TRITON_AVAILABLE=True\n",
         "accelerator/__init__.py": "from types import SimpleNamespace\ndef get_accelerator(): return SimpleNamespace(device_name=lambda: 'cuda')\n",
-        "runtime/zero/stage_1_and_2.py": "import torch\nclass DeepSpeedZeroOptimizer:\n def independent_gradient_partition_epilogue(self): return None\n def allreduce_bucket(self, *args, **kwargs): return None\n def allreduce_and_copy(self, *args, **kwargs): return None\n def get_grad_norm_direct(self, *args, **kwargs): return None\n def has_overflow_partitioned_grads_serial(self): return None\n def has_overflow(self, partition_gradients=True): return False\n def _update_model_bit16_weights(self, group_index): return None\n",
-        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None, model=None):\n  self.config=config_class\n  self.param_names = {param: name for name, param in model.named_parameters()} if model is not None else {}\n  self._config=config_class\n  self.module=object()\n  self._is_compiled=False\n @property\n def is_compiled(self): return self._is_compiled\n def _set_deepcompile_active(self, enabled): self.deepcompile_active=enabled\n def compile(self, backend=None, compile_kwargs=None, schedule=None, compiled_autograd_enabled=False):\n  return backend, compile_kwargs, schedule, compiled_autograd_enabled\n def backward(self, *args, **kwargs): return args, kwargs\n def eager(self):\n  return self.config.sentinel\n",
+        "runtime/zero/stage_1_and_2.py": "import torch\nfrom deepspeed.runtime.zero.utils import get_norm_dtype\ndef get_accelerator():\n from deepspeed.runtime.zero.stage3 import get_accelerator\n return get_accelerator()\nclass DeepSpeedZeroOptimizer:\n def independent_gradient_partition_epilogue(self): return None\n def allreduce_bucket(self, *args, **kwargs): return None\n def allreduce_and_copy(self, *args, **kwargs): return None\n def get_grad_norm_direct(self, *args, **kwargs): return None\n def has_overflow_partitioned_grads_serial(self): return None\n def has_overflow(self, partition_gradients=True): return False\n def _update_model_bit16_weights(self, group_index): return None\n",
+        "runtime/zero/utils.py": "import torch\ndef get_norm_dtype(): return torch.double\n",
+        "runtime/zero/stage3.py": "import torch\nfrom deepspeed.runtime.zero.utils import get_norm_dtype\nclass _Accelerator:\n def __init__(self, device, backend): self.device, self.backend = device, backend\n def device_name(self): return self.device\n def communication_backend_name(self): return self.backend\n_accelerator = _Accelerator(\"cuda\", \"nccl\")\ndef get_accelerator(): return _accelerator\n_stock_get_norm_dtype = get_norm_dtype\nclass DeepSpeedZeroOptimizer_Stage3:\n def unscale_and_clip_grads(self, sub_group_id, total_norm): return None\n",
+        "runtime/zero/partition_parameters.py": "from enum import Enum\nclass ZeroParamStatus(Enum):\n AVAILABLE=1\n NOT_AVAILABLE=2\n",
+        "runtime/engine.py": "from deepspeed.compile.util import is_deepcompile_supported, compile_private\nclass DeepSpeedEngine:\n def __init__(self, config_class=None, model=None):\n  self.config=config_class\n  self.param_names = {param: name for name, param in model.named_parameters()} if model is not None else {}\n  self._config=config_class\n  self.module=getattr(config_class, 'module', object())\n  self._is_compiled=False\n @property\n def is_compiled(self): return self._is_compiled\n def _set_deepcompile_active(self, enabled): self.deepcompile_active=enabled\n def compile(self, backend=None, compile_kwargs=None, schedule=None, compiled_autograd_enabled=False):\n  return backend, compile_kwargs, schedule, compiled_autograd_enabled\n def eager(self):\n  return self.config.sentinel\n def zero_optimization_stage(self):\n  return getattr(self.config, 'zero_stage', 3)\n def backward(self, parameter, gradient, fail=False):\n  if fail: raise RuntimeError('original backward error')\n  from jittor.compat.torch.gradient_task import _resolve_leaf_gradient_layout\n  return _resolve_leaf_gradient_layout(parameter, gradient)\n",
         "compile/__init__.py": "from .util import pad_tensors\n",
         "comm/__init__.py": "",
         "comm/torch.py": "import torch\nfrom types import SimpleNamespace\nclass TorchBackend:\n def init_device_mesh(self, mesh_shape, mesh_dim_names):\n  raise RuntimeError('version-gated')\ndef get_accelerator():\n return SimpleNamespace(device_name=lambda: 'cuda')\ndef build_shm_op():\n raise AssertionError('binary Torch extension unavailable')\n",
@@ -100,6 +102,107 @@ def fake_package(tmp_path, monkeypatch):
         if name == "deepspeed" or name.startswith("deepspeed."):
             sys.modules.pop(name)
 
+
+def test_zero3_freed_leaf_resolver_is_strict_and_scope_restores(fake_package):
+    bootstrap.arm()
+    library = importlib.import_module("deepspeed")
+    status = importlib.import_module("deepspeed.runtime.zero.partition_parameters").ZeroParamStatus
+    config = SimpleNamespace(compile_config=SimpleNamespace(deepcompile=False),
+                             elasticity_enabled=False, zero_stage=3)
+
+    class TensorStub:
+        def __init__(self, shape, dtype="bf16", device="npu:0"):
+            self.shape = tuple(shape)
+            self.dtype = dtype
+            self.device = device
+        def numel(self):
+            result = 1
+            for size in self.shape:
+                result *= size
+            return result
+
+    parameter = TensorStub((0,))
+    parameter.ds_id = 17
+    parameter.ds_shape = (2, 3)
+    parameter.ds_numel = 6
+    parameter.ds_status = status.NOT_AVAILABLE
+    parameter.ds_tensor = object()
+    gradient = TensorStub((2, 3))
+    owned_module = SimpleNamespace(parameters=lambda: iter((parameter,)))
+    config.module = owned_module
+    engine = library.DeepSpeedEngine(config)
+    assert engine.backward(parameter, gradient) is gradient
+
+    from jittor.compat.torch.gradient_task import (
+        _resolve_leaf_gradient_layout, leaf_gradient_layout_scope,
+    )
+    assert _resolve_leaf_gradient_layout(parameter, gradient) is None
+
+    foreign = TensorStub((0,))
+    foreign.ds_id = parameter.ds_id
+    foreign.ds_shape = parameter.ds_shape
+    foreign.ds_numel = parameter.ds_numel
+    foreign.ds_status = status.NOT_AVAILABLE
+    foreign.ds_tensor = object()
+    assert engine.backward(foreign, gradient) is None
+
+    outer_result = TensorStub((2, 3), dtype="fp16")
+    with leaf_gradient_layout_scope(lambda p, g: outer_result):
+        assert _resolve_leaf_gradient_layout(parameter, gradient) is outer_result
+        assert engine.backward(parameter, gradient) is gradient
+        assert _resolve_leaf_gradient_layout(parameter, gradient) is outer_result
+        with pytest.raises(RuntimeError, match="original backward error"):
+            engine.backward(parameter, gradient, fail=True)
+        assert _resolve_leaf_gradient_layout(parameter, gradient) is outer_result
+    assert _resolve_leaf_gradient_layout(parameter, gradient) is None
+
+    parameter.ds_status = status.AVAILABLE
+    assert engine.backward(parameter, gradient) is None
+    parameter.ds_status = status.NOT_AVAILABLE
+    parameter.shape = (1,)
+    assert engine.backward(parameter, gradient) is None
+    parameter.shape = (0,)
+    wrong_local_gradient = TensorStub((3,))
+    assert engine.backward(parameter, wrong_local_gradient) is None
+    parameter.ds_numel = 5
+    assert engine.backward(parameter, gradient) is None
+    parameter.ds_numel = 6
+    wrong_dtype = TensorStub((2, 3), dtype="fp16")
+    assert engine.backward(parameter, wrong_dtype) is None
+    wrong_device = TensorStub((2, 3), device="cpu")
+    assert engine.backward(parameter, wrong_device) is None
+
+    config.zero_stage = 2
+    assert engine.backward(parameter, gradient) is None
+    config.zero_stage = 3
+    with pytest.raises(RuntimeError, match="original backward error"):
+        engine.backward(parameter, gradient, fail=True)
+    assert _resolve_leaf_gradient_layout(parameter, gradient) is None
+
+
+
+def test_zero3_norm_dtype_is_npu_hccl_scoped_and_transactional(fake_package, monkeypatch):
+    torch = sys.modules["torch"]
+    monkeypatch.setattr(torch, "float32", object(), raising=False)
+    monkeypatch.setattr(torch, "double", object(), raising=False)
+    bootstrap.arm()
+    stage3 = importlib.import_module("deepspeed.runtime.zero.stage3")
+    original = stage3._stock_get_norm_dtype
+    assert stage3.get_norm_dtype is not original
+
+    stage3._accelerator = SimpleNamespace(
+        device_name=lambda: "npu", communication_backend_name=lambda: "hccl")
+    assert stage3.get_norm_dtype() is stage3.torch.float32
+
+    for device, backend in (("cpu", "nccl"), ("cuda", "nccl"), ("npu", "nccl")):
+        stage3._accelerator = SimpleNamespace(
+            device_name=lambda value=device: value,
+            communication_backend_name=lambda value=backend: value)
+        assert stage3.get_norm_dtype() is original()
+        assert stage3.get_norm_dtype() is stage3.torch.double
+
+    release_runtime_hooks(bootstrap._OWNER)
+    assert stage3.get_norm_dtype is original
 
 def test_eager_engine_body_is_preserved_and_optional_calls_refuse(fake_package):
     bootstrap.arm()
@@ -172,11 +275,22 @@ def test_used_parameter_count_is_conservative_inside_a_full_backward_hook(
         compile_module.pad_tensors([])
 
 
+def _partition_fixture(monkeypatch):
+    module = ModuleType("deepspeed.runtime.zero.partition_parameters")
+    status = SimpleNamespace(AVAILABLE=object(), NOT_AVAILABLE=object())
+    module.ZeroParamStatus = status
+    monkeypatch.setitem(sys.modules, module.__name__, module)
+    gradient = SimpleNamespace(shape=(4, 8), dtype="fp32", device="cpu", numel=lambda: 32)
+    parameter = SimpleNamespace(ds_id=1, ds_shape=(4, 8), shape=(0,), ds_numel=32,
+                                ds_status=status.NOT_AVAILABLE, ds_tensor=object(),
+                                dtype="fp32", device="cpu", numel=lambda: 0)
+    return parameter, gradient
+
+
 def test_pinned_compat_supports_released_zero3_gradients(monkeypatch):
     # The host harness normally hides the real Torch frontend. Load just
     # gradient_task from the installed compat package to catch stale pins.
     import jittor.compat as compat
-    from jittor_deepspeed._deepcompile import _released_zero3_leaf_gradient
 
     name = "jittor.compat.torch.gradient_task"
     path = Path(compat.__path__[0]) / "torch" / "gradient_task.py"
@@ -184,17 +298,15 @@ def test_pinned_compat_supports_released_zero3_gradients(monkeypatch):
     task = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(task)
     monkeypatch.setitem(sys.modules, name, task)
-    gradient = SimpleNamespace(shape=(4, 8))
-    parameter = SimpleNamespace(ds_id=1, ds_shape=(4, 8), shape=(0,),
-                                ds_status=object(), numel=lambda: 0)
+    parameter, gradient = _partition_fixture(monkeypatch)
 
     class Tensor:
         def backward(self):
             return task._resolve_leaf_gradient_layout(parameter, gradient)
 
     with runtime_hook(bootstrap._OWNER):
-        bootstrap._install_zero_gradient_layout(SimpleNamespace(Tensor=Tensor))
-        with task.leaf_gradient_layout_scope(_released_zero3_leaf_gradient):
+        _zero_gradient.install_tensor_backward(SimpleNamespace(Tensor=Tensor))
+        with task.leaf_gradient_layout_scope(_zero_gradient.released_gradient):
             assert Tensor().backward() is gradient
             assert task._resolve_leaf_gradient_layout(parameter, gradient) is gradient
     assert task._resolve_leaf_gradient_layout(parameter, gradient) is None
@@ -448,7 +560,7 @@ def test_acl_host_registration_aligns_pages_and_requests_pinned_mapping(
         aclrtHostUnregister=Function("unregister"))
     monkeypatch.setattr(
         bootstrap.jt, "compiler", SimpleNamespace(has_acl=True), raising=False)
-    monkeypatch.setattr(bootstrap.os, "sysconf", lambda name: 4096)
+    monkeypatch.setattr(bootstrap.os, "sysconf", lambda name: 4096, raising=False)
     monkeypatch.setattr(bootstrap.ctypes, "CDLL", lambda name: library)
 
     manager = bootstrap._JittorPinnedMemory()
@@ -569,9 +681,7 @@ def test_stage3_marks_multihead_attention_as_leaf_before_hook_registration(monke
 
 
 def test_zero_partition_backward_keeps_full_gradient_layout(monkeypatch):
-    gradient = SimpleNamespace(shape=(4, 8))
-    parameter = SimpleNamespace(
-        ds_shape=(4, 8), ds_status=object(), numel=lambda: 0)
+    parameter, gradient = _partition_fixture(monkeypatch)
     ordinary = SimpleNamespace(shape=(4, 8), numel=lambda: 0)
     active = {}
 
@@ -598,7 +708,7 @@ def test_zero_partition_backward_keeps_full_gradient_layout(monkeypatch):
 
     torch = SimpleNamespace(Tensor=Tensor)
     with runtime_hook(bootstrap._OWNER):
-        bootstrap._install_zero_gradient_layout(torch)
+        _zero_gradient.install_tensor_backward(torch)
         resolved, untouched = Tensor().backward()
         assert resolved is gradient
         assert untouched is None
@@ -774,6 +884,37 @@ def test_parent_rollback_accepts_package_owned_export_alias(fake_package):
     release_runtime_hooks(bootstrap._OWNER)
     assert not any(name == "deepspeed" or name.startswith("deepspeed.")
                    for name in sys.modules)
+
+
+def test_release_accepts_stock_child_reexport(fake_package):
+    (fake_package / "comm/__init__.py").write_text("from .torch import build_shm_op as torch\n")
+    before = list(sys.meta_path)
+    bootstrap.arm()
+    importlib.import_module("deepspeed")
+    parent = sys.modules["deepspeed.comm"]
+    module = sys.modules["deepspeed.comm.torch"]
+    stock_alias = parent.torch
+    assert stock_alias is module.build_shm_op
+
+    release_runtime_hooks(bootstrap._OWNER)
+
+    assert sys.meta_path == before
+    assert not any(name == "deepspeed" or name.startswith("deepspeed.") for name in sys.modules)
+    assert parent.torch is stock_alias
+
+
+def test_release_detects_alias_changed_after_stock_import(fake_package):
+    (fake_package / "comm/__init__.py").write_text("from .torch import build_shm_op as torch\n")
+    bootstrap.arm()
+    importlib.import_module("deepspeed")
+    parent = sys.modules["deepspeed.comm"]
+    foreign = object()
+    parent.torch = foreign
+
+    with pytest.raises(TransactionConflict, match="deepspeed.comm.torch parent alias"):
+        release_runtime_hooks(bootstrap._OWNER)
+
+    assert parent.torch is foreign
 
 
 def test_foreign_finder_replacement_is_preserved_and_reported(fake_package):
