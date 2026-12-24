@@ -147,6 +147,7 @@ def cpu_adam_builder(original_builder):
 
 def _multi_tensor_adam(chunk_size, overflow_buffer, tensor_lists, lr, beta1,
                        beta2, eps, step, adam_w_mode, bias_correction, decay):
+    import jittor as jt
     import torch
     gradients, parameters, first_moments, second_moments = tensor_lists
     with torch.no_grad():
@@ -155,12 +156,14 @@ def _multi_tensor_adam(chunk_size, overflow_buffer, tensor_lists, lr, beta1,
             _adam_update(
                 param, grad, first, second, lr=lr, beta1=beta1,
                 beta2=beta2, eps=eps, step=step, weight_decay=decay,
-                adamw_mode=adam_w_mode, bias_correction=bias_correction)
+                adamw_mode=adam_w_mode, bias_correction=bias_correction,
+                sync=False)
+    jt.sync_all()
 
 
 def _adam_update(parameter, gradient, first_moment, second_moment, *, lr,
                  beta1, beta2, eps, step, weight_decay, adamw_mode,
-                 bias_correction):
+                 bias_correction, sync=True):
     # Both DeepSpeed Adam extensions compute in FP32 and cast only their stores.
     weight = parameter.float()
     grad = gradient.float()
@@ -177,7 +180,7 @@ def _adam_update(parameter, gradient, first_moment, second_moment, *, lr,
         (parameter, weight - lr * update),
         (first_moment, first),
         (second_moment, second),
-    ))
+    ), sync=sync)
 
 
 def _write_tensor(target, value):
@@ -185,7 +188,7 @@ def _write_tensor(target, value):
     _write_tensors(((target, value),))
 
 
-def _write_tensors(pairs):
+def _write_tensors(pairs, *, sync=True):
     """Store one Adam update, including native Vars without Torch methods."""
     # ``_update`` is a graph/storage rebind in Jittor, so writing an FP32
     # computation through it changes a BF16 parameter into FP32.  ``copy_``
@@ -211,7 +214,7 @@ def _write_tensors(pairs):
         # the destination allocation but may otherwise leave the write in the
         # lazy graph, which lets several ZenFlow steps retain aliases to old
         # optimizer buffers.  Finish the store before those buffers are reused.
-        if copied:
+        if copied and sync:
             jt.sync_all()
         return
 

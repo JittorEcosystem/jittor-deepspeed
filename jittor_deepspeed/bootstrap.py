@@ -23,8 +23,16 @@ from jittor.compat.transaction import (
 from ._common import (
     UnsupportedAdapterVersion, replace, replace_bound_aliases, require_version,
 )
-from ._finite import make_has_inf_or_nan
-from ._norm import make_global_norm
+from ._finite import (
+    make_check_overflow_serial, make_has_inf_or_nan,
+    make_zero_has_overflow_partitioned_grads_serial,
+    make_zero_has_overflow_serial,
+)
+from ._norm import (
+    make_clip_grad_norm, make_get_weight_norm, make_global_norm,
+    make_zero_grad_norm_direct, make_zero_scaled_global_norm,
+    make_zero_unscale_and_clip_grads,
+)
 
 SUPPORTED_VERSIONS = frozenset(("0.19.7",))
 UPSTREAM_COMMIT = "f5af15c2b4da10411e340850c00ba0cb5b14fd87"
@@ -38,6 +46,8 @@ SOURCE_SHA256 = {
     "deepspeed.utils.torch": "3482342c7dbbb1d2aade2a937ea0e93d51dbf12371c014ba534beee34f66dc46",
     "deepspeed.utils.pin_memory": "35bb72618875a1adddfb6ae0fe931ed4700da09d7e3e8a9c533675aedd29922d",
     "deepspeed.runtime.utils": "7abe78ded0be93f1ac41bc6cfde6035ac594cf8857784d96027e910236db9c67",
+    "deepspeed.runtime.fp16.unfused_optimizer": "f73069db3d78f50b34f032d94758e694bc5f27391c01aa7290ce604b4c80e487",
+    "deepspeed.runtime.zero.stage_1_and_2": "f878e5677ab1da63e905e221e0a4d6f7e8f06851adbc03f016b80bb4dd315a7f",
     "deepspeed.utils.debug": "03b6a1e46c5014c0cb935f5e700e43d38ffa053424ebfdc66361c520d13bd0ec",
     "deepspeed.model_implementations.features.cuda_graph": "f8a8082dc86de6ac3f6b2cc8d02a923c6185a2a64a1c6f04e424df0fc002830f",
     "deepspeed.ops.transformer.inference.diffusers_attention": "c6e1b679d4bf14297021015b04eed93486e00ab84a08e81c9e29d695f3dce0ed",
@@ -359,7 +369,8 @@ def _install_native_tensor_bridge():
             and frontend_grad.fget is not None
             and frontend_grad.fset is not None):
         def set_frontend_grad(parameter, gradient):
-            gradient = _first_order_gradient(gradient)
+            if gradient is not None:
+                gradient = _first_order_gradient(gradient)
             return frontend_grad.fset(parameter, gradient)
 
         frontend_bridge = property(
@@ -583,24 +594,174 @@ def _install_accelerator_fp64_capability(deepspeed_module):
 
 
 def _install_finite_check(module):
+    cuda_ok = _cuda_norm_allowed(jt.capability)
     original = module.has_inf_or_nan
     replacement = make_has_inf_or_nan(
-        module, original, cuda_allowed=_cuda_norm_allowed(jt.capability))
+        module, original, cuda_allowed=cuda_ok)
     replace(module, "has_inf_or_nan", replacement, original)
     replace_bound_aliases(
         "deepspeed", "has_inf_or_nan", original, replacement)
+    checker = getattr(module, "CheckOverflow", None)
+    if checker is not None and hasattr(checker, "has_overflow_serial"):
+        orig_serial = checker.has_overflow_serial
+        rep_serial = make_check_overflow_serial(
+            module, orig_serial, cuda_allowed=cuda_ok)
+        replace(checker, "has_overflow_serial", rep_serial, orig_serial)
 
 
 def _install_global_norm(module):
+    cuda_ok = _cuda_norm_allowed(jt.capability)
     original = module.get_global_norm_of_tensors
     replacement = make_global_norm(
-        module, original, cuda_allowed=_cuda_norm_allowed(jt.capability))
+        module, original, cuda_allowed=cuda_ok)
     replace(module, "get_global_norm_of_tensors", replacement, original)
     # A circular import may already have bound an alias while utils executed.
     # Later from-imports naturally see the replacement; do not eagerly import
     # bf16_optimizer here. All existing aliases share transaction ownership.
     replace_bound_aliases("deepspeed", "get_global_norm_of_tensors",
                           original, replacement)
+    orig_weight_norm = getattr(module, "get_weight_norm", None)
+    if callable(orig_weight_norm):
+        rep_weight_norm = make_get_weight_norm(
+            module, orig_weight_norm, cuda_allowed=cuda_ok)
+        replace(module, "get_weight_norm", rep_weight_norm, orig_weight_norm)
+        replace_bound_aliases("deepspeed", "get_weight_norm",
+                              orig_weight_norm, rep_weight_norm)
+    orig_clip = getattr(module, "clip_grad_norm_", None)
+    if callable(orig_clip):
+        rep_clip = make_clip_grad_norm(
+            module, orig_clip, cuda_allowed=cuda_ok)
+        replace(module, "clip_grad_norm_", rep_clip, orig_clip)
+        replace_bound_aliases("deepspeed", "clip_grad_norm_",
+                              orig_clip, rep_clip)
+
+
+def _install_zero_stage12_fast_paths(module):
+    """Batch ZeRO Stage 1/2 norm, overflow, clip, and alias-verified weight sync."""
+    cuda_ok = _cuda_norm_allowed(jt.capability)
+    zero_cls = module.DeepSpeedZeroOptimizer
+    for attr, factory in (
+        ("get_grad_norm_direct", make_zero_grad_norm_direct),
+        ("scaled_global_norm", make_zero_scaled_global_norm),
+        ("unscale_and_clip_grads", make_zero_unscale_and_clip_grads),
+        ("has_overflow_partitioned_grads_serial", make_zero_has_overflow_partitioned_grads_serial),
+        ("has_overflow_serial", make_zero_has_overflow_serial),
+    ):
+        original = getattr(zero_cls, attr, None)
+        if callable(original):
+            replace(zero_cls, attr, factory(module, original, cuda_allowed=cuda_ok), original)
+    orig_update = getattr(zero_cls, "_update_model_bit16_weights", None)
+    if callable(orig_update):
+        @wraps(orig_update)
+        def fast_update_model_bit16_weights(self, group_index):
+            flat_group = self.bit16_groups_flat[group_index]
+            if flat_group.is_contiguous():
+                base_ptr = flat_group.data_ptr()
+                elem_size = flat_group.element_size()
+                rr_groups = self.round_robin_bit16_groups[group_index]
+                rr_meta = self.round_robin_bit16_meta[group_index]
+                rr_offsets = self.round_robin_bit16_offsets[group_index]
+                indices = self.round_robin_bit16_indices[group_index]
+                aligned = True
+                for p, meta, offset in zip(rr_groups, rr_meta, rr_offsets):
+                    if (p.data_ptr() != base_ptr + offset * elem_size
+                            or p.shape != meta.shape
+                            or not p.is_contiguous()):
+                        aligned = False
+                        break
+                if aligned:
+                    for param_index, param in enumerate(self.bit16_groups[group_index]):
+                        rr_p = rr_groups[indices[param_index]]
+                        if (param.data_ptr() != rr_p.data_ptr()
+                                or param.shape != rr_p.shape
+                                or not param.is_contiguous()):
+                            aligned = False
+                            break
+                if aligned:
+                    return
+            return orig_update(self, group_index)
+        replace(zero_cls, "_update_model_bit16_weights", fast_update_model_bit16_weights, orig_update)
+
+
+def _install_unfused_optimizer_fast_paths(module):
+    """Avoid quadratic slot-cache rebuilds and no-op 1.0 scaling in ZeRO-0 FP16/BF16."""
+    opt_cls = module.FP16_UnfusedOptimizer
+    orig_zero_grad = opt_cls.zero_grad
+
+    @wraps(orig_zero_grad)
+    def fast_zero_grad(self, set_to_none=True):
+        if not set_to_none:
+            return orig_zero_grad(self, set_to_none=set_to_none)
+        inner = getattr(self, "optimizer", None)
+        slots = vars(inner).get("_torch_param_slots") if inner is not None else None
+        added = []
+        if isinstance(slots, dict):
+            for group in self.fp16_groups:
+                for p in group:
+                    pid = id(p)
+                    if pid not in slots:
+                        slots[pid] = ()
+                        added.append(pid)
+        try:
+            return orig_zero_grad(self, set_to_none=set_to_none)
+        finally:
+            for pid in added:
+                slots.pop(pid, None)
+
+    replace(opt_cls, "zero_grad", fast_zero_grad, orig_zero_grad)
+
+    cuda_ok = _cuda_norm_allowed(jt.capability)
+    orig_unscale = opt_cls.unscale_and_clip_grads
+
+    @wraps(orig_unscale)
+    def fast_unscale_and_clip_grads(self, total_norm, apply_scale=True):
+        cur_scale = self.loss_scale_config.cur_scale
+        combined_scale = cur_scale
+        if self.clip_grad > 0.:
+            clip = ((total_norm / cur_scale) + 1e-6) / self.clip_grad
+            if clip > 1:
+                combined_scale = clip * cur_scale
+        if apply_scale and combined_scale == 1.0:
+            return combined_scale
+        if apply_scale and cuda_ok and cur_scale == 1.0 and self.clip_grad > 0.:
+            torch = module.torch
+            clip_fn = getattr(getattr(getattr(torch, "nn", None), "utils", None),
+                              "clip_grads_with_norm_", None)
+            if callable(clip_fn):
+                allowed_dtypes = (torch.float16, torch.bfloat16, torch.float32)
+                params_with_grads = []
+                device = None
+                ok = True
+                for group in self.fp32_groups:
+                    for param in group:
+                        g = param.grad
+                        if g is None:
+                            continue
+                        if not torch.is_tensor(g) or g.is_sparse or g.dtype not in allowed_dtypes:
+                            ok = False
+                            break
+                        if device is None:
+                            if g.device.type != "cuda":
+                                ok = False
+                                break
+                            device = g.device
+                        elif g.device != device:
+                            ok = False
+                            break
+                        params_with_grads.append(param)
+                    if not ok:
+                        break
+                if ok and params_with_grads:
+                    norm_tensor = (
+                        total_norm if torch.is_tensor(total_norm)
+                        else torch.tensor(float(total_norm), dtype=torch.float32, device=device)
+                    )
+                    clip_fn(params_with_grads, float(self.clip_grad), norm_tensor)
+                    return combined_scale
+        return orig_unscale(self, total_norm, apply_scale=apply_scale)
+
+    replace(opt_cls, "unscale_and_clip_grads",
+            fast_unscale_and_clip_grads, orig_unscale)
 
 
 def _source_version(root):
@@ -968,6 +1129,12 @@ class _Loader(importlib.abc.Loader):
                                 module.check_internal_apis_for_count_used_parameters)
                         _install_finite_check(module)
                         _install_global_norm(module)
+                        return
+                    if self.name == "deepspeed.runtime.zero.stage_1_and_2":
+                        _install_zero_stage12_fast_paths(module)
+                        return
+                    if self.name == "deepspeed.runtime.fp16.unfused_optimizer":
+                        _install_unfused_optimizer_fast_paths(module)
                         return
                     if self.name == "deepspeed.utils.pin_memory":
                         replace(module, "get_native_pinned_memory",
