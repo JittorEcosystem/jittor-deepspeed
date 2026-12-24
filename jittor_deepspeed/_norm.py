@@ -167,7 +167,7 @@ def make_get_weight_norm(module, original, *, cuda_allowed):
 
 
 def make_clip_grad_norm(module, original, *, cuda_allowed):
-    """Delegate single-rank dense CUDA clip_grad_norm_ to public torch.nn.utils."""
+    """Delegate confirmed single-rank dense CUDA clip_grad_norm_ to public torch.nn.utils."""
     torch = module.torch
 
     @wraps(original)
@@ -176,26 +176,45 @@ def make_clip_grad_norm(module, original, *, cuda_allowed):
                 or not isinstance(norm_type, (int, float))
                 or float(norm_type) not in (1.0, 2.0, float("inf"))):
             return original(parameters, max_norm, norm_type=norm_type, mpu=mpu)
+        groups = getattr(module, "groups", None)
+        dist = getattr(module, "dist", None)
+        is_init = getattr(dist, "is_initialized", None)
+        get_dp = getattr(groups, "_get_data_parallel_group", None)
+        get_ws = getattr(dist, "get_world_size", None)
+        if (not callable(is_init) or not is_init()
+                or not callable(get_dp) or not callable(get_ws)):
+            return original(parameters, max_norm, norm_type=norm_type, mpu=mpu)
+        pg = get_dp()
+        if int(get_ws(group=pg)) != 1:
+            return original(parameters, max_norm, norm_type=norm_type, mpu=mpu)
+        utils_mod = getattr(getattr(torch, "nn", None), "utils", None)
+        get_total_norm = getattr(utils_mod, "get_total_norm", None)
+        clip_with_norm = getattr(utils_mod, "clip_grads_with_norm_", None)
+        if not callable(get_total_norm) or not callable(clip_with_norm):
+            return original(parameters, max_norm, norm_type=norm_type, mpu=mpu)
         is_tensor = torch.is_tensor
-        allowed_dtypes = (torch.float16, torch.bfloat16, torch.float32, torch.float64)
-        pipe_attr = module.PIPE_REPLICATED
-        is_mp_param = module.is_model_parallel_parameter
+        allowed_dtypes = (torch.float16, torch.bfloat16, torch.float32)
+        pipe_attr = getattr(module, "PIPE_REPLICATED", None)
+        is_mp_param = getattr(module, "is_model_parallel_parameter", None)
         if is_tensor(parameters):
             param_list = [parameters]
         else:
             param_list = list(parameters)
-        tensor_mp_rank = module.bwc_tensor_model_parallel_rank(mpu=mpu)
         with_grads = []
+        grads = []
         device = None
         for p in param_list:
-            if getattr(p, pipe_attr, False) and p.ds_pipe_replicated:
-                continue
-            if (tensor_mp_rank > 0) and not is_mp_param(p):
-                continue
+            # Delegate pipeline-replicated or model-parallel params directly to upstream.
+            if (pipe_attr is not None and getattr(p, pipe_attr, False)) or getattr(p, "ds_pipe_replicated", False):
+                return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
+            if callable(is_mp_param) and is_mp_param(p):
+                return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
             g = getattr(p, "grad", None)
             if g is None:
                 continue
             if not is_tensor(g):
+                return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
+            if g.numel() <= 0:
                 return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
             if device is None:
                 if g.device.type != "cuda":
@@ -204,12 +223,18 @@ def make_clip_grad_norm(module, original, *, cuda_allowed):
             if g.device != device or g.dtype not in allowed_dtypes or g.is_sparse:
                 return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
             with_grads.append(p)
+            grads.append(g)
         if not with_grads:
-            return torch.tensor(0.0, dtype=torch.float32, device=module.get_accelerator().current_device_name())
-        total = torch.nn.utils.clip_grad_norm_(
-            with_grads, float(max_norm), norm_type=float(norm_type))
-        if total.dtype != torch.float32:
-            total = total.to(dtype=torch.float32)
+            return original(param_list, max_norm, norm_type=norm_type, mpu=mpu)
+        # Upstream computes total_norm in FP32 regardless of BF16/FP16 grad dtype.
+        norm_inputs = list(grads)
+        if all(g.dtype != torch.float32 for g in norm_inputs):
+            norm_inputs.append(_zero_sentinel(torch, torch.float32, device))
+        with torch.no_grad():
+            total = get_total_norm(norm_inputs, norm_type=float(norm_type))
+            if total.dtype != torch.float32:
+                total = total.to(dtype=torch.float32)
+            clip_with_norm(with_grads, float(max_norm), total)
         return total
 
     return clip_grad_norm_

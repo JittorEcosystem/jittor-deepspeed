@@ -60,38 +60,36 @@ def make_check_overflow_serial(module, original, *, cuda_allowed):
     torch = module.torch
 
     @wraps(original)
-    def has_overflow_serial(self, params, is_grad_list=False):
+    def has_overflow_serial(self, params):
         if not cuda_allowed:
-            return original(self, params, is_grad_list=is_grad_list)
+            return original(self, params)
+        param_list = params if isinstance(params, (list, tuple)) else list(params)
         allowed_dtypes = (torch.float16, torch.bfloat16, torch.float32)
         is_tensor = torch.is_tensor
         grads = []
         device = None
-        for p in params:
-            if is_grad_list:
-                if p is None:
-                    continue
-                g = p
-            else:
-                g = p.grad
-                if g is None:
-                    continue
+        for p in param_list:
+            if not hasattr(p, "grad"):
+                return original(self, param_list)
+            g = p.grad
+            if g is None:
+                continue
             if not is_tensor(g):
-                return original(self, params, is_grad_list=is_grad_list)
+                return original(self, param_list)
             if g.numel() <= 0:
                 continue
             if device is None:
                 if g.device.type != "cuda":
-                    return original(self, params, is_grad_list=is_grad_list)
+                    return original(self, param_list)
                 device = g.device
             if g.device != device or g.dtype not in allowed_dtypes or g.is_sparse:
-                return original(self, params, is_grad_list=is_grad_list)
+                return original(self, param_list)
             grads.append(g)
         if not grads:
             return False
         nonfinite = _cuda_batch_nonfinite_tensor(torch, grads)
         if nonfinite is None:
-            return original(self, params, is_grad_list=is_grad_list)
+            return original(self, param_list)
         return bool(nonfinite.item())
 
     return has_overflow_serial

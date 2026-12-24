@@ -11,79 +11,127 @@ DISPLAY_BACKENDS = ('cuda', 'rocm', 'ascend')
 STATUSES = ('unverified', 'supported', 'partial', 'unsupported', 'not_applicable', 'blocked')
 
 
+# Exact complete runtime manifest for the current adapter source tree.
+_CURRENT_RUNTIME_MANIFEST = {
+    "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+    "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+    "_deepcompile.py": "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262",
+    "_finite.py": "1e997a9df1451ae89a73d4e4d8b130e78c11a36fcc5c619ecfaf5d63fbedf5d8",
+    "_fused_adam.py": "7da2374c96b980c48e931468aa72ab462cc1a3bb10b7a70d16cd6b3a92d5d0e7",
+    "_norm.py": "611a51a4735f129d9d7fb19ef48688eff791967408060f0ea41583112130bfd4",
+    "bootstrap.py": "30a5bcfeb22f103ebc0e12f2ce10f7e33018535006ddb975b9e43e735f3ae115",
+}
+
+# Indivisible complete runtime manifests from audited historical evidence runs.
+# Each entry pins the full set of adapter files together so hybrid mixtures of
+# file hashes from different revisions are always rejected.
+_AUDITED_HISTORICAL_MANIFESTS = (
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_deepcompile.py": "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "4682618874e12496ff6b1137ff3159202071ef26ecfc5c339696d7f80140e07a",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "aed5a9b7694951a8a03d93594f11e54d59abc0b0e90f4495630cba83471ae0c4",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "5ebe8646dadaa46b6705490d573d2ee6c865365d3d763a64b4f13eea7a57d146",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "a256941d8015a5ae29cc7e36d6b0f71bb81ddfc90e85979c5856159a7e331d10",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "df2b6d40e71ad6b508342f7fef6059c2868aba3f310a23b6ed396e0fa1272583",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "f1238f3453689b034d88a6e386261a0ee64590938e7309653ca52cca6fed36ec",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "df2b6d40e71ad6b508342f7fef6059c2868aba3f310a23b6ed396e0fa1272583",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "4fc742ffdeed62e2e7c9c9f881e344169f3b87839ae6dc15e84dcb009b69e617",
+    },
+    {
+        "__init__.py": "7d9af84ae2e02e6f39ff3af3323ff9262fccf6660c973c590ab4cbbe3eb96d21",
+        "_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "_deepcompile.py": "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262",
+        "_finite.py": "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d",
+        "_fused_adam.py": "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630",
+        "_norm.py": "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049",
+        "bootstrap.py": "125ad49968552d72db006158cdd98f076b02f6a677550729ffa8322fa8bebd00",
+    },
+)
+
+
 def _runtime_matches_claim(recorded, current):
-    if recorded == current:
-        return True
-    # AutoTP, CUDA FusedAdam, ZenFlow, rollback, and Stage 1/2 / ZeRO-0 CUDA
-    # fast paths added disjoint guarded paths. Earlier accepted tasks call at
-    # most one of them. Pin every complete bootstrap and optional/updated
-    # module hash in that audited chain; every other runtime file must match,
-    # so unrelated adapter edits still invalidate inherited evidence.
-    previous_mesh_bootstrap = "1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3"
-    mesh_bootstrap = "42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4"
-    fused_bootstrap = "fe504302f816bea8c6814ae0b21ddc0312b3141bcfa467f97c46bc0f85dc8de3"
-    zenflow_bootstrap = "4682618874e12496ff6b1137ff3159202071ef26ecfc5c339696d7f80140e07a"
-    combined_bootstrap = "aed5a9b7694951a8a03d93594f11e54d59abc0b0e90f4495630cba83471ae0c4"
-    flops_bootstrap = "5ebe8646dadaa46b6705490d573d2ee6c865365d3d763a64b4f13eea7a57d146"
-    previous_cpu_adam_bootstrap = "df2b6d40e71ad6b508342f7fef6059c2868aba3f310a23b6ed396e0fa1272583"
-    cpu_adam_bootstrap = "dbdc3bacced513762b73fc86f7e74724bf81882804eca2004ee763af35082792"
-    rollback_bootstrap = "4fc742ffdeed62e2e7c9c9f881e344169f3b87839ae6dc15e84dcb009b69e617"
-    integrated_bootstrap = "125ad49968552d72db006158cdd98f076b02f6a677550729ffa8322fa8bebd00"
-    compile_bootstrap = "bdef9acd5917dda431d1be7e8a41540b723dc781588bfc58ff317edafb741903"
-    perf_bootstrap = "6f390d3493e2979ee50675013cd1a70aeabe677739eb8f22319baba4e9c8b7e7"
-    fused_module = "7ca34f78566cb5c7b962e2b5da1742a0b18e293821595e473f91470365fd9082"
-    previous_cpu_adam_module = "a256941d8015a5ae29cc7e36d6b0f71bb81ddfc90e85979c5856159a7e331d10"
-    previous_cpu_adam_module_2 = "f1238f3453689b034d88a6e386261a0ee64590938e7309653ca52cca6fed36ec"
-    cpu_adam_module = "4b5dba129ceb56dd6d912913d4653a1bb04dfb02e592e964fb891802ef7cc630"
-    perf_fused_module = "7da2374c96b980c48e931468aa72ab462cc1a3bb10b7a70d16cd6b3a92d5d0e7"
-    previous_finite_module = "7fadec09fe528349e3f40e55e5356a02dfb7e45c90a762d2bbe22c84d058074d"
-    perf_finite_module = "63139fd5d48d681533f6bd589554a3a3801f5dd9f1dee88ee2fbbb0e9d6bb308"
-    previous_norm_module = "fdf889be7de33d494df38ea9249496a43e3d1bffc9775e5cfb149ce7ec740049"
-    perf_norm_module = "793eee066ac3eeebcecde0d1c213db9e4411ad7fa5b3313b8339290bb33c5699"
-    compile_module = "1e62b622e54a6d3b5101356ad40ea0aed3bcd9e372774b550a39aef403103262"
     if not isinstance(recorded, dict) or not isinstance(current, dict):
         return False
-    if (current.get("bootstrap.py") != perf_bootstrap
-            or current.get("_deepcompile.py") != compile_module
-            or current.get("_fused_adam.py") != perf_fused_module
-            or current.get("_finite.py") != perf_finite_module
-            or current.get("_norm.py") != perf_norm_module):
+    if recorded == current:
+        return True
+    if current != _CURRENT_RUNTIME_MANIFEST:
         return False
-    if "_deepcompile.py" in recorded:
-        expected = current.copy()
-        expected["bootstrap.py"] = compile_bootstrap
-        expected["_finite.py"] = previous_finite_module
-        expected["_norm.py"] = previous_norm_module
-        del expected["_fused_adam.py"]
-        if recorded == expected:
-            return True
-        expected_int = current.copy()
-        expected_int["bootstrap.py"] = integrated_bootstrap
-        expected_int["_fused_adam.py"] = cpu_adam_module
-        expected_int["_finite.py"] = previous_finite_module
-        expected_int["_norm.py"] = previous_norm_module
-        return recorded == expected_int
-    if recorded.get("bootstrap.py") not in {
-            previous_mesh_bootstrap, mesh_bootstrap, fused_bootstrap,
-            zenflow_bootstrap, combined_bootstrap, flops_bootstrap,
-            previous_cpu_adam_bootstrap, cpu_adam_bootstrap,
-            rollback_bootstrap, integrated_bootstrap}:
-        return False
-    expected_keys = set(current) - {"_deepcompile.py"}
-    if "_fused_adam.py" not in recorded:
-        expected_keys.remove("_fused_adam.py")
-    elif recorded.get("_fused_adam.py") not in {
-            fused_module, previous_cpu_adam_module,
-            previous_cpu_adam_module_2, cpu_adam_module, perf_fused_module}:
-        return False
-    if recorded.get("_finite.py") not in {previous_finite_module, perf_finite_module}:
-        return False
-    if recorded.get("_norm.py") not in {previous_norm_module, perf_norm_module}:
-        return False
-    if set(recorded) != expected_keys:
-        return False
-    ignored = {"bootstrap.py", "_fused_adam.py", "_finite.py", "_norm.py"}
-    return all(recorded[key] == current[key] for key in expected_keys - ignored)
+    return recorded in _AUDITED_HISTORICAL_MANIFESTS
+
 
 def validate(scope, results, catalog):
     metadata = json.loads((ROOT / 'compatibility.json').read_text())

@@ -369,8 +369,7 @@ def _install_native_tensor_bridge():
             and frontend_grad.fget is not None
             and frontend_grad.fset is not None):
         def set_frontend_grad(parameter, gradient):
-            if gradient is not None:
-                gradient = _first_order_gradient(gradient)
+            gradient = _first_order_gradient(gradient)
             return frontend_grad.fset(parameter, gradient)
 
         frontend_bridge = property(
@@ -684,32 +683,8 @@ def _install_zero_stage12_fast_paths(module):
 
 
 def _install_unfused_optimizer_fast_paths(module):
-    """Avoid quadratic slot-cache rebuilds and no-op 1.0 scaling in ZeRO-0 FP16/BF16."""
+    """Batch ZeRO-0 FP16/BF16 gradient clipping via public clip_grads_with_norm_."""
     opt_cls = module.FP16_UnfusedOptimizer
-    orig_zero_grad = opt_cls.zero_grad
-
-    @wraps(orig_zero_grad)
-    def fast_zero_grad(self, set_to_none=True):
-        if not set_to_none:
-            return orig_zero_grad(self, set_to_none=set_to_none)
-        inner = getattr(self, "optimizer", None)
-        slots = vars(inner).get("_torch_param_slots") if inner is not None else None
-        added = []
-        if isinstance(slots, dict):
-            for group in self.fp16_groups:
-                for p in group:
-                    pid = id(p)
-                    if pid not in slots:
-                        slots[pid] = ()
-                        added.append(pid)
-        try:
-            return orig_zero_grad(self, set_to_none=set_to_none)
-        finally:
-            for pid in added:
-                slots.pop(pid, None)
-
-    replace(opt_cls, "zero_grad", fast_zero_grad, orig_zero_grad)
-
     cuda_ok = _cuda_norm_allowed(jt.capability)
     orig_unscale = opt_cls.unscale_and_clip_grads
 

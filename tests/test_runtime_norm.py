@@ -73,12 +73,11 @@ def test_cuda_check_overflow_inf_norm_nonfinite_parity(dtype_name, bad_val, expe
     g1 = torch.tensor([1.0, -2.5, 3.0], dtype=dtype, device="cuda")
     g2 = torch.tensor([0.5, bad_val], dtype=dtype, device="cuda")
     params = [SimpleNamespace(grad=g1), SimpleNamespace(grad=g2)]
-    def original(*args, **kwargs):
+    def original(self, params):
         raise AssertionError("eligible CUDA overflow check unexpectedly fell back")
     mod = SimpleNamespace(torch=torch)
     fn = make_check_overflow_serial(mod, original, cuda_allowed=True)
-    assert fn(SimpleNamespace(), params, is_grad_list=False) is expected_overflow
-    assert fn(SimpleNamespace(), [g1, g2], is_grad_list=True) is expected_overflow
+    assert fn(SimpleNamespace(), params) is expected_overflow
 
 
 def test_cuda_check_overflow_fltmax_no_false_positive():
@@ -88,12 +87,124 @@ def test_cuda_check_overflow_fltmax_no_false_positive():
     from jittor_deepspeed._finite import make_check_overflow_serial
     g_f32 = torch.tensor([3.4028234e38, -3.4028234e38], dtype=torch.float32, device="cuda")
     g_bf16 = torch.tensor([3.3e38, -3.3e38], dtype=torch.bfloat16, device="cuda")
-    def original(*args, **kwargs):
+    def original(self, params):
         raise AssertionError("eligible CUDA overflow check unexpectedly fell back")
     mod = SimpleNamespace(torch=torch)
     fn = make_check_overflow_serial(mod, original, cuda_allowed=True)
-    assert fn(SimpleNamespace(), [g_f32], is_grad_list=True) is False
-    assert fn(SimpleNamespace(), [g_bf16], is_grad_list=True) is False
+    assert fn(SimpleNamespace(), [SimpleNamespace(grad=g_f32)]) is False
+    assert fn(SimpleNamespace(), [SimpleNamespace(grad=g_bf16)]) is False
+
+
+def test_check_overflow_serial_fallback_preserves_pinned_signature():
+    import torch
+    from jittor_deepspeed._finite import make_check_overflow_serial
+    calls = []
+    # Exact pinned upstream CheckOverflow.has_overflow_serial(self, params) signature.
+    def strict_original(self, params):
+        calls.append((self, list(params)))
+        return "delegated"
+
+    owner = SimpleNamespace()
+    mod = SimpleNamespace(torch=torch)
+
+    # 1. cuda_allowed=False
+    fn_disabled = make_check_overflow_serial(mod, strict_original, cuda_allowed=False)
+    assert fn_disabled(owner, [SimpleNamespace(grad=torch.tensor([1.0]))]) == "delegated"
+
+    # 2. CPU tensor gradient
+    fn_enabled = make_check_overflow_serial(mod, strict_original, cuda_allowed=True)
+    assert fn_enabled(owner, [SimpleNamespace(grad=torch.tensor([1.0]))]) == "delegated"
+
+    # 3. Non-tensor gradient and object lacking .grad
+    assert fn_enabled(owner, [SimpleNamespace(grad="not-a-tensor")]) == "delegated"
+    assert fn_enabled(owner, [object()]) == "delegated"
+
+    if torch.cuda.is_available():
+        # 4. Unsupported dtype (float64) on CUDA
+        g64 = torch.tensor([1.0], dtype=torch.float64, device="cuda")
+        assert fn_enabled(owner, [SimpleNamespace(grad=g64)]) == "delegated"
+
+        # 5. Missing torch.nn.utils.get_total_norm
+        stub_torch = SimpleNamespace(
+            float16=torch.float16, bfloat16=torch.bfloat16, float32=torch.float32,
+            is_tensor=torch.is_tensor, nn=SimpleNamespace(utils=SimpleNamespace()),
+        )
+        fn_no_util = make_check_overflow_serial(
+            SimpleNamespace(torch=stub_torch), strict_original, cuda_allowed=True
+        )
+        g32 = torch.tensor([1.0], dtype=torch.float32, device="cuda")
+        assert fn_no_util(owner, [SimpleNamespace(grad=g32)]) == "delegated"
+        assert len(calls) == 6
+    else:
+        assert len(calls) == 4
+
+
+def test_clip_grad_norm_delegates_multirank_dp_and_pipe_replicated():
+    import torch
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA unavailable")
+    from jittor_deepspeed._norm import make_clip_grad_norm
+
+    # Controlled 2-rank DP fixture with unequal local norms (rank 0: 3.0, rank 1: 9.0 -> avg 6.0).
+    delegated = []
+    def fake_upstream_two_rank(parameters, max_norm, norm_type=2, mpu=None):
+        params = list(parameters)
+        delegated.append(("two_rank", len(params), max_norm, norm_type, mpu))
+        # Simulate DP average of local norm (3.0) and peer rank norm (9.0) -> 6.0
+        local_norm = torch.sqrt(sum((p.grad.float() ** 2).sum() for p in params))
+        avg_norm = (local_norm + 9.0) / 2.0
+        coef = min(1.0, float(max_norm) / (float(avg_norm.item()) + 1e-6))
+        for p in params:
+            p.grad.mul_(coef)
+        return avg_norm
+
+    mod_2rank = SimpleNamespace(
+        torch=torch,
+        PIPE_REPLICATED="ds_pipe_replicated",
+        is_model_parallel_parameter=lambda p: False,
+        groups=SimpleNamespace(_get_data_parallel_group=lambda: "dp_pg"),
+        dist=SimpleNamespace(is_initialized=lambda: True, get_world_size=lambda group=None: 2),
+    )
+    p = SimpleNamespace(grad=torch.tensor([3.0, 0.0], dtype=torch.float32, device="cuda"))
+    clip_2rank = make_clip_grad_norm(mod_2rank, fake_upstream_two_rank, cuda_allowed=True)
+    out_norm = clip_2rank([p], max_norm=3.0, norm_type=2)
+    assert len(delegated) == 1
+    assert float(out_norm.item()) == pytest.approx(6.0, rel=1e-5)
+    # Clipped by 3.0 / 6.0 = 0.5 -> grad becomes [1.5, 0.0], NOT unclipped [3.0, 0.0]!
+    assert float(p.grad[0].item()) == pytest.approx(1.5, rel=1e-5)
+
+    # Controlled single-rank DP with a PIPE_REPLICATED parameter must delegate to upstream
+    # rather than skipping it.
+    rep_calls = []
+    def fake_upstream_rep(parameters, max_norm, norm_type=2, mpu=None):
+        rep_calls.append(list(parameters))
+        return torch.tensor(5.0, dtype=torch.float32, device="cuda")
+
+    mod_1rank = SimpleNamespace(
+        torch=torch,
+        PIPE_REPLICATED="ds_pipe_replicated",
+        is_model_parallel_parameter=lambda p: False,
+        groups=SimpleNamespace(_get_data_parallel_group=lambda: "dp_pg"),
+        dist=SimpleNamespace(is_initialized=lambda: True, get_world_size=lambda group=None: 1),
+    )
+    p_rep = SimpleNamespace(
+        grad=torch.tensor([3.0, 4.0], dtype=torch.float32, device="cuda"),
+        ds_pipe_replicated=True,
+    )
+    clip_1rank = make_clip_grad_norm(mod_1rank, fake_upstream_rep, cuda_allowed=True)
+    res = clip_1rank([p_rep], max_norm=1.0, norm_type=2)
+    assert len(rep_calls) == 1 and float(res.item()) == pytest.approx(5.0)
+
+    # Confirmed single-rank DP without replicated/MP params takes the fast CUDA path
+    # and matches FP32 norm + clipping even on float16 large gradients.
+    def strict_no_fallback(*args, **kwargs):
+        raise AssertionError("eligible single-rank CUDA clip_grad_norm_ fell back")
+    clip_fast = make_clip_grad_norm(mod_1rank, strict_no_fallback, cuda_allowed=True)
+    p_fp16 = SimpleNamespace(grad=torch.tensor([300.0, 400.0], dtype=torch.float16, device="cuda"))
+    norm_fast = clip_fast([p_fp16], max_norm=50.0, norm_type=2)
+    assert norm_fast.dtype == torch.float32
+    assert float(norm_fast.item()) == pytest.approx(500.0, rel=1e-3)
+    assert float(p_fp16.grad[0].item()) == pytest.approx(30.0, rel=1e-2)
 
 
 @pytest.mark.parametrize("dtype_name", ["float16", "bfloat16", "float32"])

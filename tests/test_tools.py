@@ -60,6 +60,13 @@ def test_evidence_accepts_exact_pass():
     matrix.validate(*evidence())
 
 
+def _historical_manifest(recorded_bootstrap):
+    for manifest in matrix._AUDITED_HISTORICAL_MANIFESTS:
+        if manifest.get('bootstrap.py') == recorded_bootstrap:
+            return dict(manifest)
+    raise AssertionError(f'missing historical manifest for {recorded_bootstrap}')
+
+
 @pytest.mark.parametrize('recorded_bootstrap', [
     '1a646b05d344f7fb83c69082ea1a7fd31792337fc2149769247c4afe47f916b3',
     '42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4',
@@ -67,9 +74,8 @@ def test_evidence_accepts_exact_pass():
 ])
 def test_previous_runtime_evidence_requires_pinned_upgrade(monkeypatch, recorded_bootstrap):
     scope, results, catalog = evidence()
-    recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
-    recorded.pop('_deepcompile.py')
-    recorded['bootstrap.py'] = recorded_bootstrap
+    recorded = _historical_manifest(recorded_bootstrap)
+    results['runtime_runs']['run']['adapter_runtime_sha256'] = recorded
     matrix.validate(scope, results, catalog)
     original_inventory = matrix.runtime_inventory
     monkeypatch.setattr(matrix, 'runtime_inventory', lambda root: {
@@ -84,9 +90,8 @@ def test_previous_runtime_evidence_requires_pinned_upgrade(monkeypatch, recorded
 
 def test_previous_runtime_evidence_requires_exact_deepcompile_upgrade(monkeypatch):
     scope, results, catalog = evidence()
-    recorded = results['runtime_runs']['run']['adapter_runtime_sha256']
-    recorded.pop('_deepcompile.py')
-    recorded['bootstrap.py'] = '42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4'
+    recorded = _historical_manifest('42185365e6381582cfc97f0eb7b46ce0b6931fad95499224347e0b41f65d60a4')
+    results['runtime_runs']['run']['adapter_runtime_sha256'] = recorded
     matrix.validate(scope, results, catalog)
     original_inventory = matrix.runtime_inventory
     current = original_inventory(ROOT / 'jittor_deepspeed')
@@ -567,3 +572,22 @@ def test_example_outputs_distinguishes_training_and_generation():
     tensor.device = "cpu"
     with pytest.raises(ValueError, match="CUDA"):
         example_outputs(torch, tensor)
+
+
+def test_runtime_matches_claim_rejects_hybrid_manifests():
+    import support_matrix as matrix
+    current = dict(matrix._CURRENT_RUNTIME_MANIFEST)
+    assert matrix._runtime_matches_claim(dict(current), current) is True
+    for hist in matrix._AUDITED_HISTORICAL_MANIFESTS:
+        assert matrix._runtime_matches_claim(dict(hist), current) is True
+    # Mixing an older bootstrap hash with the new _finite.py/_norm.py hashes must fail.
+    hybrid = dict(matrix._AUDITED_HISTORICAL_MANIFESTS[0])
+    hybrid["_finite.py"] = current["_finite.py"]
+    assert matrix._runtime_matches_claim(hybrid, current) is False
+    hybrid2 = dict(matrix._AUDITED_HISTORICAL_MANIFESTS[-1])
+    hybrid2["_norm.py"] = current["_norm.py"]
+    assert matrix._runtime_matches_claim(hybrid2, current) is False
+    # Mutating current source must also reject inherited historical manifests.
+    altered_current = dict(current)
+    altered_current["_norm.py"] = "0" * 64
+    assert matrix._runtime_matches_claim(dict(matrix._AUDITED_HISTORICAL_MANIFESTS[0]), altered_current) is False
